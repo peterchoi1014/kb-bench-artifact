@@ -1,0 +1,273 @@
+{
+  "repo": "django/django",
+  "commit": "879e5d587b84e6fc961829611999431778eb9f6a",
+  "tag": "4.2",
+  "k": 10,
+  "_protocol": "BLIND multi-target eval queries: authored by reading django source ONLY at the frozen commit (4.2 LTS, commit 879e5d587b84e6fc961829611999431778eb9f6a); the author never ran any retriever, router, or scorer and never saw any recall/tax number before this file was written and committed. Every relevant file genuinely co-answers the query (a developer needs all of them). Each relevant set spans >= 2 directory shards under codebase_bench.shard_key(containers={'django'}) (files shard at django/<subpackage>, so e.g. all of django/contrib collapses to one shard) so relevance concentration is non-degenerate. Frozen for scoring by the unchanged harness; no query edited after any score was observed. Git history is the blindness proof. Second-repo companion to gold/codebase_multitarget_queries.json (facebook/react).",
+  "_class": "concept-multi: a single cross-cutting concept whose implementation is split across multiple files/subpackages.",
+  "queries": [
+    {
+      "id": "mt-dj-01",
+      "class": "concept-multi",
+      "query": "how does a WSGI request flow from the application entry point through the base handler to URL resolution to produce a response",
+      "relevant": [
+        "django/core/handlers/wsgi.py",
+        "django/core/handlers/base.py",
+        "django/urls/resolvers.py"
+      ],
+      "keys_on": "wsgi.py: WSGIHandler.__call__ builds the request and calls self.get_response | base.py: BaseHandler.get_response/_get_response sets ROOT_URLCONF and resolve_request, walking the middleware chain | resolvers.py: URLResolver.resolve / get_resolver maps the path to a view callback"
+    },
+    {
+      "id": "mt-dj-02",
+      "class": "concept-multi",
+      "query": "how does Django convert an exception raised during a request (like Http404) into the right HTTP error response via the configured error handler",
+      "relevant": [
+        "django/core/handlers/exception.py",
+        "django/http/response.py",
+        "django/urls/resolvers.py"
+      ],
+      "keys_on": "exception.py: convert_exception_to_response/response_for_exception map Http404/PermissionDenied/etc to a status and call the resolver's error handler | response.py: HttpResponse and the error-response classes that get returned | resolvers.py: get_resolver(...).resolve_error_handler supplies the 404/403/400/500 view"
+    },
+    {
+      "id": "mt-dj-03",
+      "class": "concept-multi",
+      "query": "how does a Django form run field-level cleaning and validation, invoking core validators to raise ValidationError",
+      "relevant": [
+        "django/forms/forms.py",
+        "django/forms/fields.py",
+        "django/core/validators.py"
+      ],
+      "keys_on": "forms.py: BaseForm.full_clean/_clean_fields drives per-field cleaning | fields.py: Field.clean calls to_python/validate/run_validators over self.validators | validators.py: RegexValidator/URLValidator/etc raise ValidationError when a value is invalid"
+    },
+    {
+      "id": "mt-dj-04",
+      "class": "concept-multi",
+      "query": "how does a ModelForm build its form fields automatically from a model's database fields",
+      "relevant": [
+        "django/forms/models.py",
+        "django/db/models/fields/__init__.py",
+        "django/db/models/base.py"
+      ],
+      "keys_on": "models.py: fields_for_model/model_to_dict iterate the model's concrete fields and call field.formfield() | db/models/fields/__init__.py: Field.formfield returns the matching forms.Field for a model field | db/models/base.py: Model/_meta exposes the field list the ModelForm introspects"
+    },
+    {
+      "id": "mt-dj-05",
+      "class": "concept-multi",
+      "query": "how does the migrate management command apply pending migrations through the executor and the migration loader graph",
+      "relevant": [
+        "django/core/management/commands/migrate.py",
+        "django/db/migrations/executor.py",
+        "django/db/migrations/loader.py"
+      ],
+      "keys_on": "migrate.py: Command.handle builds a MigrationExecutor and calls executor.migrate over the plan | executor.py: MigrationExecutor.migrate/apply_migration runs each migration against the schema editor | loader.py: MigrationLoader.build_graph assembles the dependency graph the executor walks"
+    },
+    {
+      "id": "mt-dj-06",
+      "class": "concept-multi",
+      "query": "how does makemigrations detect model changes by comparing project states with the autodetector",
+      "relevant": [
+        "django/core/management/commands/makemigrations.py",
+        "django/db/migrations/autodetector.py",
+        "django/db/migrations/state.py"
+      ],
+      "keys_on": "makemigrations.py: Command.handle constructs a MigrationAutodetector from the from/to ProjectStates | autodetector.py: MigrationAutodetector.changes diffs two ProjectStates into migration operations | state.py: ProjectState/ModelState model the in-memory schema snapshots being compared"
+    },
+    {
+      "id": "mt-dj-07",
+      "class": "concept-multi",
+      "query": "how does the per-site cache middleware compute a cache key and store or fetch a whole page from the configured cache backend",
+      "relevant": [
+        "django/middleware/cache.py",
+        "django/utils/cache.py",
+        "django/core/cache/__init__.py"
+      ],
+      "keys_on": "middleware/cache.py: UpdateCacheMiddleware/FetchFromCacheMiddleware/CacheMiddleware store and retrieve responses | utils/cache.py: get_cache_key/learn_cache_key/patch_response_headers build the varying cache key | core/cache/__init__.py: the caches CacheHandler that resolves the named backend used"
+    },
+    {
+      "id": "mt-dj-08",
+      "class": "concept-multi",
+      "query": "how are pre_save and post_save signals dispatched to connected receivers when a model instance is saved",
+      "relevant": [
+        "django/dispatch/dispatcher.py",
+        "django/db/models/signals.py",
+        "django/db/models/base.py"
+      ],
+      "keys_on": "dispatcher.py: Signal.connect/send delivers to registered receivers | db/models/signals.py: pre_save/post_save are ModelSignal instances | db/models/base.py: Model.save_base calls pre_save.send/post_save.send around the write"
+    },
+    {
+      "id": "mt-dj-09",
+      "class": "concept-multi",
+      "query": "how does a class-based view render a template by returning a TemplateResponse resolved through the template loader",
+      "relevant": [
+        "django/template/response.py",
+        "django/views/generic/base.py",
+        "django/template/loader.py"
+      ],
+      "keys_on": "template/response.py: SimpleTemplateResponse/TemplateResponse.resolve_template calls select_template | views/generic/base.py: TemplateResponseMixin.render_to_response builds response_class=TemplateResponse | loader.py: get_template/select_template locate the template across engines"
+    },
+    {
+      "id": "mt-dj-10",
+      "class": "concept-multi",
+      "query": "how does CSRF middleware generate and check the token using cryptographic helpers and the incoming request",
+      "relevant": [
+        "django/middleware/csrf.py",
+        "django/utils/crypto.py",
+        "django/http/request.py"
+      ],
+      "keys_on": "csrf.py: CsrfViewMiddleware mints the secret with get_random_string and verifies via constant_time_compare | crypto.py: get_random_string/constant_time_compare/salted_hmac primitives | http/request.py: HttpRequest exposes the COOKIES/META/POST the token is read from"
+    },
+    {
+      "id": "mt-dj-11",
+      "class": "concept-multi",
+      "query": "how does Django hash and verify user passwords during authentication using the PBKDF2 hasher",
+      "relevant": [
+        "django/contrib/auth/hashers.py",
+        "django/utils/crypto.py",
+        "django/contrib/auth/__init__.py"
+      ],
+      "keys_on": "hashers.py: make_password/check_password and PBKDF2PasswordHasher.encode call into crypto | crypto.py: pbkdf2/constant_time_compare implement the keyed hash and timing-safe compare | auth/__init__.py: authenticate runs the backends that ultimately verify the password"
+    },
+    {
+      "id": "mt-dj-12",
+      "class": "concept-multi",
+      "query": "how does the locale middleware pick a language for a request and activate the corresponding translation",
+      "relevant": [
+        "django/middleware/locale.py",
+        "django/utils/translation/__init__.py",
+        "django/utils/translation/trans_real.py"
+      ],
+      "keys_on": "locale.py: LocaleMiddleware resolves the language from the request and activates it | translation/__init__.py: activate/get_language/get_language_from_request public proxy API | trans_real.py: DjangoTranslation and the real get_language_from_request implementation"
+    },
+    {
+      "id": "mt-dj-13",
+      "class": "concept-multi",
+      "query": "how does the redirect shortcut turn a view name or model into an HTTP redirect response by reversing a URL",
+      "relevant": [
+        "django/shortcuts.py",
+        "django/urls/base.py",
+        "django/http/response.py"
+      ],
+      "keys_on": "shortcuts.py: redirect/resolve_url decide the target and wrap it | urls/base.py: reverse turns a view name + args into a URL path | http/response.py: HttpResponseRedirect/HttpResponsePermanentRedirect are the returned responses"
+    },
+    {
+      "id": "mt-dj-14",
+      "class": "concept-multi",
+      "query": "how does Django serialize model instances to JSON, reading model fields through the python serializer",
+      "relevant": [
+        "django/core/serializers/json.py",
+        "django/core/serializers/python.py",
+        "django/db/models/base.py"
+      ],
+      "keys_on": "serializers/json.py: Serializer/Deserializer wrap the python serializer with json.dumps/loads | serializers/python.py: Serializer.serialize/handle_field reads obj._meta fields into primitives | db/models/base.py: Model/_meta provides the fields and pk being emitted"
+    },
+    {
+      "id": "mt-dj-15",
+      "class": "concept-multi",
+      "query": "how does a model FileField store an uploaded file through a storage backend, and how does the matching form field handle the upload",
+      "relevant": [
+        "django/db/models/fields/files.py",
+        "django/core/files/storage/filesystem.py",
+        "django/forms/fields.py"
+      ],
+      "keys_on": "db/models/fields/files.py: FileField/FieldFile delegate save/open/url/path to self.storage | core/files/storage/filesystem.py: FileSystemStorage implements the save/open/path operations | forms/fields.py: forms.FileField.clean validates the uploaded file on the form side"
+    },
+    {
+      "id": "mt-dj-16",
+      "class": "concept-multi",
+      "query": "how does a generic list view paginate a model queryset into pages",
+      "relevant": [
+        "django/core/paginator.py",
+        "django/views/generic/list.py",
+        "django/db/models/query.py"
+      ],
+      "keys_on": "paginator.py: Paginator/Page slice an object list and report counts | views/generic/list.py: MultipleObjectMixin.paginate_queryset wires the queryset into a Paginator | db/models/query.py: QuerySet.count and slicing back the pagination"
+    },
+    {
+      "id": "mt-dj-17",
+      "class": "concept-multi",
+      "query": "how does a GenericForeignKey use the relational field machinery to point at any model via a content type",
+      "relevant": [
+        "django/contrib/contenttypes/fields.py",
+        "django/db/models/fields/related.py"
+      ],
+      "keys_on": "contenttypes/fields.py: GenericForeignKey/GenericRelation build on ForeignObject and resolve through ContentType | db/models/fields/related.py: ForeignObject/RelatedField provide the descriptor and relation plumbing the generic field reuses"
+    },
+    {
+      "id": "mt-dj-18",
+      "class": "concept-multi",
+      "query": "how does send_mail open the configured SMTP email backend from settings and deliver a message",
+      "relevant": [
+        "django/core/mail/__init__.py",
+        "django/core/mail/backends/smtp.py",
+        "django/conf/global_settings.py"
+      ],
+      "keys_on": "mail/__init__.py: send_mail/get_connection import settings.EMAIL_BACKEND to build the connection | mail/backends/smtp.py: EmailBackend opens the SMTP connection using settings.EMAIL_HOST/PORT | conf/global_settings.py: EMAIL_BACKEND/EMAIL_HOST/EMAIL_PORT defaults that drive it"
+    },
+    {
+      "id": "mt-dj-19",
+      "class": "concept-multi",
+      "query": "how does Model.full_clean validate each field and collect ValidationError instances",
+      "relevant": [
+        "django/db/models/base.py",
+        "django/db/models/fields/__init__.py",
+        "django/core/exceptions.py"
+      ],
+      "keys_on": "db/models/base.py: Model.full_clean/clean_fields iterate fields and aggregate errors | db/models/fields/__init__.py: Field.clean/validate raise per-field ValidationError | core/exceptions.py: ValidationError is the exception type raised and collected"
+    },
+    {
+      "id": "mt-dj-20",
+      "class": "concept-multi",
+      "query": "how does the GZip middleware compress an HTTP response body, including streaming responses",
+      "relevant": [
+        "django/middleware/gzip.py",
+        "django/utils/text.py",
+        "django/http/response.py"
+      ],
+      "keys_on": "middleware/gzip.py: GZipMiddleware.process_response calls compress_string/compress_sequence | utils/text.py: compress_string/compress_sequence/StreamingBuffer do the gzip work | http/response.py: HttpResponse/StreamingHttpResponse whose content/streaming_content is replaced"
+    },
+    {
+      "id": "mt-dj-21",
+      "class": "concept-multi",
+      "query": "how does the common middleware append a trailing slash and redirect when a path is not found by the URL resolver",
+      "relevant": [
+        "django/middleware/common.py",
+        "django/urls/base.py",
+        "django/http/response.py"
+      ],
+      "keys_on": "common.py: CommonMiddleware uses APPEND_SLASH and is_valid_path to decide on a redirect | urls/base.py: is_valid_path checks whether the (slash-appended) path resolves | http/response.py: HttpResponsePermanentRedirect is the response_redirect_class returned"
+    },
+    {
+      "id": "mt-dj-22",
+      "class": "concept-multi",
+      "query": "how are static files served during development through the staticfiles handler and the underlying static serve view",
+      "relevant": [
+        "django/contrib/staticfiles/handlers.py",
+        "django/contrib/staticfiles/views.py",
+        "django/views/static.py"
+      ],
+      "keys_on": "staticfiles/handlers.py: StaticFilesHandler/StaticFilesHandlerMixin.serve intercepts STATIC_URL requests | staticfiles/views.py: serve finds the file via finders and delegates to the static view | views/static.py: serve streams the file from disk with the right headers"
+    },
+    {
+      "id": "mt-dj-23",
+      "class": "concept-multi",
+      "query": "how does template rendering auto-escape variable output unless a value is marked safe",
+      "relevant": [
+        "django/template/base.py",
+        "django/utils/safestring.py",
+        "django/utils/html.py"
+      ],
+      "keys_on": "template/base.py: render_value_in_context applies conditional_escape to rendered values | utils/safestring.py: SafeString/mark_safe flag values that must not be re-escaped | utils/html.py: escape/conditional_escape perform the HTML escaping"
+    },
+    {
+      "id": "mt-dj-24",
+      "class": "concept-multi",
+      "query": "how does Django configure logging from the LOGGING settings during framework setup",
+      "relevant": [
+        "django/__init__.py",
+        "django/utils/log.py",
+        "django/conf/global_settings.py"
+      ],
+      "keys_on": "django/__init__.py: setup() calls configure_logging(settings.LOGGING_CONFIG, settings.LOGGING) | utils/log.py: configure_logging/DEFAULT_LOGGING/AdminEmailHandler apply the dictConfig | conf/global_settings.py: LOGGING_CONFIG/LOGGING defaults that feed it"
+    }
+  ]
+}

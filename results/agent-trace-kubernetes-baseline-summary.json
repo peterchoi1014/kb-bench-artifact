@@ -1,0 +1,72 @@
+{
+  "containers": [
+    "pkg",
+    "staging/src/k8s.io"
+  ],
+  "csv": "kb-bench-root/kb_bench/data/agent-trace-kubernetes-baseline.csv",
+  "digest": "be2bdb1b43275891ef5d6880dcf4c22faa3b3ea3160438290e64830ba8d04c9d",
+  "gold": "kb-bench-root/kb_bench/gold/codebase_queries_kubernetes.json",
+  "kind": "reference",
+  "manifest_style": "descriptive",
+  "n_episodes": 120,
+  "n_files": 10744,
+  "n_queries": 30,
+  "repo": "kb-bench-root/kb_bench/.cache/repos/kubernetes",
+  "route_topk": 3,
+  "rows": [
+    {
+      "budget": 10,
+      "mean_reads_consumed": 8.8,
+      "mean_reads_to_success": 2.8,
+      "mode": "monolithic",
+      "n": 30,
+      "n_success": 5,
+      "policy": "oracle",
+      "success_at_budget": 0.1667
+    },
+    {
+      "budget": 10,
+      "mean_reads_consumed": 10.0,
+      "mean_reads_to_success": 10.0,
+      "mode": "monolithic",
+      "n": 30,
+      "n_success": 2,
+      "policy": "bm25-router",
+      "success_at_budget": 0.0667
+    },
+    {
+      "budget": 10,
+      "mean_reads_consumed": 5.0333,
+      "mean_reads_to_success": 4.6786,
+      "mode": "sharded:directory",
+      "n": 30,
+      "n_success": 28,
+      "policy": "oracle",
+      "success_at_budget": 0.9333
+    },
+    {
+      "budget": 10,
+      "mean_reads_consumed": 9.8,
+      "mean_reads_to_success": 9.0,
+      "mode": "sharded:directory",
+      "n": 30,
+      "n_success": 5,
+      "policy": "bm25-router",
+      "success_at_budget": 0.1667
+    }
+  ],
+  "skip_dirs": [
+    ".cache",
+    ".git",
+    ".next",
+    ".yarn",
+    "__pycache__",
+    "build",
+    "coverage",
+    "dist",
+    "node_modules",
+    "out",
+    "vendor"
+  ],
+  "traces": "kb-bench-root/results/agent-trace-kubernetes-baseline-traces.jsonl"
+}

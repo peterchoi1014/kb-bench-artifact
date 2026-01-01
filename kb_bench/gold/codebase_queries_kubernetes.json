@@ -1,0 +1,279 @@
+{
+  "repo": "kubernetes/kubernetes",
+  "commit": "3f7a50f38688eb332e2a1b013678c6435d539ae6",
+  "tag": "v1.29.0",
+  "k": 10,
+  "_protocol": "BLIND single-target eval queries: authored by reading the Kubernetes source tree ONLY at the frozen commit (v1.29.0, commit 3f7a50f38688eb332e2a1b013678c6435d539ae6), excluding vendor/; the author did not run or inspect any router, retriever, manifest, BM25 output, agent trace, or score before this file was written and committed. gold = the SINGLE file that truly answers the query (the canonical place a developer would point to). Every relevant path was verified to exist at the frozen commit. Frozen for scoring by the unchanged agent-trace harness; no query may be edited after any score is observed. Git history is the blindness proof. Kubernetes single-target companion to gold/codebase_queries.json (facebook/react) and gold/codebase_queries_django.json (django/django), authored in the same schema/style (id, class where-is/which-file, query, relevant=[one path], keys_on).",
+  "queries": [
+    {
+      "id": "k8s-01",
+      "class": "where-is",
+      "query": "where does kube-apiserver create the delegated API server chain and run the prepared server",
+      "relevant": [
+        "cmd/kube-apiserver/app/server.go"
+      ],
+      "keys_on": "NewAPIServerCommand, Run, CreateServerChain, CreateKubeAPIServerConfig, PrepareRun for kube-apiserver"
+    },
+    {
+      "id": "k8s-02",
+      "class": "where-is",
+      "query": "where does kube-controller-manager create the controller context and start the built-in controllers",
+      "relevant": [
+        "cmd/kube-controller-manager/app/controllermanager.go"
+      ],
+      "keys_on": "Run, CreateControllerContext, StartControllers, ControllerContext, controller descriptors"
+    },
+    {
+      "id": "k8s-03",
+      "class": "which-file",
+      "query": "which file defines the kube-scheduler command setup and the Run path that starts the scheduler",
+      "relevant": [
+        "cmd/kube-scheduler/app/server.go"
+      ],
+      "keys_on": "NewSchedulerCommand, runCommand, Setup, Run, leader election before sched.Run"
+    },
+    {
+      "id": "k8s-04",
+      "class": "where-is",
+      "query": "where is the kubeadm init command and its initData workflow input construction implemented",
+      "relevant": [
+        "cmd/kubeadm/app/cmd/init.go"
+      ],
+      "keys_on": "newCmdInit, initData, newInitOptions, newInitData, kubeadm init workflow runner"
+    },
+    {
+      "id": "k8s-05",
+      "class": "where-is",
+      "query": "where does kubeadm generate or reuse the cluster PKI certificate authority and serving certificates",
+      "relevant": [
+        "cmd/kubeadm/app/phases/certs/certs.go"
+      ],
+      "keys_on": "CreatePKIAssets, writeCertificateAuthorityFilesIfNotExist, certificate phases, external CA handling"
+    },
+    {
+      "id": "k8s-06",
+      "class": "which-file",
+      "query": "which file implements kubectl apply including ApplyOptions and the Run method that patches objects",
+      "relevant": [
+        "staging/src/k8s.io/kubectl/pkg/cmd/apply/apply.go"
+      ],
+      "keys_on": "NewCmdApply, ApplyOptions, Run, patcher, ApplySet, server-side apply flags"
+    },
+    {
+      "id": "k8s-07",
+      "class": "which-file",
+      "query": "which file implements kubectl rollout status and waits for a rollout to finish",
+      "relevant": [
+        "staging/src/k8s.io/kubectl/pkg/cmd/rollout/rollout_status.go"
+      ],
+      "keys_on": "NewCmdRolloutStatus, RolloutStatusOptions, StatusViewerFn, WatchUntil, revision pinning"
+    },
+    {
+      "id": "k8s-08",
+      "class": "where-is",
+      "query": "where is the kubelet main Run method and sync loop over pod updates implemented",
+      "relevant": [
+        "pkg/kubelet/kubelet.go"
+      ],
+      "keys_on": "Kubelet.Run, syncLoop, syncLoopIteration, kubelet initialization and pod update handling"
+    },
+    {
+      "id": "k8s-09",
+      "class": "which-file",
+      "query": "which file defines PodWorkers that serialize per-pod lifecycle updates for the kubelet",
+      "relevant": [
+        "pkg/kubelet/pod_workers.go"
+      ],
+      "keys_on": "PodWorkers interface, UpdatePod, podWorkers, managePodLoop, SyncKnownPods, per-pod goroutines"
+    },
+    {
+      "id": "k8s-10",
+      "class": "where-is",
+      "query": "where is the kubelet CRI runtime manager that syncs and kills pods implemented",
+      "relevant": [
+        "pkg/kubelet/kuberuntime/kuberuntime_manager.go"
+      ],
+      "keys_on": "kubeGenericRuntimeManager, NewKubeGenericRuntimeManager, SyncPod, KillPod, CRI runtime services"
+    },
+    {
+      "id": "k8s-11",
+      "class": "which-file",
+      "query": "which file implements the kube-proxy iptables proxier and syncProxyRules service rule generation",
+      "relevant": [
+        "pkg/proxy/iptables/proxier.go"
+      ],
+      "keys_on": "type Proxier, NewProxier, syncProxyRules, iptables chains and service endpoints"
+    },
+    {
+      "id": "k8s-12",
+      "class": "which-file",
+      "query": "which file implements the kube-proxy IPVS proxier and its syncProxyRules loop",
+      "relevant": [
+        "pkg/proxy/ipvs/proxier.go"
+      ],
+      "keys_on": "type Proxier, NewProxier, syncProxyRules, IPVS virtual servers, ipset cleanup"
+    },
+    {
+      "id": "k8s-13",
+      "class": "where-is",
+      "query": "where is the kube-scheduler single-pod scheduling workflow implemented from scheduleOne through binding",
+      "relevant": [
+        "pkg/scheduler/schedule_one.go"
+      ],
+      "keys_on": "scheduleOne, schedulingCycle, SchedulePod, bindingCycle, FailureHandler, assume and bind"
+    },
+    {
+      "id": "k8s-14",
+      "class": "which-file",
+      "query": "which file implements the scheduler framework runtime that runs filter score and bind plugins",
+      "relevant": [
+        "pkg/scheduler/framework/runtime/framework.go"
+      ],
+      "keys_on": "frameworkImpl, RunFilterPlugins, RunScorePlugins, RunBindPlugins, extension point execution"
+    },
+    {
+      "id": "k8s-15",
+      "class": "where-is",
+      "query": "where is the scheduler NodeResourcesFit plugin that rejects nodes without enough CPU or memory implemented",
+      "relevant": [
+        "pkg/scheduler/framework/plugins/noderesources/fit.go"
+      ],
+      "keys_on": "Fit plugin, NewFit, PreFilter, Filter, fitsRequest, insufficient resources"
+    },
+    {
+      "id": "k8s-16",
+      "class": "which-file",
+      "query": "which file defines the Deployment controller sync loop that reconciles Deployment objects",
+      "relevant": [
+        "pkg/controller/deployment/deployment_controller.go"
+      ],
+      "keys_on": "DeploymentController, NewDeploymentController, Run, syncDeployment, rollout reconciliation"
+    },
+    {
+      "id": "k8s-17",
+      "class": "which-file",
+      "query": "which file defines the ReplicaSet controller that creates and deletes Pods to match replica counts",
+      "relevant": [
+        "pkg/controller/replicaset/replica_set.go"
+      ],
+      "keys_on": "ReplicaSetController, NewBaseController, Run, syncReplicaSet, manageReplicas, expectations"
+    },
+    {
+      "id": "k8s-18",
+      "class": "where-is",
+      "query": "where is the StatefulSet controller that syncs ordered StatefulSet pods implemented",
+      "relevant": [
+        "pkg/controller/statefulset/stateful_set.go"
+      ],
+      "keys_on": "StatefulSetController, NewStatefulSetController, Run, syncStatefulSet, ordered pod identity"
+    },
+    {
+      "id": "k8s-19",
+      "class": "where-is",
+      "query": "where is the Job controller sync logic that tracks completions and manages Job pods implemented",
+      "relevant": [
+        "pkg/controller/job/job_controller.go"
+      ],
+      "keys_on": "Controller, NewController, Run, syncJob, trackJobStatusAndRemoveFinalizers, manageJob"
+    },
+    {
+      "id": "k8s-20",
+      "class": "which-file",
+      "query": "which file defines the EndpointSlice controller that reconciles Services Pods and EndpointSlices",
+      "relevant": [
+        "pkg/controller/endpointslice/endpointslice_controller.go"
+      ],
+      "keys_on": "NewController, Controller.Run, service and pod informers, EndpointSlice tracker and reconciler"
+    },
+    {
+      "id": "k8s-21",
+      "class": "where-is",
+      "query": "where is the garbage collector controller that follows ownerReferences and deletes dependents implemented",
+      "relevant": [
+        "pkg/controller/garbagecollector/garbagecollector.go"
+      ],
+      "keys_on": "GarbageCollector, Run, attemptToDeleteItem, ownerReferences graph, dependency deletion"
+    },
+    {
+      "id": "k8s-22",
+      "class": "which-file",
+      "query": "which file implements the service account token controller that creates and syncs token Secrets",
+      "relevant": [
+        "pkg/controller/serviceaccount/tokens_controller.go"
+      ],
+      "keys_on": "NewTokensController, TokensController, syncServiceAccountQueue, syncSecretQueue, service account token Secrets"
+    },
+    {
+      "id": "k8s-23",
+      "class": "which-file",
+      "query": "which file defines the generic apiserver registry Store used for REST create update get list and delete",
+      "relevant": [
+        "staging/src/k8s.io/apiserver/pkg/registry/generic/registry/store.go"
+      ],
+      "keys_on": "Store struct, Create, Update, Get, List, Delete, REST storage strategy hooks"
+    },
+    {
+      "id": "k8s-24",
+      "class": "where-is",
+      "query": "where is the apiserver etcd3 storage backend store with Get Create Delete and GuaranteedUpdate implemented",
+      "relevant": [
+        "staging/src/k8s.io/apiserver/pkg/storage/etcd3/store.go"
+      ],
+      "keys_on": "store struct, newStore, Get, Create, Delete, GuaranteedUpdate, GetList over etcd3"
+    },
+    {
+      "id": "k8s-25",
+      "class": "which-file",
+      "query": "which file implements the apiserver HTTP authentication filter that authenticates requests",
+      "relevant": [
+        "staging/src/k8s.io/apiserver/pkg/endpoints/filters/authentication.go"
+      ],
+      "keys_on": "WithAuthentication, authenticator.Request, failed handler, user info in request context"
+    },
+    {
+      "id": "k8s-26",
+      "class": "which-file",
+      "query": "which file implements the apiserver HTTP authorization filter that checks authorizer decisions",
+      "relevant": [
+        "staging/src/k8s.io/apiserver/pkg/endpoints/filters/authorization.go"
+      ],
+      "keys_on": "WithAuthorization, authorizer.Authorizer, AttributesRecord, DecisionAllow, forbidden response"
+    },
+    {
+      "id": "k8s-27",
+      "class": "where-is",
+      "query": "where is the apiserver admission chain that calls mutating and validating admission plugins implemented",
+      "relevant": [
+        "staging/src/k8s.io/apiserver/pkg/admission/chain.go"
+      ],
+      "keys_on": "chainAdmissionHandler, NewChainHandler, Admit, Validate, admission plugin ordering"
+    },
+    {
+      "id": "k8s-28",
+      "class": "where-is",
+      "query": "where is the ResourceQuota admission plugin that evaluates namespace quota on create and update implemented",
+      "relevant": [
+        "staging/src/k8s.io/apiserver/pkg/admission/plugin/resourcequota/admission.go"
+      ],
+      "keys_on": "PluginName ResourceQuota, Register, QuotaAdmission, NewResourceQuota, Validate calling evaluator.Evaluate"
+    },
+    {
+      "id": "k8s-29",
+      "class": "which-file",
+      "query": "which file defines client-go SharedIndexInformer and its Run method for watch-backed caches",
+      "relevant": [
+        "staging/src/k8s.io/client-go/tools/cache/shared_informer.go"
+      ],
+      "keys_on": "NewSharedIndexInformer, sharedIndexInformer, Run, processor, indexer, controller for watch cache"
+    },
+    {
+      "id": "k8s-30",
+      "class": "which-file",
+      "query": "which file defines client-go Reflector and the ListAndWatch loop that keeps a store in sync",
+      "relevant": [
+        "staging/src/k8s.io/client-go/tools/cache/reflector.go"
+      ],
+      "keys_on": "Reflector, ReflectorOptions, ListAndWatch, watchHandler, relist, resourceVersion updates"
+    }
+  ]
+}

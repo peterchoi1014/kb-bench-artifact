@@ -1,0 +1,177 @@
+{
+  "repo": "django/django",
+  "commit": "879e5d587b84e6fc961829611999431778eb9f6a",
+  "tag": "4.2",
+  "k": 10,
+  "_protocol": "BLIND single-target eval queries: authored by reading django source ONLY at the frozen commit (4.2 LTS, commit 879e5d587b84e6fc961829611999431778eb9f6a); the author never ran any retriever, router, or scorer and never saw any recall/success number before this file was written and committed. gold = the SINGLE file that truly answers the query (the canonical place a developer would point to). Every relevant path was verified to exist at the frozen commit. Frozen for scoring by the unchanged agent-trace harness; no query edited after any score was observed. Git history is the blindness proof. Second-repo single-target companion to gold/codebase_queries.json (facebook/react), authored in the EXACT same schema/style (id, class where-is/which-file, query, relevant=[one path], keys_on).",
+  "queries": [
+    {
+      "id": "dj-01",
+      "class": "which-file",
+      "query": "which file defines Django's URL resolver that maps a request path to a view callback",
+      "relevant": ["django/urls/resolvers.py"],
+      "keys_on": "URLResolver, URLPattern, ResolverMatch, URLResolver.resolve walking url patterns"
+    },
+    {
+      "id": "dj-02",
+      "class": "which-file",
+      "query": "which file defines the base Model class and the ModelBase metaclass that builds model classes",
+      "relevant": ["django/db/models/base.py"],
+      "keys_on": "ModelBase(type) metaclass, class Model, save/save_base, full_clean, _meta wiring"
+    },
+    {
+      "id": "dj-03",
+      "class": "which-file",
+      "query": "which file defines the QuerySet class that backs the model query API",
+      "relevant": ["django/db/models/query.py"],
+      "keys_on": "class QuerySet, filter, get, _fetch_all, lazy evaluation of the result cache"
+    },
+    {
+      "id": "dj-04",
+      "class": "where-is",
+      "query": "where is the SQL compiler that turns a Query into an executable SQL string implemented",
+      "relevant": ["django/db/models/sql/compiler.py"],
+      "keys_on": "class SQLCompiler, as_sql, execute_sql, compile(node) building SELECT/WHERE SQL"
+    },
+    {
+      "id": "dj-05",
+      "class": "where-is",
+      "query": "where is the model Manager and BaseManager that exposes Model.objects implemented",
+      "relevant": ["django/db/models/manager.py"],
+      "keys_on": "class BaseManager, class Manager, from_queryset, get_queryset, the objects descriptor"
+    },
+    {
+      "id": "dj-06",
+      "class": "where-is",
+      "query": "where is the template Engine class that loads, compiles and renders templates implemented",
+      "relevant": ["django/template/engine.py"],
+      "keys_on": "class Engine, get_template, from_string, render_to_string, get_template_loaders"
+    },
+    {
+      "id": "dj-07",
+      "class": "which-file",
+      "query": "which file defines the template language Lexer, Parser, and the compiled Template/Node tokens",
+      "relevant": ["django/template/base.py"],
+      "keys_on": "class Lexer, class Parser, class Template, class Node, tokenize / parse the template source"
+    },
+    {
+      "id": "dj-08",
+      "class": "where-is",
+      "query": "where is the WSGI application handler that builds the request and produces a response implemented",
+      "relevant": ["django/core/handlers/wsgi.py"],
+      "keys_on": "class WSGIHandler(base.BaseHandler), WSGIHandler.__call__, WSGIRequest construction"
+    },
+    {
+      "id": "dj-09",
+      "class": "which-file",
+      "query": "which file defines the core validators like RegexValidator, URLValidator and EmailValidator",
+      "relevant": ["django/core/validators.py"],
+      "keys_on": "class RegexValidator, URLValidator, EmailValidator, validate_email raising ValidationError"
+    },
+    {
+      "id": "dj-10",
+      "class": "which-file",
+      "query": "which file defines the Paginator and Page classes that split an object list into pages",
+      "relevant": ["django/core/paginator.py"],
+      "keys_on": "class Paginator, class Page, num_pages, page(), per_page slicing of the object list"
+    },
+    {
+      "id": "dj-11",
+      "class": "where-is",
+      "query": "where is the BaseCommand class that all manage.py management commands subclass defined",
+      "relevant": ["django/core/management/base.py"],
+      "keys_on": "class BaseCommand, add_arguments, handle, execute, run_from_argv command lifecycle"
+    },
+    {
+      "id": "dj-12",
+      "class": "which-file",
+      "query": "which file defines the base form Field class and built-in form fields like CharField and IntegerField",
+      "relevant": ["django/forms/fields.py"],
+      "keys_on": "class Field, CharField, IntegerField, to_python/validate/run_validators, clean on the form side"
+    },
+    {
+      "id": "dj-13",
+      "class": "where-is",
+      "query": "where is the BaseForm class and form full_clean field-cleaning logic implemented",
+      "relevant": ["django/forms/forms.py"],
+      "keys_on": "class BaseForm, full_clean, _clean_fields, is_valid, errors aggregation"
+    },
+    {
+      "id": "dj-14",
+      "class": "where-is",
+      "query": "where is the ModelForm machinery that builds form fields from a model's database fields implemented",
+      "relevant": ["django/forms/models.py"],
+      "keys_on": "fields_for_model, class ModelFormMetaclass, class BaseModelForm, ModelForm.save"
+    },
+    {
+      "id": "dj-15",
+      "class": "which-file",
+      "query": "which file defines the LazySettings object and the Settings loader that reads DJANGO_SETTINGS_MODULE",
+      "relevant": ["django/conf/__init__.py"],
+      "keys_on": "class LazySettings, class Settings, ENVIRONMENT_VARIABLE = DJANGO_SETTINGS_MODULE, configure()"
+    },
+    {
+      "id": "dj-16",
+      "class": "which-file",
+      "query": "which file declares Django's global default settings values like DEBUG, DATABASES and INSTALLED_APPS",
+      "relevant": ["django/conf/global_settings.py"],
+      "keys_on": "DEBUG, DATABASES, INSTALLED_APPS, MIDDLEWARE, EMAIL_BACKEND default setting constants"
+    },
+    {
+      "id": "dj-17",
+      "class": "which-file",
+      "query": "which file defines the HttpRequest class that wraps an incoming request's data",
+      "relevant": ["django/http/request.py"],
+      "keys_on": "class HttpRequest, GET/POST/COOKIES/META, get_host, build_absolute_uri"
+    },
+    {
+      "id": "dj-18",
+      "class": "which-file",
+      "query": "which file defines the HttpResponse class and response variants like JsonResponse and StreamingHttpResponse",
+      "relevant": ["django/http/response.py"],
+      "keys_on": "class HttpResponseBase, class HttpResponse, JsonResponse, StreamingHttpResponse, status/headers/content"
+    },
+    {
+      "id": "dj-19",
+      "class": "where-is",
+      "query": "where is the CSRF protection middleware that generates and verifies the CSRF token implemented",
+      "relevant": ["django/middleware/csrf.py"],
+      "keys_on": "class CsrfViewMiddleware, process_view, _check_token, mint/verify the CSRF secret"
+    },
+    {
+      "id": "dj-20",
+      "class": "which-file",
+      "query": "which file defines the Signal class and the connect/send signal dispatch mechanism",
+      "relevant": ["django/dispatch/dispatcher.py"],
+      "keys_on": "class Signal, connect, disconnect, send, send_robust delivering to receivers"
+    },
+    {
+      "id": "dj-21",
+      "class": "where-is",
+      "query": "where are the password hashers (make_password, check_password and the PBKDF2 hasher) implemented",
+      "relevant": ["django/contrib/auth/hashers.py"],
+      "keys_on": "make_password, check_password, class PBKDF2PasswordHasher, encode/verify the hashed password"
+    },
+    {
+      "id": "dj-22",
+      "class": "which-file",
+      "query": "which file defines GenericForeignKey and GenericRelation for the contenttypes framework",
+      "relevant": ["django/contrib/contenttypes/fields.py"],
+      "keys_on": "class GenericForeignKey, class GenericRelation, resolving a target via ContentType + object_id"
+    },
+    {
+      "id": "dj-23",
+      "class": "which-file",
+      "query": "which file defines the low-level cryptographic helpers get_random_string, salted_hmac and constant_time_compare",
+      "relevant": ["django/utils/crypto.py"],
+      "keys_on": "get_random_string, salted_hmac, constant_time_compare, pbkdf2 timing-safe primitives"
+    },
+    {
+      "id": "dj-24",
+      "class": "where-is",
+      "query": "where are the timezone helper functions like now(), localtime, make_aware and activate implemented",
+      "relevant": ["django/utils/timezone.py"],
+      "keys_on": "now, localtime, make_aware, activate, get_current_timezone aware/naive datetime handling"
+    }
+  ]
+}

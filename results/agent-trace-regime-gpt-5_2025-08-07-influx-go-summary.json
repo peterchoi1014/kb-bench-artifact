@@ -1,0 +1,222 @@
+{
+  "backend": "reasoning",
+  "backend_stats": {
+    "api_requests": 1479,
+    "empty_contents": 0,
+    "retries": 0,
+    "served_models": [
+      "gpt-5-2025-08-07"
+    ],
+    "worker_count": 8
+  },
+  "containers": [
+    "packages"
+  ],
+  "corpus": "react",
+  "csv": "/tmp/opencode/gpt5-run/influx-go.csv",
+  "gen_config": {
+    "max_completion_tokens": 4096,
+    "max_tokens": null,
+    "temperature": "not_sent",
+    "workers": 8
+  },
+  "gold": "kb-bench-root/kb_bench/gold/codesearchnet_influx-go.json",
+  "kind": "parallel-llm",
+  "manifest_style": "descriptive",
+  "model": "gpt-5_2025-08-07",
+  "n_episodes": 400,
+  "n_files": 499,
+  "n_queries": 50,
+  "repo": "kb-bench-root/kb_bench/.cache/codesearchnet/influxdata__influxdb",
+  "rows": [
+    {
+      "budget": 5,
+      "digest": "1dcdd5050dbc568d0ff616b20555d209e8f26eef764241d9960e1f5c59c2dd31",
+      "mean_reads_consumed": 2.24,
+      "mean_reads_to_success": 1.7812,
+      "mode": "monolithic",
+      "model_calls": 162,
+      "n": 50,
+      "n_success": 32,
+      "parse_failure_rate": 0.0,
+      "parse_failures": 0,
+      "policy": "llm",
+      "run_index": 1,
+      "success_at_budget": 0.64
+    },
+    {
+      "budget": 10,
+      "digest": "cb2a837d1b92f5ff0a6ccf0bf3b04eb0fd29dac04713191ec467dba802141f0e",
+      "mean_reads_consumed": 2.34,
+      "mean_reads_to_success": 1.75,
+      "mode": "monolithic",
+      "model_calls": 175,
+      "n": 50,
+      "n_success": 32,
+      "parse_failure_rate": 0.0,
+      "parse_failures": 0,
+      "policy": "llm",
+      "run_index": 1,
+      "success_at_budget": 0.64
+    },
+    {
+      "budget": 20,
+      "digest": "7d5b71145e6b13e1cdadefbd13c8dd706b08dc2e710d64157c841d64085c1ae4",
+      "mean_reads_consumed": 2.28,
+      "mean_reads_to_success": 1.7188,
+      "mode": "monolithic",
+      "model_calls": 173,
+      "n": 50,
+      "n_success": 32,
+      "parse_failure_rate": 0.0,
+      "parse_failures": 0,
+      "policy": "llm",
+      "run_index": 1,
+      "success_at_budget": 0.64
+    },
+    {
+      "budget": 40,
+      "digest": "61de5c6680b43c58f799e417a37dabef70e8df6e5698384d15e969b96bbce40a",
+      "mean_reads_consumed": 2.26,
+      "mean_reads_to_success": 1.7419,
+      "mode": "monolithic",
+      "model_calls": 175,
+      "n": 50,
+      "n_success": 31,
+      "parse_failure_rate": 0.0,
+      "parse_failures": 0,
+      "policy": "llm",
+      "run_index": 1,
+      "success_at_budget": 0.62
+    },
+    {
+      "budget": 5,
+      "digest": "02d5c5fc80ffb91b9304b2cc560d783deccf4947e88a1352e54b68c10f9c0b63",
+      "mean_reads_consumed": 2.56,
+      "mean_reads_to_success": 2.3704,
+      "mode": "sharded:directory",
+      "model_calls": 180,
+      "n": 50,
+      "n_success": 27,
+      "parse_failure_rate": 0.0,
+      "parse_failures": 0,
+      "policy": "llm",
+      "run_index": 1,
+      "success_at_budget": 0.54
+    },
+    {
+      "budget": 10,
+      "digest": "0533cb6d021e0e06fab1bec6fd26cfa2376fe01386a9e814bf4ed61fe061341e",
+      "mean_reads_consumed": 3.1,
+      "mean_reads_to_success": 2.8148,
+      "mode": "sharded:directory",
+      "model_calls": 209,
+      "n": 50,
+      "n_success": 27,
+      "parse_failure_rate": 0.0,
+      "parse_failures": 0,
+      "policy": "llm",
+      "run_index": 1,
+      "success_at_budget": 0.54
+    },
+    {
+      "budget": 20,
+      "digest": "a4eb1d3d63251444b6db4f01d85839d9a8c31b4eaee9c44c944da77870309447",
+      "mean_reads_consumed": 2.8,
+      "mean_reads_to_success": 2.6552,
+      "mode": "sharded:directory",
+      "model_calls": 195,
+      "n": 50,
+      "n_success": 29,
+      "parse_failure_rate": 0.0,
+      "parse_failures": 0,
+      "policy": "llm",
+      "run_index": 1,
+      "success_at_budget": 0.58
+    },
+    {
+      "budget": 40,
+      "digest": "cff25367c043f3285837f3ae9fbd1b682bbc35713e7b344fe88ca31e371cf53f",
+      "mean_reads_consumed": 2.98,
+      "mean_reads_to_success": 2.3793,
+      "mode": "sharded:directory",
+      "model_calls": 202,
+      "n": 50,
+      "n_success": 29,
+      "parse_failure_rate": 0.0,
+      "parse_failures": 0,
+      "policy": "llm",
+      "run_index": 1,
+      "success_at_budget": 0.58
+    }
+  ],
+  "run_digests": [
+    {
+      "digest": "4b81f44815bd01896c76c02bdb3036aa5899e9079b0358d8c80f8d7f640f14b6",
+      "run_index": 1
+    }
+  ],
+  "skip_dirs": [
+    ".cache",
+    ".git",
+    ".next",
+    ".yarn",
+    "__pycache__",
+    "build",
+    "coverage",
+    "dist",
+    "node_modules",
+    "out"
+  ],
+  "traces": "/tmp/opencode/gpt5-run/influx-go-traces.jsonl",
+  "worker_stats": [
+    {
+      "api_requests": 170,
+      "empty_contents": 0,
+      "retries": 0,
+      "served_model": "gpt-5-2025-08-07"
+    },
+    {
+      "api_requests": 159,
+      "empty_contents": 0,
+      "retries": 0,
+      "served_model": "gpt-5-2025-08-07"
+    },
+    {
+      "api_requests": 189,
+      "empty_contents": 0,
+      "retries": 0,
+      "served_model": "gpt-5-2025-08-07"
+    },
+    {
+      "api_requests": 194,
+      "empty_contents": 0,
+      "retries": 0,
+      "served_model": "gpt-5-2025-08-07"
+    },
+    {
+      "api_requests": 176,
+      "empty_contents": 0,
+      "retries": 0,
+      "served_model": "gpt-5-2025-08-07"
+    },
+    {
+      "api_requests": 187,
+      "empty_contents": 0,
+      "retries": 0,
+      "served_model": "gpt-5-2025-08-07"
+    },
+    {
+      "api_requests": 203,
+      "empty_contents": 0,
+      "retries": 0,
+      "served_model": "gpt-5-2025-08-07"
+    },
+    {
+      "api_requests": 201,
+      "empty_contents": 0,
+      "retries": 0,
+      "served_model": "gpt-5-2025-08-07"
+    }
+  ]
+}

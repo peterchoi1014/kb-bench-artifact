@@ -1,0 +1,1025 @@
+{
+  "repo": "ethereum/go-ethereum",
+  "commit": "codesearchnet:go/train@7e3332b8032ff895377dba3e57f0152fcb32ff7d",
+  "k": 10,
+  "_class": "external-docstring",
+  "_protocol": "EXTERNALLY-AUTHORED gold (regime widening). Queries are developer-written docstrings from HuggingFace code_search_net (go config, train split); relevant = the file (func_path_in_repository) that contains the documented function. One representative function per file (longest cleaned first-sentence docstring). NOTHING in this gold is authored by us. Frozen + content-hashed; scored by the UNCHANGED agent harness.",
+  "_source": {
+    "dataset": "code_search_net",
+    "config": "go",
+    "split": "train",
+    "parquet_revision": "7e3332b8032ff895377dba3e57f0152fcb32ff7d",
+    "main_revision": "bd0cf261e357a3eb5c8fba490d23ec1a1cd59555",
+    "parquet_file": "go/train/0000.parquet"
+  },
+  "_corpus": {
+    "documented_files": 561,
+    "documented_functions": 4236,
+    "cap_n": 100,
+    "min_doc_chars": 12,
+    "min_doc_tokens": 3
+  },
+  "_content_hash": "de097a87aa022420ba6d7516e67e55b1810f0fb5f1d4627cc13e421e2df876d0",
+  "queries": [
+    {
+      "id": "csn-001",
+      "class": "external-docstring",
+      "query": "// NewKeyedTransactor is a utility method to easily create a transaction signer",
+      "relevant": [
+        "accounts/abi/bind/auth.go"
+      ],
+      "func_name": "NewKeyedTransactor",
+      "keys_on": "developer docstring of NewKeyedTransactor"
+    },
+    {
+      "id": "csn-002",
+      "class": "external-docstring",
+      "query": "// mustArrayToBytesSlice creates a new byte slice with the exact same size as value",
+      "relevant": [
+        "accounts/abi/reflect.go"
+      ],
+      "func_name": "mustArrayToByteSlice",
+      "keys_on": "developer docstring of mustArrayToByteSlice"
+    },
+    {
+      "id": "csn-003",
+      "class": "external-docstring",
+      "query": "// interprets a 32 byte slice as an offset and then determines which indice to look to decode the type",
+      "relevant": [
+        "accounts/abi/unpack.go"
+      ],
+      "func_name": "lengthPrefixPointsTo",
+      "keys_on": "developer docstring of lengthPrefixPointsTo"
+    },
+    {
+      "id": "csn-004",
+      "class": "external-docstring",
+      "query": "// String implements the stringer interface, converting a binary derivation path",
+      "relevant": [
+        "accounts/hd.go"
+      ],
+      "func_name": "String",
+      "keys_on": "developer docstring of String"
+    },
+    {
+      "id": "csn-005",
+      "class": "external-docstring",
+      "query": "// NewKeyForDirectICAP generates a key whose address fits into < 155 bits so it can fit",
+      "relevant": [
+        "accounts/keystore/key.go"
+      ],
+      "func_name": "NewKeyForDirectICAP",
+      "keys_on": "developer docstring of NewKeyForDirectICAP"
+    },
+    {
+      "id": "csn-006",
+      "class": "external-docstring",
+      "query": "// Contains implements accounts.Wallet, returning whether a particular account is",
+      "relevant": [
+        "accounts/keystore/wallet.go"
+      ],
+      "func_name": "Contains",
+      "keys_on": "developer docstring of Contains"
+    },
+    {
+      "id": "csn-007",
+      "class": "external-docstring",
+      "query": "// parseURL converts a user supplied URL into the accounts specific structure",
+      "relevant": [
+        "accounts/url.go"
+      ],
+      "func_name": "parseURL",
+      "keys_on": "developer docstring of parseURL"
+    },
+    {
+      "id": "csn-008",
+      "class": "external-docstring",
+      "query": "// Open implements usbwallet.driver, attempting to initialize the connection to the",
+      "relevant": [
+        "accounts/usbwallet/ledger.go"
+      ],
+      "func_name": "Open",
+      "keys_on": "developer docstring of Open"
+    },
+    {
+      "id": "csn-009",
+      "class": "external-docstring",
+      "query": "// fileInfo finds the lowest year in which the given file was committed",
+      "relevant": [
+        "build/update-license.go"
+      ],
+      "func_name": "fileInfo",
+      "keys_on": "developer docstring of fileInfo"
+    },
+    {
+      "id": "csn-010",
+      "class": "external-docstring",
+      "query": "// makecache generates an ethash verification cache into the provided folder",
+      "relevant": [
+        "cmd/geth/misccmd.go"
+      ],
+      "func_name": "makecache",
+      "keys_on": "developer docstring of makecache"
+    },
+    {
+      "id": "csn-011",
+      "class": "external-docstring",
+      "query": "// checkNginx does a health-check against an nginx reverse-proxy to verify whether",
+      "relevant": [
+        "cmd/puppeth/module_nginx.go"
+      ],
+      "func_name": "checkNginx",
+      "keys_on": "developer docstring of checkNginx"
+    },
+    {
+      "id": "csn-012",
+      "class": "external-docstring",
+      "query": "// Report converts the typed struct into a plain string->string map, containing",
+      "relevant": [
+        "cmd/puppeth/module_wallet.go"
+      ],
+      "func_name": "Report",
+      "keys_on": "developer docstring of Report"
+    },
+    {
+      "id": "csn-013",
+      "class": "external-docstring",
+      "query": "// main is just a boring entry point to set up the CLI app",
+      "relevant": [
+        "cmd/puppeth/puppeth.go"
+      ],
+      "func_name": "main",
+      "keys_on": "developer docstring of main"
+    },
+    {
+      "id": "csn-014",
+      "class": "external-docstring",
+      "query": "// deployComponent displays a list of network components the user can deploy and",
+      "relevant": [
+        "cmd/puppeth/wizard_network.go"
+      ],
+      "func_name": "deployComponent",
+      "keys_on": "developer docstring of deployComponent"
+    },
+    {
+      "id": "csn-015",
+      "class": "external-docstring",
+      "query": "// deployWallet creates a new web wallet based on some user input",
+      "relevant": [
+        "cmd/puppeth/wizard_wallet.go"
+      ],
+      "func_name": "deployWallet",
+      "keys_on": "developer docstring of deployWallet"
+    },
+    {
+      "id": "csn-016",
+      "class": "external-docstring",
+      "query": "// swarm feed create <frequency> [--name <name>] [--data <0x Hexdata> [--multihash=false]]",
+      "relevant": [
+        "cmd/swarm/feeds.go"
+      ],
+      "func_name": "feedCreateManifest",
+      "keys_on": "developer docstring of feedCreateManifest"
+    },
+    {
+      "id": "csn-017",
+      "class": "external-docstring",
+      "query": "// getPassPhrase retrieves the password associated with bzz account, either by fetching",
+      "relevant": [
+        "cmd/swarm/main.go"
+      ],
+      "func_name": "getPassPhrase",
+      "keys_on": "developer docstring of getPassPhrase"
+    },
+    {
+      "id": "csn-018",
+      "class": "external-docstring",
+      "query": "// ExportChain exports a blockchain into the specified file, truncating any data",
+      "relevant": [
+        "cmd/utils/cmd.go"
+      ],
+      "func_name": "ExportChain",
+      "keys_on": "developer docstring of ExportChain"
+    },
+    {
+      "id": "csn-019",
+      "class": "external-docstring",
+      "query": "// obfuscateBloom adds 16 random bits to the bloom",
+      "relevant": [
+        "cmd/wnode/main.go"
+      ],
+      "func_name": "obfuscateBloom",
+      "keys_on": "developer docstring of obfuscateBloom"
+    },
+    {
+      "id": "csn-020",
+      "class": "external-docstring",
+      "query": "// The compression algorithm implemented by CompressBytes and DecompressBytes is",
+      "relevant": [
+        "common/bitutil/compress.go"
+      ],
+      "func_name": "CompressBytes",
+      "keys_on": "developer docstring of CompressBytes"
+    },
+    {
+      "id": "csn-021",
+      "class": "external-docstring",
+      "query": "// CompileSolidityString builds and returns all the contracts contained within a source string",
+      "relevant": [
+        "common/compiler/solidity.go"
+      ],
+      "func_name": "CompileSolidityString",
+      "keys_on": "developer docstring of CompileSolidityString"
+    },
+    {
+      "id": "csn-022",
+      "class": "external-docstring",
+      "query": "// ParseVyperJSON takes the direct output of a vyper --f combined_json run and",
+      "relevant": [
+        "common/compiler/vyper.go"
+      ],
+      "func_name": "ParseVyperJSON",
+      "keys_on": "developer docstring of ParseVyperJSON"
+    },
+    {
+      "id": "csn-023",
+      "class": "external-docstring",
+      "query": "// MustDecodeUint64 decodes a hex string with 0x prefix as a quantity",
+      "relevant": [
+        "common/hexutil/hexutil.go"
+      ],
+      "func_name": "MustDecodeUint64",
+      "keys_on": "developer docstring of MustDecodeUint64"
+    },
+    {
+      "id": "csn-024",
+      "class": "external-docstring",
+      "query": "// CliqueRLP returns the rlp bytes which needs to be signed for the proof-of-authority",
+      "relevant": [
+        "consensus/clique/clique.go"
+      ],
+      "func_name": "CliqueRLP",
+      "keys_on": "developer docstring of CliqueRLP"
+    },
+    {
+      "id": "csn-025",
+      "class": "external-docstring",
+      "query": "// SubmitHashrate can be used for remote miners to submit their hash rate",
+      "relevant": [
+        "consensus/ethash/api.go"
+      ],
+      "func_name": "SubmitHashRate",
+      "keys_on": "developer docstring of SubmitHashRate"
+    },
+    {
+      "id": "csn-026",
+      "class": "external-docstring",
+      "query": "// VerifySeal implements consensus.Engine, checking whether the given block satisfies",
+      "relevant": [
+        "consensus/ethash/consensus.go"
+      ],
+      "func_name": "VerifySeal",
+      "keys_on": "developer docstring of VerifySeal"
+    },
+    {
+      "id": "csn-027",
+      "class": "external-docstring",
+      "query": "// VerifyForkHashes verifies that blocks conforming to network hard-forks do have",
+      "relevant": [
+        "consensus/misc/forks.go"
+      ],
+      "func_name": "VerifyForkHashes",
+      "keys_on": "developer docstring of VerifyForkHashes"
+    },
+    {
+      "id": "csn-028",
+      "class": "external-docstring",
+      "query": "// SetContenthash is a paid mutator transaction binding the contract method 0x304e6ade",
+      "relevant": [
+        "contracts/ens/contract/publicresolver.go"
+      ],
+      "func_name": "SetContenthash",
+      "keys_on": "developer docstring of SetContenthash"
+    },
+    {
+      "id": "csn-029",
+      "class": "external-docstring",
+      "query": "// AddBloom takes a single bloom filter and sets the corresponding bit column",
+      "relevant": [
+        "core/bloombits/generator.go"
+      ],
+      "func_name": "AddBloom",
+      "keys_on": "developer docstring of AddBloom"
+    },
+    {
+      "id": "csn-030",
+      "class": "external-docstring",
+      "query": "// CanTransfer checks whether there are enough funds in the address' account to make a transfer",
+      "relevant": [
+        "core/evm.go"
+      ],
+      "func_name": "CanTransfer",
+      "keys_on": "developer docstring of CanTransfer"
+    },
+    {
+      "id": "csn-031",
+      "class": "external-docstring",
+      "query": "// ToBlock creates the genesis block and writes state of a genesis specification",
+      "relevant": [
+        "core/genesis.go"
+      ],
+      "func_name": "ToBlock",
+      "keys_on": "developer docstring of ToBlock"
+    },
+    {
+      "id": "csn-032",
+      "class": "external-docstring",
+      "query": "// bloomBitsKey = bloomBitsPrefix + bit (uint16 big endian) + section (uint64 big endian) + hash",
+      "relevant": [
+        "core/rawdb/schema.go"
+      ],
+      "func_name": "bloomBitsKey",
+      "keys_on": "developer docstring of bloomBitsKey"
+    },
+    {
+      "id": "csn-033",
+      "class": "external-docstring",
+      "query": "// ContractCodeSize retrieves a particular contracts code's size",
+      "relevant": [
+        "core/state/database.go"
+      ],
+      "func_name": "ContractCodeSize",
+      "keys_on": "developer docstring of ContractCodeSize"
+    },
+    {
+      "id": "csn-034",
+      "class": "external-docstring",
+      "query": "// revert undoes a batch of journalled modifications along with any reverted",
+      "relevant": [
+        "core/state/journal.go"
+      ],
+      "func_name": "revert",
+      "keys_on": "developer docstring of revert"
+    },
+    {
+      "id": "csn-035",
+      "class": "external-docstring",
+      "query": "// UnmarshalJSON unmarshals from JSON",
+      "relevant": [
+        "core/types/gen_tx_json.go"
+      ],
+      "func_name": "UnmarshalJSON",
+      "keys_on": "developer docstring of UnmarshalJSON"
+    },
+    {
+      "id": "csn-036",
+      "class": "external-docstring",
+      "query": "// Run loops and evaluates the contract's code with the given input data and returns",
+      "relevant": [
+        "core/vm/interpreter.go"
+      ],
+      "func_name": "Run",
+      "keys_on": "developer docstring of Run"
+    },
+    {
+      "id": "csn-037",
+      "class": "external-docstring",
+      "query": "// FrobeniusP2 computes (xω+y)^p² = x^p² ω·ξ^((p²-1)/6) + y^p²",
+      "relevant": [
+        "crypto/bn256/google/gfp12.go"
+      ],
+      "func_name": "FrobeniusP2",
+      "keys_on": "developer docstring of FrobeniusP2"
+    },
+    {
+      "id": "csn-038",
+      "class": "external-docstring",
+      "query": "// getProcessCPUTime retrieves the process' CPU time since program startup",
+      "relevant": [
+        "dashboard/cpu.go"
+      ],
+      "func_name": "getProcessCPUTime",
+      "keys_on": "developer docstring of getProcessCPUTime"
+    },
+    {
+      "id": "csn-039",
+      "class": "external-docstring",
+      "query": "// NewBloomIndexer returns a chain indexer that generates bloom bits data for the",
+      "relevant": [
+        "eth/bloombits.go"
+      ],
+      "func_name": "NewBloomIndexer",
+      "keys_on": "developer docstring of NewBloomIndexer"
+    },
+    {
+      "id": "csn-040",
+      "class": "external-docstring",
+      "query": "// SetHeadersIdle sets the peer to idle, allowing it to execute new header retrieval",
+      "relevant": [
+        "eth/downloader/peer.go"
+      ],
+      "func_name": "SetHeadersIdle",
+      "keys_on": "developer docstring of SetHeadersIdle"
+    },
+    {
+      "id": "csn-041",
+      "class": "external-docstring",
+      "query": "// CancelHeaders aborts a fetch request, returning all pending skeleton indexes to the queue",
+      "relevant": [
+        "eth/downloader/queue.go"
+      ],
+      "func_name": "CancelHeaders",
+      "keys_on": "developer docstring of CancelHeaders"
+    },
+    {
+      "id": "csn-042",
+      "class": "external-docstring",
+      "query": "// BroadcastTxs will propagate a batch of transactions to all peers which are not known to",
+      "relevant": [
+        "eth/handler.go"
+      ],
+      "func_name": "BroadcastTxs",
+      "keys_on": "developer docstring of BroadcastTxs"
+    },
+    {
+      "id": "csn-043",
+      "class": "external-docstring",
+      "query": "// newMeteredMsgWriter wraps a p2p MsgReadWriter with metering support",
+      "relevant": [
+        "eth/metrics.go"
+      ],
+      "func_name": "newMeteredMsgWriter",
+      "keys_on": "developer docstring of newMeteredMsgWriter"
+    },
+    {
+      "id": "csn-044",
+      "class": "external-docstring",
+      "query": "// syncTransactions starts sending all currently pending transactions to the given peer",
+      "relevant": [
+        "eth/sync.go"
+      ],
+      "func_name": "syncTransactions",
+      "keys_on": "developer docstring of syncTransactions"
+    },
+    {
+      "id": "csn-045",
+      "class": "external-docstring",
+      "query": "// GetResult calls the Javascript 'result' function and returns its value, or any accumulated error",
+      "relevant": [
+        "eth/tracers/tracer.go"
+      ],
+      "func_name": "GetResult",
+      "keys_on": "developer docstring of GetResult"
+    },
+    {
+      "id": "csn-046",
+      "class": "external-docstring",
+      "query": "// PendingStorageAt returns the value of key in the contract storage of the given account in the pending state",
+      "relevant": [
+        "ethclient/ethclient.go"
+      ],
+      "func_name": "PendingStorageAt",
+      "keys_on": "developer docstring of PendingStorageAt"
+    },
+    {
+      "id": "csn-047",
+      "class": "external-docstring",
+      "query": "// reportBlock retrieves the current chain head and reports it to the stats server",
+      "relevant": [
+        "ethstats/ethstats.go"
+      ],
+      "func_name": "reportBlock",
+      "keys_on": "developer docstring of reportBlock"
+    },
+    {
+      "id": "csn-048",
+      "class": "external-docstring",
+      "query": "// RegisterGraphQLService is a utility function to construct a new service and register it against a node",
+      "relevant": [
+        "graphql/graphql.go"
+      ],
+      "func_name": "RegisterGraphQLService",
+      "keys_on": "developer docstring of RegisterGraphQLService"
+    },
+    {
+      "id": "csn-049",
+      "class": "external-docstring",
+      "query": "// PGPSignFile parses a PGP private key from the specified string and creates a",
+      "relevant": [
+        "internal/build/pgp.go"
+      ],
+      "func_name": "PGPSignFile",
+      "keys_on": "developer docstring of PGPSignFile"
+    },
+    {
+      "id": "csn-050",
+      "class": "external-docstring",
+      "query": "// MutexProfile turns on mutex profiling for nsec seconds and writes profile data to file",
+      "relevant": [
+        "internal/debug/api.go"
+      ],
+      "func_name": "MutexProfile",
+      "keys_on": "developer docstring of MutexProfile"
+    },
+    {
+      "id": "csn-051",
+      "class": "external-docstring",
+      "query": "// Setup initializes profiling and logging based on the CLI flags",
+      "relevant": [
+        "internal/debug/flags.go"
+      ],
+      "func_name": "Setup",
+      "keys_on": "developer docstring of Setup"
+    },
+    {
+      "id": "csn-052",
+      "class": "external-docstring",
+      "query": "// runtime must be stopped with Stop() after use and cannot be used after stopping",
+      "relevant": [
+        "internal/jsre/jsre.go"
+      ],
+      "func_name": "New",
+      "keys_on": "developer docstring of New"
+    },
+    {
+      "id": "csn-053",
+      "class": "external-docstring",
+      "query": "// prettyPrint writes value to standard output",
+      "relevant": [
+        "internal/jsre/pretty.go"
+      ],
+      "func_name": "prettyPrint",
+      "keys_on": "developer docstring of prettyPrint"
+    },
+    {
+      "id": "csn-054",
+      "class": "external-docstring",
+      "query": "// Benchmark runs a request performance benchmark with a given set of measurement setups",
+      "relevant": [
+        "les/api.go"
+      ],
+      "func_name": "Benchmark",
+      "keys_on": "developer docstring of Benchmark"
+    },
+    {
+      "id": "csn-055",
+      "class": "external-docstring",
+      "query": "// startBloomHandlers starts a batch of goroutines to accept bloom bit database",
+      "relevant": [
+        "les/bloombits.go"
+      ],
+      "func_name": "startBloomHandlers",
+      "keys_on": "developer docstring of startBloomHandlers"
+    },
+    {
+      "id": "csn-056",
+      "class": "external-docstring",
+      "query": "// getHelperTrie returns the post-processed trie root for the given trie ID and section index",
+      "relevant": [
+        "les/handler.go"
+      ],
+      "func_name": "getHelperTrie",
+      "keys_on": "developer docstring of getHelperTrie"
+    },
+    {
+      "id": "csn-057",
+      "class": "external-docstring",
+      "query": "// GetHeaderByHash retrieves a block header from the database by hash, caching it if",
+      "relevant": [
+        "light/lightchain.go"
+      ],
+      "func_name": "GetHeaderByHash",
+      "keys_on": "developer docstring of GetHeaderByHash"
+    },
+    {
+      "id": "csn-058",
+      "class": "external-docstring",
+      "query": "// The following functions bypass the exported logger methods (logger.Debug,",
+      "relevant": [
+        "log/root.go"
+      ],
+      "func_name": "Trace",
+      "keys_on": "developer docstring of Trace"
+    },
+    {
+      "id": "csn-059",
+      "class": "external-docstring",
+      "query": "// GetOrRegisterCounterForced returns an existing Counter or constructs and registers a",
+      "relevant": [
+        "metrics/counter.go"
+      ],
+      "func_name": "GetOrRegisterCounterForced",
+      "keys_on": "developer docstring of GetOrRegisterCounterForced"
+    },
+    {
+      "id": "csn-060",
+      "class": "external-docstring",
+      "query": "// OpenTSDBWithConfig is a blocking exporter function just like OpenTSDB,",
+      "relevant": [
+        "metrics/opentsdb.go"
+      ],
+      "func_name": "OpenTSDBWithConfig",
+      "keys_on": "developer docstring of OpenTSDBWithConfig"
+    },
+    {
+      "id": "csn-061",
+      "class": "external-docstring",
+      "query": "// GetOrRegisterResettingTimer returns an existing ResettingTimer or constructs and registers a",
+      "relevant": [
+        "metrics/resetting_timer.go"
+      ],
+      "func_name": "GetOrRegisterResettingTimer",
+      "keys_on": "developer docstring of GetOrRegisterResettingTimer"
+    },
+    {
+      "id": "csn-062",
+      "class": "external-docstring",
+      "query": "// Percentiles returns a slice of arbitrary percentiles of values at the time",
+      "relevant": [
+        "metrics/sample.go"
+      ],
+      "func_name": "Percentiles",
+      "keys_on": "developer docstring of Percentiles"
+    },
+    {
+      "id": "csn-063",
+      "class": "external-docstring",
+      "query": "// SetRecommitInterval sets the interval for sealing work resubmitting",
+      "relevant": [
+        "miner/miner.go"
+      ],
+      "func_name": "SetRecommitInterval",
+      "keys_on": "developer docstring of SetRecommitInterval"
+    },
+    {
+      "id": "csn-064",
+      "class": "external-docstring",
+      "query": "// makeGenesis creates a custom Clique genesis block based on some pre-defined",
+      "relevant": [
+        "miner/stress_clique.go"
+      ],
+      "func_name": "makeGenesis",
+      "keys_on": "developer docstring of makeGenesis"
+    },
+    {
+      "id": "csn-065",
+      "class": "external-docstring",
+      "query": "// SignHashPassphrase signs hash if the private key matching the given address can",
+      "relevant": [
+        "mobile/accounts.go"
+      ],
+      "func_name": "SignHashPassphrase",
+      "keys_on": "developer docstring of SignHashPassphrase"
+    },
+    {
+      "id": "csn-066",
+      "class": "external-docstring",
+      "query": "// Append adds a new enode element to the end of the slice",
+      "relevant": [
+        "mobile/discover.go"
+      ],
+      "func_name": "Append",
+      "keys_on": "developer docstring of Append"
+    },
+    {
+      "id": "csn-067",
+      "class": "external-docstring",
+      "query": "// GetEthereumClient retrieves a client to access the Ethereum subsystem",
+      "relevant": [
+        "mobile/geth.go"
+      ],
+      "func_name": "GetEthereumClient",
+      "keys_on": "developer docstring of GetEthereumClient"
+    },
+    {
+      "id": "csn-068",
+      "class": "external-docstring",
+      "query": "// FoundationBootnodes returns the enode URLs of the P2P bootstrap nodes operated",
+      "relevant": [
+        "mobile/params.go"
+      ],
+      "func_name": "FoundationBootnodes",
+      "keys_on": "developer docstring of FoundationBootnodes"
+    },
+    {
+      "id": "csn-069",
+      "class": "external-docstring",
+      "query": "// sendPing sends a ping message to the given node and invokes the callback",
+      "relevant": [
+        "p2p/discover/v4_udp.go"
+      ],
+      "func_name": "sendPing",
+      "keys_on": "developer docstring of sendPing"
+    },
+    {
+      "id": "csn-070",
+      "class": "external-docstring",
+      "query": "// SignV4 signs a record using the v4 scheme",
+      "relevant": [
+        "p2p/enode/idscheme.go"
+      ],
+      "func_name": "SignV4",
+      "keys_on": "developer docstring of SignV4"
+    },
+    {
+      "id": "csn-071",
+      "class": "external-docstring",
+      "query": "// newMsgEventer returns a msgEventer which sends message events to the given",
+      "relevant": [
+        "p2p/message.go"
+      ],
+      "func_name": "newMsgEventer",
+      "keys_on": "developer docstring of newMsgEventer"
+    },
+    {
+      "id": "csn-072",
+      "class": "external-docstring",
+      "query": "// SelfDrops returns number of times when local node was overdrafted and dropped",
+      "relevant": [
+        "p2p/protocols/accounting_api.go"
+      ],
+      "func_name": "SelfDrops",
+      "keys_on": "developer docstring of SelfDrops"
+    },
+    {
+      "id": "csn-073",
+      "class": "external-docstring",
+      "query": "// GasTable returns the gas table corresponding to the current phase (homestead or homestead reprice)",
+      "relevant": [
+        "params/config.go"
+      ],
+      "func_name": "GasTable",
+      "keys_on": "developer docstring of GasTable"
+    },
+    {
+      "id": "csn-074",
+      "class": "external-docstring",
+      "query": "// DAODrainList is the list of accounts whose full balances will be moved into a",
+      "relevant": [
+        "params/dao.go"
+      ],
+      "func_name": "DAODrainList",
+      "keys_on": "developer docstring of DAODrainList"
+    },
+    {
+      "id": "csn-075",
+      "class": "external-docstring",
+      "query": "// Bytes reads an RLP string and returns its contents as a byte slice",
+      "relevant": [
+        "rlp/decode.go"
+      ],
+      "func_name": "Bytes",
+      "keys_on": "developer docstring of Bytes"
+    },
+    {
+      "id": "csn-076",
+      "class": "external-docstring",
+      "query": "// SplitList splits b into the content of a list and any remaining",
+      "relevant": [
+        "rlp/raw.go"
+      ],
+      "func_name": "SplitList",
+      "keys_on": "developer docstring of SplitList"
+    },
+    {
+      "id": "csn-077",
+      "class": "external-docstring",
+      "query": "// startCallProc runs fn in a new goroutine and starts tracking it in the h.calls wait group",
+      "relevant": [
+        "rpc/handler.go"
+      ],
+      "func_name": "startCallProc",
+      "keys_on": "developer docstring of startCallProc"
+    },
+    {
+      "id": "csn-078",
+      "class": "external-docstring",
+      "query": "// newIPCConnection will connect to a Unix socket on the given endpoint",
+      "relevant": [
+        "rpc/ipc_unix.go"
+      ],
+      "func_name": "newIPCConnection",
+      "keys_on": "developer docstring of newIPCConnection"
+    },
+    {
+      "id": "csn-079",
+      "class": "external-docstring",
+      "query": "// UnmarshalJSON parses the given JSON fragment into a BlockNumber",
+      "relevant": [
+        "rpc/types.go"
+      ],
+      "func_name": "UnmarshalJSON",
+      "keys_on": "developer docstring of UnmarshalJSON"
+    },
+    {
+      "id": "csn-080",
+      "class": "external-docstring",
+      "query": "// notify sends a request over the stdio, and does not listen for a response",
+      "relevant": [
+        "signer/core/stdioui.go"
+      ],
+      "func_name": "notify",
+      "keys_on": "developer docstring of notify"
+    },
+    {
+      "id": "csn-081",
+      "class": "external-docstring",
+      "query": "// consoleOutput is an override for the console.log and console.error methods to",
+      "relevant": [
+        "signer/rules/rules.go"
+      ],
+      "func_name": "consoleOutput",
+      "keys_on": "developer docstring of consoleOutput"
+    },
+    {
+      "id": "csn-082",
+      "class": "external-docstring",
+      "query": "// DownloadRaw downloads raw data from swarm and it returns a ReadCloser and a bool whether the",
+      "relevant": [
+        "swarm/api/client/client.go"
+      ],
+      "func_name": "DownloadRaw",
+      "keys_on": "developer docstring of DownloadRaw"
+    },
+    {
+      "id": "csn-083",
+      "class": "external-docstring",
+      "query": "// Saturation returns the smallest po value in which the node has less than MinBinSize peers",
+      "relevant": [
+        "swarm/network/kademlia.go"
+      ],
+      "func_name": "Saturation",
+      "keys_on": "developer docstring of Saturation"
+    },
+    {
+      "id": "csn-084",
+      "class": "external-docstring",
+      "query": "//WithServer implements the builder pattern constructor for Simulation to",
+      "relevant": [
+        "swarm/network/simulation/http.go"
+      ],
+      "func_name": "WithServer",
+      "keys_on": "developer docstring of WithServer"
+    },
+    {
+      "id": "csn-085",
+      "class": "external-docstring",
+      "query": "// RequestFromPeers sends a chunk retrieve request to a peer",
+      "relevant": [
+        "swarm/network/stream/delivery.go"
+      ],
+      "func_name": "RequestFromPeers",
+      "keys_on": "developer docstring of RequestFromPeers"
+    },
+    {
+      "id": "csn-086",
+      "class": "external-docstring",
+      "query": "// NewAddressFromString creates a byte slice from a string in binary representation",
+      "relevant": [
+        "swarm/pot/address.go"
+      ],
+      "func_name": "NewAddressFromString",
+      "keys_on": "developer docstring of NewAddressFromString"
+    },
+    {
+      "id": "csn-087",
+      "class": "external-docstring",
+      "query": "// Set Public key to associate with a particular Pss peer",
+      "relevant": [
+        "swarm/pss/api.go"
+      ],
+      "func_name": "SetPeerPublicKey",
+      "keys_on": "developer docstring of SetPeerPublicKey"
+    },
+    {
+      "id": "csn-088",
+      "class": "external-docstring",
+      "query": "// Passed as a PssMsg handler for the topic handshake is activated on",
+      "relevant": [
+        "swarm/pss/handshake.go"
+      ],
+      "func_name": "handler",
+      "keys_on": "developer docstring of handler"
+    },
+    {
+      "id": "csn-089",
+      "class": "external-docstring",
+      "query": "// SetRemote - entry point for setting remote swap profile (e.g from handshake or other message)",
+      "relevant": [
+        "swarm/services/swap/swap/swap.go"
+      ],
+      "func_name": "SetRemote",
+      "keys_on": "developer docstring of SetRemote"
+    },
+    {
+      "id": "csn-090",
+      "class": "external-docstring",
+      "query": "// Decrypt decrypts the data, if padding was used caller must know original length and truncate",
+      "relevant": [
+        "swarm/storage/encryption/encryption.go"
+      ],
+      "func_name": "Decrypt",
+      "keys_on": "developer docstring of Decrypt"
+    },
+    {
+      "id": "csn-091",
+      "class": "external-docstring",
+      "query": "// NewRequest prepares a Request structure with all the necessary information to",
+      "relevant": [
+        "swarm/storage/feed/handler.go"
+      ],
+      "func_name": "NewRequest",
+      "keys_on": "developer docstring of NewRequest"
+    },
+    {
+      "id": "csn-092",
+      "class": "external-docstring",
+      "query": "// GetNextLevel returns the frequency level a next update should be placed at, provided where",
+      "relevant": [
+        "swarm/storage/feed/lookup/lookup.go"
+      ],
+      "func_name": "GetNextLevel",
+      "keys_on": "developer docstring of GetNextLevel"
+    },
+    {
+      "id": "csn-093",
+      "class": "external-docstring",
+      "query": "// collectGarbageWorker is a long running function that waits for",
+      "relevant": [
+        "swarm/storage/localstore/gc.go"
+      ],
+      "func_name": "collectGarbageWorker",
+      "keys_on": "developer docstring of collectGarbageWorker"
+    },
+    {
+      "id": "csn-094",
+      "class": "external-docstring",
+      "query": "// Has returns true if the chunk is stored in database",
+      "relevant": [
+        "swarm/storage/localstore/mode_has.go"
+      ],
+      "func_name": "Has",
+      "keys_on": "developer docstring of Has"
+    },
+    {
+      "id": "csn-095",
+      "class": "external-docstring",
+      "query": "// parseHasKeyPath extracts address and key from HTTP request",
+      "relevant": [
+        "swarm/storage/mock/explorer/explorer.go"
+      ],
+      "func_name": "parseHasKeyPath",
+      "keys_on": "developer docstring of parseHasKeyPath"
+    },
+    {
+      "id": "csn-096",
+      "class": "external-docstring",
+      "query": "// Delete removes chunk data for a key for a node that has the address",
+      "relevant": [
+        "swarm/storage/mock/mock.go"
+      ],
+      "func_name": "Delete",
+      "keys_on": "developer docstring of Delete"
+    },
+    {
+      "id": "csn-097",
+      "class": "external-docstring",
+      "query": "// Validate that the given key is a valid content address for the given data",
+      "relevant": [
+        "swarm/storage/types.go"
+      ],
+      "func_name": "Validate",
+      "keys_on": "developer docstring of Validate"
+    },
+    {
+      "id": "csn-098",
+      "class": "external-docstring",
+      "query": "// EncodeRLP encodes a full node into the consensus RLP format",
+      "relevant": [
+        "trie/node.go"
+      ],
+      "func_name": "EncodeRLP",
+      "keys_on": "developer docstring of EncodeRLP"
+    },
+    {
+      "id": "csn-099",
+      "class": "external-docstring",
+      "query": "// UnmarshalJSON unmarshals type Criteria to a json string",
+      "relevant": [
+        "whisper/whisperv6/gen_criteria_json.go"
+      ],
+      "func_name": "UnmarshalJSON",
+      "keys_on": "developer docstring of UnmarshalJSON"
+    },
+    {
+      "id": "csn-100",
+      "class": "external-docstring",
+      "query": "// hash calculates the SHA3 checksum of the message flags, payload size field, payload and padding",
+      "relevant": [
+        "whisper/whisperv6/message.go"
+      ],
+      "func_name": "hash",
+      "keys_on": "developer docstring of hash"
+    }
+  ]
+}

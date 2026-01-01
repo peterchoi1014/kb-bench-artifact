@@ -1,0 +1,273 @@
+{
+  "repo": "kubernetes/kubernetes",
+  "commit": "3f7a50f38688eb332e2a1b013678c6435d539ae6",
+  "tag": "v1.29.0",
+  "k": 10,
+  "_protocol": "BLIND multi-target eval queries: authored by reading kubernetes source ONLY at the frozen commit (tag v1.29.0, commit 3f7a50f38688eb332e2a1b013678c6435d539ae6); the author never ran any retriever, router, or scorer and never saw any recall/tax number before this file was written and committed. Every relevant file genuinely co-answers the query (a developer needs all of them). Each relevant set spans >= 2 directory shards under codebase_bench.shard_key with containers={'pkg','staging/src/k8s.io'} (so files shard at pkg/<subpackage> and staging/src/k8s.io/<module>, while cmd/plugin/test/etc collapse to one shard each) and the vendor/ tree is skipped. Relevance concentration is non-degenerate and spread (2-shard and 3-shard queries). Third-corpus companion to gold/codebase_multitarget_queries.json (facebook/react) and gold/codebase_multitarget_queries_django.json. Frozen for scoring by the unchanged harness; no query edited after any score was observed. Git history is the blindness proof.",
+  "_class": "concept-multi: a single cross-cutting concept whose implementation is split across multiple files/subpackages.",
+  "_shard_scheme": "containers={'pkg','staging/src/k8s.io'}; SKIP_DIRS includes vendor; K_dir=72",
+  "queries": [
+    {
+      "id": "mt-k8s-01",
+      "class": "concept-multi",
+      "query": "how does the kubelet start a pod's containers by driving the container runtime over the CRI gRPC interface",
+      "relevant": [
+        "pkg/kubelet/kuberuntime/kuberuntime_manager.go",
+        "staging/src/k8s.io/cri-api/pkg/apis/runtime/v1/api.pb.go",
+        "staging/src/k8s.io/cri-api/pkg/apis/services.go"
+      ],
+      "keys_on": "kuberuntime_manager.go: kubeGenericRuntimeManager.SyncPod creates the sandbox and containers by calling the RuntimeService | cri-api services.go: defines the RuntimeService/ImageService client interfaces the kubelet speaks | api.pb.go: the generated CRI gRPC request/response message types"
+    },
+    {
+      "id": "mt-k8s-02",
+      "class": "concept-multi",
+      "query": "how does the kubelet binary start up and hand off to the long-running node sync loop",
+      "relevant": [
+        "cmd/kubelet/kubelet.go",
+        "cmd/kubelet/app/server.go",
+        "pkg/kubelet/kubelet.go"
+      ],
+      "keys_on": "cmd/kubelet/kubelet.go: main() builds the command via app.NewKubeletCommand and runs it | app/server.go: NewKubeletCommand/RunKubelet assemble dependencies and call k.Run(updates) | pkg/kubelet/kubelet.go: Kubelet.Run/syncLoop is the runtime the command launches"
+    },
+    {
+      "id": "mt-k8s-03",
+      "class": "concept-multi",
+      "query": "how is the user-facing KubeletConfiguration parsed and defaulted into the kubelet's internal config type",
+      "relevant": [
+        "staging/src/k8s.io/kubelet/config/v1beta1/types.go",
+        "pkg/kubelet/apis/config/types.go",
+        "pkg/kubelet/apis/config/v1beta1/defaults.go"
+      ],
+      "keys_on": "staging kubelet config types.go: the published KubeletConfiguration v1beta1 schema | pkg/kubelet/apis/config/types.go: the internal KubeletConfiguration the kubelet actually reads | v1beta1/defaults.go: SetDefaults_KubeletConfiguration fills unset fields during conversion"
+    },
+    {
+      "id": "mt-k8s-04",
+      "class": "concept-multi",
+      "query": "how does the kubelet's device manager register and talk to a device plugin",
+      "relevant": [
+        "pkg/kubelet/cm/devicemanager/manager.go",
+        "staging/src/k8s.io/kubelet/pkg/apis/deviceplugin/v1beta1/api.pb.go"
+      ],
+      "keys_on": "devicemanager/manager.go: ManagerImpl runs the registration socket and the Allocate/ListAndWatch client calls | deviceplugin v1beta1 api.pb.go: the generated DevicePlugin/Registration gRPC contract the manager implements"
+    },
+    {
+      "id": "mt-k8s-05",
+      "class": "concept-multi",
+      "query": "how is a KubeSchedulerConfiguration profile loaded and passed into the running scheduler",
+      "relevant": [
+        "staging/src/k8s.io/kube-scheduler/config/v1/types.go",
+        "pkg/scheduler/apis/config/types.go",
+        "cmd/kube-scheduler/app/server.go"
+      ],
+      "keys_on": "staging kube-scheduler config/v1/types.go: published KubeSchedulerConfiguration/Profile/Plugins | pkg/scheduler/apis/config/types.go: the internal config the scheduler consumes | cmd/kube-scheduler/app/server.go: Setup() threads cc.ComponentConfig into scheduler.New options"
+    },
+    {
+      "id": "mt-k8s-06",
+      "class": "concept-multi",
+      "query": "how does the kube-scheduler binary construct and run the scheduler",
+      "relevant": [
+        "cmd/kube-scheduler/scheduler.go",
+        "cmd/kube-scheduler/app/server.go",
+        "pkg/scheduler/scheduler.go"
+      ],
+      "keys_on": "cmd/kube-scheduler/scheduler.go: main() builds the command and runs it | app/server.go: Setup() builds the config and calls scheduler.New, Run() starts informers/leader-election then sched.Run | pkg/scheduler/scheduler.go: Scheduler.Run drives the scheduling loop"
+    },
+    {
+      "id": "mt-k8s-07",
+      "class": "concept-multi",
+      "query": "how does the scheduler delegate filtering and scoring decisions to an external scheduler extender",
+      "relevant": [
+        "pkg/scheduler/extender.go",
+        "staging/src/k8s.io/kube-scheduler/extender/v1/types.go"
+      ],
+      "keys_on": "pkg/scheduler/extender.go: HTTPExtender.Filter/Prioritize/Bind POSTs to the extender endpoints | kube-scheduler extender/v1/types.go: the ExtenderArgs/ExtenderFilterResult wire types exchanged with the extender"
+    },
+    {
+      "id": "mt-k8s-08",
+      "class": "concept-multi",
+      "query": "how does the deployment controller use shared informers and a rate-limited work queue to reconcile deployments",
+      "relevant": [
+        "pkg/controller/deployment/deployment_controller.go",
+        "staging/src/k8s.io/client-go/tools/cache/shared_informer.go",
+        "staging/src/k8s.io/client-go/util/workqueue/rate_limiting_queue.go"
+      ],
+      "keys_on": "deployment_controller.go: informer event handlers enqueue keys and worker calls syncDeployment | client-go shared_informer.go: SharedInformer.AddEventHandler/Run delivers the events | client-go rate_limiting_queue.go: the AddRateLimited queue backing the worker retries"
+    },
+    {
+      "id": "mt-k8s-09",
+      "class": "concept-multi",
+      "query": "how does the garbage collector discover deletable resource types and build the owner-reference dependency graph",
+      "relevant": [
+        "pkg/controller/garbagecollector/garbagecollector.go",
+        "pkg/controller/garbagecollector/graph_builder.go",
+        "staging/src/k8s.io/client-go/discovery/discovery_client.go"
+      ],
+      "keys_on": "garbagecollector.go: GarbageCollector owns the discovery/metadata clients and resyncs the monitored set | graph_builder.go: GraphBuilder watches via shared informers and builds the ownership graph | client-go discovery_client.go: ServerPreferredResources enumerates the deletable API resources"
+    },
+    {
+      "id": "mt-k8s-10",
+      "class": "concept-multi",
+      "query": "how does the endpointslice controller build endpoint slices for a service",
+      "relevant": [
+        "pkg/controller/endpointslice/endpointslice_controller.go",
+        "staging/src/k8s.io/endpointslice/utils.go"
+      ],
+      "keys_on": "endpointslice_controller.go: Controller.syncService reconciles slices for a service's pods | staging endpointslice utils.go: helpers that build Endpoint addresses/ports/conditions from a pod"
+    },
+    {
+      "id": "mt-k8s-11",
+      "class": "concept-multi",
+      "query": "how does the kube-controller-manager register and start the built-in controllers",
+      "relevant": [
+        "cmd/kube-controller-manager/controller-manager.go",
+        "cmd/kube-controller-manager/app/controllermanager.go",
+        "pkg/controller/deployment/deployment_controller.go"
+      ],
+      "keys_on": "controller-manager.go: main() builds the command | app/controllermanager.go: NewControllerInitializers/StartControllers register controller descriptors and start informers | deployment_controller.go: one concrete controller the manager launches"
+    },
+    {
+      "id": "mt-k8s-12",
+      "class": "concept-multi",
+      "query": "how do the service account controllers ensure a default service account and provision its API tokens",
+      "relevant": [
+        "pkg/controller/serviceaccount/serviceaccounts_controller.go",
+        "pkg/controller/serviceaccount/tokens_controller.go",
+        "staging/src/k8s.io/client-go/tools/cache/shared_informer.go"
+      ],
+      "keys_on": "serviceaccounts_controller.go: ensures a default ServiceAccount per namespace | tokens_controller.go: creates/rotates the secret-based API token | client-go shared_informer.go: the informer event registration both controllers build on"
+    },
+    {
+      "id": "mt-k8s-13",
+      "class": "concept-multi",
+      "query": "how does the horizontal pod autoscaler fetch custom metrics to compute a desired replica count",
+      "relevant": [
+        "pkg/controller/podautoscaler/horizontal.go",
+        "pkg/controller/podautoscaler/metrics/client.go",
+        "staging/src/k8s.io/metrics/pkg/client/custom_metrics/versioned_client.go"
+      ],
+      "keys_on": "horizontal.go: HorizontalController.reconcileAutoscaler computes desired replicas from metrics | podautoscaler/metrics/client.go: the metrics client wrapper the HPA queries | staging metrics custom_metrics/versioned_client.go: the REST client that fetches custom metric values"
+    },
+    {
+      "id": "mt-k8s-14",
+      "class": "concept-multi",
+      "query": "how does the attach/detach controller reconcile the desired and actual state of volume attachments",
+      "relevant": [
+        "pkg/controller/volume/attachdetach/attach_detach_controller.go",
+        "pkg/controller/volume/attachdetach/reconciler/reconciler.go",
+        "staging/src/k8s.io/client-go/tools/cache/shared_informer.go"
+      ],
+      "keys_on": "attach_detach_controller.go: builds desired/actual state-of-world from pod and node informers | reconciler/reconciler.go: reconcile() triggers attach/detach operations | client-go shared_informer.go: the informers feeding the desired-state populator"
+    },
+    {
+      "id": "mt-k8s-15",
+      "class": "concept-multi",
+      "query": "how does the apiserver stream a watch response to a client using apimachinery watch events",
+      "relevant": [
+        "staging/src/k8s.io/apiserver/pkg/endpoints/handlers/watch.go",
+        "staging/src/k8s.io/apimachinery/pkg/watch/watch.go",
+        "staging/src/k8s.io/apimachinery/pkg/runtime/serializer/streaming/streaming.go"
+      ],
+      "keys_on": "apiserver watch.go: serveWatch turns a watch.Interface into a streamed HTTP/websocket response | apimachinery watch.go: the watch.Interface and Event types | apimachinery serializer/streaming.go: the streaming encoder framing each event on the wire"
+    },
+    {
+      "id": "mt-k8s-16",
+      "class": "concept-multi",
+      "query": "how does the apiextensions apiserver serve a custom resource by building REST storage on the generic apiserver",
+      "relevant": [
+        "staging/src/k8s.io/apiextensions-apiserver/pkg/apiserver/customresource_handler.go",
+        "staging/src/k8s.io/apiserver/pkg/registry/rest/rest.go",
+        "staging/src/k8s.io/apiserver/pkg/storage/interfaces.go"
+      ],
+      "keys_on": "customresource_handler.go: crdHandler builds per-CRD REST storage and routes requests to it | apiserver registry/rest/rest.go: the REST Storage interfaces the CR storage implements | apiserver storage/interfaces.go: the storage.Interface backing that REST storage"
+    },
+    {
+      "id": "mt-k8s-17",
+      "class": "concept-multi",
+      "query": "how is the kube-apiserver assembled so that core API group REST storage is installed and served",
+      "relevant": [
+        "cmd/kube-apiserver/app/server.go",
+        "pkg/controlplane/instance.go",
+        "pkg/registry/core/pod/storage/storage.go"
+      ],
+      "keys_on": "cmd/kube-apiserver/app/server.go: boots the server and builds the controlplane chain | controlplane/instance.go: Instance.InstallAPIs installs API groups from RESTStorageProviders | pkg/registry/core/pod/storage/storage.go: NewStorage builds the concrete pod REST storage that gets installed"
+    },
+    {
+      "id": "mt-k8s-18",
+      "class": "concept-multi",
+      "query": "how does the apiserver run a request through the admission control chain and its plugins",
+      "relevant": [
+        "staging/src/k8s.io/apiserver/pkg/admission/chain.go",
+        "plugin/pkg/admission/limitranger/admission.go",
+        "plugin/pkg/admission/serviceaccount/admission.go"
+      ],
+      "keys_on": "apiserver admission/chain.go: chainAdmissionHandler.Admit/Validate runs each plugin in order | limitranger/admission.go: a plugin that mutates/validates resource limits | serviceaccount/admission.go: a plugin that injects the service-account token volume"
+    },
+    {
+      "id": "mt-k8s-19",
+      "class": "concept-multi",
+      "query": "how is an external core v1 object converted and validated into its internal representation",
+      "relevant": [
+        "staging/src/k8s.io/api/core/v1/types.go",
+        "pkg/apis/core/v1/conversion.go",
+        "pkg/apis/core/validation/validation.go"
+      ],
+      "keys_on": "staging api core/v1/types.go: the external v1 Pod/Service/Node type definitions | pkg/apis/core/v1/conversion.go: conversion functions external<->internal | pkg/apis/core/validation/validation.go: ValidateObjectMeta/ValidatePod validate the internal object"
+    },
+    {
+      "id": "mt-k8s-20",
+      "class": "concept-multi",
+      "query": "how does the kube-apiserver assemble its authorization chain from the RBAC and Node authorizers",
+      "relevant": [
+        "pkg/kubeapiserver/authorizer/config.go",
+        "plugin/pkg/auth/authorizer/rbac/rbac.go",
+        "plugin/pkg/auth/authorizer/node/node_authorizer.go"
+      ],
+      "keys_on": "kubeapiserver/authorizer/config.go: Config.New builds the ordered authorizer chain from the configured modes | rbac/rbac.go: the RBACAuthorizer.Authorize implementation | node/node_authorizer.go: the Node authorizer restricting kubelet access"
+    },
+    {
+      "id": "mt-k8s-21",
+      "class": "concept-multi",
+      "query": "how does the kubectl binary wire up its command tree down to the apply subcommand",
+      "relevant": [
+        "cmd/kubectl/kubectl.go",
+        "staging/src/k8s.io/kubectl/pkg/cmd/cmd.go",
+        "staging/src/k8s.io/kubectl/pkg/cmd/apply/apply.go"
+      ],
+      "keys_on": "cmd/kubectl/kubectl.go: main() calls cmd.NewDefaultKubectlCommand | kubectl pkg/cmd/cmd.go: builds the root command tree and adds the subcommands | apply/apply.go: NewCmdApply defines the apply subcommand"
+    },
+    {
+      "id": "mt-k8s-22",
+      "class": "concept-multi",
+      "query": "how does kubectl get resolve resource arguments into objects via the cli-runtime resource builder",
+      "relevant": [
+        "staging/src/k8s.io/kubectl/pkg/cmd/get/get.go",
+        "staging/src/k8s.io/cli-runtime/pkg/resource/builder.go",
+        "staging/src/k8s.io/cli-runtime/pkg/genericclioptions/config_flags.go"
+      ],
+      "keys_on": "kubectl get/get.go: GetOptions.Run drives the resource Builder and prints results | cli-runtime resource/builder.go: Builder.Do resolves args into a Result of Infos | cli-runtime genericclioptions/config_flags.go: ConfigFlags supplies the REST config, discovery and RESTMapper the builder needs"
+    },
+    {
+      "id": "mt-k8s-23",
+      "class": "concept-multi",
+      "query": "how does kube-proxy turn observed service and endpoint changes into iptables rules",
+      "relevant": [
+        "cmd/kube-proxy/app/server.go",
+        "pkg/proxy/service.go",
+        "pkg/proxy/endpoints.go",
+        "pkg/proxy/iptables/proxier.go"
+      ],
+      "keys_on": "cmd/kube-proxy/app/server.go: builds the proxy server and selects the proxier | pkg/proxy/service.go: ServiceChangeTracker records service updates | pkg/proxy/endpoints.go: EndpointsChangeTracker records endpoint updates | pkg/proxy/iptables/proxier.go: syncProxyRules writes the iptables rules from those tracked changes"
+    },
+    {
+      "id": "mt-k8s-24",
+      "class": "concept-multi",
+      "query": "how are Kubernetes core API types registered into the global runtime scheme used for serialization and conversion",
+      "relevant": [
+        "pkg/api/legacyscheme/scheme.go",
+        "pkg/apis/core/register.go",
+        "staging/src/k8s.io/apimachinery/pkg/runtime/scheme.go"
+      ],
+      "keys_on": "legacyscheme/scheme.go: the global Scheme/Codecs registry shared across the apiserver | pkg/apis/core/register.go: addKnownTypes registers the internal core types into a scheme | apimachinery runtime/scheme.go: Scheme.AddKnownTypes/Convert is the machinery that backs registration"
+    }
+  ]
+}

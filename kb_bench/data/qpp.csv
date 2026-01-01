@@ -1,0 +1,11 @@
+corpus,repo,commit,tag,n_files,n_queries,recall_k,mean_recall,predictor,spearman_recall,qpp_key_agnostic,n_keys,source
+facebook/react,facebook/react,ad78e251e2f64638a326c038fe130b5ed00a2726,,6582,28,10,0.3929,AvgIDF,0.312326,yes,3,computed
+facebook/react,facebook/react,ad78e251e2f64638a326c038fe130b5ed00a2726,,6582,28,10,0.3929,MaxIDF,-0.380692,yes,3,computed
+facebook/react,facebook/react,ad78e251e2f64638a326c038fe130b5ed00a2726,,6582,28,10,0.3929,SumSCQ,-0.067897,yes,3,computed
+facebook/react,facebook/react,ad78e251e2f64638a326c038fe130b5ed00a2726,,6582,28,10,0.3929,MaxSCQ,-0.213240,yes,3,computed
+facebook/react,facebook/react,ad78e251e2f64638a326c038fe130b5ed00a2726,,6582,28,10,0.3929,SigmaIDF,-0.194638,yes,3,computed
+django/django,django/django,879e5d587b84e6fc961829611999431778eb9f6a,4.2,2877,24,10,0.9167,AvgIDF,0.348458,yes,3,computed
+django/django,django/django,879e5d587b84e6fc961829611999431778eb9f6a,4.2,2877,24,10,0.9167,MaxIDF,nan,yes,3,computed
+django/django,django/django,879e5d587b84e6fc961829611999431778eb9f6a,4.2,2877,24,10,0.9167,SumSCQ,-0.217786,yes,3,computed
+django/django,django/django,879e5d587b84e6fc961829611999431778eb9f6a,4.2,2877,24,10,0.9167,MaxSCQ,-0.108917,yes,3,computed
+django/django,django/django,879e5d587b84e6fc961829611999431778eb9f6a,4.2,2877,24,10,0.9167,SigmaIDF,-0.370237,yes,3,computed

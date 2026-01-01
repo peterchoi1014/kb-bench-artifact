@@ -1,0 +1,204 @@
+{
+  "repo": "facebook/react",
+  "commit": "ad78e251e2f64638a326c038fe130b5ed00a2726",
+  "k": 10,
+  "_protocol": "Blind eval queries: authored by reading source only; author never saw the retriever or any scores; gold = files that truly answer the query. Frozen for scoring by an unchanged harness.",
+  "queries": [
+    {
+      "id": "cb-01",
+      "class": "where-is",
+      "query": "where is the fiber work loop that drives reconciliation implemented",
+      "relevant": ["packages/react-reconciler/src/ReactFiberWorkLoop.js"],
+      "keys_on": "performUnitOfWork / workLoopSync / workLoopConcurrent / commit loop"
+    },
+    {
+      "id": "cb-02",
+      "class": "where-is",
+      "query": "where are React hooks like useState and useEffect implemented in the reconciler",
+      "relevant": ["packages/react-reconciler/src/ReactFiberHooks.js"],
+      "keys_on": "renderWithHooks, mountState, updateState, mountEffect, updateEffect"
+    },
+    {
+      "id": "cb-03",
+      "class": "which-file",
+      "query": "which file defines React's lane-based priority model and lane bitmasks",
+      "relevant": ["packages/react-reconciler/src/ReactFiberLane.js"],
+      "keys_on": "SyncLane, DefaultLane, TransitionLane, mergeLanes, getHighestPriorityLane"
+    },
+    {
+      "id": "cb-04",
+      "class": "where-is",
+      "query": "where is child fiber reconciliation and the list-diffing algorithm implemented",
+      "relevant": ["packages/react-reconciler/src/ReactChildFiber.js"],
+      "keys_on": "reconcileChildFibers, reconcileChildrenArray, key-based reuse / deletion"
+    },
+    {
+      "id": "cb-05",
+      "class": "which-file",
+      "query": "which file defines the Fiber data structure and the createFiber factory function",
+      "relevant": ["packages/react-reconciler/src/ReactFiber.js"],
+      "keys_on": "FiberNode constructor, createFiber, createWorkInProgress"
+    },
+    {
+      "id": "cb-06",
+      "class": "where-is",
+      "query": "where is beginWork implemented — the per-fiber-type render dispatch during the render phase",
+      "relevant": ["packages/react-reconciler/src/ReactFiberBeginWork.js"],
+      "keys_on": "beginWork switch on workTag, updateFunctionComponent, updateClassComponent"
+    },
+    {
+      "id": "cb-07",
+      "class": "where-is",
+      "query": "where is completeWork implemented for building the effect list and host instances",
+      "relevant": ["packages/react-reconciler/src/ReactFiberCompleteWork.js"],
+      "keys_on": "completeWork, createInstance, finalizeInitialChildren, prepareUpdate"
+    },
+    {
+      "id": "cb-08",
+      "class": "where-is",
+      "query": "where is the commit phase logic that applies DOM mutations and runs layout effects",
+      "relevant": ["packages/react-reconciler/src/ReactFiberCommitWork.js"],
+      "keys_on": "commitMutationEffects, commitLayoutEffects, commitPlacement, commitDeletion"
+    },
+    {
+      "id": "cb-09",
+      "class": "where-is",
+      "query": "where is Suspense boundary state and dehydration handling implemented in the reconciler",
+      "relevant": ["packages/react-reconciler/src/ReactFiberSuspenseComponent.js"],
+      "keys_on": "SuspenseState, findFirstSuspended, shouldCaptureSuspense"
+    },
+    {
+      "id": "cb-10",
+      "class": "where-is",
+      "query": "where is error boundary catching and the throwException logic handled during render",
+      "relevant": ["packages/react-reconciler/src/ReactFiberThrow.js"],
+      "keys_on": "throwException, getWorkInProgressRoot, propagating errors to nearest error boundary"
+    },
+    {
+      "id": "cb-11",
+      "class": "where-is",
+      "query": "where is React context propagation and consumer updates implemented in the fiber tree",
+      "relevant": ["packages/react-reconciler/src/ReactFiberNewContext.js"],
+      "keys_on": "readContext, propagateContextChange, pushProvider, popProvider"
+    },
+    {
+      "id": "cb-12",
+      "class": "where-is",
+      "query": "where is server-side hydration of a React tree into existing DOM markup handled",
+      "relevant": ["packages/react-reconciler/src/ReactFiberHydrationContext.js"],
+      "keys_on": "tryToClaimNextHydratableInstance, prepareToHydrateHostInstance, hydrateInstance"
+    },
+    {
+      "id": "cb-13",
+      "class": "where-is",
+      "query": "where is the class component lifecycle (setState, getDerivedStateFromProps, componentDidUpdate) processed",
+      "relevant": ["packages/react-reconciler/src/ReactFiberClassComponent.js"],
+      "keys_on": "updateClassInstance, callComponentWillMount, processUpdateQueue for class components"
+    },
+    {
+      "id": "cb-14",
+      "class": "where-is",
+      "query": "where is the DOM event delegation and plugin-based event dispatch system implemented",
+      "relevant": ["packages/react-dom-bindings/src/events/DOMPluginEventSystem.js"],
+      "keys_on": "listenToAllSupportedEvents, dispatchEventForPluginEventSystem, accumulateTwoPhaseListeners"
+    },
+    {
+      "id": "cb-15",
+      "class": "which-file",
+      "query": "which file defines the SyntheticEvent base class used to normalize browser events",
+      "relevant": ["packages/react-dom-bindings/src/events/SyntheticEvent.js"],
+      "keys_on": "SyntheticEvent factory, nativeEvent normalization, preventDefault/stopPropagation"
+    },
+    {
+      "id": "cb-16",
+      "class": "where-is",
+      "query": "where does the DOM event listener that routes native events into React's event system get set up",
+      "relevant": ["packages/react-dom-bindings/src/events/ReactDOMEventListener.js"],
+      "keys_on": "createEventListenerWrapper, dispatchEvent, findFiberByHostInstance entry point"
+    },
+    {
+      "id": "cb-17",
+      "class": "where-is",
+      "query": "where is deferred/replayed event logic for events that fire before React hydrates the root",
+      "relevant": ["packages/react-dom-bindings/src/events/ReactDOMEventReplaying.js"],
+      "keys_on": "queueDiscreteEvent, replayUnblockedEvents, hasQueuedDiscreteEvents"
+    },
+    {
+      "id": "cb-18",
+      "class": "which-file",
+      "query": "which file applies inline CSS styles and CSS custom property values to DOM nodes",
+      "relevant": ["packages/react-dom-bindings/src/client/CSSPropertyOperations.js"],
+      "keys_on": "setValueForStyles, setValueForProperty, CSS property name normalization"
+    },
+    {
+      "id": "cb-19",
+      "class": "where-is",
+      "query": "where is the createRoot and ReactDOMRoot class that backs the React 18 concurrent root API defined",
+      "relevant": ["packages/react-dom/src/client/ReactDOMRoot.js"],
+      "keys_on": "createRoot, ReactDOMRoot.prototype.render, ReactDOMRoot.prototype.unmount"
+    },
+    {
+      "id": "cb-20",
+      "class": "which-file",
+      "query": "which file defines the well-known React symbols like REACT_ELEMENT_TYPE and REACT_LAZY_TYPE",
+      "relevant": ["packages/shared/ReactSymbols.js"],
+      "keys_on": "REACT_ELEMENT_TYPE, REACT_PORTAL_TYPE, REACT_FRAGMENT_TYPE, REACT_LAZY_TYPE symbols"
+    },
+    {
+      "id": "cb-21",
+      "class": "which-file",
+      "query": "which file contains all the feature flags that gate experimental and unstable React features",
+      "relevant": ["packages/shared/ReactFeatureFlags.js"],
+      "keys_on": "enableConcurrentFeatures, enableSuspenseList, enableNewReconciler feature flag constants"
+    },
+    {
+      "id": "cb-22",
+      "class": "where-is",
+      "query": "where is the scheduler's task priority queue (min-heap) data structure implemented",
+      "relevant": ["packages/scheduler/src/SchedulerMinHeap.js"],
+      "keys_on": "push, pop, peek on a binary min-heap; used to order scheduled tasks by expiration"
+    },
+    {
+      "id": "cb-23",
+      "class": "which-file",
+      "query": "which file defines the named scheduler priority levels like ImmediatePriority and NormalPriority",
+      "relevant": ["packages/scheduler/src/SchedulerPriorities.js"],
+      "keys_on": "ImmediatePriority, UserBlockingPriority, NormalPriority, LowPriority, IdlePriority"
+    },
+    {
+      "id": "cb-24",
+      "class": "where-is",
+      "query": "where is the browser scheduler implementation that uses MessageChannel or postTask for yielding",
+      "relevant": ["packages/scheduler/src/forks/Scheduler.js"],
+      "keys_on": "scheduleCallback, cancelCallback, MessageChannel-based task loop, shouldYieldToHost"
+    },
+    {
+      "id": "cb-25",
+      "class": "where-is",
+      "query": "where is the server-side streaming HTML renderer (Fizz) implemented",
+      "relevant": ["packages/react-server/src/ReactFizzServer.js"],
+      "keys_on": "createRequest, performWork, renderNode, flushCompletedQueues for streaming SSR"
+    },
+    {
+      "id": "cb-26",
+      "class": "where-is",
+      "query": "where is the React Server Components Flight protocol serialization and streaming logic implemented",
+      "relevant": ["packages/react-server/src/ReactFlightServer.js"],
+      "keys_on": "createRequest, processModel, emitChunk, Flight row-protocol encoding"
+    },
+    {
+      "id": "cb-27",
+      "class": "where-is",
+      "query": "where is the Fast Refresh hot-reloading runtime that tracks component signatures at module boundary",
+      "relevant": ["packages/react-refresh/src/ReactFreshRuntime.js"],
+      "keys_on": "register, setSignature, performReactRefresh, staleFamilies tracking"
+    },
+    {
+      "id": "cb-28",
+      "class": "which-file",
+      "query": "which file at the repo root declares the canonical React package version numbers",
+      "relevant": ["ReactVersions.js"],
+      "keys_on": "ReactVersion string constant used across all package.json version fields"
+    }
+  ]
+}

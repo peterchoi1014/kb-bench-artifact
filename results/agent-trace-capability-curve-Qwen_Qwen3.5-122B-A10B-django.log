@@ -1,0 +1,62 @@
+  Frozen v2 prompt OK: kb-bench-root/results/agent-trace-llm-v2-prompt.txt  sha256=41196e7c48f10ff4…  (reused verbatim; not modified)
+  the internal endpoint backend ready: deployment=Qwen/Qwen3.5-122B-A10B  served_model=Qwen/Qwen3.5-122B-A10B endpoint=<internal-inference-endpoint>  api_version=2025-01-01-preview
+  Probe reply: '\n\nREAD_ROUTER'
+Repo: django/django @ 879e5d587b84
+Model: Qwen/Qwen3.5-122B-A10B @ Qwen/Qwen3.5-122B-A10B  gen={'temperature': 0, 'max_tokens': 1024, 'top_p': None, 'endpoint': '<internal-inference-endpoint>', 'deployment': 'Qwen/Qwen3.5-122B-A10B', 'api_version': '2025-01-01-preview', 'scope': '<internal-scope>', 'backend': 'internal-endpoint-azure-openai'}
+Manifest style: descriptive  Files indexed: 2877   Queries: 24   Modes: monolithic, sharded:directory   Budget sweep R: [10]
+
+  [  1/48] monolithic         R=10  dj-01  succ=1 reads=10  pf=0 calls=11 ans=django/urls/resolvers.py  (50s)
+  [  2/48] monolithic         R=10  dj-02  succ=0 reads=10  pf=0 calls=11 ans=∅  (92s)
+  [  3/48] monolithic         R=10  dj-03  succ=0 reads=10  pf=0 calls=11 ans=∅  (133s)
+  [  4/48] monolithic         R=10  dj-04  succ=0 reads=10  pf=0 calls=11 ans=∅  (171s)
+  [  5/48] monolithic         R=10  dj-05  succ=0 reads=10  pf=0 calls=11 ans=∅  (209s)
+  [  6/48] monolithic         R=10  dj-06  succ=0 reads=10  pf=0 calls=11 ans=∅  (241s)
+  [  7/48] monolithic         R=10  dj-07  succ=0 reads=10  pf=0 calls=11 ans=∅  (276s)
+  [  8/48] monolithic         R=10  dj-08  succ=0 reads=10  pf=0 calls=11 ans=∅  (320s)
+  [  9/48] monolithic         R=10  dj-09  succ=0 reads=10  pf=0 calls=11 ans=∅  (355s)
+  [ 10/48] monolithic         R=10  dj-10  succ=1 reads=10  pf=0 calls=11 ans=django/core/paginator.py  (397s)
+  [ 11/48] monolithic         R=10  dj-11  succ=0 reads=10  pf=0 calls=11 ans=∅  (435s)
+  [ 12/48] monolithic         R=10  dj-12  succ=0 reads=10  pf=0 calls=11 ans=∅  (478s)
+  [ 13/48] monolithic         R=10  dj-13  succ=0 reads=10  pf=0 calls=11 ans=∅  (513s)
+  [ 14/48] monolithic         R=10  dj-14  succ=0 reads=10  pf=0 calls=11 ans=∅  (553s)
+  [ 15/48] monolithic         R=10  dj-15  succ=1 reads=2   pf=0 calls=3 ans=django/conf/__init__.py  (563s)
+  [ 16/48] monolithic         R=10  dj-16  succ=1 reads=1   pf=0 calls=2 ans=django/conf/global_settings.py  (569s)
+  [ 17/48] monolithic         R=10  dj-17  succ=0 reads=10  pf=0 calls=11 ans=∅  (604s)
+  [ 18/48] monolithic         R=10  dj-18  succ=1 reads=10  pf=0 calls=11 ans=django/http/response.py  (634s)
+  [ 19/48] monolithic         R=10  dj-19  succ=0 reads=10  pf=0 calls=11 ans=∅  (660s)
+  [ 20/48] monolithic         R=10  dj-20  succ=0 reads=10  pf=0 calls=11 ans=∅  (689s)
+  [ 21/48] monolithic         R=10  dj-21  succ=0 reads=10  pf=0 calls=11 ans=∅  (720s)
+  [ 22/48] monolithic         R=10  dj-22  succ=0 reads=10  pf=0 calls=11 ans=∅  (747s)
+  [ 23/48] monolithic         R=10  dj-23  succ=0 reads=10  pf=0 calls=11 ans=∅  (775s)
+  [ 24/48] monolithic         R=10  dj-24  succ=0 reads=10  pf=0 calls=11 ans=∅  (801s)
+  [ 25/48] sharded:directory  R=10  dj-01  succ=1 reads=2   pf=0 calls=3 ans=django/urls/resolvers.py  (808s)
+  [ 26/48] sharded:directory  R=10  dj-02  succ=1 reads=2   pf=0 calls=3 ans=django/db/models/base.py  (814s)
+  [ 27/48] sharded:directory  R=10  dj-03  succ=1 reads=2   pf=0 calls=3 ans=django/db/models/query.py  (820s)
+  [ 28/48] sharded:directory  R=10  dj-04  succ=1 reads=2   pf=0 calls=3 ans=django/db/models/sql/compiler.py  (826s)
+  [ 29/48] sharded:directory  R=10  dj-05  succ=1 reads=2   pf=0 calls=3 ans=django/db/models/manager.py  (830s)
+  [ 30/48] sharded:directory  R=10  dj-06  succ=1 reads=2   pf=0 calls=3 ans=django/template/engine.py  (835s)
+  [ 31/48] sharded:directory  R=10  dj-07  succ=1 reads=2   pf=0 calls=3 ans=django/template/base.py  (839s)
+  [ 32/48] sharded:directory  R=10  dj-08  succ=1 reads=2   pf=0 calls=3 ans=django/core/handlers/wsgi.py  (847s)
+  [ 33/48] sharded:directory  R=10  dj-09  succ=1 reads=3   pf=0 calls=4 ans=django/core/validators.py  (856s)
+  [ 34/48] sharded:directory  R=10  dj-10  succ=1 reads=2   pf=0 calls=3 ans=django/core/paginator.py  (861s)
+  [ 35/48] sharded:directory  R=10  dj-11  succ=1 reads=2   pf=0 calls=3 ans=django/core/management/base.py  (865s)
+  [ 36/48] sharded:directory  R=10  dj-12  succ=1 reads=2   pf=0 calls=3 ans=django/forms/fields.py  (871s)
+  [ 37/48] sharded:directory  R=10  dj-13  succ=1 reads=4   pf=0 calls=5 ans=django/forms/forms.py  (881s)
+  [ 38/48] sharded:directory  R=10  dj-14  succ=1 reads=2   pf=0 calls=3 ans=django/forms/models.py  (886s)
+  [ 39/48] sharded:directory  R=10  dj-15  succ=1 reads=2   pf=0 calls=3 ans=django/conf/__init__.py  (891s)
+  [ 40/48] sharded:directory  R=10  dj-16  succ=1 reads=2   pf=0 calls=3 ans=django/conf/global_settings.py  (897s)
+  [ 41/48] sharded:directory  R=10  dj-17  succ=1 reads=2   pf=0 calls=3 ans=django/http/request.py  (901s)
+  [ 42/48] sharded:directory  R=10  dj-18  succ=0 reads=1   pf=0 calls=2 ans=django/http/response.py  (905s)
+  [ 43/48] sharded:directory  R=10  dj-19  succ=1 reads=2   pf=0 calls=3 ans=django/middleware/csrf.py  (910s)
+  [ 44/48] sharded:directory  R=10  dj-20  succ=1 reads=2   pf=0 calls=3 ans=django/dispatch/dispatcher.py  (914s)
+  [ 45/48] sharded:directory  R=10  dj-21  succ=1 reads=3   pf=0 calls=4 ans=django/contrib/auth/hashers.py  (925s)
+  [ 46/48] sharded:directory  R=10  dj-22  succ=1 reads=3   pf=0 calls=5 ans=django/contrib/contenttypes/fields.py  (937s)
+  [ 47/48] sharded:directory  R=10  dj-23  succ=1 reads=2   pf=0 calls=3 ans=django/utils/crypto.py  (942s)
+  [ 48/48] sharded:directory  R=10  dj-24  succ=1 reads=2   pf=0 calls=3 ans=django/utils/timezone.py  (949s)
+
+LLM v2 trace digest (sha256 over all episodes): 684d45bb7b3ee14e40474a4fe1904fb2c22aa5ea759bb1356c13859ae1c0488d
+Traces frozen: kb-bench-root/results/agent-trace-capability-curve-Qwen_Qwen3.5-122B-A10B-django-traces.jsonl
+Per-condition CSV: kb-bench-root/kb_bench/data/agent-trace-capability-curve-Qwen_Qwen3.5-122B-A10B-django.csv
+
+the internal endpoint request stats: total_api_requests=325 retries=0 empty_contents=0 served_model=Qwen/Qwen3.5-122B-A10B
+Episode model_calls (logical, from runner): 324

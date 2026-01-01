@@ -1,0 +1,1026 @@
+{
+  "repo": "Qiskit/qiskit-terra",
+  "commit": "codesearchnet:python/test@7e3332b8032ff895377dba3e57f0152fcb32ff7d",
+  "k": 10,
+  "_class": "external-docstring",
+  "_protocol": "EXTERNALLY-AUTHORED gold (roadmap #4b). Queries are developer-written docstrings from HuggingFace code_search_net (python config, test split); relevant = the file (func_path_in_repository) that contains the documented function. One representative function per file (longest cleaned first-sentence docstring). NOTHING in this gold is authored by us. Frozen + content-hashed; scored by the UNCHANGED codebase_bench harness.",
+  "_source": {
+    "dataset": "code_search_net",
+    "config": "python",
+    "split": "test",
+    "parquet_revision": "7e3332b8032ff895377dba3e57f0152fcb32ff7d",
+    "main_revision": "bd0cf261e357a3eb5c8fba490d23ec1a1cd59555",
+    "parquet_file": "python/test/0000.parquet"
+  },
+  "_corpus": {
+    "documented_files": 165,
+    "documented_functions": 721,
+    "container": "qiskit",
+    "cap_n": 100,
+    "min_doc_chars": 12,
+    "min_doc_tokens": 3
+  },
+  "_content_hash": "6b6c49f9c0c20f811b086a83d9a479cffbb077f2b622c39034fc0831b23a74c3",
+  "queries": [
+    {
+      "id": "csn-001",
+      "class": "external-docstring",
+      "query": "Returns a circuit putting 2 qubits in the Bell state",
+      "relevant": [
+        "examples/python/circuit_draw.py"
+      ],
+      "func_name": "build_bell_circuit",
+      "keys_on": "developer docstring of build_bell_circuit"
+    },
+    {
+      "id": "csn-002",
+      "class": "external-docstring",
+      "query": "n-qubit input state for QFT that produces output 1",
+      "relevant": [
+        "examples/python/qft.py"
+      ],
+      "func_name": "input_state",
+      "keys_on": "developer docstring of input_state"
+    },
+    {
+      "id": "csn-003",
+      "class": "external-docstring",
+      "query": "Return a list of instructions for this CompositeGate",
+      "relevant": [
+        "qiskit/circuit/compositegate.py"
+      ],
+      "func_name": "CompositeGate.instruction_list",
+      "keys_on": "developer docstring of CompositeGate.instruction_list"
+    },
+    {
+      "id": "csn-004",
+      "class": "external-docstring",
+      "query": "For a composite instruction, reverse the order of sub-gates",
+      "relevant": [
+        "qiskit/circuit/instruction.py"
+      ],
+      "func_name": "Instruction.mirror",
+      "keys_on": "developer docstring of Instruction.mirror"
+    },
+    {
+      "id": "csn-005",
+      "class": "external-docstring",
+      "query": "Resolve the various types of args allowed to the assemble() function through",
+      "relevant": [
+        "qiskit/compiler/assembler.py"
+      ],
+      "func_name": "_parse_run_args",
+      "keys_on": "developer docstring of _parse_run_args"
+    },
+    {
+      "id": "csn-006",
+      "class": "external-docstring",
+      "query": "Process an Id or IndexedId node as a bit or register type",
+      "relevant": [
+        "qiskit/converters/ast_to_dag.py"
+      ],
+      "func_name": "AstInterpreter._process_bit_id",
+      "keys_on": "developer docstring of AstInterpreter._process_bit_id"
+    },
+    {
+      "id": "csn-007",
+      "class": "external-docstring",
+      "query": "Convert a list of circuits into a qobj",
+      "relevant": [
+        "qiskit/converters/circuits_to_qobj.py"
+      ],
+      "func_name": "circuits_to_qobj",
+      "keys_on": "developer docstring of circuits_to_qobj"
+    },
+    {
+      "id": "csn-008",
+      "class": "external-docstring",
+      "query": "Build a QuantumCircuit object from a DAGCircuit",
+      "relevant": [
+        "qiskit/converters/dag_to_circuit.py"
+      ],
+      "func_name": "dag_to_circuit",
+      "keys_on": "developer docstring of dag_to_circuit"
+    },
+    {
+      "id": "csn-009",
+      "class": "external-docstring",
+      "query": "Yield a shallow view on a layer of this DAGCircuit for all d layers of this circuit",
+      "relevant": [
+        "qiskit/dagcircuit/dagcircuit.py"
+      ],
+      "func_name": "DAGCircuit.layers",
+      "keys_on": "developer docstring of DAGCircuit.layers"
+    },
+    {
+      "id": "csn-010",
+      "class": "external-docstring",
+      "query": "Returns the Instruction object corresponding to the op for the node else None",
+      "relevant": [
+        "qiskit/dagcircuit/dagnode.py"
+      ],
+      "func_name": "DAGNode.op",
+      "keys_on": "developer docstring of DAGNode.op"
+    },
+    {
+      "id": "csn-011",
+      "class": "external-docstring",
+      "query": "Static internal method to work out rotation to create the passed in",
+      "relevant": [
+        "qiskit/extensions/initializer.py"
+      ],
+      "func_name": "Initialize._bloch_angles",
+      "keys_on": "developer docstring of Initialize._bloch_angles"
+    },
+    {
+      "id": "csn-012",
+      "class": "external-docstring",
+      "query": "Take a statevector snapshot of the internal simulator representation",
+      "relevant": [
+        "qiskit/extensions/simulator/snapshot.py"
+      ],
+      "func_name": "snapshot",
+      "keys_on": "developer docstring of snapshot"
+    },
+    {
+      "id": "csn-013",
+      "class": "external-docstring",
+      "query": "Apply barrier to circuit",
+      "relevant": [
+        "qiskit/extensions/standard/barrier.py"
+      ],
+      "func_name": "barrier",
+      "keys_on": "developer docstring of barrier"
+    },
+    {
+      "id": "csn-014",
+      "class": "external-docstring",
+      "query": "Apply Toffoli to from ctl1 and ctl2 to tgt",
+      "relevant": [
+        "qiskit/extensions/standard/ccx.py"
+      ],
+      "func_name": "ccx",
+      "keys_on": "developer docstring of ccx"
+    },
+    {
+      "id": "csn-015",
+      "class": "external-docstring",
+      "query": "Apply Fredkin to circuit",
+      "relevant": [
+        "qiskit/extensions/standard/cswap.py"
+      ],
+      "func_name": "cswap",
+      "keys_on": "developer docstring of cswap"
+    },
+    {
+      "id": "csn-016",
+      "class": "external-docstring",
+      "query": "Apply cu1 from ctl to tgt with angle theta",
+      "relevant": [
+        "qiskit/extensions/standard/cu1.py"
+      ],
+      "func_name": "cu1",
+      "keys_on": "developer docstring of cu1"
+    },
+    {
+      "id": "csn-017",
+      "class": "external-docstring",
+      "query": "Apply RZZ to circuit",
+      "relevant": [
+        "qiskit/extensions/standard/rzz.py"
+      ],
+      "func_name": "rzz",
+      "keys_on": "developer docstring of rzz"
+    },
+    {
+      "id": "csn-018",
+      "class": "external-docstring",
+      "query": "gate sdg a { u1(-pi/2) a; }",
+      "relevant": [
+        "qiskit/extensions/standard/s.py"
+      ],
+      "func_name": "SdgGate._define",
+      "keys_on": "developer docstring of SdgGate._define"
+    },
+    {
+      "id": "csn-019",
+      "class": "external-docstring",
+      "query": "Apply u3 to q",
+      "relevant": [
+        "qiskit/extensions/standard/u3.py"
+      ],
+      "func_name": "u3",
+      "keys_on": "developer docstring of u3"
+    },
+    {
+      "id": "csn-020",
+      "class": "external-docstring",
+      "query": "Return a Numpy.array for the U3 gate",
+      "relevant": [
+        "qiskit/extensions/standard/ubase.py"
+      ],
+      "func_name": "UBase.to_matrix",
+      "keys_on": "developer docstring of UBase.to_matrix"
+    },
+    {
+      "id": "csn-021",
+      "class": "external-docstring",
+      "query": "Return a single backend matching the specified filtering",
+      "relevant": [
+        "qiskit/providers/baseprovider.py"
+      ],
+      "func_name": "BaseProvider.get_backend",
+      "keys_on": "developer docstring of BaseProvider.get_backend"
+    },
+    {
+      "id": "csn-022",
+      "class": "external-docstring",
+      "query": "Decorator to ensure that a submit has been performed before",
+      "relevant": [
+        "qiskit/providers/basicaer/basicaerjob.py"
+      ],
+      "func_name": "requires_submit",
+      "keys_on": "developer docstring of requires_submit"
+    },
+    {
+      "id": "csn-023",
+      "class": "external-docstring",
+      "query": "Return the Basic Aer backends in BACKENDS that are",
+      "relevant": [
+        "qiskit/providers/basicaer/basicaerprovider.py"
+      ],
+      "func_name": "BasicAerProvider._verify_backends",
+      "keys_on": "developer docstring of BasicAerProvider._verify_backends"
+    },
+    {
+      "id": "csn-024",
+      "class": "external-docstring",
+      "query": "Return the index string for Numpy.eignsum matrix-matrix multiplication",
+      "relevant": [
+        "qiskit/providers/basicaer/basicaertools.py"
+      ],
+      "func_name": "einsum_matmul_index",
+      "keys_on": "developer docstring of einsum_matmul_index"
+    },
+    {
+      "id": "csn-025",
+      "class": "external-docstring",
+      "query": "Semantic validations of the qobj which cannot be done via schemas",
+      "relevant": [
+        "qiskit/providers/basicaer/unitary_simulator.py"
+      ],
+      "func_name": "UnitarySimulatorPy._validate",
+      "keys_on": "developer docstring of UnitarySimulatorPy._validate"
+    },
+    {
+      "id": "csn-026",
+      "class": "external-docstring",
+      "query": "Resolve backend name from a deprecated name or an alias",
+      "relevant": [
+        "qiskit/providers/providerutils.py"
+      ],
+      "func_name": "resolve_backend_name",
+      "keys_on": "developer docstring of resolve_backend_name"
+    },
+    {
+      "id": "csn-027",
+      "class": "external-docstring",
+      "query": "Create device specification with values in backend configuration",
+      "relevant": [
+        "qiskit/pulse/channels/device_specification.py"
+      ],
+      "func_name": "DeviceSpecification.create_from",
+      "keys_on": "developer docstring of DeviceSpecification.create_from"
+    },
+    {
+      "id": "csn-028",
+      "class": "external-docstring",
+      "query": "Whether lo_freq is within the LoRange",
+      "relevant": [
+        "qiskit/pulse/channels/pulse_channels.py"
+      ],
+      "func_name": "LoRange.includes",
+      "keys_on": "developer docstring of LoRange.includes"
+    },
+    {
+      "id": "csn-029",
+      "class": "external-docstring",
+      "query": "A decorator for generating SamplePulse from python callable",
+      "relevant": [
+        "qiskit/pulse/commands/pulse_decorators.py"
+      ],
+      "func_name": "functional_pulse",
+      "keys_on": "developer docstring of functional_pulse"
+    },
+    {
+      "id": "csn-030",
+      "class": "external-docstring",
+      "query": "Plot the interpolated envelope of pulse",
+      "relevant": [
+        "qiskit/pulse/commands/sample_pulse.py"
+      ],
+      "func_name": "SamplePulse.draw",
+      "keys_on": "developer docstring of SamplePulse.draw"
+    },
+    {
+      "id": "csn-031",
+      "class": "external-docstring",
+      "query": "r\"\"\"Generates Y-only correction DRAG SamplePulse for standard nonlinear oscillator (SNO) [1]",
+      "relevant": [
+        "qiskit/pulse/pulse_lib/discrete.py"
+      ],
+      "func_name": "drag",
+      "keys_on": "developer docstring of drag"
+    },
+    {
+      "id": "csn-032",
+      "class": "external-docstring",
+      "query": "Return minimum start time for supplied channels",
+      "relevant": [
+        "qiskit/pulse/schedule.py"
+      ],
+      "func_name": "Schedule.ch_start_time",
+      "keys_on": "developer docstring of Schedule.ch_start_time"
+    },
+    {
+      "id": "csn-033",
+      "class": "external-docstring",
+      "query": "Return a new TimeslotCollection merged with a specified timeslots",
+      "relevant": [
+        "qiskit/pulse/timeslots.py"
+      ],
+      "func_name": "TimeslotCollection.merged",
+      "keys_on": "developer docstring of TimeslotCollection.merged"
+    },
+    {
+      "id": "csn-034",
+      "class": "external-docstring",
+      "query": "Return the correspond floating point number",
+      "relevant": [
+        "qiskit/qasm/node/binaryop.py"
+      ],
+      "func_name": "BinaryOp.real",
+      "keys_on": "developer docstring of BinaryOp.real"
+    },
+    {
+      "id": "csn-035",
+      "class": "external-docstring",
+      "query": "Return the correspond floating point number",
+      "relevant": [
+        "qiskit/qasm/node/external.py"
+      ],
+      "func_name": "External.real",
+      "keys_on": "developer docstring of External.real"
+    },
+    {
+      "id": "csn-036",
+      "class": "external-docstring",
+      "query": "Return the corresponding OPENQASM string",
+      "relevant": [
+        "qiskit/qasm/node/gate.py"
+      ],
+      "func_name": "Gate.qasm",
+      "keys_on": "developer docstring of Gate.qasm"
+    },
+    {
+      "id": "csn-037",
+      "class": "external-docstring",
+      "query": "Return a list of custom gate names in this gate body",
+      "relevant": [
+        "qiskit/qasm/node/gatebody.py"
+      ],
+      "func_name": "GateBody.calls",
+      "keys_on": "developer docstring of GateBody.calls"
+    },
+    {
+      "id": "csn-038",
+      "class": "external-docstring",
+      "query": "Return the correspond math mode latex string",
+      "relevant": [
+        "qiskit/qasm/node/id.py"
+      ],
+      "func_name": "Id.latex",
+      "keys_on": "developer docstring of Id.latex"
+    },
+    {
+      "id": "csn-039",
+      "class": "external-docstring",
+      "query": "Print with indent",
+      "relevant": [
+        "qiskit/qasm/node/node.py"
+      ],
+      "func_name": "Node.to_string",
+      "keys_on": "developer docstring of Node.to_string"
+    },
+    {
+      "id": "csn-040",
+      "class": "external-docstring",
+      "query": "Return the correspond floating point number",
+      "relevant": [
+        "qiskit/qasm/node/prefix.py"
+      ],
+      "func_name": "Prefix.real",
+      "keys_on": "developer docstring of Prefix.real"
+    },
+    {
+      "id": "csn-041",
+      "class": "external-docstring",
+      "query": "Return the corresponding OPENQASM string",
+      "relevant": [
+        "qiskit/qasm/node/real.py"
+      ],
+      "func_name": "Real.qasm",
+      "keys_on": "developer docstring of Real.qasm"
+    },
+    {
+      "id": "csn-042",
+      "class": "external-docstring",
+      "query": "Returns a generator of the tokens",
+      "relevant": [
+        "qiskit/qasm/qasm.py"
+      ],
+      "func_name": "Qasm.get_tokens",
+      "keys_on": "developer docstring of Qasm.get_tokens"
+    },
+    {
+      "id": "csn-043",
+      "class": "external-docstring",
+      "query": "Push a PLY lexer on the stack to parse filename",
+      "relevant": [
+        "qiskit/qasm/qasmlexer.py"
+      ],
+      "func_name": "QasmLexer.push",
+      "keys_on": "developer docstring of QasmLexer.push"
+    },
+    {
+      "id": "csn-044",
+      "class": "external-docstring",
+      "query": "Check that objects in list_of_nodes represent distinct (qu)bits",
+      "relevant": [
+        "qiskit/qasm/qasmparser.py"
+      ],
+      "func_name": "QasmParser.verify_distinct",
+      "keys_on": "developer docstring of QasmParser.verify_distinct"
+    },
+    {
+      "id": "csn-045",
+      "class": "external-docstring",
+      "query": "Compute the mean value of an diagonal observable",
+      "relevant": [
+        "qiskit/quantum_info/analyzation/average.py"
+      ],
+      "func_name": "average_data",
+      "keys_on": "developer docstring of average_data"
+    },
+    {
+      "id": "csn-046",
+      "class": "external-docstring",
+      "query": "Return the composition channel self∘other",
+      "relevant": [
+        "qiskit/quantum_info/operators/channel/chi.py"
+      ],
+      "func_name": "Chi.compose",
+      "keys_on": "developer docstring of Chi.compose"
+    },
+    {
+      "id": "csn-047",
+      "class": "external-docstring",
+      "query": "Evolve a quantum state by the QuantumChannel",
+      "relevant": [
+        "qiskit/quantum_info/operators/channel/choi.py"
+      ],
+      "func_name": "Choi._evolve",
+      "keys_on": "developer docstring of Choi._evolve"
+    },
+    {
+      "id": "csn-048",
+      "class": "external-docstring",
+      "query": "Return True if completely-positive trace-preserving",
+      "relevant": [
+        "qiskit/quantum_info/operators/channel/kraus.py"
+      ],
+      "func_name": "Kraus.is_cptp",
+      "keys_on": "developer docstring of Kraus.is_cptp"
+    },
+    {
+      "id": "csn-049",
+      "class": "external-docstring",
+      "query": "Return the composition channel self∘other",
+      "relevant": [
+        "qiskit/quantum_info/operators/channel/ptm.py"
+      ],
+      "func_name": "PTM.compose",
+      "keys_on": "developer docstring of PTM.compose"
+    },
+    {
+      "id": "csn-050",
+      "class": "external-docstring",
+      "query": "Return True if completely-positive trace-preserving",
+      "relevant": [
+        "qiskit/quantum_info/operators/channel/stinespring.py"
+      ],
+      "func_name": "Stinespring.is_cptp",
+      "keys_on": "developer docstring of Stinespring.is_cptp"
+    },
+    {
+      "id": "csn-051",
+      "class": "external-docstring",
+      "query": "Return the compose of a QuantumChannel with itself n times",
+      "relevant": [
+        "qiskit/quantum_info/operators/channel/superop.py"
+      ],
+      "func_name": "SuperOp.power",
+      "keys_on": "developer docstring of SuperOp.power"
+    },
+    {
+      "id": "csn-052",
+      "class": "external-docstring",
+      "query": "Tensor product (A ⊗ B) to bipartite matrices and reravel indicies",
+      "relevant": [
+        "qiskit/quantum_info/operators/channel/transformations.py"
+      ],
+      "func_name": "_bipartite_tensor",
+      "keys_on": "developer docstring of _bipartite_tensor"
+    },
+    {
+      "id": "csn-053",
+      "class": "external-docstring",
+      "query": "Return the process fidelity between two quantum channels",
+      "relevant": [
+        "qiskit/quantum_info/operators/measures.py"
+      ],
+      "func_name": "process_fidelity",
+      "keys_on": "developer docstring of process_fidelity"
+    },
+    {
+      "id": "csn-054",
+      "class": "external-docstring",
+      "query": "Generate single qubit pauli at index with pauli_label with length num_qubits",
+      "relevant": [
+        "qiskit/quantum_info/operators/pauli.py"
+      ],
+      "func_name": "Pauli.pauli_single",
+      "keys_on": "developer docstring of Pauli.pauli_single"
+    },
+    {
+      "id": "csn-055",
+      "class": "external-docstring",
+      "query": "Convert nested list of shape (..., 2) to complex numpy array with shape (...)",
+      "relevant": [
+        "qiskit/result/postprocess.py"
+      ],
+      "func_name": "_list_to_complex_array",
+      "keys_on": "developer docstring of _list_to_complex_array"
+    },
+    {
+      "id": "csn-056",
+      "class": "external-docstring",
+      "query": "Estimate the remaining time left",
+      "relevant": [
+        "qiskit/tools/events/progressbar.py"
+      ],
+      "func_name": "BaseProgressBar.time_remaining_est",
+      "keys_on": "developer docstring of BaseProgressBar.time_remaining_est"
+    },
+    {
+      "id": "csn-057",
+      "class": "external-docstring",
+      "query": "Subscribes to an event, so when it's emitted all the callbacks subscribed,",
+      "relevant": [
+        "qiskit/tools/events/pubsub.py"
+      ],
+      "func_name": "_Broker.subscribe",
+      "keys_on": "developer docstring of _Broker.subscribe"
+    },
+    {
+      "id": "csn-058",
+      "class": "external-docstring",
+      "query": "Plots the job history of the user from the given list of jobs",
+      "relevant": [
+        "qiskit/tools/jupyter/backend_monitor.py"
+      ],
+      "func_name": "plot_job_history",
+      "keys_on": "developer docstring of plot_job_history"
+    },
+    {
+      "id": "csn-059",
+      "class": "external-docstring",
+      "query": "Internal function that updates the status",
+      "relevant": [
+        "qiskit/tools/jupyter/jupyter_magics.py"
+      ],
+      "func_name": "_html_checker",
+      "keys_on": "developer docstring of _html_checker"
+    },
+    {
+      "id": "csn-060",
+      "class": "external-docstring",
+      "query": "Gets the unique backends that are available",
+      "relevant": [
+        "qiskit/tools/monitor/backend_overview.py"
+      ],
+      "func_name": "get_unique_backends",
+      "keys_on": "developer docstring of get_unique_backends"
+    },
+    {
+      "id": "csn-061",
+      "class": "external-docstring",
+      "query": "Parallel execution of a mapping of values to the function task",
+      "relevant": [
+        "qiskit/tools/parallel.py"
+      ],
+      "func_name": "parallel_map",
+      "keys_on": "developer docstring of parallel_map"
+    },
+    {
+      "id": "csn-062",
+      "class": "external-docstring",
+      "query": "Take the rb fit data and convert it into EPC (error per Clifford)",
+      "relevant": [
+        "qiskit/tools/qcvv/fitters.py"
+      ],
+      "func_name": "rb_epc",
+      "keys_on": "developer docstring of rb_epc"
+    },
+    {
+      "id": "csn-063",
+      "class": "external-docstring",
+      "query": "Generate a dictionary of process tomography experiment configurations",
+      "relevant": [
+        "qiskit/tools/qcvv/tomography.py"
+      ],
+      "func_name": "process_tomography_set",
+      "keys_on": "developer docstring of process_tomography_set"
+    },
+    {
+      "id": "csn-064",
+      "class": "external-docstring",
+      "query": "Compute the Entanglement of Formation of a 2-qubit density matrix",
+      "relevant": [
+        "qiskit/tools/qi/qi.py"
+      ],
+      "func_name": "__eof_qubit",
+      "keys_on": "developer docstring of __eof_qubit"
+    },
+    {
+      "id": "csn-065",
+      "class": "external-docstring",
+      "query": "Returns the undirected distance between physical_qubit1 and physical_qubit2",
+      "relevant": [
+        "qiskit/transpiler/coupling.py"
+      ],
+      "func_name": "CouplingMap.distance",
+      "keys_on": "developer docstring of CouplingMap.distance"
+    },
+    {
+      "id": "csn-066",
+      "class": "external-docstring",
+      "query": "Checks if the attribute name is in the list of attributes to protect",
+      "relevant": [
+        "qiskit/transpiler/fencedobjs.py"
+      ],
+      "func_name": "FencedObject._check_if_fenced",
+      "keys_on": "developer docstring of FencedObject._check_if_fenced"
+    },
+    {
+      "id": "csn-067",
+      "class": "external-docstring",
+      "query": "collect blocks of adjacent gates acting on a pair of \"cx\" qubits",
+      "relevant": [
+        "qiskit/transpiler/passes/collect_2q_blocks.py"
+      ],
+      "func_name": "Collect2qBlocks.run",
+      "keys_on": "developer docstring of Collect2qBlocks.run"
+    },
+    {
+      "id": "csn-068",
+      "class": "external-docstring",
+      "query": "Run the pass on the DAG, and write the discovered commutation relations",
+      "relevant": [
+        "qiskit/transpiler/passes/commutation_analysis.py"
+      ],
+      "func_name": "CommutationAnalysis.run",
+      "keys_on": "developer docstring of CommutationAnalysis.run"
+    },
+    {
+      "id": "csn-069",
+      "class": "external-docstring",
+      "query": "Run the CommutativeCancellation pass on a dag",
+      "relevant": [
+        "qiskit/transpiler/passes/commutative_cancellation.py"
+      ],
+      "func_name": "CommutativeCancellation.run",
+      "keys_on": "developer docstring of CommutativeCancellation.run"
+    },
+    {
+      "id": "csn-070",
+      "class": "external-docstring",
+      "query": "Run one pass of cx cancellation on the circuit",
+      "relevant": [
+        "qiskit/transpiler/passes/cx_cancellation.py"
+      ],
+      "func_name": "CXCancellation.run",
+      "keys_on": "developer docstring of CXCancellation.run"
+    },
+    {
+      "id": "csn-071",
+      "class": "external-docstring",
+      "query": "Expand a given gate into its decomposition",
+      "relevant": [
+        "qiskit/transpiler/passes/decompose.py"
+      ],
+      "func_name": "Decompose.run",
+      "keys_on": "developer docstring of Decompose.run"
+    },
+    {
+      "id": "csn-072",
+      "class": "external-docstring",
+      "query": "Runs the BasicSwap pass on dag",
+      "relevant": [
+        "qiskit/transpiler/passes/mapping/basic_swap.py"
+      ],
+      "func_name": "BasicSwap.run",
+      "keys_on": "developer docstring of BasicSwap.run"
+    },
+    {
+      "id": "csn-073",
+      "class": "external-docstring",
+      "query": "If dag is mapped and the direction is correct the property",
+      "relevant": [
+        "qiskit/transpiler/passes/mapping/check_cnot_direction.py"
+      ],
+      "func_name": "CheckCnotDirection.run",
+      "keys_on": "developer docstring of CheckCnotDirection.run"
+    },
+    {
+      "id": "csn-074",
+      "class": "external-docstring",
+      "query": "Flips the cx nodes to match the directed coupling map",
+      "relevant": [
+        "qiskit/transpiler/passes/mapping/cx_direction.py"
+      ],
+      "func_name": "CXDirection.run",
+      "keys_on": "developer docstring of CXDirection.run"
+    },
+    {
+      "id": "csn-075",
+      "class": "external-docstring",
+      "query": "Extends dag with virtual qubits that are in layout but not in the circuit yet",
+      "relevant": [
+        "qiskit/transpiler/passes/mapping/enlarge_with_ancilla.py"
+      ],
+      "func_name": "EnlargeWithAncilla.run",
+      "keys_on": "developer docstring of EnlargeWithAncilla.run"
+    },
+    {
+      "id": "csn-076",
+      "class": "external-docstring",
+      "query": "Extend the layout with new (physical qubit, virtual qubit) pairs",
+      "relevant": [
+        "qiskit/transpiler/passes/mapping/full_ancilla_allocation.py"
+      ],
+      "func_name": "FullAncillaAllocation.run",
+      "keys_on": "developer docstring of FullAncillaAllocation.run"
+    },
+    {
+      "id": "csn-077",
+      "class": "external-docstring",
+      "query": "Find a swap circuit that implements a permutation for this layer",
+      "relevant": [
+        "qiskit/transpiler/passes/mapping/legacy_swap.py"
+      ],
+      "func_name": "LegacySwap.layer_permutation",
+      "keys_on": "developer docstring of LegacySwap.layer_permutation"
+    },
+    {
+      "id": "csn-078",
+      "class": "external-docstring",
+      "query": "Return the sum of the distances of two-qubit pairs in each CNOT in gates",
+      "relevant": [
+        "qiskit/transpiler/passes/mapping/lookahead_swap.py"
+      ],
+      "func_name": "_calc_layout_distance",
+      "keys_on": "developer docstring of _calc_layout_distance"
+    },
+    {
+      "id": "csn-079",
+      "class": "external-docstring",
+      "query": "Find a swap circuit that implements a permutation for this layer",
+      "relevant": [
+        "qiskit/transpiler/passes/mapping/stochastic_swap.py"
+      ],
+      "func_name": "StochasticSwap._layer_permutation",
+      "keys_on": "developer docstring of StochasticSwap._layer_permutation"
+    },
+    {
+      "id": "csn-080",
+      "class": "external-docstring",
+      "query": "Pick a layout by assigning n circuit qubits to device qubits 0, .., n-1",
+      "relevant": [
+        "qiskit/transpiler/passes/mapping/trivial_layout.py"
+      ],
+      "func_name": "TrivialLayout.run",
+      "keys_on": "developer docstring of TrivialLayout.run"
+    },
+    {
+      "id": "csn-081",
+      "class": "external-docstring",
+      "query": "Finds runs containing parameterized gates and splits them into sequential",
+      "relevant": [
+        "qiskit/transpiler/passes/optimize_1q_gates.py"
+      ],
+      "func_name": "_split_runs_on_parameters",
+      "keys_on": "developer docstring of _split_runs_on_parameters"
+    },
+    {
+      "id": "csn-082",
+      "class": "external-docstring",
+      "query": "Return a new circuit that has been optimized",
+      "relevant": [
+        "qiskit/transpiler/passes/optimize_swap_before_measure.py"
+      ],
+      "func_name": "OptimizeSwapBeforeMeasure.run",
+      "keys_on": "developer docstring of OptimizeSwapBeforeMeasure.run"
+    },
+    {
+      "id": "csn-083",
+      "class": "external-docstring",
+      "query": "Return a new circuit that has been optimized",
+      "relevant": [
+        "qiskit/transpiler/passes/remove_reset_in_zero_state.py"
+      ],
+      "func_name": "RemoveResetInZeroState.run",
+      "keys_on": "developer docstring of RemoveResetInZeroState.run"
+    },
+    {
+      "id": "csn-084",
+      "class": "external-docstring",
+      "query": "Expand all op nodes to the given basis",
+      "relevant": [
+        "qiskit/transpiler/passes/unroller.py"
+      ],
+      "func_name": "Unroller.run",
+      "keys_on": "developer docstring of Unroller.run"
+    },
+    {
+      "id": "csn-085",
+      "class": "external-docstring",
+      "query": "Constructs a flow controller based on the partially evaluated controller arguments",
+      "relevant": [
+        "qiskit/transpiler/passmanager.py"
+      ],
+      "func_name": "FlowController.controller_factory",
+      "keys_on": "developer docstring of FlowController.controller_factory"
+    },
+    {
+      "id": "csn-086",
+      "class": "external-docstring",
+      "query": "The default pass manager that maps to the coupling map",
+      "relevant": [
+        "qiskit/transpiler/preset_passmanagers/default.py"
+      ],
+      "func_name": "default_pass_manager",
+      "keys_on": "developer docstring of default_pass_manager"
+    },
+    {
+      "id": "csn-087",
+      "class": "external-docstring",
+      "query": "Checks if internet connection exists to host via specified port",
+      "relevant": [
+        "qiskit/util.py"
+      ],
+      "func_name": "_has_connection",
+      "keys_on": "developer docstring of _has_connection"
+    },
+    {
+      "id": "csn-088",
+      "class": "external-docstring",
+      "query": "Deserialize a dict of simple types into an instance of this class",
+      "relevant": [
+        "qiskit/validation/base.py"
+      ],
+      "func_name": "BaseModel.from_dict",
+      "keys_on": "developer docstring of BaseModel.from_dict"
+    },
+    {
+      "id": "csn-089",
+      "class": "external-docstring",
+      "query": "Validate if the value is of the type of the schema's model",
+      "relevant": [
+        "qiskit/validation/fields/containers.py"
+      ],
+      "func_name": "Nested.check_type",
+      "keys_on": "developer docstring of Nested.check_type"
+    },
+    {
+      "id": "csn-090",
+      "class": "external-docstring",
+      "query": "Check if at least one of the possible choices validates the value",
+      "relevant": [
+        "qiskit/validation/fields/polymorphic.py"
+      ],
+      "func_name": "ByType.check_type",
+      "keys_on": "developer docstring of ByType.check_type"
+    },
+    {
+      "id": "csn-091",
+      "class": "external-docstring",
+      "query": "Render the Bloch sphere and its data sets in on given figure and axes",
+      "relevant": [
+        "qiskit/visualization/bloch.py"
+      ],
+      "func_name": "Bloch.render",
+      "keys_on": "developer docstring of Bloch.render"
+    },
+    {
+      "id": "csn-092",
+      "class": "external-docstring",
+      "query": "Draw a quantum circuit to different formats (set by output parameter):",
+      "relevant": [
+        "qiskit/visualization/circuit_visualization.py"
+      ],
+      "func_name": "circuit_drawer",
+      "keys_on": "developer docstring of circuit_drawer"
+    },
+    {
+      "id": "csn-093",
+      "class": "external-docstring",
+      "query": "Create a bloch sphere representation",
+      "relevant": [
+        "qiskit/visualization/interactive/iplot_blochsphere.py"
+      ],
+      "func_name": "iplot_bloch_multivector",
+      "keys_on": "developer docstring of iplot_bloch_multivector"
+    },
+    {
+      "id": "csn-094",
+      "class": "external-docstring",
+      "query": "Create a hinton representation",
+      "relevant": [
+        "qiskit/visualization/interactive/iplot_hinton.py"
+      ],
+      "func_name": "iplot_state_hinton",
+      "keys_on": "developer docstring of iplot_state_hinton"
+    },
+    {
+      "id": "csn-095",
+      "class": "external-docstring",
+      "query": "Prepare received data for representation",
+      "relevant": [
+        "qiskit/visualization/interactive/iplot_histogram.py"
+      ],
+      "func_name": "process_data",
+      "keys_on": "developer docstring of process_data"
+    },
+    {
+      "id": "csn-096",
+      "class": "external-docstring",
+      "query": "Create a paulivec representation",
+      "relevant": [
+        "qiskit/visualization/interactive/iplot_paulivec.py"
+      ],
+      "func_name": "iplot_state_paulivec",
+      "keys_on": "developer docstring of iplot_state_paulivec"
+    },
+    {
+      "id": "csn-097",
+      "class": "external-docstring",
+      "query": "Plot the quantum state",
+      "relevant": [
+        "qiskit/visualization/interactive/iplot_state.py"
+      ],
+      "func_name": "iplot_state",
+      "keys_on": "developer docstring of iplot_state"
+    },
+    {
+      "id": "csn-098",
+      "class": "external-docstring",
+      "query": "Get the number and size of unique registers from bit_labels list",
+      "relevant": [
+        "qiskit/visualization/latex.py"
+      ],
+      "func_name": "_get_register_specs",
+      "keys_on": "developer docstring of _get_register_specs"
+    },
+    {
+      "id": "csn-099",
+      "class": "external-docstring",
+      "query": "Plot the interpolated envelope of pulse",
+      "relevant": [
+        "qiskit/visualization/pulse_visualization.py"
+      ],
+      "func_name": "pulse_drawer",
+      "keys_on": "developer docstring of pulse_drawer"
+    },
+    {
+      "id": "csn-100",
+      "class": "external-docstring",
+      "query": "Report on GitHub that the specified branch is failing to build at",
+      "relevant": [
+        "tools/report_ci_failure.py"
+      ],
+      "func_name": "CIFailureReporter.report",
+      "keys_on": "developer docstring of CIFailureReporter.report"
+    }
+  ]
+}

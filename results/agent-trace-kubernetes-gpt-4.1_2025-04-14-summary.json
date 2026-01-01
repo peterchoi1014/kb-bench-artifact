@@ -1,0 +1,75 @@
+{
+  "backend_stats": {
+    "api_requests": 462,
+    "empty_contents": 0,
+    "retries": 0,
+    "served_model": "gpt-4.1-2025-04-14"
+  },
+  "containers": [
+    "pkg",
+    "staging/src/k8s.io"
+  ],
+  "csv": "kb-bench-root/kb_bench/data/agent-trace-kubernetes-gpt-4.1_2025-04-14.csv",
+  "digest": "b72d1d5fc39623a9d244ea984284c59d95c836434196b3ac3c4da21bac146213",
+  "gen_config": {
+    "api_version": "2025-01-01-preview",
+    "backend": "internal-endpoint-azure-openai",
+    "deployment": "gpt-4.1_2025-04-14",
+    "endpoint": "<internal-inference-endpoint>",
+    "max_tokens": 64,
+    "scope": "<internal-scope>",
+    "temperature": 0,
+    "top_p": null
+  },
+  "gold": "kb-bench-root/kb_bench/gold/codebase_queries_kubernetes.json",
+  "kind": "llm",
+  "manifest_style": "descriptive",
+  "model": "gpt-4.1_2025-04-14",
+  "n_episodes": 60,
+  "n_files": 10744,
+  "n_queries": 30,
+  "repo": "kb-bench-root/kb_bench/.cache/repos/kubernetes",
+  "revision": "gpt-4.1-2025-04-14",
+  "rows": [
+    {
+      "budget": 10,
+      "mean_reads_consumed": 7.3,
+      "mean_reads_to_success": 5.75,
+      "mode": "monolithic",
+      "model_calls": 256,
+      "n": 30,
+      "n_success": 4,
+      "parse_failure_rate": 0.0078,
+      "parse_failures": 2,
+      "policy": "llm",
+      "success_at_budget": 0.1333
+    },
+    {
+      "budget": 10,
+      "mean_reads_consumed": 4.7,
+      "mean_reads_to_success": 4.0,
+      "mode": "sharded:directory",
+      "model_calls": 205,
+      "n": 30,
+      "n_success": 15,
+      "parse_failure_rate": 0.0,
+      "parse_failures": 0,
+      "policy": "llm",
+      "success_at_budget": 0.5
+    }
+  ],
+  "skip_dirs": [
+    ".cache",
+    ".git",
+    ".next",
+    ".yarn",
+    "__pycache__",
+    "build",
+    "coverage",
+    "dist",
+    "node_modules",
+    "out",
+    "vendor"
+  ],
+  "traces": "kb-bench-root/results/agent-trace-kubernetes-gpt-4.1_2025-04-14-traces.jsonl"
+}

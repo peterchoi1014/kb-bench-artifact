@@ -1,0 +1,1025 @@
+{
+  "repo": "moby/moby",
+  "commit": "codesearchnet:go/train@7e3332b8032ff895377dba3e57f0152fcb32ff7d",
+  "k": 10,
+  "_class": "external-docstring",
+  "_protocol": "EXTERNALLY-AUTHORED gold (regime widening). Queries are developer-written docstrings from HuggingFace code_search_net (go config, train split); relevant = the file (func_path_in_repository) that contains the documented function. One representative function per file (longest cleaned first-sentence docstring). NOTHING in this gold is authored by us. Frozen + content-hashed; scored by the UNCHANGED agent harness.",
+  "_source": {
+    "dataset": "code_search_net",
+    "config": "go",
+    "split": "train",
+    "parquet_revision": "7e3332b8032ff895377dba3e57f0152fcb32ff7d",
+    "main_revision": "bd0cf261e357a3eb5c8fba490d23ec1a1cd59555",
+    "parquet_file": "go/train/0000.parquet"
+  },
+  "_corpus": {
+    "documented_files": 628,
+    "documented_functions": 2162,
+    "cap_n": 100,
+    "min_doc_chars": 12,
+    "min_doc_tokens": 3
+  },
+  "_content_hash": "17c2fbd56339af2741faa4680bd9b404795c882b91c04b1127816d4e2d0aa5e5",
+  "queries": [
+    {
+      "id": "csn-001",
+      "class": "external-docstring",
+      "query": "// sanitizeRepoAndTags parses the raw \"t\" parameter received from the client",
+      "relevant": [
+        "api/server/backend/build/tag.go"
+      ],
+      "func_name": "sanitizeRepoAndTags",
+      "keys_on": "developer docstring of sanitizeRepoAndTags"
+    },
+    {
+      "id": "csn-002",
+      "class": "external-docstring",
+      "query": "// initRoutes initializes the routes in the distribution router",
+      "relevant": [
+        "api/server/router/distribution/distribution.go"
+      ],
+      "func_name": "initRoutes",
+      "keys_on": "developer docstring of initRoutes"
+    },
+    {
+      "id": "csn-003",
+      "class": "external-docstring",
+      "query": "// UseMiddleware appends a new middleware to the request chain",
+      "relevant": [
+        "api/server/server.go"
+      ],
+      "func_name": "UseMiddleware",
+      "keys_on": "developer docstring of UseMiddleware"
+    },
+    {
+      "id": "csn-004",
+      "class": "external-docstring",
+      "query": "// CloseWrite closes a readWriter for writing",
+      "relevant": [
+        "api/types/client.go"
+      ],
+      "func_name": "CloseWrite",
+      "keys_on": "developer docstring of CloseWrite"
+    },
+    {
+      "id": "csn-005",
+      "class": "external-docstring",
+      "query": "// NewLogEntryEncoder creates a protobuf stream encoder for log entries",
+      "relevant": [
+        "api/types/plugins/logdriver/io.go"
+      ],
+      "func_name": "NewLogEntryEncoder",
+      "keys_on": "developer docstring of NewLogEntryEncoder"
+    },
+    {
+      "id": "csn-006",
+      "class": "external-docstring",
+      "query": "// compare compares two version strings",
+      "relevant": [
+        "api/types/versions/compare.go"
+      ],
+      "func_name": "compare",
+      "keys_on": "developer docstring of compare"
+    },
+    {
+      "id": "csn-007",
+      "class": "external-docstring",
+      "query": "// New creates new image reference checker that can be used to see if a reference",
+      "relevant": [
+        "builder/builder-next/imagerefchecker/checker.go"
+      ],
+      "func_name": "New",
+      "keys_on": "developer docstring of New"
+    },
+    {
+      "id": "csn-008",
+      "class": "external-docstring",
+      "query": "// DefaultGCPolicy returns a default builder GC policy",
+      "relevant": [
+        "builder/builder-next/worker/gc.go"
+      ],
+      "func_name": "DefaultGCPolicy",
+      "keys_on": "developer docstring of DefaultGCPolicy"
+    },
+    {
+      "id": "csn-009",
+      "class": "external-docstring",
+      "query": "// IsReferencedOrNotBuiltin checks if the key is a built-in arg, or if it has been",
+      "relevant": [
+        "builder/dockerfile/buildargs.go"
+      ],
+      "func_name": "IsReferencedOrNotBuiltin",
+      "keys_on": "developer docstring of IsReferencedOrNotBuiltin"
+    },
+    {
+      "id": "csn-010",
+      "class": "external-docstring",
+      "query": "// resolveCmdLine takes a command line arg set and optionally prepends a platform-specific",
+      "relevant": [
+        "builder/dockerfile/dispatchers_windows.go"
+      ],
+      "func_name": "resolveCmdLine",
+      "keys_on": "developer docstring of resolveCmdLine"
+    },
+    {
+      "id": "csn-011",
+      "class": "external-docstring",
+      "query": "// Probe checks if cache match can be found for current build instruction",
+      "relevant": [
+        "builder/dockerfile/imageprobe.go"
+      ],
+      "func_name": "Probe",
+      "keys_on": "developer docstring of Probe"
+    },
+    {
+      "id": "csn-012",
+      "class": "external-docstring",
+      "query": "// DiskUsage reports how much data is allocated by the cache",
+      "relevant": [
+        "builder/fscache/fscache.go"
+      ],
+      "func_name": "DiskUsage",
+      "keys_on": "developer docstring of DiskUsage"
+    },
+    {
+      "id": "csn-013",
+      "class": "external-docstring",
+      "query": "// Detect returns a context and dockerfile from remote location or local",
+      "relevant": [
+        "builder/remotecontext/detect.go"
+      ],
+      "func_name": "Detect",
+      "keys_on": "developer docstring of Detect"
+    },
+    {
+      "id": "csn-014",
+      "class": "external-docstring",
+      "query": "// NewFileHash returns new hash that is used for the builder cache keys",
+      "relevant": [
+        "builder/remotecontext/filehash.go"
+      ],
+      "func_name": "NewFileHash",
+      "keys_on": "developer docstring of NewFileHash"
+    },
+    {
+      "id": "csn-015",
+      "class": "external-docstring",
+      "query": "// downloadRemote context from a url and returns it, along with the parsed content type",
+      "relevant": [
+        "builder/remotecontext/remote.go"
+      ],
+      "func_name": "downloadRemote",
+      "keys_on": "developer docstring of downloadRemote"
+    },
+    {
+      "id": "csn-016",
+      "class": "external-docstring",
+      "query": "// UnmarshalBinary decodes cache information for presented byte array",
+      "relevant": [
+        "builder/remotecontext/tarsum.go"
+      ],
+      "func_name": "UnmarshalBinary",
+      "keys_on": "developer docstring of UnmarshalBinary"
+    },
+    {
+      "id": "csn-017",
+      "class": "external-docstring",
+      "query": "// CheckpointList returns the checkpoints of the given container in the docker host",
+      "relevant": [
+        "client/checkpoint_list.go"
+      ],
+      "func_name": "CheckpointList",
+      "keys_on": "developer docstring of CheckpointList"
+    },
+    {
+      "id": "csn-018",
+      "class": "external-docstring",
+      "query": "// ContainerExecResize changes the size of the tty for an exec process running inside a container",
+      "relevant": [
+        "client/container_resize.go"
+      ],
+      "func_name": "ContainerExecResize",
+      "keys_on": "developer docstring of ContainerExecResize"
+    },
+    {
+      "id": "csn-019",
+      "class": "external-docstring",
+      "query": "// DiskUsage requests the current data usage from the daemon",
+      "relevant": [
+        "client/disk_usage.go"
+      ],
+      "func_name": "DiskUsage",
+      "keys_on": "developer docstring of DiskUsage"
+    },
+    {
+      "id": "csn-020",
+      "class": "external-docstring",
+      "query": "// ImageCreate creates a new image based in the parent options",
+      "relevant": [
+        "client/image_create.go"
+      ],
+      "func_name": "ImageCreate",
+      "keys_on": "developer docstring of ImageCreate"
+    },
+    {
+      "id": "csn-021",
+      "class": "external-docstring",
+      "query": "// ImageInspectWithRaw returns the image information and its raw representation",
+      "relevant": [
+        "client/image_inspect.go"
+      ],
+      "func_name": "ImageInspectWithRaw",
+      "keys_on": "developer docstring of ImageInspectWithRaw"
+    },
+    {
+      "id": "csn-022",
+      "class": "external-docstring",
+      "query": "// NetworkDisconnect disconnects a container from an existent network in the docker host",
+      "relevant": [
+        "client/network_disconnect.go"
+      ],
+      "func_name": "NetworkDisconnect",
+      "keys_on": "developer docstring of NetworkDisconnect"
+    },
+    {
+      "id": "csn-023",
+      "class": "external-docstring",
+      "query": "// NetworkRemove removes an existent network from the docker host",
+      "relevant": [
+        "client/network_remove.go"
+      ],
+      "func_name": "NetworkRemove",
+      "keys_on": "developer docstring of NetworkRemove"
+    },
+    {
+      "id": "csn-024",
+      "class": "external-docstring",
+      "query": "// PluginInstall installs a plugin",
+      "relevant": [
+        "client/plugin_install.go"
+      ],
+      "func_name": "PluginInstall",
+      "keys_on": "developer docstring of PluginInstall"
+    },
+    {
+      "id": "csn-025",
+      "class": "external-docstring",
+      "query": "// SecretCreate creates a new Secret",
+      "relevant": [
+        "client/secret_create.go"
+      ],
+      "func_name": "SecretCreate",
+      "keys_on": "developer docstring of SecretCreate"
+    },
+    {
+      "id": "csn-026",
+      "class": "external-docstring",
+      "query": "// imageWithDigestString takes an image string and a digest, and updates",
+      "relevant": [
+        "client/service_create.go"
+      ],
+      "func_name": "imageWithDigestString",
+      "keys_on": "developer docstring of imageWithDigestString"
+    },
+    {
+      "id": "csn-027",
+      "class": "external-docstring",
+      "query": "// SwarmGetUnlockKey retrieves the swarm's unlock key",
+      "relevant": [
+        "client/swarm_get_unlock_key.go"
+      ],
+      "func_name": "SwarmGetUnlockKey",
+      "keys_on": "developer docstring of SwarmGetUnlockKey"
+    },
+    {
+      "id": "csn-028",
+      "class": "external-docstring",
+      "query": "// SwarmUnlock unlocks locked swarm",
+      "relevant": [
+        "client/swarm_unlock.go"
+      ],
+      "func_name": "SwarmUnlock",
+      "keys_on": "developer docstring of SwarmUnlock"
+    },
+    {
+      "id": "csn-029",
+      "class": "external-docstring",
+      "query": "// resolveTLSConfig attempts to resolve the TLS configuration from the",
+      "relevant": [
+        "client/transport.go"
+      ],
+      "func_name": "resolveTLSConfig",
+      "keys_on": "developer docstring of resolveTLSConfig"
+    },
+    {
+      "id": "csn-030",
+      "class": "external-docstring",
+      "query": "// ServerVersion returns information of the docker client and server host",
+      "relevant": [
+        "client/version.go"
+      ],
+      "func_name": "ServerVersion",
+      "keys_on": "developer docstring of ServerVersion"
+    },
+    {
+      "id": "csn-031",
+      "class": "external-docstring",
+      "query": "// installCommonConfigFlags adds flags to the pflag.FlagSet to configure the daemon",
+      "relevant": [
+        "cmd/dockerd/config.go"
+      ],
+      "func_name": "installCommonConfigFlags",
+      "keys_on": "developer docstring of installCommonConfigFlags"
+    },
+    {
+      "id": "csn-032",
+      "class": "external-docstring",
+      "query": "// setupConfigReloadTrap configures the USR2 signal to reload the configuration",
+      "relevant": [
+        "cmd/dockerd/daemon_unix.go"
+      ],
+      "func_name": "setupConfigReloadTrap",
+      "keys_on": "developer docstring of setupConfigReloadTrap"
+    },
+    {
+      "id": "csn-033",
+      "class": "external-docstring",
+      "query": "// CopyStreams starts goroutines to copy data in and out to/from the container",
+      "relevant": [
+        "container/stream/attach.go"
+      ],
+      "func_name": "CopyStreams",
+      "keys_on": "developer docstring of CopyStreams"
+    },
+    {
+      "id": "csn-034",
+      "class": "external-docstring",
+      "query": "// CloseStreams ensures that the configured streams are properly closed",
+      "relevant": [
+        "container/stream/streams.go"
+      ],
+      "func_name": "CloseStreams",
+      "keys_on": "developer docstring of CloseStreams"
+    },
+    {
+      "id": "csn-035",
+      "class": "external-docstring",
+      "query": "// GetDataPathAddress returns the address to be used for the data path traffic, if specified",
+      "relevant": [
+        "daemon/cluster/cluster.go"
+      ],
+      "func_name": "GetDataPathAddress",
+      "keys_on": "developer docstring of GetDataPathAddress"
+    },
+    {
+      "id": "csn-036",
+      "class": "external-docstring",
+      "query": "// BasicNetworkCreateToGRPC converts a NetworkCreateRequest to a grpc NetworkSpec",
+      "relevant": [
+        "daemon/cluster/convert/network.go"
+      ],
+      "func_name": "BasicNetworkCreateToGRPC",
+      "keys_on": "developer docstring of BasicNetworkCreateToGRPC"
+    },
+    {
+      "id": "csn-037",
+      "class": "external-docstring",
+      "query": "// NodeSpecToGRPC converts a NodeSpec to a grpc NodeSpec",
+      "relevant": [
+        "daemon/cluster/convert/node.go"
+      ],
+      "func_name": "NodeSpecToGRPC",
+      "keys_on": "developer docstring of NodeSpecToGRPC"
+    },
+    {
+      "id": "csn-038",
+      "class": "external-docstring",
+      "query": "// SecretReferencesFromGRPC converts a slice of grpc SecretReference to SecretReference",
+      "relevant": [
+        "daemon/cluster/convert/secret.go"
+      ],
+      "func_name": "SecretReferencesFromGRPC",
+      "keys_on": "developer docstring of SecretReferencesFromGRPC"
+    },
+    {
+      "id": "csn-039",
+      "class": "external-docstring",
+      "query": "// checkHealth blocks until unhealthy container is detected or ctx exits",
+      "relevant": [
+        "daemon/cluster/executor/container/controller.go"
+      ],
+      "func_name": "checkHealth",
+      "keys_on": "developer docstring of checkHealth"
+    },
+    {
+      "id": "csn-040",
+      "class": "external-docstring",
+      "query": "// GetTasks returns a list of tasks matching the filter options",
+      "relevant": [
+        "daemon/cluster/tasks.go"
+      ],
+      "func_name": "GetTasks",
+      "keys_on": "developer docstring of GetTasks"
+    },
+    {
+      "id": "csn-041",
+      "class": "external-docstring",
+      "query": "// merge merges two Config, the image container configuration (defaults values),",
+      "relevant": [
+        "daemon/commit.go"
+      ],
+      "func_name": "merge",
+      "keys_on": "developer docstring of merge"
+    },
+    {
+      "id": "csn-042",
+      "class": "external-docstring",
+      "query": "// GetRuntime returns the runtime path and arguments for a given",
+      "relevant": [
+        "daemon/config/config_common_unix.go"
+      ],
+      "func_name": "GetRuntime",
+      "keys_on": "developer docstring of GetRuntime"
+    },
+    {
+      "id": "csn-043",
+      "class": "external-docstring",
+      "query": "// SetContainerDependencyStore sets the dependency store backend for the container",
+      "relevant": [
+        "daemon/dependency.go"
+      ],
+      "func_name": "SetContainerDependencyStore",
+      "keys_on": "developer docstring of SetContainerDependencyStore"
+    },
+    {
+      "id": "csn-044",
+      "class": "external-docstring",
+      "query": "// SystemDiskUsage returns information about the daemon data disk usage",
+      "relevant": [
+        "daemon/disk_usage.go"
+      ],
+      "func_name": "SystemDiskUsage",
+      "keys_on": "developer docstring of SystemDiskUsage"
+    },
+    {
+      "id": "csn-045",
+      "class": "external-docstring",
+      "query": "// SubscribeToEvents returns the currently record of events, a channel to stream new events from, and a function to cancel the stream of events",
+      "relevant": [
+        "daemon/events.go"
+      ],
+      "func_name": "SubscribeToEvents",
+      "keys_on": "developer docstring of SubscribeToEvents"
+    },
+    {
+      "id": "csn-046",
+      "class": "external-docstring",
+      "query": "// Unmount the target specified",
+      "relevant": [
+        "daemon/graphdriver/aufs/mount.go"
+      ],
+      "func_name": "Unmount",
+      "keys_on": "developer docstring of Unmount"
+    },
+    {
+      "id": "csn-047",
+      "class": "external-docstring",
+      "query": "// Remove removes a device with a given id, unmounts the filesystem, and removes the mount point",
+      "relevant": [
+        "daemon/graphdriver/devmapper/driver.go"
+      ],
+      "func_name": "Remove",
+      "keys_on": "developer docstring of Remove"
+    },
+    {
+      "id": "csn-048",
+      "class": "external-docstring",
+      "query": "// ApplyDiff applies the new layer on top of the root, if parent does not exist with will return an ErrApplyDiffFallback error",
+      "relevant": [
+        "daemon/graphdriver/overlay/overlay.go"
+      ],
+      "func_name": "ApplyDiff",
+      "keys_on": "developer docstring of ApplyDiff"
+    },
+    {
+      "id": "csn-049",
+      "class": "external-docstring",
+      "query": "// Create prepares the dataset and filesystem for the ZFS driver for the given id under the parent",
+      "relevant": [
+        "daemon/graphdriver/zfs/zfs.go"
+      ],
+      "func_name": "Create",
+      "keys_on": "developer docstring of Create"
+    },
+    {
+      "id": "csn-050",
+      "class": "external-docstring",
+      "query": "// MakeImageCache creates a stateful image cache",
+      "relevant": [
+        "daemon/images/cache.go"
+      ],
+      "func_name": "MakeImageCache",
+      "keys_on": "developer docstring of MakeImageCache"
+    },
+    {
+      "id": "csn-051",
+      "class": "external-docstring",
+      "query": "// GetImageAndReleasableLayer returns an image and releaseable layer for a reference or ID",
+      "relevant": [
+        "daemon/images/image_builder.go"
+      ],
+      "func_name": "GetImageAndReleasableLayer",
+      "keys_on": "developer docstring of GetImageAndReleasableLayer"
+    },
+    {
+      "id": "csn-052",
+      "class": "external-docstring",
+      "query": "// CommitBuildStep is used by the builder to create an image for each step in",
+      "relevant": [
+        "daemon/images/image_commit.go"
+      ],
+      "func_name": "CommitBuildStep",
+      "keys_on": "developer docstring of CommitBuildStep"
+    },
+    {
+      "id": "csn-053",
+      "class": "external-docstring",
+      "query": "// LogImageEventWithAttributes generates an event related to an image with specific given attributes",
+      "relevant": [
+        "daemon/images/image_events.go"
+      ],
+      "func_name": "LogImageEventWithAttributes",
+      "keys_on": "developer docstring of LogImageEventWithAttributes"
+    },
+    {
+      "id": "csn-054",
+      "class": "external-docstring",
+      "query": "// LookupImage looks up an image by name and returns it as an ImageInspect",
+      "relevant": [
+        "daemon/images/image_inspect.go"
+      ],
+      "func_name": "LookupImage",
+      "keys_on": "developer docstring of LookupImage"
+    },
+    {
+      "id": "csn-055",
+      "class": "external-docstring",
+      "query": "// GetContainerLayerSize returns the real size & virtual size of the container",
+      "relevant": [
+        "daemon/images/image_unix.go"
+      ],
+      "func_name": "GetContainerLayerSize",
+      "keys_on": "developer docstring of GetContainerLayerSize"
+    },
+    {
+      "id": "csn-056",
+      "class": "external-docstring",
+      "query": "// DistributionServices return services controlling daemon image storage",
+      "relevant": [
+        "daemon/images/service.go"
+      ],
+      "func_name": "DistributionServices",
+      "keys_on": "developer docstring of DistributionServices"
+    },
+    {
+      "id": "csn-057",
+      "class": "external-docstring",
+      "query": "// Init creates new listeners for the server",
+      "relevant": [
+        "daemon/listeners/listeners_linux.go"
+      ],
+      "func_name": "Init",
+      "keys_on": "developer docstring of Init"
+    },
+    {
+      "id": "csn-058",
+      "class": "external-docstring",
+      "query": "// ValidateLogOpt looks for fluentd specific log option fluentd-address",
+      "relevant": [
+        "daemon/logger/fluentd/fluentd.go"
+      ],
+      "func_name": "ValidateLogOpt",
+      "keys_on": "developer docstring of ValidateLogOpt"
+    },
+    {
+      "id": "csn-059",
+      "class": "external-docstring",
+      "query": "// New creates a gelf logger using the configuration passed in on the",
+      "relevant": [
+        "daemon/logger/gelf/gelf.go"
+      ],
+      "func_name": "New",
+      "keys_on": "developer docstring of New"
+    },
+    {
+      "id": "csn-060",
+      "class": "external-docstring",
+      "query": "// ExtraAttributes returns the user-defined extra attributes (labels,",
+      "relevant": [
+        "daemon/logger/loginfo.go"
+      ],
+      "func_name": "ExtraAttributes",
+      "keys_on": "developer docstring of ExtraAttributes"
+    },
+    {
+      "id": "csn-061",
+      "class": "external-docstring",
+      "query": "// GetDriver returns a logging driver by its name",
+      "relevant": [
+        "daemon/logger/plugin.go"
+      ],
+      "func_name": "getPlugin",
+      "keys_on": "developer docstring of getPlugin"
+    },
+    {
+      "id": "csn-062",
+      "class": "external-docstring",
+      "query": "// Cleanup releases any network resources allocated to the container along with any rules",
+      "relevant": [
+        "daemon/start.go"
+      ],
+      "func_name": "Cleanup",
+      "keys_on": "developer docstring of Cleanup"
+    },
+    {
+      "id": "csn-063",
+      "class": "external-docstring",
+      "query": "// getSystemCPUUsage returns the host system's cpu usage in",
+      "relevant": [
+        "daemon/stats/collector_unix.go"
+      ],
+      "func_name": "getSystemCPUUsage",
+      "keys_on": "developer docstring of getSystemCPUUsage"
+    },
+    {
+      "id": "csn-064",
+      "class": "external-docstring",
+      "query": "// Windows network stats are obtained directly through HCS, hence this is a no-op",
+      "relevant": [
+        "daemon/stats_windows.go"
+      ],
+      "func_name": "getNetworkStats",
+      "keys_on": "developer docstring of getNetworkStats"
+    },
+    {
+      "id": "csn-065",
+      "class": "external-docstring",
+      "query": "// registerMountPoints initializes the container mount points with the configured volumes and bind mounts",
+      "relevant": [
+        "daemon/volumes.go"
+      ],
+      "func_name": "registerMountPoints",
+      "keys_on": "developer docstring of registerMountPoints"
+    },
+    {
+      "id": "csn-066",
+      "class": "external-docstring",
+      "query": "// setupMounts iterates through each of the mount points for a container and",
+      "relevant": [
+        "daemon/volumes_unix.go"
+      ],
+      "func_name": "setupMounts",
+      "keys_on": "developer docstring of setupMounts"
+    },
+    {
+      "id": "csn-067",
+      "class": "external-docstring",
+      "query": "// ContainerWait waits until the given container is in a certain state",
+      "relevant": [
+        "daemon/wait.go"
+      ],
+      "func_name": "ContainerWait",
+      "keys_on": "developer docstring of ContainerWait"
+    },
+    {
+      "id": "csn-068",
+      "class": "external-docstring",
+      "query": "// NewFSMetadataStore creates a new filesystem-based metadata store",
+      "relevant": [
+        "distribution/metadata/metadata.go"
+      ],
+      "func_name": "NewFSMetadataStore",
+      "keys_on": "developer docstring of NewFSMetadataStore"
+    },
+    {
+      "id": "csn-069",
+      "class": "external-docstring",
+      "query": "// allowV1Fallback checks if the error is a possible reason to fallback to v1",
+      "relevant": [
+        "distribution/pull_v2.go"
+      ],
+      "func_name": "allowV1Fallback",
+      "keys_on": "developer docstring of allowV1Fallback"
+    },
+    {
+      "id": "csn-070",
+      "class": "external-docstring",
+      "query": "// IsInState verifies the container is in one of the specified state, e.g., \"running\", \"exited\", etc",
+      "relevant": [
+        "integration/internal/container/states.go"
+      ],
+      "func_name": "IsInState",
+      "keys_on": "developer docstring of IsInState"
+    },
+    {
+      "id": "csn-071",
+      "class": "external-docstring",
+      "query": "// WithIPAM adds an IPAM with the specified Subnet and Gateway to the network",
+      "relevant": [
+        "integration/internal/network/ops.go"
+      ],
+      "func_name": "WithIPAM",
+      "keys_on": "developer docstring of WithIPAM"
+    },
+    {
+      "id": "csn-072",
+      "class": "external-docstring",
+      "query": "// NoTasksForService verifies that there are no more tasks for the given service",
+      "relevant": [
+        "integration/internal/swarm/states.go"
+      ],
+      "func_name": "NoTasksForService",
+      "keys_on": "developer docstring of NoTasksForService"
+    },
+    {
+      "id": "csn-073",
+      "class": "external-docstring",
+      "query": "// NewClient creates a new libcontainerd client from a containerd client",
+      "relevant": [
+        "libcontainerd/libcontainerd_linux.go"
+      ],
+      "func_name": "NewClient",
+      "keys_on": "developer docstring of NewClient"
+    },
+    {
+      "id": "csn-074",
+      "class": "external-docstring",
+      "query": "// setupEnvironmentVariables converts a string array of environment variables",
+      "relevant": [
+        "libcontainerd/local/utils_windows.go"
+      ],
+      "func_name": "setupEnvironmentVariables",
+      "keys_on": "developer docstring of setupEnvironmentVariables"
+    },
+    {
+      "id": "csn-075",
+      "class": "external-docstring",
+      "query": "// WithBundle creates the bundle for the container",
+      "relevant": [
+        "libcontainerd/remote/client_linux.go"
+      ],
+      "func_name": "WithBundle",
+      "keys_on": "developer docstring of WithBundle"
+    },
+    {
+      "id": "csn-076",
+      "class": "external-docstring",
+      "query": "// DefaultWindowsSpec create a default spec for running Windows containers",
+      "relevant": [
+        "oci/defaults.go"
+      ],
+      "func_name": "DefaultWindowsSpec",
+      "keys_on": "developer docstring of DefaultWindowsSpec"
+    },
+    {
+      "id": "csn-077",
+      "class": "external-docstring",
+      "query": "// RemoveNamespace removes the nsType namespace from OCI spec s",
+      "relevant": [
+        "oci/namespaces.go"
+      ],
+      "func_name": "RemoveNamespace",
+      "keys_on": "developer docstring of RemoveNamespace"
+    },
+    {
+      "id": "csn-078",
+      "class": "external-docstring",
+      "query": "// UnmarshalJSON fills values structure info from JSON input",
+      "relevant": [
+        "opts/address_pools.go"
+      ],
+      "func_name": "UnmarshalJSON",
+      "keys_on": "developer docstring of UnmarshalJSON"
+    },
+    {
+      "id": "csn-079",
+      "class": "external-docstring",
+      "query": "// Set validates a Ulimit and sets its name as a key in UlimitOpt",
+      "relevant": [
+        "opts/ulimit.go"
+      ],
+      "func_name": "Set",
+      "keys_on": "developer docstring of Set"
+    },
+    {
+      "id": "csn-080",
+      "class": "external-docstring",
+      "query": "// replaceDirWithOverlayOpaque replaces path with a new directory with trusted.overlay.opaque",
+      "relevant": [
+        "pkg/archive/archive_linux.go"
+      ],
+      "func_name": "replaceDirWithOverlayOpaque",
+      "keys_on": "developer docstring of replaceDirWithOverlayOpaque"
+    },
+    {
+      "id": "csn-081",
+      "class": "external-docstring",
+      "query": "// WrapHandler returns a new handler function wrapping the previous one in the request chain",
+      "relevant": [
+        "pkg/authorization/middleware.go"
+      ],
+      "func_name": "WrapHandler",
+      "keys_on": "developer docstring of WrapHandler"
+    },
+    {
+      "id": "csn-082",
+      "class": "external-docstring",
+      "query": "// Match tries to match set with caps, which is an OR list of AND lists of capabilities",
+      "relevant": [
+        "pkg/capabilities/caps.go"
+      ],
+      "func_name": "Match",
+      "keys_on": "developer docstring of Match"
+    },
+    {
+      "id": "csn-083",
+      "class": "external-docstring",
+      "query": "// MoveToSubdir moves all contents of a directory to a subdirectory underneath the original path",
+      "relevant": [
+        "pkg/directory/directory.go"
+      ],
+      "func_name": "MoveToSubdir",
+      "keys_on": "developer docstring of MoveToSubdir"
+    },
+    {
+      "id": "csn-084",
+      "class": "external-docstring",
+      "query": "// Size walks a directory tree and returns its total size in bytes",
+      "relevant": [
+        "pkg/directory/directory_unix.go"
+      ],
+      "func_name": "Size",
+      "keys_on": "developer docstring of Size"
+    },
+    {
+      "id": "csn-085",
+      "class": "external-docstring",
+      "query": "// CreateEntries returns an array of entries based on the given addresses",
+      "relevant": [
+        "pkg/discovery/entry.go"
+      ],
+      "func_name": "CreateEntries",
+      "keys_on": "developer docstring of CreateEntries"
+    },
+    {
+      "id": "csn-086",
+      "class": "external-docstring",
+      "query": "// isremount returns true if either device name or flags identify a remount request, false otherwise",
+      "relevant": [
+        "pkg/mount/mounter_linux.go"
+      ],
+      "func_name": "isremount",
+      "keys_on": "developer docstring of isremount"
+    },
+    {
+      "id": "csn-087",
+      "class": "external-docstring",
+      "query": "// CheckKernelVersion checks if current kernel is newer than (or equal to)",
+      "relevant": [
+        "pkg/parsers/kernel/kernel_unix.go"
+      ],
+      "func_name": "CheckKernelVersion",
+      "keys_on": "developer docstring of CheckKernelVersion"
+    },
+    {
+      "id": "csn-088",
+      "class": "external-docstring",
+      "query": "// New creates a PIDfile using the specified path",
+      "relevant": [
+        "pkg/pidfile/pidfile.go"
+      ],
+      "func_name": "New",
+      "keys_on": "developer docstring of New"
+    },
+    {
+      "id": "csn-089",
+      "class": "external-docstring",
+      "query": "// runtimeArchitecture gets the name of the current architecture (x86, x86_64, i86pc, sun4v, ...)",
+      "relevant": [
+        "pkg/platform/architecture_unix.go"
+      ],
+      "func_name": "runtimeArchitecture",
+      "keys_on": "developer docstring of runtimeArchitecture"
+    },
+    {
+      "id": "csn-090",
+      "class": "external-docstring",
+      "query": "// Stream calls the specified method with the specified arguments for the plugin and returns the response body",
+      "relevant": [
+        "pkg/plugins/client.go"
+      ],
+      "func_name": "Stream",
+      "keys_on": "developer docstring of Stream"
+    },
+    {
+      "id": "csn-091",
+      "class": "external-docstring",
+      "query": "// newHTTPRequest creates a new request with a path and a body",
+      "relevant": [
+        "pkg/plugins/transport/transport.go"
+      ],
+      "func_name": "newHTTPRequest",
+      "keys_on": "developer docstring of newHTTPRequest"
+    },
+    {
+      "id": "csn-092",
+      "class": "external-docstring",
+      "query": "// FormatStatus formats the specified objects according to the specified format (and id)",
+      "relevant": [
+        "pkg/streamformatter/streamformatter.go"
+      ],
+      "func_name": "FormatStatus",
+      "keys_on": "developer docstring of FormatStatus"
+    },
+    {
+      "id": "csn-093",
+      "class": "external-docstring",
+      "query": "// LUtimesNano is used to change access and modification time of the specified path",
+      "relevant": [
+        "pkg/system/utimes_freebsd.go"
+      ],
+      "func_name": "LUtimesNano",
+      "keys_on": "developer docstring of LUtimesNano"
+    },
+    {
+      "id": "csn-094",
+      "class": "external-docstring",
+      "query": "// NewTailReaderWithDelimiter scopes the passed in reader to just the last N lines passed in",
+      "relevant": [
+        "pkg/tailfile/tailfile.go"
+      ],
+      "func_name": "NewTailReaderWithDelimiter",
+      "keys_on": "developer docstring of NewTailReaderWithDelimiter"
+    },
+    {
+      "id": "csn-095",
+      "class": "external-docstring",
+      "query": "// GetVersionFromTarsum returns the Version from the provided string",
+      "relevant": [
+        "pkg/tarsum/versioning.go"
+      ],
+      "func_name": "GetVersionFromTarsum",
+      "keys_on": "developer docstring of GetVersionFromTarsum"
+    },
+    {
+      "id": "csn-096",
+      "class": "external-docstring",
+      "query": "// Iterate iterates over all stored IDs and passes each of them to the given",
+      "relevant": [
+        "pkg/truncindex/truncindex.go"
+      ],
+      "func_name": "Iterate",
+      "keys_on": "developer docstring of Iterate"
+    },
+    {
+      "id": "csn-097",
+      "class": "external-docstring",
+      "query": "// New returns a new restartManager based on a policy",
+      "relevant": [
+        "restartmanager/restartmanager.go"
+      ],
+      "func_name": "New",
+      "keys_on": "developer docstring of New"
+    },
+    {
+      "id": "csn-098",
+      "class": "external-docstring",
+      "query": "// validateResources performs platform specific validation of the resource settings",
+      "relevant": [
+        "runconfig/hostconfig_unix.go"
+      ],
+      "func_name": "validateResources",
+      "keys_on": "developer docstring of validateResources"
+    },
+    {
+      "id": "csn-099",
+      "class": "external-docstring",
+      "query": "// Setup sets up a mount point by either mounting the volume if it is",
+      "relevant": [
+        "volume/mounts/mounts.go"
+      ],
+      "func_name": "Setup",
+      "keys_on": "developer docstring of Setup"
+    },
+    {
+      "id": "csn-100",
+      "class": "external-docstring",
+      "query": "// FromList returns a By which sets the initial list of volumes to use",
+      "relevant": [
+        "volume/service/by.go"
+      ],
+      "func_name": "FromList",
+      "keys_on": "developer docstring of FromList"
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+  Frozen v2 prompt OK: kb-bench-root/results/agent-trace-llm-v2-prompt.txt  sha256=41196e7c48f10ff4…  (reused verbatim; not modified)
+  the internal endpoint backend ready: deployment=Qwen/Qwen3.5-397B-A17B-GPTQ-Int4  served_model=Qwen/Qwen3.5-397B-A17B-GPTQ-Int4 endpoint=<internal-inference-endpoint>  api_version=2025-01-01-preview
+  Probe reply: '\n\nREAD_ROUTER'
+Repo: kubernetes/kubernetes @ 3f7a50f38688
+Model: Qwen/Qwen3.5-397B-A17B-GPTQ-Int4 @ Qwen/Qwen3.5-397B-A17B-GPTQ-Int4  gen={'temperature': 0, 'max_tokens': 1024, 'top_p': None, 'endpoint': '<internal-inference-endpoint>', 'deployment': 'Qwen/Qwen3.5-397B-A17B-GPTQ-Int4', 'api_version': '2025-01-01-preview', 'scope': '<internal-scope>', 'backend': 'internal-endpoint-azure-openai'}
+Manifest style: descriptive  Files indexed: 10744  Queries: 30  Modes: monolithic, sharded:directory  R=[10]
+Containers: ['pkg', 'staging/src/k8s.io']  Skip dirs include: vendor
+
+  world monolithic: shards=72 router_pages=1 flat_pages=102
+  [  1/60] monolithic         R=10  k8s-01  succ=1 reads=2   pf=0 calls=3 ans=cmd/kube-apiserver/app/server.go (19s)
+  [  2/60] monolithic         R=10  k8s-02  succ=1 reads=5   pf=0 calls=6 ans=cmd/kube-controller-manager/app/controllermanage (55s)
+  [  3/60] monolithic         R=10  k8s-03  succ=1 reads=3   pf=0 calls=4 ans=cmd/kube-scheduler/app/server.go (91s)
+  [  4/60] monolithic         R=10  k8s-04  succ=0 reads=10  pf=0 calls=11 ans=∅ (174s)
+  [  5/60] monolithic         R=10  k8s-05  succ=0 reads=10  pf=0 calls=11 ans=∅ (244s)
+  [  6/60] monolithic         R=10  k8s-06  succ=0 reads=10  pf=0 calls=11 ans=∅ (307s)
+  [  7/60] monolithic         R=10  k8s-07  succ=0 reads=10  pf=0 calls=11 ans=∅ (376s)
+  [  8/60] monolithic         R=10  k8s-08  succ=0 reads=10  pf=0 calls=11 ans=∅ (464s)
+  [  9/60] monolithic         R=10  k8s-09  succ=0 reads=10  pf=0 calls=11 ans=∅ (525s)
+  [ 10/60] monolithic         R=10  k8s-10  succ=0 reads=10  pf=0 calls=11 ans=∅ (621s)
+  [ 11/60] monolithic         R=10  k8s-11  succ=0 reads=10  pf=0 calls=11 ans=∅ (713s)
+  [ 12/60] monolithic         R=10  k8s-12  succ=0 reads=10  pf=0 calls=11 ans=∅ (809s)
+  [ 13/60] monolithic         R=10  k8s-13  succ=0 reads=10  pf=0 calls=11 ans=∅ (897s)
+  [ 14/60] monolithic         R=10  k8s-14  succ=0 reads=10  pf=0 calls=11 ans=∅ (984s)
+  [ 15/60] monolithic         R=10  k8s-15  succ=0 reads=10  pf=0 calls=11 ans=∅ (1066s)
+  [ 16/60] monolithic         R=10  k8s-16  succ=0 reads=10  pf=0 calls=11 ans=∅ (1158s)
+  [ 17/60] monolithic         R=10  k8s-17  succ=0 reads=10  pf=0 calls=11 ans=∅ (1257s)
+  [ 18/60] monolithic         R=10  k8s-18  succ=0 reads=10  pf=0 calls=11 ans=∅ (1340s)
+  [ 19/60] monolithic         R=10  k8s-19  succ=0 reads=10  pf=0 calls=11 ans=∅ (1404s)
+  [ 20/60] monolithic         R=10  k8s-20  succ=0 reads=8   pf=0 calls=9 ans=cmd/kube-controller-manager/app/discovery.go (1492s)
+  [ 21/60] monolithic         R=10  k8s-21  succ=0 reads=10  pf=0 calls=11 ans=∅ (1564s)
+  [ 22/60] monolithic         R=10  k8s-22  succ=0 reads=10  pf=0 calls=11 ans=∅ (1657s)
+  [ 23/60] monolithic         R=10  k8s-23  succ=0 reads=10  pf=0 calls=11 ans=∅ (1720s)
+  [ 24/60] monolithic         R=10  k8s-24  succ=0 reads=10  pf=0 calls=11 ans=∅ (1775s)
+  [ 25/60] monolithic         R=10  k8s-25  succ=0 reads=10  pf=0 calls=11 ans=∅ (1835s)
+  [ 26/60] monolithic         R=10  k8s-26  succ=0 reads=10  pf=0 calls=11 ans=∅ (1892s)
+  [ 27/60] monolithic         R=10  k8s-27  succ=0 reads=10  pf=0 calls=11 ans=∅ (1957s)
+  [ 28/60] monolithic         R=10  k8s-28  succ=0 reads=10  pf=0 calls=11 ans=∅ (2006s)
+  [ 29/60] monolithic         R=10  k8s-29  succ=0 reads=10  pf=0 calls=11 ans=∅ (2050s)
+  [ 30/60] monolithic         R=10  k8s-30  succ=0 reads=10  pf=0 calls=11 ans=∅ (2095s)
+  world sharded:directory: shards=72 router_pages=1 flat_pages=102
+  [ 31/60] sharded:directory  R=10  k8s-01  succ=1 reads=4   pf=0 calls=6 ans=cmd/kube-apiserver/app/server.go (2130s)
+  [ 32/60] sharded:directory  R=10  k8s-02  succ=1 reads=3   pf=0 calls=4 ans=cmd/kube-controller-manager/app/controllermanage (2152s)
+  [ 33/60] sharded:directory  R=10  k8s-03  succ=1 reads=2   pf=0 calls=3 ans=cmd/kube-scheduler/app/server.go (2168s)
+  [ 34/60] sharded:directory  R=10  k8s-04  succ=1 reads=4   pf=0 calls=6 ans=cmd/kubeadm/app/cmd/init.go (2205s)
+  [ 35/60] sharded:directory  R=10  k8s-05  succ=0 reads=7   pf=0 calls=15 ans=∅ (2343s)
+  [ 36/60] sharded:directory  R=10  k8s-06  succ=1 reads=2   pf=0 calls=3 ans=staging/src/k8s.io/kubectl/pkg/cmd/apply/apply.g (2356s)
+  [ 37/60] sharded:directory  R=10  k8s-07  succ=0 reads=7   pf=0 calls=22 ans=∅ (2549s)
+  [ 38/60] sharded:directory  R=10  k8s-08  succ=0 reads=10  pf=0 calls=13 ans=∅ (2633s)
+  [ 39/60] sharded:directory  R=10  k8s-09  succ=0 reads=9   pf=0 calls=18 ans=∅ (2766s)
+  [ 40/60] sharded:directory  R=10  k8s-10  succ=0 reads=9   pf=0 calls=20 ans=∅ (2934s)
+  [ 41/60] sharded:directory  R=10  k8s-11  succ=1 reads=2   pf=0 calls=3 ans=pkg/proxy/iptables/proxier.go (2943s)
+  [ 42/60] sharded:directory  R=10  k8s-12  succ=1 reads=2   pf=0 calls=3 ans=pkg/proxy/ipvs/proxier.go (2954s)
+  [ 43/60] sharded:directory  R=10  k8s-13  succ=1 reads=3   pf=0 calls=4 ans=pkg/scheduler/schedule_one.go (2968s)
+  [ 44/60] sharded:directory  R=10  k8s-14  succ=1 reads=3   pf=0 calls=4 ans=pkg/scheduler/framework/runtime/framework.go (2984s)
+  [ 45/60] sharded:directory  R=10  k8s-15  succ=1 reads=2   pf=0 calls=3 ans=pkg/scheduler/framework/plugins/noderesources/fi (2993s)
+  [ 46/60] sharded:directory  R=10  k8s-16  succ=1 reads=2   pf=0 calls=3 ans=pkg/controller/deployment/deployment_controller. (3002s)
+  [ 47/60] sharded:directory  R=10  k8s-17  succ=0 reads=7   pf=2 calls=15 ans=∅ (3129s)
+  [ 48/60] sharded:directory  R=10  k8s-18  succ=0 reads=7   pf=0 calls=13 ans=∅ (3208s)
+  [ 49/60] sharded:directory  R=10  k8s-19  succ=0 reads=7   pf=0 calls=14 ans=∅ (3279s)
+  [ 50/60] sharded:directory  R=10  k8s-20  succ=0 reads=2   pf=0 calls=3 ans=staging/src/k8s.io/endpointslice/reconciler.go (3287s)
+  [ 51/60] sharded:directory  R=10  k8s-21  succ=1 reads=3   pf=0 calls=4 ans=pkg/controller/garbagecollector/garbagecollector (3305s)
+  [ 52/60] sharded:directory  R=10  k8s-22  succ=0 reads=9   pf=0 calls=17 ans=∅ (3416s)
+  [ 53/60] sharded:directory  R=10  k8s-23  succ=0 reads=10  pf=0 calls=12 ans=∅ (3497s)
+  [ 54/60] sharded:directory  R=10  k8s-24  succ=0 reads=10  pf=0 calls=11 ans=∅ (3548s)
+  [ 55/60] sharded:directory  R=10  k8s-25  succ=0 reads=10  pf=0 calls=11 ans=∅ (3613s)
+  [ 56/60] sharded:directory  R=10  k8s-26  succ=0 reads=10  pf=0 calls=12 ans=∅ (3681s)
+  [ 57/60] sharded:directory  R=10  k8s-27  succ=1 reads=2   pf=0 calls=3 ans=staging/src/k8s.io/apiserver/pkg/admission/chain (3693s)
+  [ 58/60] sharded:directory  R=10  k8s-28  succ=0 reads=3   pf=0 calls=6 ans=plugin/pkg/admission/resourcequota/admission.go (3731s)
+  [ 59/60] sharded:directory  R=10  k8s-29  succ=0 reads=10  pf=0 calls=11 ans=∅ (3776s)
+  [ 60/60] sharded:directory  R=10  k8s-30  succ=0 reads=10  pf=0 calls=11 ans=∅ (3821s)
+
+LLM trace digest: 06fa0ce3f9a8eb3eac7f182939ebf0b34e634920258c208b8542f9ca9eb4332c
+Traces frozen: kb-bench-root/results/agent-trace-capability-curve-Qwen_Qwen3.5-397B-A17B-GPTQ-Int4-kubernetes-traces.jsonl
+Summary: kb-bench-root/results/agent-trace-capability-curve-Qwen_Qwen3.5-397B-A17B-GPTQ-Int4-kubernetes-summary.json
+the internal endpoint stats: {'api_requests': 582, 'retries': 0, 'empty_contents': 0, 'served_model': 'Qwen/Qwen3.5-397B-A17B-GPTQ-Int4'}

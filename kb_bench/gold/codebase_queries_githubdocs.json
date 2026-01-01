@@ -1,0 +1,226 @@
+{
+  "repo": "github/docs",
+  "commit": "6bbac12f692331057f64881bba6232c15e1e1fe8",
+  "k": 10,
+  "_protocol": "BLIND GitHub Docs fifth-corpus eval queries: authored by reading only the pinned github/docs corpus tree and Markdown content (no router, BM25, shard assignment, recall, routing-tax, predictor, or score output was run or inspected before these gold files were written and committed). The primary fifth-corpus scoring set is the union of this file and codebase_multitarget_queries_githubdocs.json (N=48 mixed queries). Directory sharding is pre-declared as codebase_bench.shard_key(containers={'content'}), so docs under content/<section>/... shard by the natural GitHub Docs product section; the driver excludes non-content app/source/support directories via unchanged codebase_bench.load_repo(skip_dirs=...). H5-1 PASS iff oracle-routing mean read-reduction is >= 50% at SOME budget on the frozen frontier {4096,8192,16384,20480,32768,65536} bytes/read. H5-2 PASS iff the predictor's predicted shard-key routing-tax ordering exactly matches the measured ordering at route_topk=3 (Kendall tau = 1.0). The 9-cell Spearman over keys x route_topk={1,2,3} is used for the corpus-level Fisher-z meta-analysis over react, django, kubernetes, and this corpus; HugoDocs rho=1.0 is excluded as degenerate. No query may be edited after any score is observed; git history is the blindness proof. This file contains SINGLE-target docs queries: relevant=[one canonical doc path].",
+  "_corpus": "Public non-code Markdown documentation corpus for GitHub Docs; natural product sections under content/.",
+  "_shard_scheme": "containers={'content'}; unchanged codebase_bench.load_repo with extra skip_dirs for app/source/support directories; content keys use K equal to directory shard count.",
+  "queries": [
+    {
+      "id": "gd-01",
+      "class": "where-is",
+      "query": "where is the quickstart that creates and runs a first GitHub Actions workflow",
+      "relevant": [
+        "content/actions/get-started/quickstart.md"
+      ],
+      "keys_on": "Quickstart for GitHub Actions introduces creating and running a first workflow."
+    },
+    {
+      "id": "gd-02",
+      "class": "which-doc",
+      "query": "which reference documents GitHub Actions workflow syntax including jobs steps events and expressions",
+      "relevant": [
+        "content/actions/reference/workflows-and-actions/workflow-syntax.md"
+      ],
+      "keys_on": "Workflow syntax for GitHub Actions is the reference for workflow YAML keys."
+    },
+    {
+      "id": "gd-03",
+      "class": "where-is",
+      "query": "where does Actions explain dependency caching and cache hits for package managers",
+      "relevant": [
+        "content/actions/concepts/workflows-and-actions/dependency-caching.md"
+      ],
+      "keys_on": "Dependency caching explains cache use for dependencies in workflows."
+    },
+    {
+      "id": "gd-04",
+      "class": "which-doc",
+      "query": "which Actions doc configures OpenID Connect for cloud providers and deployment credentials",
+      "relevant": [
+        "content/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-cloud-providers.md"
+      ],
+      "keys_on": "Configuring OpenID Connect in cloud providers covers OIDC trust with clouds."
+    },
+    {
+      "id": "gd-05",
+      "class": "where-is",
+      "query": "where is the quickstart for securing a repository with GitHub code security features",
+      "relevant": [
+        "content/code-security/getting-started/quickstart-for-securing-your-repository.md"
+      ],
+      "keys_on": "Quickstart for securing your repository introduces code security setup."
+    },
+    {
+      "id": "gd-06",
+      "class": "which-doc",
+      "query": "which concept page explains secret scanning detecting committed tokens and secret alerts",
+      "relevant": [
+        "content/code-security/concepts/secret-security/secret-scanning.md"
+      ],
+      "keys_on": "Secret scanning explains token and secret detection."
+    },
+    {
+      "id": "gd-07",
+      "class": "where-is",
+      "query": "where does GitHub explain Dependabot version updates for keeping dependencies current",
+      "relevant": [
+        "content/code-security/concepts/supply-chain-security/dependabot-version-updates.md"
+      ],
+      "keys_on": "Dependabot version updates describes automated dependency update PRs."
+    },
+    {
+      "id": "gd-08",
+      "class": "which-doc",
+      "query": "which CodeQL doc explains custom queries for code scanning analysis",
+      "relevant": [
+        "content/code-security/concepts/code-scanning/codeql/custom-queries.md"
+      ],
+      "keys_on": "Custom CodeQL queries covers writing or using custom queries."
+    },
+    {
+      "id": "gd-09",
+      "class": "where-is",
+      "query": "where does the Copilot documentation describe GitHub Copilot cloud agent",
+      "relevant": [
+        "content/copilot/concepts/agents/cloud-agent/about-cloud-agent.md"
+      ],
+      "keys_on": "About GitHub Copilot cloud agent describes the cloud coding agent."
+    },
+    {
+      "id": "gd-10",
+      "class": "which-doc",
+      "query": "which doc explains installing GitHub Copilot CLI",
+      "relevant": [
+        "content/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli.md"
+      ],
+      "keys_on": "Installing GitHub Copilot CLI documents CLI installation."
+    },
+    {
+      "id": "gd-11",
+      "class": "where-is",
+      "query": "where does GitHub document registering a GitHub App",
+      "relevant": [
+        "content/apps/creating-github-apps/registering-a-github-app/registering-a-github-app.md"
+      ],
+      "keys_on": "Registering a GitHub App is the registration procedure."
+    },
+    {
+      "id": "gd-12",
+      "class": "which-doc",
+      "query": "which GitHub App authentication doc explains generating a JSON Web Token JWT",
+      "relevant": [
+        "content/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-json-web-token-jwt-for-a-github-app.md"
+      ],
+      "keys_on": "Generating a JSON Web Token (JWT) for a GitHub App covers JWT creation."
+    },
+    {
+      "id": "gd-13",
+      "class": "where-is",
+      "query": "where are REST API primary and secondary rate limits documented",
+      "relevant": [
+        "content/rest/using-the-rest-api/rate-limits-for-the-rest-api.md"
+      ],
+      "keys_on": "Rate limits for the REST API documents REST API rate limits."
+    },
+    {
+      "id": "gd-14",
+      "class": "which-doc",
+      "query": "which GraphQL guide explains pagination with cursors first last before and after",
+      "relevant": [
+        "content/graphql/guides/using-pagination-in-the-graphql-api.md"
+      ],
+      "keys_on": "Using pagination in the GraphQL API covers cursor pagination."
+    },
+    {
+      "id": "gd-15",
+      "class": "where-is",
+      "query": "where does GitHub explain validating webhook deliveries with a secret signature",
+      "relevant": [
+        "content/webhooks/using-webhooks/validating-webhook-deliveries.md"
+      ],
+      "keys_on": "Validating webhook deliveries explains signature validation."
+    },
+    {
+      "id": "gd-16",
+      "class": "which-doc",
+      "query": "which SSH doc shows generating a new SSH key and adding it to the ssh-agent",
+      "relevant": [
+        "content/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent.md"
+      ],
+      "keys_on": "Generating a new SSH key and adding it to the ssh-agent covers SSH key setup."
+    },
+    {
+      "id": "gd-17",
+      "class": "where-is",
+      "query": "where does GitHub document recovering an account after losing two factor authentication credentials",
+      "relevant": [
+        "content/authentication/securing-your-account-with-two-factor-authentication-2fa/recovering-your-account-if-you-lose-your-2fa-credentials.md"
+      ],
+      "keys_on": "Recovering your account if you lose your 2FA credentials covers recovery steps."
+    },
+    {
+      "id": "gd-18",
+      "class": "which-doc",
+      "query": "which commit signature page explains signing commits",
+      "relevant": [
+        "content/authentication/managing-commit-signature-verification/signing-commits.md"
+      ],
+      "keys_on": "Signing commits documents commit signature setup and use."
+    },
+    {
+      "id": "gd-19",
+      "class": "where-is",
+      "query": "where does GitHub document managing a branch protection rule",
+      "relevant": [
+        "content/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/managing-a-branch-protection-rule.md"
+      ],
+      "keys_on": "Managing a branch protection rule covers branch protection configuration."
+    },
+    {
+      "id": "gd-20",
+      "class": "which-doc",
+      "query": "which repository ruleset page explains creating rulesets for a repository",
+      "relevant": [
+        "content/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/creating-rulesets-for-a-repository.md"
+      ],
+      "keys_on": "Creating rulesets for a repository describes repository rulesets."
+    },
+    {
+      "id": "gd-21",
+      "class": "where-is",
+      "query": "where does GitHub document creating editing and deleting issue labels",
+      "relevant": [
+        "content/issues/using-labels-and-milestones-to-track-work/managing-labels.md"
+      ],
+      "keys_on": "Managing labels covers issue and pull request labels."
+    },
+    {
+      "id": "gd-22",
+      "class": "which-doc",
+      "query": "which Discussions doc explains creating discussion category forms",
+      "relevant": [
+        "content/discussions/managing-discussions-for-your-community/creating-discussion-category-forms.md"
+      ],
+      "keys_on": "Creating discussion category forms covers discussion form setup."
+    },
+    {
+      "id": "gd-23",
+      "class": "where-is",
+      "query": "where does GitHub Pages explain managing a custom domain for a site",
+      "relevant": [
+        "content/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site.md"
+      ],
+      "keys_on": "Managing a custom domain for your GitHub Pages site covers custom domains."
+    },
+    {
+      "id": "gd-24",
+      "class": "which-doc",
+      "query": "which Packages doc explains working with the container registry",
+      "relevant": [
+        "content/packages/working-with-a-github-packages-registry/working-with-the-container-registry.md"
+      ],
+      "keys_on": "Working with the Container registry covers container package registry use."
+    }
+  ]
+}

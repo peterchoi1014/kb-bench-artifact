@@ -1,0 +1,25 @@
+section,scope,metric,value,lo,hi,p,n,method,pass,notes
+part_a,A,"C(P,W)",1.0,,,,1 query,synthetic-bm25,True,n_nonrel_in_routed_shard=0
+part_a,A,coverage_rho,1.0,,,,1 query,synthetic-bm25,True,n_nonrel_in_routed_shard=0
+part_a,A,spread_ceiling,1.0,,,,1 query,synthetic-bm25,True,n_nonrel_in_routed_shard=0
+part_a,A,routed_recall@1,1.0,,,,1 query,synthetic-bm25,True,n_nonrel_in_routed_shard=0
+part_a,B,"C(P,W)",1.0,,,,1 query,synthetic-bm25,True,n_nonrel_in_routed_shard=1
+part_a,B,coverage_rho,1.0,,,,1 query,synthetic-bm25,True,n_nonrel_in_routed_shard=1
+part_a,B,spread_ceiling,1.0,,,,1 query,synthetic-bm25,True,n_nonrel_in_routed_shard=1
+part_a,B,routed_recall@1,0.0,,,,1 query,synthetic-bm25,True,n_nonrel_in_routed_shard=1
+part_b1,react,"Spearman(predicted_tax,measured_tax)",0.9499999999999998,,,0.0003527336860670194,9,stats.spearman + exact permutation enumeration,,route_topk nested; p enumerates cell-label permutations
+part_b1,react,key_order_exact_match,1,,,,3,"mean over route_topk={1,2,3}",,pred=semantic < lexical < directory; meas=semantic < lexical < directory
+part_b1,react,semantic_lowest_measured_tax,1,,,,3,"mean over route_topk={1,2,3}",,measured order low-to-high: semantic < lexical < directory
+part_b1,django,"Spearman(predicted_tax,measured_tax)",0.9327731092436976,,,0.0006227954144620812,9,stats.spearman + exact permutation enumeration,,route_topk nested; p enumerates cell-label permutations
+part_b1,django,key_order_exact_match,1,,,,3,"mean over route_topk={1,2,3}",,pred=lexical < directory < semantic; meas=lexical < directory < semantic
+part_b1,django,semantic_lowest_measured_tax,0,,,,3,"mean over route_topk={1,2,3}",,measured order low-to-high: lexical < directory < semantic
+part_b1,kubernetes,"Spearman(predicted_tax,measured_tax)",0.8357619420118476,,,0.008465608465608466,9,stats.spearman + exact permutation enumeration,,route_topk nested; p enumerates cell-label permutations
+part_b1,kubernetes,key_order_exact_match,1,,,,3,"mean over route_topk={1,2,3}",,pred=directory < semantic < lexical; meas=directory < semantic < lexical
+part_b1,kubernetes,semantic_lowest_measured_tax,0,,,,3,"mean over route_topk={1,2,3}",,measured order low-to-high: directory < semantic < lexical
+part_b1,pooled-27,cell_pooled_spearman,0.961591712212872,,,,27,descriptive cell pooling,,reported alongside corpus-respecting meta-analysis
+part_b1,meta_equal,Fisher-z meta rho,0.9174514642808063,0.8043149703631214,0.9663956390298627,,3,equal,,"n_eff=9 per corpus for Fisher-z variance, matching the 9 frozen cells within each corpus; route_topk nesting means this is a precision convention, not proof of iid cells."
+part_b1,meta_inverse_variance,Fisher-z meta rho,0.9174514642808063,0.8043149703631212,0.9663956390298627,,3,inverse_variance,True,"n_eff=9 per corpus for Fisher-z variance, matching the 9 frozen cells within each corpus; route_topk nesting means this is a precision convention, not proof of iid cells."
+hypothesis,HS1,meta rho >= 0.80,0.9174514642808063,0.8043149703631212,0.9663956390298627,,3,inverse-variance Fisher-z,True,CI reported separately from threshold
+hypothesis,HS2,order match >=2/3 AND semantic lowest >=2/3,order=3/3; semantic_lowest=1/3,,,,3,key-order transfer,False,semantic-lowest uses measured tax
+hypothesis,HS3,bootstrap median rho >=0.80 on >=2/3,NA,,,,,query block bootstrap,NA,"B2 blocked: B1's authoritative input, stats.py::PREDICTOR_CELLS, stores only aggregate 9-cell taxes, not per-query rows."
+integrity,report,REPORT-DIGEST sha256,41bae37c60f98affa1ed303b042fe4677fa0b1eab014aeca230c0760273fd964,,,,,sha256 canonical key-number JSON,,

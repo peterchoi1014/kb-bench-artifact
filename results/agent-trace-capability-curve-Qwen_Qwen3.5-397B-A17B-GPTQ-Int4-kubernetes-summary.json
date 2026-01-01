@@ -1,0 +1,75 @@
+{
+  "backend_stats": {
+    "api_requests": 582,
+    "empty_contents": 0,
+    "retries": 0,
+    "served_model": "Qwen/Qwen3.5-397B-A17B-GPTQ-Int4"
+  },
+  "containers": [
+    "pkg",
+    "staging/src/k8s.io"
+  ],
+  "csv": "kb-bench-root/kb_bench/data/agent-trace-capability-curve-Qwen_Qwen3.5-397B-A17B-GPTQ-Int4-kubernetes.csv",
+  "digest": "06fa0ce3f9a8eb3eac7f182939ebf0b34e634920258c208b8542f9ca9eb4332c",
+  "gen_config": {
+    "api_version": "2025-01-01-preview",
+    "backend": "internal-endpoint-azure-openai",
+    "deployment": "Qwen/Qwen3.5-397B-A17B-GPTQ-Int4",
+    "endpoint": "<internal-inference-endpoint>",
+    "max_tokens": 1024,
+    "scope": "<internal-scope>",
+    "temperature": 0,
+    "top_p": null
+  },
+  "gold": "kb-bench-root/kb_bench/gold/codebase_queries_kubernetes.json",
+  "kind": "llm",
+  "manifest_style": "descriptive",
+  "model": "Qwen/Qwen3.5-397B-A17B-GPTQ-Int4",
+  "n_episodes": 60,
+  "n_files": 10744,
+  "n_queries": 30,
+  "repo": "kb-bench-root/kb_bench/.cache/repos/kubernetes",
+  "revision": "Qwen/Qwen3.5-397B-A17B-GPTQ-Int4",
+  "rows": [
+    {
+      "budget": 10,
+      "mean_reads_consumed": 9.2667,
+      "mean_reads_to_success": 3.3333,
+      "mode": "monolithic",
+      "model_calls": 308,
+      "n": 30,
+      "n_success": 3,
+      "parse_failure_rate": 0.0,
+      "parse_failures": 0,
+      "policy": "llm",
+      "success_at_budget": 0.1
+    },
+    {
+      "budget": 10,
+      "mean_reads_consumed": 5.7,
+      "mean_reads_to_success": 2.6154,
+      "mode": "sharded:directory",
+      "model_calls": 273,
+      "n": 30,
+      "n_success": 13,
+      "parse_failure_rate": 0.0073,
+      "parse_failures": 2,
+      "policy": "llm",
+      "success_at_budget": 0.4333
+    }
+  ],
+  "skip_dirs": [
+    ".cache",
+    ".git",
+    ".next",
+    ".yarn",
+    "__pycache__",
+    "build",
+    "coverage",
+    "dist",
+    "node_modules",
+    "out",
+    "vendor"
+  ],
+  "traces": "kb-bench-root/results/agent-trace-capability-curve-Qwen_Qwen3.5-397B-A17B-GPTQ-Int4-kubernetes-traces.jsonl"
+}

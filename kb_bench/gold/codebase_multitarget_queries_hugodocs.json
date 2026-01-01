@@ -1,0 +1,283 @@
+{
+  "repo": "gohugoio/hugoDocs",
+  "commit": "edc02f64025ced707dd49b9d33567bb8acb1045b",
+  "k": 10,
+  "_protocol": "BLIND HugoDocs eval queries: authored by reading only the pinned corpus tree and Markdown content (no router, BM25, shard assignment, recall, tax, or score was run or inspected before these gold files were written and committed). The primary fourth-corpus scoring set is the union of this single-target file and codebase_multitarget_queries_hugodocs.json (N=48 mixed queries). Directory sharding is pre-declared as codebase_bench.shard_key(containers={'content/en'}), so documentation under content/en/<section>/... shards by the natural docs section. HS-B1 PASS iff oracle-routing mean read-reduction >= 50% on the mixed set; HS-B2 PASS iff the predictor's predicted shard-key routing-tax ordering exactly matches the measured ordering at route_topk=3 (Kendall tau = 1.0). The 9-cell Spearman over keys x route_topk={1,2,3} is report-only for the k=4 Fisher-z corpus meta-analysis. No query may be edited after any score is observed; git history is the blindness proof. This file contains MULTI-target docs queries: every relevant path co-answers the query.",
+  "_class": "concept-multi: a documentation task whose answer spans multiple HugoDocs pages/sections.",
+  "_corpus": "Non-code public Markdown documentation corpus; natural top-level docs sections under content/en.",
+  "_shard_scheme": "containers={'content/en'}; default codebase_bench skip dirs; content keys use K equal to directory shard count.",
+  "queries": [
+    {
+      "id": "mt-hd-01",
+      "class": "concept-multi",
+      "query": "how do I configure a multilingual Hugo site and render translated strings and translated pages",
+      "relevant": [
+        "content/en/content-management/multilingual.md",
+        "content/en/configuration/languages.md",
+        "content/en/functions/lang/Translate.md",
+        "content/en/methods/page/AllTranslations.md"
+      ],
+      "keys_on": "multilingual.md explains translated content; configuration/languages.md defines language settings; lang.Translate documents i18n string lookup; AllTranslations returns page translations"
+    },
+    {
+      "id": "mt-hd-02",
+      "class": "concept-multi",
+      "query": "how do I define taxonomies configure them and fetch a term page collection from templates",
+      "relevant": [
+        "content/en/content-management/taxonomies.md",
+        "content/en/configuration/taxonomies.md",
+        "content/en/methods/taxonomy/Get.md"
+      ],
+      "keys_on": "taxonomies.md explains taxonomy concepts; configuration/taxonomies.md configures taxonomy names; taxonomy/Get.md retrieves weighted pages for a term"
+    },
+    {
+      "id": "mt-hd-03",
+      "class": "concept-multi",
+      "query": "how do page bundles connect content files with colocated resources and image processing operations",
+      "relevant": [
+        "content/en/content-management/page-bundles.md",
+        "content/en/content-management/page-resources.md",
+        "content/en/content-management/image-processing/index.md",
+        "content/en/functions/images/Process.md"
+      ],
+      "keys_on": "page-bundles.md defines bundle types; page-resources.md explains colocated resources; image-processing/index.md documents image transformations; images.Process exposes processing filters"
+    },
+    {
+      "id": "mt-hd-04",
+      "class": "concept-multi",
+      "query": "how do I build an asset pipeline that compiles Sass runs PostCSS minifies output and fingerprints the final resource",
+      "relevant": [
+        "content/en/hugo-pipes/transpile-sass-to-css.md",
+        "content/en/hugo-pipes/postcss.md",
+        "content/en/hugo-pipes/minification.md",
+        "content/en/hugo-pipes/fingerprint.md"
+      ],
+      "keys_on": "ToCSS compiles Sass; PostCSS runs plugins; Minify compresses resources; Fingerprint hashes final content"
+    },
+    {
+      "id": "mt-hd-05",
+      "class": "concept-multi",
+      "query": "how does Hugo bundle JavaScript resources while handling Node dependencies inside Hugo modules",
+      "relevant": [
+        "content/en/hugo-pipes/js.md",
+        "content/en/functions/js/Build.md",
+        "content/en/hugo-modules/nodejs-dependencies.md"
+      ],
+      "keys_on": "hugo-pipes/js.md describes the JS pipeline; js.Build documents build options; nodejs-dependencies.md covers npm packages for modules"
+    },
+    {
+      "id": "mt-hd-06",
+      "class": "concept-multi",
+      "query": "how do Hugo modules import theme components and configure module mounts for a project",
+      "relevant": [
+        "content/en/hugo-modules/use-modules.md",
+        "content/en/hugo-modules/theme-components.md",
+        "content/en/configuration/module.md"
+      ],
+      "keys_on": "use-modules.md covers imports and updates; theme-components.md explains component composition; configuration/module.md defines module imports and mounts"
+    },
+    {
+      "id": "mt-hd-07",
+      "class": "concept-multi",
+      "query": "how do I deploy with the hugo deploy command using deployment targets configured for cloud storage",
+      "relevant": [
+        "content/en/host-and-deploy/deploy-with-hugo-deploy.md",
+        "content/en/configuration/deployment.md",
+        "content/en/commands/hugo_deploy.md"
+      ],
+      "keys_on": "deploy-with-hugo-deploy.md describes workflow; configuration/deployment.md defines targets and matchers; hugo_deploy.md is the CLI reference"
+    },
+    {
+      "id": "mt-hd-08",
+      "class": "concept-multi",
+      "query": "how do I build site navigation by defining menu entries in content or configuration and rendering menu templates",
+      "relevant": [
+        "content/en/content-management/menus.md",
+        "content/en/configuration/menus.md",
+        "content/en/templates/menu.md",
+        "content/en/methods/menu-entry/URL.md"
+      ],
+      "keys_on": "menus.md explains menu entry sources; configuration/menus.md centralizes menu config; templates/menu.md renders menus; menu-entry/URL.md exposes entry URLs"
+    },
+    {
+      "id": "mt-hd-09",
+      "class": "concept-multi",
+      "query": "how do I create and use custom shortcodes including authoring templates and using the figure shortcode",
+      "relevant": [
+        "content/en/content-management/shortcodes.md",
+        "content/en/templates/shortcode.md",
+        "content/en/shortcodes/figure.md"
+      ],
+      "keys_on": "content-management/shortcodes.md explains shortcode use; templates/shortcode.md explains custom templates; figure.md documents an embedded shortcode"
+    },
+    {
+      "id": "mt-hd-10",
+      "class": "concept-multi",
+      "query": "how do render hook templates override Markdown links images code blocks and headings",
+      "relevant": [
+        "content/en/render-hooks/links.md",
+        "content/en/render-hooks/images.md",
+        "content/en/render-hooks/code-blocks.md",
+        "content/en/render-hooks/headings.md"
+      ],
+      "keys_on": "links/images/code-blocks/headings render-hook docs cover each Markdown element hook"
+    },
+    {
+      "id": "mt-hd-11",
+      "class": "concept-multi",
+      "query": "how do content summaries and related content sections work and how is related content configured",
+      "relevant": [
+        "content/en/content-management/summaries.md",
+        "content/en/content-management/related-content.md",
+        "content/en/configuration/related-content.md"
+      ],
+      "keys_on": "summaries.md covers manual/front matter/automatic summaries; related-content.md lists related content; configuration/related-content.md configures indexes"
+    },
+    {
+      "id": "mt-hd-12",
+      "class": "concept-multi",
+      "query": "how do I configure output formats choose which outputs pages render and customize RSS or sitemap templates",
+      "relevant": [
+        "content/en/configuration/output-formats.md",
+        "content/en/configuration/outputs.md",
+        "content/en/templates/rss.md",
+        "content/en/templates/sitemap.md"
+      ],
+      "keys_on": "output-formats.md defines formats; outputs.md chooses page-kind outputs; rss.md and sitemap.md customize built-in output templates"
+    },
+    {
+      "id": "mt-hd-13",
+      "class": "concept-multi",
+      "query": "how do front matter fields cascade and build options affect whether content is published rendered or listed",
+      "relevant": [
+        "content/en/content-management/front-matter.md",
+        "content/en/configuration/front-matter.md",
+        "content/en/configuration/cascade.md",
+        "content/en/content-management/build-options.md"
+      ],
+      "keys_on": "front-matter.md defines content metadata; configuration/front-matter.md controls dates and aliases; cascade.md propagates values; build-options.md controls rendering/listing/publishing"
+    },
+    {
+      "id": "mt-hd-14",
+      "class": "concept-multi",
+      "query": "how do Hugo templates use data sources and encode data as JSON for output",
+      "relevant": [
+        "content/en/content-management/data-sources.md",
+        "content/en/templates/introduction.md",
+        "content/en/functions/encoding/Jsonify.md"
+      ],
+      "keys_on": "data-sources.md covers local/remote data; templates/introduction.md explains template context; Jsonify encodes objects to JSON"
+    },
+    {
+      "id": "mt-hd-15",
+      "class": "concept-multi",
+      "query": "how do Markdown attributes and image render hooks interact with image resources and processing",
+      "relevant": [
+        "content/en/content-management/markdown-attributes.md",
+        "content/en/render-hooks/images.md",
+        "content/en/content-management/image-processing/index.md"
+      ],
+      "keys_on": "markdown-attributes.md adds HTML attributes; render-hooks/images.md customizes Markdown images; image-processing/index.md transforms resources"
+    },
+    {
+      "id": "mt-hd-16",
+      "class": "concept-multi",
+      "query": "how do Hugo module commands expose configured mounts and vendor module dependencies",
+      "relevant": [
+        "content/en/commands/hugo_config_mounts.md",
+        "content/en/commands/hugo_mod_vendor.md",
+        "content/en/hugo-modules/use-modules.md",
+        "content/en/configuration/module.md"
+      ],
+      "keys_on": "hugo_config_mounts.md prints mounts; hugo_mod_vendor.md vendors dependencies; use-modules.md covers module workflow; configuration/module.md defines mounts/imports"
+    },
+    {
+      "id": "mt-hd-17",
+      "class": "concept-multi",
+      "query": "how do I control URLs using front matter slugs permalink configuration and page relative permalinks",
+      "relevant": [
+        "content/en/content-management/urls.md",
+        "content/en/configuration/permalinks.md",
+        "content/en/methods/page/RelPermalink.md"
+      ],
+      "keys_on": "urls.md covers URL front matter; permalinks.md configures URL patterns; RelPermalink returns page-relative URLs"
+    },
+    {
+      "id": "mt-hd-18",
+      "class": "concept-multi",
+      "query": "how does Hugo pagination split list pages and expose pager state to templates",
+      "relevant": [
+        "content/en/configuration/pagination.md",
+        "content/en/templates/pagination.md",
+        "content/en/methods/pager/PageNumber.md"
+      ],
+      "keys_on": "configuration/pagination.md sets pagination; templates/pagination.md explains terminology/methods; PageNumber returns current pager number"
+    },
+    {
+      "id": "mt-hd-19",
+      "class": "concept-multi",
+      "query": "how do partial templates and partial decorators compose reusable template fragments",
+      "relevant": [
+        "content/en/templates/partial-decorators.md",
+        "content/en/functions/partials/Include.md",
+        "content/en/templates/introduction.md"
+      ],
+      "keys_on": "partial-decorators.md describes wrapper components; partials.Include executes templates; templates/introduction.md explains template context"
+    },
+    {
+      "id": "mt-hd-20",
+      "class": "concept-multi",
+      "query": "how do I configure and use syntax highlighting in Markdown code blocks and the highlight shortcode",
+      "relevant": [
+        "content/en/content-management/syntax-highlighting.md",
+        "content/en/shortcodes/highlight.md",
+        "content/en/configuration/markup.md"
+      ],
+      "keys_on": "syntax-highlighting.md covers fenced code blocks; highlight.md covers shortcode syntax; markup.md configures Goldmark/Chroma"
+    },
+    {
+      "id": "mt-hd-21",
+      "class": "concept-multi",
+      "query": "how do privacy security and service settings govern embedded templates and external integrations",
+      "relevant": [
+        "content/en/configuration/privacy.md",
+        "content/en/configuration/security.md",
+        "content/en/configuration/services.md"
+      ],
+      "keys_on": "privacy.md covers regional privacy and embedded templates; security.md controls allowed operations; services.md configures embedded services"
+    },
+    {
+      "id": "mt-hd-22",
+      "class": "concept-multi",
+      "query": "how do custom site parameters page parameters and the param shortcode resolve values in content and templates",
+      "relevant": [
+        "content/en/configuration/params.md",
+        "content/en/methods/page/Param.md",
+        "content/en/shortcodes/param.md"
+      ],
+      "keys_on": "params.md defines site params; Page.Param falls back from page to site params; param shortcode inserts parameter values"
+    },
+    {
+      "id": "mt-hd-23",
+      "class": "concept-multi",
+      "query": "how do archetypes and the hugo new content command create new content files in the expected project structure",
+      "relevant": [
+        "content/en/content-management/archetypes.md",
+        "content/en/commands/hugo_new_content.md",
+        "content/en/getting-started/directory-structure.md"
+      ],
+      "keys_on": "archetypes.md defines content templates; hugo_new_content.md is the CLI reference; directory-structure.md locates archetypes/content directories"
+    },
+    {
+      "id": "mt-hd-24",
+      "class": "concept-multi",
+      "query": "how do hosted deployment guides differ for GitHub Pages Netlify and Cloudflare Pages",
+      "relevant": [
+        "content/en/host-and-deploy/host-on-github-pages/index.md",
+        "content/en/host-and-deploy/host-on-netlify/index.md",
+        "content/en/host-and-deploy/host-on-cloudflare/index.md"
+      ],
+      "keys_on": "GitHub Pages, Netlify, and Cloudflare hosting guides document each provider-specific procedure"
+    }
+  ]
+}

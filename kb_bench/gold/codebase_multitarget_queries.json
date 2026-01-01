@@ -1,0 +1,262 @@
+{
+  "repo": "facebook/react",
+  "commit": "ad78e251e2f64638a326c038fe130b5ed00a2726",
+  "k": 10,
+  "_protocol": "BLIND multi-target eval queries: authored by reading source ONLY at the frozen commit; the author never ran any retriever, router, or scorer and never saw any recall/tax number before this file was written and committed. Every relevant file genuinely co-answers the query (a developer needs all of them). Each relevant set spans >= 2 directory shards under codebase_bench.shard_key(containers={'packages'}) so relevance concentration is non-degenerate. Frozen for scoring by the unchanged harness; no query edited after any score was observed. Git history is the blindness proof.",
+  "_class": "concept-multi: a single cross-cutting concept whose implementation is split across multiple files/packages.",
+  "queries": [
+    {
+      "id": "mt-01",
+      "class": "concept-multi",
+      "query": "how do the public useState and useEffect hook functions get wired to their reconciler implementations through React's shared internal dispatcher",
+      "relevant": [
+        "packages/react/src/ReactHooks.js",
+        "packages/shared/ReactSharedInternals.js",
+        "packages/react-reconciler/src/ReactFiberHooks.js"
+      ],
+      "keys_on": "ReactHooks.js: public useState/useEffect call resolveDispatcher() reading ReactSharedInternals.H | ReactSharedInternals.js: the shared singleton holding the current dispatcher H | ReactFiberHooks.js: renderWithHooks sets ReactSharedInternals.H to HooksDispatcherOnMount/Update, implements mountState/updateReducer/mountEffect"
+    },
+    {
+      "id": "mt-02",
+      "class": "concept-multi",
+      "query": "how does a React context value created with createContext get provided down the tree and read by consumers during render",
+      "relevant": [
+        "packages/react/src/ReactContext.js",
+        "packages/react-reconciler/src/ReactFiberNewContext.js",
+        "packages/react-reconciler/src/ReactFiberBeginWork.js"
+      ],
+      "keys_on": "ReactContext.js: createContext builds the context object with Provider/Consumer and $$typeof | ReactFiberNewContext.js: pushProvider/popProvider, readContext, propagateContextChange | ReactFiberBeginWork.js: updateContextProvider/updateContextConsumer dispatch during the render phase"
+    },
+    {
+      "id": "mt-03",
+      "class": "concept-multi",
+      "query": "what happens from calling createRoot().render() down to allocating the FiberRoot container in the reconciler",
+      "relevant": [
+        "packages/react-dom/src/client/ReactDOMRoot.js",
+        "packages/react-reconciler/src/ReactFiberReconciler.js",
+        "packages/react-reconciler/src/ReactFiberRoot.js"
+      ],
+      "keys_on": "ReactDOMRoot.js: createRoot + ReactDOMRoot.prototype.render call createContainer/updateContainer | ReactFiberReconciler.js: createContainer/updateContainer entry points | ReactFiberRoot.js: FiberRootNode + createFiberRoot allocate the root"
+    },
+    {
+      "id": "mt-04",
+      "class": "concept-multi",
+      "query": "how does the reconciler hand a root's pending work to the underlying cooperative scheduler to be run as a prioritized task",
+      "relevant": [
+        "packages/react-reconciler/src/ReactFiberRootScheduler.js",
+        "packages/react-reconciler/src/Scheduler.js",
+        "packages/scheduler/src/forks/Scheduler.js",
+        "packages/scheduler/src/SchedulerPriorities.js"
+      ],
+      "keys_on": "ReactFiberRootScheduler.js: scheduleTaskForRootDuringMicrotask calls Scheduler_scheduleCallback at a chosen priority | react-reconciler/src/Scheduler.js: ESM shim re-exporting scheduleCallback/ImmediatePriority from 'scheduler' | forks/Scheduler.js: unstable_scheduleCallback, MessageChannel task loop | SchedulerPriorities.js: ImmediatePriority/UserBlockingPriority/NormalPriority levels"
+    },
+    {
+      "id": "mt-05",
+      "class": "concept-multi",
+      "query": "how does the host-agnostic reconciler obtain its concrete DOM mutation operations like createInstance, appendChild and commitUpdate",
+      "relevant": [
+        "packages/react-reconciler/src/ReactFiberConfig.js",
+        "packages/react-dom-bindings/src/client/ReactFiberConfigDOM.js"
+      ],
+      "keys_on": "ReactFiberConfig.js: the host-config module the reconciler imports, shimmed per renderer (throws if unshimmed) | ReactFiberConfigDOM.js: the react-dom implementation of createInstance/appendChild/commitUpdate/commitTextUpdate"
+    },
+    {
+      "id": "mt-06",
+      "class": "concept-multi",
+      "query": "how is the update priority for a native DOM event determined and set before React processes the dispatched event",
+      "relevant": [
+        "packages/react-dom-bindings/src/events/ReactDOMEventListener.js",
+        "packages/react-dom-bindings/src/client/ReactDOMUpdatePriority.js",
+        "packages/react-reconciler/src/ReactEventPriorities.js"
+      ],
+      "keys_on": "ReactDOMEventListener.js: dispatchEvent maps domEventName via getEventPriority, wraps with setCurrentUpdatePriority(DiscreteEventPriority) | ReactDOMUpdatePriority.js: setCurrentUpdatePriority/getCurrentUpdatePriority/runWithPriority bridge to the reconciler | ReactEventPriorities.js: DiscreteEventPriority/ContinuousEventPriority/DefaultEventPriority and lanesToEventPriority"
+    },
+    {
+      "id": "mt-07",
+      "class": "concept-multi",
+      "query": "how does server-side streaming render produce an HTML stream, from the host-agnostic Fizz engine through the DOM-specific config to the browser renderToReadableStream entry",
+      "relevant": [
+        "packages/react-server/src/ReactFizzServer.js",
+        "packages/react-dom-bindings/src/server/ReactFizzConfigDOM.js",
+        "packages/react-dom/src/server/ReactDOMFizzServerBrowser.js"
+      ],
+      "keys_on": "ReactFizzServer.js: createRequest/performWork/renderNode streaming engine (host-agnostic) | ReactFizzConfigDOM.js: pushStartInstance/pushSegmentFinale/writeCompletedRoot DOM markup emission | ReactDOMFizzServerBrowser.js: renderToReadableStream public entry constructing the Fizz request"
+    },
+    {
+      "id": "mt-08",
+      "class": "concept-multi",
+      "query": "how are React Server Components serialized on the server and reconstructed on the client over the Flight wire protocol",
+      "relevant": [
+        "packages/react-server/src/ReactFlightServer.js",
+        "packages/react-client/src/ReactFlightClient.js"
+      ],
+      "keys_on": "ReactFlightServer.js: createRequest/renderModel/emitChunk serialize the model into row chunks | ReactFlightClient.js: createResponse/getRoot/processBinaryChunk parse chunks and rebuild the model on the client"
+    },
+    {
+      "id": "mt-09",
+      "class": "concept-multi",
+      "query": "how does the webpack Server Components server entry drive the core Flight server to stream a request",
+      "relevant": [
+        "packages/react-server-dom-webpack/src/server/ReactFlightDOMServerBrowser.js",
+        "packages/react-server/src/ReactFlightServer.js"
+      ],
+      "keys_on": "ReactFlightDOMServerBrowser.js: renderToReadableStream wires the webpack bundler config and calls createRequest | ReactFlightServer.js: createRequest/startWork the bundler-agnostic Flight engine it delegates to"
+    },
+    {
+      "id": "mt-10",
+      "class": "concept-multi",
+      "query": "how is a React.lazy component's payload thenable resolved, suspending the render phase until it settles",
+      "relevant": [
+        "packages/react/src/ReactLazy.js",
+        "packages/react-reconciler/src/ReactFiberBeginWork.js",
+        "packages/react-reconciler/src/ReactFiberThenable.js"
+      ],
+      "keys_on": "ReactLazy.js: lazy() builds the LazyComponent payload (_status/_result thenable) tagged REACT_LAZY_TYPE | ReactFiberBeginWork.js: mountLazyComponent initializes the payload during begin work | ReactFiberThenable.js: trackUsedThenable throws SuspenseException while the thenable is pending"
+    },
+    {
+      "id": "mt-11",
+      "class": "concept-multi",
+      "query": "how does startTransition mark updates as transitions and route them onto lower-priority transition lanes",
+      "relevant": [
+        "packages/react/src/ReactStartTransition.js",
+        "packages/react-reconciler/src/ReactFiberHooks.js",
+        "packages/react-reconciler/src/ReactFiberLane.js"
+      ],
+      "keys_on": "ReactStartTransition.js: public startTransition sets ReactSharedInternals.T transition context | ReactFiberHooks.js: useTransition/mountTransition/startTransition hook implementation | ReactFiberLane.js: TransitionLanes bitmask + claimNextTransitionUpdateLane allocation"
+    },
+    {
+      "id": "mt-12",
+      "class": "concept-multi",
+      "query": "how does useSyncExternalStore subscribe to an external store, using the built-in reconciler hook with a userland shim fallback",
+      "relevant": [
+        "packages/use-sync-external-store/src/useSyncExternalStoreShimClient.js",
+        "packages/react-reconciler/src/ReactFiberHooks.js"
+      ],
+      "keys_on": "useSyncExternalStoreShimClient.js: the useEffect/useState-based shim for renderers without the built-in API | ReactFiberHooks.js: mountSyncExternalStore/updateSyncExternalStore the first-class reconciler implementation"
+    },
+    {
+      "id": "mt-13",
+      "class": "concept-multi",
+      "query": "how does React report an uncaught render error to the host environment's global error handler",
+      "relevant": [
+        "packages/react-reconciler/src/ReactFiberErrorLogger.js",
+        "packages/shared/reportGlobalError.js"
+      ],
+      "keys_on": "ReactFiberErrorLogger.js: defaultOnUncaughtError/logUncaughtError forward errors to the host | reportGlobalError.js: the shared reportError/ErrorEvent global-error emitter it calls"
+    },
+    {
+      "id": "mt-14",
+      "class": "concept-multi",
+      "query": "how does JSX element creation tag the produced element object with the REACT_ELEMENT_TYPE symbol",
+      "relevant": [
+        "packages/react/src/jsx/ReactJSXElement.js",
+        "packages/shared/ReactSymbols.js"
+      ],
+      "keys_on": "ReactJSXElement.js: jsxProd/jsxDEV/createElement build ReactElement with $$typeof: REACT_ELEMENT_TYPE | ReactSymbols.js: defines REACT_ELEMENT_TYPE and the other well-known type symbols"
+    },
+    {
+      "id": "mt-15",
+      "class": "concept-multi",
+      "query": "how does React expose its shared internals (current dispatcher and owner) through separate client and server build variants",
+      "relevant": [
+        "packages/react/src/ReactSharedInternalsClient.js",
+        "packages/react/src/ReactSharedInternalsServer.js",
+        "packages/shared/ReactSharedInternals.js"
+      ],
+      "keys_on": "ReactSharedInternalsClient.js: client SharedStateClient object (H/A/owner/actQueue) | ReactSharedInternalsServer.js: server-flavored shared internals | shared/ReactSharedInternals.js: re-exports React.__CLIENT_INTERNALS_DO_NOT_USE consumed across packages"
+    },
+    {
+      "id": "mt-16",
+      "class": "concept-multi",
+      "query": "how is a cache instance created for the public cache API and tracked on a fiber's cache component during render",
+      "relevant": [
+        "packages/react/src/ReactCacheImpl.js",
+        "packages/react-reconciler/src/ReactFiberCacheComponent.js"
+      ],
+      "keys_on": "ReactCacheImpl.js: createCacheRoot/createCacheNode backing the public cache() | ReactFiberCacheComponent.js: the reconciler Cache type, pushCacheProvider/popCacheProvider tracking on the fiber tree"
+    },
+    {
+      "id": "mt-17",
+      "class": "concept-multi",
+      "query": "how are forwardRef and memo higher-order component types created and then rendered by the reconciler's begin-work dispatch",
+      "relevant": [
+        "packages/react/src/ReactForwardRef.js",
+        "packages/react/src/ReactMemo.js",
+        "packages/react-reconciler/src/ReactFiberBeginWork.js"
+      ],
+      "keys_on": "ReactForwardRef.js: forwardRef wraps render with REACT_FORWARD_REF_TYPE | ReactMemo.js: memo wraps type with REACT_MEMO_TYPE | ReactFiberBeginWork.js: updateForwardRef/updateMemoComponent/updateSimpleMemoComponent render those wrappers"
+    },
+    {
+      "id": "mt-18",
+      "class": "concept-multi",
+      "query": "how does a class component setState call flow from the base Component into the reconciler's update queue and lifecycle processing",
+      "relevant": [
+        "packages/react/src/ReactBaseClasses.js",
+        "packages/react-reconciler/src/ReactFiberClassComponent.js",
+        "packages/react-reconciler/src/ReactFiberClassUpdateQueue.js"
+      ],
+      "keys_on": "ReactBaseClasses.js: Component.setState/forceUpdate call this.updater.enqueueSetState | ReactFiberClassComponent.js: classComponentUpdater + updateClassInstance lifecycle | ReactFiberClassUpdateQueue.js: enqueueUpdate/processUpdateQueue applying the queued state"
+    },
+    {
+      "id": "mt-19",
+      "class": "concept-multi",
+      "query": "how does React hydrate server-rendered DOM markup by walking existing nodes and claiming them as hydratable instances",
+      "relevant": [
+        "packages/react-dom-bindings/src/client/ReactFiberConfigDOM.js",
+        "packages/react-reconciler/src/ReactFiberHydrationContext.js"
+      ],
+      "keys_on": "ReactFiberConfigDOM.js: canHydrateInstance/getNextHydratableSibling/hydrateInstance DOM hydration host methods | ReactFiberHydrationContext.js: tryToClaimNextHydratableInstance/prepareToHydrateHostInstance reconciler hydration cursor"
+    },
+    {
+      "id": "mt-20",
+      "class": "concept-multi",
+      "query": "how does the legacy renderToString API produce a non-streaming HTML string by driving the Fizz engine with the legacy DOM config",
+      "relevant": [
+        "packages/react-dom/src/server/ReactDOMLegacyServerImpl.js",
+        "packages/react-server/src/ReactFizzServer.js",
+        "packages/react-dom-bindings/src/server/ReactFizzConfigDOMLegacy.js"
+      ],
+      "keys_on": "ReactDOMLegacyServerImpl.js: renderToStringImpl creates a Fizz request and drains it synchronously | ReactFizzServer.js: createRequest/performWork engine | ReactFizzConfigDOMLegacy.js: the legacy (no bootstrap-script) DOM Fizz config"
+    },
+    {
+      "id": "mt-21",
+      "class": "concept-multi",
+      "query": "how is a server action argument payload encoded on the client and decoded back into values on the server in the Flight reply protocol",
+      "relevant": [
+        "packages/react-server/src/ReactFlightReplyServer.js",
+        "packages/react-client/src/ReactFlightReplyClient.js"
+      ],
+      "keys_on": "ReactFlightReplyServer.js: createResponse/decodeReply rebuild arguments from the reply form data | ReactFlightReplyClient.js: processReply/encodeReply serialize client arguments into the reply payload"
+    },
+    {
+      "id": "mt-22",
+      "class": "concept-multi",
+      "query": "how does react-is determine the kind of a React value such as an element, fragment, or memo from its type symbol",
+      "relevant": [
+        "packages/react-is/src/ReactIs.js",
+        "packages/shared/ReactSymbols.js"
+      ],
+      "keys_on": "ReactIs.js: typeOf/isFragment/isMemo switch on REACT_*_TYPE | ReactSymbols.js: the canonical REACT_ELEMENT_TYPE/REACT_FRAGMENT_TYPE/REACT_MEMO_TYPE definitions it compares against"
+    },
+    {
+      "id": "mt-23",
+      "class": "concept-multi",
+      "query": "how are Flight temporary references created and resolved across the server and client so non-serializable objects can round-trip",
+      "relevant": [
+        "packages/react-server/src/ReactFlightServerTemporaryReferences.js",
+        "packages/react-client/src/ReactFlightTemporaryReferences.js"
+      ],
+      "keys_on": "ReactFlightServerTemporaryReferences.js: createTemporaryReferenceSet/registerTemporaryReference on the server | ReactFlightTemporaryReferences.js: createTemporaryReferenceSet/writeTemporaryReference/readTemporaryReference on the client"
+    },
+    {
+      "id": "mt-24",
+      "class": "concept-multi",
+      "query": "how does the public act() testing helper drain the reconciler's internal act work queue",
+      "relevant": [
+        "packages/react/src/ReactAct.js",
+        "packages/react-reconciler/src/ReactFiberAct.js"
+      ],
+      "keys_on": "ReactAct.js: act() pushes onto ReactSharedInternals.actQueue and flushes | ReactFiberAct.js: act environment flag + queueing the reconciler uses to batch act work"
+    }
+  ]
+}

@@ -1,0 +1,222 @@
+{
+  "backend": "reasoning",
+  "backend_stats": {
+    "api_requests": 643,
+    "empty_contents": 0,
+    "retries": 0,
+    "served_models": [
+      "gpt-5-2025-08-07"
+    ],
+    "worker_count": 8
+  },
+  "containers": [
+    "dask"
+  ],
+  "corpus": "react",
+  "csv": "/tmp/opencode/gpt5-run/dask.csv",
+  "gen_config": {
+    "max_completion_tokens": 4096,
+    "max_tokens": null,
+    "temperature": "not_sent",
+    "workers": 8
+  },
+  "gold": "kb-bench-root/kb_bench/gold/locbench_dask.json",
+  "kind": "parallel-llm",
+  "manifest_style": "descriptive",
+  "model": "gpt-5_2025-08-07",
+  "n_episodes": 160,
+  "n_files": 272,
+  "n_queries": 20,
+  "repo": "kb-bench-root/kb_bench/.cache/repos/dask",
+  "rows": [
+    {
+      "budget": 5,
+      "digest": "543cc37556dda5810c4b261cbf20f79bf952e56acf462f56c6b03012de5ba27c",
+      "mean_reads_consumed": 2.2,
+      "mean_reads_to_success": 2.1875,
+      "mode": "monolithic",
+      "model_calls": 64,
+      "n": 20,
+      "n_success": 16,
+      "parse_failure_rate": 0.0,
+      "parse_failures": 0,
+      "policy": "llm",
+      "run_index": 1,
+      "success_at_budget": 0.8
+    },
+    {
+      "budget": 10,
+      "digest": "08d0618d42940af93f2178d0b8e2f9c831cbe44ee63d747cd423394ca430af8f",
+      "mean_reads_consumed": 3.1,
+      "mean_reads_to_success": 2.6875,
+      "mode": "monolithic",
+      "model_calls": 94,
+      "n": 20,
+      "n_success": 16,
+      "parse_failure_rate": 0.0,
+      "parse_failures": 0,
+      "policy": "llm",
+      "run_index": 1,
+      "success_at_budget": 0.8
+    },
+    {
+      "budget": 20,
+      "digest": "f68e09bd5c310ed15559294e6c182b4219ee99c19a15b476742379e3eebb04db",
+      "mean_reads_consumed": 3.2,
+      "mean_reads_to_success": 2.9333,
+      "mode": "monolithic",
+      "model_calls": 100,
+      "n": 20,
+      "n_success": 15,
+      "parse_failure_rate": 0.0,
+      "parse_failures": 0,
+      "policy": "llm",
+      "run_index": 1,
+      "success_at_budget": 0.75
+    },
+    {
+      "budget": 40,
+      "digest": "5c02cec5a45108ce16c09d76de5f718ad9dd7d0e8bd13961ed543f246f19a08a",
+      "mean_reads_consumed": 3.1,
+      "mean_reads_to_success": 2.375,
+      "mode": "monolithic",
+      "model_calls": 90,
+      "n": 20,
+      "n_success": 16,
+      "parse_failure_rate": 0.0,
+      "parse_failures": 0,
+      "policy": "llm",
+      "run_index": 1,
+      "success_at_budget": 0.8
+    },
+    {
+      "budget": 5,
+      "digest": "87c5e74170cbe1e6744930fed196d5afeb41a2b90e46df4925099d90b786bc87",
+      "mean_reads_consumed": 2.25,
+      "mean_reads_to_success": 2.3333,
+      "mode": "sharded:directory",
+      "model_calls": 65,
+      "n": 20,
+      "n_success": 15,
+      "parse_failure_rate": 0.0,
+      "parse_failures": 0,
+      "policy": "llm",
+      "run_index": 1,
+      "success_at_budget": 0.75
+    },
+    {
+      "budget": 10,
+      "digest": "e6a15b3baa89dccea03c85aad0f7d7c3f2f65cbc65568e35102e78a654a0bf49",
+      "mean_reads_consumed": 2.7,
+      "mean_reads_to_success": 2.875,
+      "mode": "sharded:directory",
+      "model_calls": 74,
+      "n": 20,
+      "n_success": 16,
+      "parse_failure_rate": 0.0,
+      "parse_failures": 0,
+      "policy": "llm",
+      "run_index": 1,
+      "success_at_budget": 0.8
+    },
+    {
+      "budget": 20,
+      "digest": "a892a4c4cb39ee80ea17bbcf3a524d7ee287f14137025a7b79f0efd8965ee1af",
+      "mean_reads_consumed": 2.6,
+      "mean_reads_to_success": 2.625,
+      "mode": "sharded:directory",
+      "model_calls": 72,
+      "n": 20,
+      "n_success": 16,
+      "parse_failure_rate": 0.0,
+      "parse_failures": 0,
+      "policy": "llm",
+      "run_index": 1,
+      "success_at_budget": 0.8
+    },
+    {
+      "budget": 40,
+      "digest": "1cd523423f938937ac862d78ff267ade52730195be70cd817a79985e03bf90b1",
+      "mean_reads_consumed": 2.7,
+      "mean_reads_to_success": 2.4667,
+      "mode": "sharded:directory",
+      "model_calls": 76,
+      "n": 20,
+      "n_success": 15,
+      "parse_failure_rate": 0.0,
+      "parse_failures": 0,
+      "policy": "llm",
+      "run_index": 1,
+      "success_at_budget": 0.75
+    }
+  ],
+  "run_digests": [
+    {
+      "digest": "9ed6b021f8915c06d9bdc6805f37d53fdd7abd5cfc086771a70e96e6db26595b",
+      "run_index": 1
+    }
+  ],
+  "skip_dirs": [
+    ".cache",
+    ".git",
+    ".next",
+    ".yarn",
+    "__pycache__",
+    "build",
+    "coverage",
+    "dist",
+    "node_modules",
+    "out"
+  ],
+  "traces": "/tmp/opencode/gpt5-run/dask-traces.jsonl",
+  "worker_stats": [
+    {
+      "api_requests": 74,
+      "empty_contents": 0,
+      "retries": 0,
+      "served_model": "gpt-5-2025-08-07"
+    },
+    {
+      "api_requests": 80,
+      "empty_contents": 0,
+      "retries": 0,
+      "served_model": "gpt-5-2025-08-07"
+    },
+    {
+      "api_requests": 81,
+      "empty_contents": 0,
+      "retries": 0,
+      "served_model": "gpt-5-2025-08-07"
+    },
+    {
+      "api_requests": 78,
+      "empty_contents": 0,
+      "retries": 0,
+      "served_model": "gpt-5-2025-08-07"
+    },
+    {
+      "api_requests": 88,
+      "empty_contents": 0,
+      "retries": 0,
+      "served_model": "gpt-5-2025-08-07"
+    },
+    {
+      "api_requests": 80,
+      "empty_contents": 0,
+      "retries": 0,
+      "served_model": "gpt-5-2025-08-07"
+    },
+    {
+      "api_requests": 83,
+      "empty_contents": 0,
+      "retries": 0,
+      "served_model": "gpt-5-2025-08-07"
+    },
+    {
+      "api_requests": 79,
+      "empty_contents": 0,
+      "retries": 0,
+      "served_model": "gpt-5-2025-08-07"
+    }
+  ]
+}

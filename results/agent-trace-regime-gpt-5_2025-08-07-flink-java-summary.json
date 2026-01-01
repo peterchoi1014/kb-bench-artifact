@@ -1,0 +1,222 @@
+{
+  "backend": "reasoning",
+  "backend_stats": {
+    "api_requests": 2203,
+    "empty_contents": 4,
+    "retries": 0,
+    "served_models": [
+      "gpt-5-2025-08-07"
+    ],
+    "worker_count": 8
+  },
+  "containers": [
+    "packages"
+  ],
+  "corpus": "react",
+  "csv": "/tmp/opencode/gpt5-run/flink-java.csv",
+  "gen_config": {
+    "max_completion_tokens": 4096,
+    "max_tokens": null,
+    "temperature": "not_sent",
+    "workers": 8
+  },
+  "gold": "kb-bench-root/kb_bench/gold/codesearchnet_flink-java.json",
+  "kind": "parallel-llm",
+  "manifest_style": "descriptive",
+  "model": "gpt-5_2025-08-07",
+  "n_episodes": 400,
+  "n_files": 1067,
+  "n_queries": 50,
+  "repo": "kb-bench-root/kb_bench/.cache/codesearchnet/apache__flink",
+  "rows": [
+    {
+      "budget": 5,
+      "digest": "5411c9a732f9ebb9407b8cf51bf74c5ce3ba90ad67dc6eff0f62141baf0dac90",
+      "mean_reads_consumed": 3.3,
+      "mean_reads_to_success": 2.625,
+      "mode": "monolithic",
+      "model_calls": 215,
+      "n": 50,
+      "n_success": 16,
+      "parse_failure_rate": 0.0,
+      "parse_failures": 0,
+      "policy": "llm",
+      "run_index": 1,
+      "success_at_budget": 0.32
+    },
+    {
+      "budget": 10,
+      "digest": "66ab839264b061024d93428a436caf32d2aea007c8869f37de3d680d2ed5aafd",
+      "mean_reads_consumed": 6.0,
+      "mean_reads_to_success": 4.6667,
+      "mode": "monolithic",
+      "model_calls": 350,
+      "n": 50,
+      "n_success": 18,
+      "parse_failure_rate": 0.0,
+      "parse_failures": 0,
+      "policy": "llm",
+      "run_index": 1,
+      "success_at_budget": 0.36
+    },
+    {
+      "budget": 20,
+      "digest": "f5e261566878afe43e54a76d887747cca78444fb3ce6c3d57270b7adf5b69d02",
+      "mean_reads_consumed": 5.96,
+      "mean_reads_to_success": 5.1765,
+      "mode": "monolithic",
+      "model_calls": 371,
+      "n": 50,
+      "n_success": 17,
+      "parse_failure_rate": 0.0,
+      "parse_failures": 0,
+      "policy": "llm",
+      "run_index": 1,
+      "success_at_budget": 0.34
+    },
+    {
+      "budget": 40,
+      "digest": "2f5b62ea014266bc02dd377314746c9f0be9641c812a22a5d0fe794f6b65c6f3",
+      "mean_reads_consumed": 5.82,
+      "mean_reads_to_success": 4.1111,
+      "mode": "monolithic",
+      "model_calls": 372,
+      "n": 50,
+      "n_success": 18,
+      "parse_failure_rate": 0.0,
+      "parse_failures": 0,
+      "policy": "llm",
+      "run_index": 1,
+      "success_at_budget": 0.36
+    },
+    {
+      "budget": 5,
+      "digest": "72f03cb6d5d79a50a89aea2920560a7b08256b0c3501ced99b304b3e31c1fdf1",
+      "mean_reads_consumed": 2.56,
+      "mean_reads_to_success": 2.1923,
+      "mode": "sharded:directory",
+      "model_calls": 186,
+      "n": 50,
+      "n_success": 26,
+      "parse_failure_rate": 0.0,
+      "parse_failures": 0,
+      "policy": "llm",
+      "run_index": 1,
+      "success_at_budget": 0.52
+    },
+    {
+      "budget": 10,
+      "digest": "6fdd97b174e4af113cb36877f12d0c157ff82e25d5da8d2cc2d70cd849fd0e26",
+      "mean_reads_consumed": 2.88,
+      "mean_reads_to_success": 2.4828,
+      "mode": "sharded:directory",
+      "model_calls": 224,
+      "n": 50,
+      "n_success": 29,
+      "parse_failure_rate": 0.0,
+      "parse_failures": 0,
+      "policy": "llm",
+      "run_index": 1,
+      "success_at_budget": 0.58
+    },
+    {
+      "budget": 20,
+      "digest": "db72dac8d28a53ddf139fb4aacb2f4b223127c3574cf51ae1285aa63c2698356",
+      "mean_reads_consumed": 3.12,
+      "mean_reads_to_success": 2.7097,
+      "mode": "sharded:directory",
+      "model_calls": 230,
+      "n": 50,
+      "n_success": 31,
+      "parse_failure_rate": 0.0,
+      "parse_failures": 0,
+      "policy": "llm",
+      "run_index": 1,
+      "success_at_budget": 0.62
+    },
+    {
+      "budget": 40,
+      "digest": "ccf8ae75fcdf0f1b501a58b4cfa8d0658efdc854c72ee2fc01de6f8e89b3728a",
+      "mean_reads_consumed": 3.4,
+      "mean_reads_to_success": 3.0357,
+      "mode": "sharded:directory",
+      "model_calls": 247,
+      "n": 50,
+      "n_success": 28,
+      "parse_failure_rate": 0.0,
+      "parse_failures": 0,
+      "policy": "llm",
+      "run_index": 1,
+      "success_at_budget": 0.56
+    }
+  ],
+  "run_digests": [
+    {
+      "digest": "dd29c0384970990bef1de58e23422aeb20498a9e865e1b46753e55a08813c2ad",
+      "run_index": 1
+    }
+  ],
+  "skip_dirs": [
+    ".cache",
+    ".git",
+    ".next",
+    ".yarn",
+    "__pycache__",
+    "build",
+    "coverage",
+    "dist",
+    "node_modules",
+    "out"
+  ],
+  "traces": "/tmp/opencode/gpt5-run/flink-java-traces.jsonl",
+  "worker_stats": [
+    {
+      "api_requests": 274,
+      "empty_contents": 1,
+      "retries": 0,
+      "served_model": "gpt-5-2025-08-07"
+    },
+    {
+      "api_requests": 297,
+      "empty_contents": 0,
+      "retries": 0,
+      "served_model": "gpt-5-2025-08-07"
+    },
+    {
+      "api_requests": 266,
+      "empty_contents": 1,
+      "retries": 0,
+      "served_model": "gpt-5-2025-08-07"
+    },
+    {
+      "api_requests": 312,
+      "empty_contents": 0,
+      "retries": 0,
+      "served_model": "gpt-5-2025-08-07"
+    },
+    {
+      "api_requests": 258,
+      "empty_contents": 0,
+      "retries": 0,
+      "served_model": "gpt-5-2025-08-07"
+    },
+    {
+      "api_requests": 302,
+      "empty_contents": 0,
+      "retries": 0,
+      "served_model": "gpt-5-2025-08-07"
+    },
+    {
+      "api_requests": 250,
+      "empty_contents": 0,
+      "retries": 0,
+      "served_model": "gpt-5-2025-08-07"
+    },
+    {
+      "api_requests": 244,
+      "empty_contents": 2,
+      "retries": 0,
+      "served_model": "gpt-5-2025-08-07"
+    }
+  ]
+}

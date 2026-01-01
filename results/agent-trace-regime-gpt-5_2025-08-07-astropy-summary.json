@@ -1,0 +1,222 @@
+{
+  "backend": "reasoning",
+  "backend_stats": {
+    "api_requests": 1065,
+    "empty_contents": 0,
+    "retries": 0,
+    "served_models": [
+      "gpt-5-2025-08-07"
+    ],
+    "worker_count": 8
+  },
+  "containers": [
+    "astropy"
+  ],
+  "corpus": "react",
+  "csv": "/tmp/opencode/gpt5-run/astropy.csv",
+  "gen_config": {
+    "max_completion_tokens": 4096,
+    "max_tokens": null,
+    "temperature": "not_sent",
+    "workers": 8
+  },
+  "gold": "kb-bench-root/kb_bench/gold/swebench_astropy.json",
+  "kind": "parallel-llm",
+  "manifest_style": "descriptive",
+  "model": "gpt-5_2025-08-07",
+  "n_episodes": 152,
+  "n_files": 1040,
+  "n_queries": 19,
+  "repo": "kb-bench-root/kb_bench/.cache/repos/astropy",
+  "rows": [
+    {
+      "budget": 5,
+      "digest": "4fe8ad6f1c3544b28e4824c6458ed5629ac2ee37f1b0775376893d21d026ce6a",
+      "mean_reads_consumed": 4.7895,
+      "mean_reads_to_success": 4.6667,
+      "mode": "monolithic",
+      "model_calls": 110,
+      "n": 19,
+      "n_success": 9,
+      "parse_failure_rate": 0.0,
+      "parse_failures": 0,
+      "policy": "llm",
+      "run_index": 1,
+      "success_at_budget": 0.4737
+    },
+    {
+      "budget": 10,
+      "digest": "0761f260c9faf8285503f0d6b9d3f1305de79e681add68e30c7335352ef552d3",
+      "mean_reads_consumed": 9.5263,
+      "mean_reads_to_success": 9.3571,
+      "mode": "monolithic",
+      "model_calls": 200,
+      "n": 19,
+      "n_success": 14,
+      "parse_failure_rate": 0.0,
+      "parse_failures": 0,
+      "policy": "llm",
+      "run_index": 1,
+      "success_at_budget": 0.7368
+    },
+    {
+      "budget": 20,
+      "digest": "5f9dd924a7f9886a3fd1a81a17cd9c3c6f3bd7c0fc8d2bef08c139e02c3e85bb",
+      "mean_reads_consumed": 9.5263,
+      "mean_reads_to_success": 9.1,
+      "mode": "monolithic",
+      "model_calls": 258,
+      "n": 19,
+      "n_success": 10,
+      "parse_failure_rate": 0.0,
+      "parse_failures": 0,
+      "policy": "llm",
+      "run_index": 1,
+      "success_at_budget": 0.5263
+    },
+    {
+      "budget": 40,
+      "digest": "11bcd1810f7ac3f26179f83b767b17e7f40a3d49ac51192e304f3410f6ad9442",
+      "mean_reads_consumed": 9.5263,
+      "mean_reads_to_success": 9.3077,
+      "mode": "monolithic",
+      "model_calls": 248,
+      "n": 19,
+      "n_success": 13,
+      "parse_failure_rate": 0.0,
+      "parse_failures": 0,
+      "policy": "llm",
+      "run_index": 1,
+      "success_at_budget": 0.6842
+    },
+    {
+      "budget": 5,
+      "digest": "eefaf1f11f46cdb350f74e149a72262272317533c9a23cb42d5881f4b25f93f3",
+      "mean_reads_consumed": 2.1053,
+      "mean_reads_to_success": 2.0625,
+      "mode": "sharded:directory",
+      "model_calls": 59,
+      "n": 19,
+      "n_success": 16,
+      "parse_failure_rate": 0.0,
+      "parse_failures": 0,
+      "policy": "llm",
+      "run_index": 1,
+      "success_at_budget": 0.8421
+    },
+    {
+      "budget": 10,
+      "digest": "495643c407a1b1bc81208dcacfd8a3d2be2eea9af00b83c43f2107f6c2da5627",
+      "mean_reads_consumed": 2.1053,
+      "mean_reads_to_success": 2.0625,
+      "mode": "sharded:directory",
+      "model_calls": 59,
+      "n": 19,
+      "n_success": 16,
+      "parse_failure_rate": 0.0,
+      "parse_failures": 0,
+      "policy": "llm",
+      "run_index": 1,
+      "success_at_budget": 0.8421
+    },
+    {
+      "budget": 20,
+      "digest": "cff702ff58a66cf0963704d95a070e0ba3c5c13844f9336168ffd0c3387344da",
+      "mean_reads_consumed": 2.3158,
+      "mean_reads_to_success": 2.25,
+      "mode": "sharded:directory",
+      "model_calls": 63,
+      "n": 19,
+      "n_success": 16,
+      "parse_failure_rate": 0.0,
+      "parse_failures": 0,
+      "policy": "llm",
+      "run_index": 1,
+      "success_at_budget": 0.8421
+    },
+    {
+      "budget": 40,
+      "digest": "3e658d059d10ac215d7822510b8f689fee42ab1b11595b2af21de88a6c9d4045",
+      "mean_reads_consumed": 2.1579,
+      "mean_reads_to_success": 2.0625,
+      "mode": "sharded:directory",
+      "model_calls": 60,
+      "n": 19,
+      "n_success": 16,
+      "parse_failure_rate": 0.0,
+      "parse_failures": 0,
+      "policy": "llm",
+      "run_index": 1,
+      "success_at_budget": 0.8421
+    }
+  ],
+  "run_digests": [
+    {
+      "digest": "15f216acde74eac22d9c77134532a56b48a812aee50eb98ba8067da10edff905",
+      "run_index": 1
+    }
+  ],
+  "skip_dirs": [
+    ".cache",
+    ".git",
+    ".next",
+    ".yarn",
+    "__pycache__",
+    "build",
+    "coverage",
+    "dist",
+    "node_modules",
+    "out"
+  ],
+  "traces": "/tmp/opencode/gpt5-run/astropy-traces.jsonl",
+  "worker_stats": [
+    {
+      "api_requests": 148,
+      "empty_contents": 0,
+      "retries": 0,
+      "served_model": "gpt-5-2025-08-07"
+    },
+    {
+      "api_requests": 140,
+      "empty_contents": 0,
+      "retries": 0,
+      "served_model": "gpt-5-2025-08-07"
+    },
+    {
+      "api_requests": 141,
+      "empty_contents": 0,
+      "retries": 0,
+      "served_model": "gpt-5-2025-08-07"
+    },
+    {
+      "api_requests": 131,
+      "empty_contents": 0,
+      "retries": 0,
+      "served_model": "gpt-5-2025-08-07"
+    },
+    {
+      "api_requests": 124,
+      "empty_contents": 0,
+      "retries": 0,
+      "served_model": "gpt-5-2025-08-07"
+    },
+    {
+      "api_requests": 118,
+      "empty_contents": 0,
+      "retries": 0,
+      "served_model": "gpt-5-2025-08-07"
+    },
+    {
+      "api_requests": 131,
+      "empty_contents": 0,
+      "retries": 0,
+      "served_model": "gpt-5-2025-08-07"
+    },
+    {
+      "api_requests": 132,
+      "empty_contents": 0,
+      "retries": 0,
+      "served_model": "gpt-5-2025-08-07"
+    }
+  ]
+}

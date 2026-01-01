@@ -1,0 +1,151 @@
+{
+  "backend_stats": {
+    "api_requests": 741,
+    "empty_contents": 0,
+    "retries": 0,
+    "served_model": "gpt-4.1-2025-04-14"
+  },
+  "containers": [
+    "astropy"
+  ],
+  "csv": "kb-bench-root/kb_bench/data/agent-trace-swebench-astropy.csv",
+  "digest": "5fa1f31cea8573d767badb1931d3338595ef92395eeaacc75d202b23b74559e1",
+  "gen_config": {
+    "api_version": "2025-01-01-preview",
+    "backend": "internal-endpoint-azure-openai",
+    "deployment": "gpt-4.1_2025-04-14",
+    "endpoint": "<internal-inference-endpoint>",
+    "max_tokens": 64,
+    "scope": "<internal-scope>",
+    "temperature": 0,
+    "top_p": null
+  },
+  "gold": "kb-bench-root/kb_bench/gold/swebench_astropy.json",
+  "kind": "llm",
+  "manifest_style": "descriptive",
+  "model": "gpt-4.1_2025-04-14",
+  "n_episodes": 152,
+  "n_files": 1040,
+  "n_queries": 19,
+  "repo": "kb-bench-root/kb_bench/.cache/repos/astropy",
+  "revision": "gpt-4.1-2025-04-14",
+  "rows": [
+    {
+      "budget": 5,
+      "mean_reads_consumed": 3.1579,
+      "mean_reads_to_success": 3.4,
+      "mode": "monolithic",
+      "model_calls": 79,
+      "n": 19,
+      "n_success": 5,
+      "parse_failure_rate": 0.0,
+      "parse_failures": 0,
+      "policy": "llm",
+      "success_at_budget": 0.2632
+    },
+    {
+      "budget": 10,
+      "mean_reads_consumed": 5.5263,
+      "mean_reads_to_success": 5.7,
+      "mode": "monolithic",
+      "model_calls": 124,
+      "n": 19,
+      "n_success": 10,
+      "parse_failure_rate": 0.0,
+      "parse_failures": 0,
+      "policy": "llm",
+      "success_at_budget": 0.5263
+    },
+    {
+      "budget": 20,
+      "mean_reads_consumed": 6.4211,
+      "mean_reads_to_success": 7.2,
+      "mode": "monolithic",
+      "model_calls": 141,
+      "n": 19,
+      "n_success": 10,
+      "parse_failure_rate": 0.0,
+      "parse_failures": 0,
+      "policy": "llm",
+      "success_at_budget": 0.5263
+    },
+    {
+      "budget": 40,
+      "mean_reads_consumed": 6.8421,
+      "mean_reads_to_success": 7.5455,
+      "mode": "monolithic",
+      "model_calls": 149,
+      "n": 19,
+      "n_success": 11,
+      "parse_failure_rate": 0.0,
+      "parse_failures": 0,
+      "policy": "llm",
+      "success_at_budget": 0.5789
+    },
+    {
+      "budget": 5,
+      "mean_reads_consumed": 2.1053,
+      "mean_reads_to_success": 2.0588,
+      "mode": "sharded:directory",
+      "model_calls": 59,
+      "n": 19,
+      "n_success": 17,
+      "parse_failure_rate": 0.0,
+      "parse_failures": 0,
+      "policy": "llm",
+      "success_at_budget": 0.8947
+    },
+    {
+      "budget": 10,
+      "mean_reads_consumed": 2.1579,
+      "mean_reads_to_success": 2.0588,
+      "mode": "sharded:directory",
+      "model_calls": 62,
+      "n": 19,
+      "n_success": 17,
+      "parse_failure_rate": 0.0,
+      "parse_failures": 0,
+      "policy": "llm",
+      "success_at_budget": 0.8947
+    },
+    {
+      "budget": 20,
+      "mean_reads_consumed": 2.2632,
+      "mean_reads_to_success": 2.0,
+      "mode": "sharded:directory",
+      "model_calls": 65,
+      "n": 19,
+      "n_success": 17,
+      "parse_failure_rate": 0.0,
+      "parse_failures": 0,
+      "policy": "llm",
+      "success_at_budget": 0.8947
+    },
+    {
+      "budget": 40,
+      "mean_reads_consumed": 2.1579,
+      "mean_reads_to_success": 2.1176,
+      "mode": "sharded:directory",
+      "model_calls": 61,
+      "n": 19,
+      "n_success": 17,
+      "parse_failure_rate": 0.0,
+      "parse_failures": 0,
+      "policy": "llm",
+      "success_at_budget": 0.8947
+    }
+  ],
+  "skip_dirs": [
+    ".cache",
+    ".git",
+    ".next",
+    ".yarn",
+    "__pycache__",
+    "build",
+    "coverage",
+    "dist",
+    "node_modules",
+    "out"
+  ],
+  "traces": "kb-bench-root/results/agent-trace-swebench-astropy-traces.jsonl"
+}

@@ -1,0 +1,144 @@
+{
+ "repo": "tobymao/sqlglot",
+ "commit": "locbench@946cd4234a2ca403785b7c6a026a39ef604e8754",
+ "_class": "external-issue",
+ "_protocol": "EXTERNALLY-AUTHORED gold (third benchmark, NO-SHARD-side test). Queries are GitHub issue texts from czlll/Loc-Bench_V1 (LocAgent's LocBench); relevant = the single .py file the fix patch modifies, present in the pinned clone. Nothing authored by us. Frozen + content-hashed; scored by the UNCHANGED agent harness.",
+ "_source": {
+  "dataset": "czlll/Loc-Bench_V1",
+  "dataset_sha": "c44cf3b74e07ca642cec841b471a9939907c12a7",
+  "parquet_file": "data/test-00000-of-00001.parquet",
+  "pin_base_commit": "946cd4234a2ca403785b7c6a026a39ef604e8754"
+ },
+ "_corpus": {
+  "n_queries": 14
+ },
+ "_content_hash": "sha256:4e5a7ebbdb1983beae477166e5bd2e9d294283f4a6e29123fa8dc79945efaead",
+ "queries": [
+  {
+   "id": "locbench-001",
+   "class": "external-issue",
+   "query": "feat(snowflake): Adding support for DATE, TO_DATE, TRY_TO_DATE functions\nFixes #3152 \n\nAdd support for the mentioned functions by:\n\n- Converting all of them to `exp.TsOrDsToDate` expressions if the format is present _or_ to date casts otherwise\n- Adding a new argument `safe` in `exp.TsOrDsToDate` to preserve the roundtrip of `TRY_TO_DATE`, which has a different error handling behavior compared to `TO_DATE / DATE` \n\nFor the transpilation issue #3152, no change was needed in DuckDB as it already transpiles the aforementioned expression to `strptime` (note that it produces a `TIMESTAMP`, thus the cast to `DATE`):\n\n```\n>>> import sqlglot\n>>> sqlglot.transpile(\"SELECT try_to_date('01-01-1999', 'MM-DD-YYYY')\", read=\"snowflake\", write=\"duckdb\")\nSELECT CAST(STRPTIME('01-01-1999', '%m-%d-%Y') AS DATE)\n```\n\nDocs\n-----------\n\n1. [Snowflake TRY_TO_DATE](https://docs.snowflake.com/en/sql-reference/functions/try_to_date)\n2. [Snowflake DATE / TO_DATE](https://docs.snowflake.com/en/sql-reference/functions/to_date)\n3. [DuckDB strptime](https://duckdb.org/docs/sql/functions/dateformat.html#strptime-examples)",
+   "relevant": [
+    "sqlglot/dialects/snowflake.py"
+   ],
+   "instance_id": "tobymao__sqlglot-3167"
+  },
+  {
+   "id": "locbench-002",
+   "class": "external-issue",
+   "query": "SET TAG identifier containing dots is parsed as Command\nWould love for an identifier containing dots to be parsed as a `SetItem` ie: like an identifier without dots. \n\nWithout dots, is parsed as SetItem:\n```\n❯ sqlglot.parse_one(\"ALTER TABLE table1 SET TAG foo='baz'\", read=\"snowflake\")\nAlterTable(\n  this=Table(\n    this=Identifier(this=table1, quoted=False)),\n  actions=[\n    Set(\n      expressions=[\n        SetItem(\n          this=EQ(\n            this=Identifier(this=foo, quoted=False),\n            expression=Literal(this=baz, is_string=True)))],\n      unset=False,\n      tag=True)])\n```\n\nvs with dots:\n \n```\n❯ sqlglot.parse_one(\"ALTER TABLE table1 SET TAG foo.bar='baz'\", read=\"snowflake\")\nAlterTable(\n  this=Table(\n    this=Identifier(this=table1, quoted=False)),\n  actions=[\n    Command(this=TAG, expression=foo.bar='baz')])\n```\n\nIn sqlglot 15 this was parsed as SetTag:\n```\n❯ python -c 'import sqlglot; print(repr(sqlglot.parse_one(\"ALTER TABLE table1 SET TAG foo.bar=''baz''\", read=\"snowflake\")));'\n(ALTERTABLE this: \n  (TABLE this: \n    (IDENTIFIER this: table1, quoted: False)), actions: \n  (SETTAG expressions: \n    (EQ this: \n      (COLUMN this: \n        (IDENTIFIER this: bar, quoted: False), table: \n        (IDENTIFIER this: foo, quoted: False)), expression: \n      (LITERAL this: baz, is_string: True)), unset: False))\n```",
+   "relevant": [
+    "sqlglot/parser.py"
+   ],
+   "instance_id": "tobymao__sqlglot-3417"
+  },
+  {
+   "id": "locbench-003",
+   "class": "external-issue",
+   "query": "Allow comma-separated values for `CREATE SEQUENCE` properties (Snowflake)\nAllow comma-separated values for `CREATE SEQUENCE` properties in Snowflake queries.\n\nThis query can be parsed successfully (results is an instance of `exp.Create`):\n```\n    query = \"CREATE SEQUENCE seq1 WITH START=1 INCREMENT=1 ORDER\"\n    result = parse_one(query, dialect=\"snowflake\")\n    print(type(result))\n\n    --> <class 'sqlglot.expressions.Create'>\n```\n\n... whereas the following query cannot be fully parsed and is returned as a generic `exp.Command` as fallback:\n```\n    query = \"CREATE SEQUENCE seq1 WITH START=1, INCREMENT=1 ORDER\"\n    result = parse_one(query, dialect=\"snowflake\")\n    print(type(result))\n\n    --> <class 'sqlglot.expressions.Command'>\n```\n\n(note - the only subtle difference is the comma `,` between the `START` and `INCREMENT` properties)\n\nNote that the second query syntax may not be covered in the Snowflake docs, but it is indeed a valid syntax that can be executed against Snowflake (and some Snowflake client apps/SDKs are generating queries that are using this syntax, unfortunately).",
+   "relevant": [
+    "sqlglot/parser.py"
+   ],
+   "instance_id": "tobymao__sqlglot-3436"
+  },
+  {
+   "id": "locbench-004",
+   "class": "external-issue",
+   "query": "Parsing APPLY doubles execution time per APPLY statement\nSQLGlot versions: tested with 25.9.0 and 25.8.1\n\nDialect: \"tsql\" \nDescription: When parsing SQL using an APPLY statement, each successive APPLY seems to double parsing time.\n\nI was parsing a (really badly written) SQL query and noticed my code sort of just stopped. I realized that the query had an excessive number of APPLY statements (a really ridiculous number). I broke it down and wrote a dummy query where I slowly started adding apply statements one by one and noticed the query times doubled every time I added an APPLY statement.\n\nSome quick numbers slowly adding 0..15 APPLY statements to the query:\n\n- Testing with 0 APPLY statements\n- test_apply executed in 0.001636 seconds\n- Testing with 1 APPLY statements\n- test_apply executed in 0.002330 seconds\n- Testing with 2 APPLY statements\n- test_apply executed in 0.004563 seconds\n- Testing with 3 APPLY statements\n- test_apply executed in 0.009903 seconds\n- Testing with 4 APPLY statements\n- test_apply executed in 0.019378 seconds\n- Testing with 5 APPLY statements\n- test_apply executed in 0.035283 seconds\n- Testing with 6 APPLY statements\n- test_apply executed in 0.065637 seconds\n- Testing with 7 APPLY statements\n- test_apply executed in 0.128544 seconds\n- Testing with 8 APPLY statements\n- test_apply executed in 0.258765 seconds\n- Testing with 9 APPLY statements\n- test_apply executed in 0.499099 seconds\n- Testing with 10 APPLY statements\n- test_apply executed in 1.008456 seconds\n- Testing with 11 APPLY statements\n- test_apply executed in 2.009916 seconds\n- Testing with 12 APPLY statements\n- test_apply executed in 3.927725 seconds\n- Testing with 13 APPLY statements\n- test_apply executed in 7.998525 seconds\n- Testing with 14 APPLY statements\n- test_apply executed in 16.154987 seconds\n- Testing with 15 APPLY statements\n- test_apply executed in 31.792223 seconds\n\nEach time I add one more APPLY, it takes 2x longer than the prior run.\n\nI'm attaching my sample \"apply gene",
+   "relevant": [
+    "sqlglot/parser.py"
+   ],
+   "instance_id": "tobymao__sqlglot-3901"
+  },
+  {
+   "id": "locbench-005",
+   "class": "external-issue",
+   "query": "BUG(duckdb): Compiling STRUCTs throws away field name info, which is sometimes needed\n**Fully reproducible code snippet**\n```python\nimport sqlglot\nprint(sqlglot.__version__)\n# 25.28.1.dev12\n\ninp = \"\"\"SELECT CAST({'i':1, 's':'foo'} AS STRUCT(\"s\" TEXT, \"i\" INT));\"\"\"\ne = sqlglot.parse_one(inp, \"duckdb\")\nactual = e.sql(\"duckdb\")\nprint(actual)\n# SELECT CAST(ROW(1, 'foo') AS STRUCT(\"s\" TEXT, \"i\" INT));\n```\n\nIf you run `actual` on https://shell.duckdb.org/, you get \"Conversion Error: Could not convert string 'foo' to INT32\".\nThis is because the names of the fields is important, and the simple `(ROW(1, 'foo')` that is currently given as output isn't adequate for this usage.\n\nI would expect that `actual == inp`. I think this should work even if the struct values are columns instead of literals, eg `{'i':my_int_col, 's':my_str_col}` should roundtrip exactly.\n\nI originally found this in [this ibis issue](https://github.com/ibis-project/ibis/issues/10417), but I think this should be fixed at the sqlglot level. Curious if you will agree.",
+   "relevant": [
+    "sqlglot/dialects/duckdb.py"
+   ],
+   "instance_id": "tobymao__sqlglot-4366"
+  },
+  {
+   "id": "locbench-006",
+   "class": "external-issue",
+   "query": "Excessive Recursion in Query Optimization with Multiple OR Clauses\n## Context  \nWe are encountering an issue where a query with a high number of OR operators is causing excessive recursion during the optimization phase. The resulting recursion depth leads to stack overflow errors. As a temporary workaround, we increased the stack size limit.\n\nDespite the number of entries not being particularly high, we suspect that something in the optimization process is causing the recursion depth to increase unexpectedly.\n##  Reproducible example code snippet\n```python\nimport sqlglot\nimport sqlglot.expressions as expressions\nfrom sqlglot.expressions import column\n\nis_equal_list = ['a'] * 500\nis_equal = expressions.false()\n\nfor value in is_equal_list:\n    is_equal = is_equal.or_(column(\"a_column\").eq(value))\n```\n\nIf you try to access `is_equal`, you'll receive an error:\n```python\nis_equal\n# throws\n#sqlglot/expressions.py\", line 256, in is_leaf\n#    return not any(isinstance(v, (Expression, list)) for v in self.args.values())\n#                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n#RecursionError: maximum recursion depth exceeded\n```\nThe default recursion depth is 1000.",
+   "relevant": [
+    "sqlglot/expressions.py"
+   ],
+   "instance_id": "tobymao__sqlglot-4369"
+  },
+  {
+   "id": "locbench-007",
+   "class": "external-issue",
+   "query": "Simple query, wrong tables list\nVery simple query, wrong tables list! it considers `activity_id` as a table!\n\n```python\nsql='ALTER TABLE ride DROP COLUMN activity_id'\nlist(sqlglot.parse_one(sql, read='mysql').find_all(sqlglot.exp.Table))\n# list(sqlglot.parse_one(sql, read='mysql').find_all(sqlglot.exp.Table))\n#  0 = {Table} Table(\\n  this=Identifier(this=ride, quoted=False))\n#  1 = {Table} Table(\\n  this=Identifier(this=activity_id, quoted=False))\n```",
+   "relevant": [
+    "sqlglot/parser.py"
+   ],
+   "instance_id": "tobymao__sqlglot-4390"
+  },
+  {
+   "id": "locbench-008",
+   "class": "external-issue",
+   "query": "User defined function recognized as column (Snowflake dialect)\nThis query:\n`select COL1,COL2 from some_table,TABLE(SOME_DB.SOME_SCHEMA.TABLE_FUNC(value1, value2) over (PARTITION BY value1))`\n`p = sqlglot.parse_one(query, dialect=sqlglot.Dialects.SNOWFLAKE)`\ncreates this ast:\n`Select(\n  expressions=[\n    Column(\n      this=Identifier(this=COL1, quoted=False)),\n    Column(\n      this=Identifier(this=COL2, quoted=False))],\n  from=From(\n    this=Table(\n      this=Identifier(this=some_table, quoted=False))),\n  joins=[\n    Join(\n      this=Table(\n        this=Anonymous(\n          this=TABLE,\n          expressions=[\n            Column(\n              this=Window(\n                this=Anonymous(\n                  this=TABLE_FUNC,\n                  expressions=[\n                    Column(\n                      this=Identifier(this=value1, quoted=False)),\n                    Column(\n                      this=Identifier(this=value2, quoted=False))]),\n                partition_by=[\n                  Column(\n                    this=Identifier(this=value1, quoted=False))],\n                over=OVER),\n              table=Identifier(this=SOME_SCHEMA, quoted=False),\n              db=Identifier(this=SOME_DB, quoted=False))])))])`\n\nInside the anonymous TABLE (which is also a function that returns values as a table you can select on) we can see the expressions contain only one expression which should be another function but is recognized as a Column.\n\nVerified this still happens on 25.31.4.\ndialect: Snowflake",
+   "relevant": [
+    "sqlglot/parser.py"
+   ],
+   "instance_id": "tobymao__sqlglot-4415"
+  },
+  {
+   "id": "locbench-009",
+   "class": "external-issue",
+   "query": "Wrong result for transpiling `OVER (ORDER BY .. )` from `trino` to `bigquery` \n**Fully reproducible code snippet**\nIt can be reproduced by the following code:\n```python\nimport sqlglot\n\nsql = \"\"\"\nWITH t1 as (\n  select 1 f1, 2 f2 union all select 2 f1, 4 f2 union all select 3 f1, 6 f2\n)\nselect sum(f1) over (order by f2) from t1;\n\"\"\"\nresult = sqlglot.transpile(sql, read=\"trino\", write=\"bigquery\")[0]\nprint(result)\n# the output is\n# WITH t1 AS (SELECT 1 AS f1, 2 AS f2 UNION ALL SELECT 2 AS f1, 4 AS f2 UNION ALL SELECT 3 AS f1, 6 AS f2)\n# SELECT SUM(f1) OVER (ORDER BY f2 NULLS LAST) FROM t1\n```\nThis SQL isn't valid for BigQuery. It will get the error message from BigQuery:\n```\nNULLS LAST not supported with ascending sort order in RANGE clauses of analytic functions.\n```\nIt seems that `NULLS LAST` shouldn't be added in the `OVER` clause.\n\nIf I don't assign the `read` dialect, it works well.\n```python\nimport sqlglot\n\nsql = \"\"\"\nWITH t1 as (\n  select 1 f1, 2 f2 union all select 2 f1, 4 f2 union all select 3 f1, 6 f2\n)\nselect sum(f1) over (order by f2) from t1;\n\"\"\"\nresult = sqlglot.transpile(sql, read=None, write=\"bigquery\")[0]\nprint(result)\n# WITH t1 AS (SELECT 1 AS f1, 2 AS f2 UNION ALL SELECT 2 AS f1, 4 AS f2 UNION ALL SELECT 3 AS f1, 6 AS f2)\n# SELECT SUM(f1) OVER (ORDER BY f2) FROM t1\n```\n\n**Official Documentation**\n[Window function syntax](https://cloud.google.com/bigquery/docs/reference/standard-sql/window-function-calls#syntax)",
+   "relevant": [
+    "sqlglot/generator.py"
+   ],
+   "instance_id": "tobymao__sqlglot-4480"
+  },
+  {
+   "id": "locbench-010",
+   "class": "external-issue",
+   "query": "`sqlglot.optimizer.qualify_columns.qualify_columns` fails on `table.*` inside `UNION ALL`\n### Explanation\n\nWhen using `qualify_columns` on a SQL query that contains a `UNION ALL` and one of the statement uses the `SELECT table.*` notation, `qualify_columns` raises an `sqlglot.errors.OptimizeError: Unknown table: p` error.\n\n### Fully reproducible code snippet\n\n```py\nfrom sqlglot import parse_one\nfrom sqlglot.schema import MappingSchema\nfrom sqlglot.optimizer.qualify_columns import qualify_columns\n\nSQL_DIALECT = \"snowflake\"\n\nprint(qualify_columns(parse_one(\"\"\"\nSELECT p.*\nFROM p\n\nUNION ALL\n\nSELECT p2.*\nFROM p2\n\"\"\", dialect=\"snowflake\"), schema=MappingSchema(dialect=SQL_DIALECT)).sql(pretty=True, dialect=SQL_DIALECT))\n```\n\nRunning this snippet raises an error:\n```\nTraceback (most recent call last):\n  File \"test_sqlglot.py\", line 7, in <module>\n    print(qualify_columns(parse_one(\"\"\"\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"sqlglot/optimizer/qualify_columns.py\", line 81, in qualify_columns\n    _expand_stars(\n  File \"sqlglot/optimizer/qualify_columns.py\", line 623, in _expand_stars\n    raise OptimizeError(f\"Unknown table: {table}\")\nsqlglot.errors.OptimizeError: Unknown table: p\n```\n\nLooks like, inside `_expand_stars`, `scope.sources` is an empty list. In that exact case, `scope` represents the entire query (with both SELECT and the UNION ALL in between), and `scope_type` is ROOT (not UNION).\n\nAgain, happy to make a PR.",
+   "relevant": [
+    "sqlglot/optimizer/qualify_columns.py"
+   ],
+   "instance_id": "tobymao__sqlglot-4515"
+  },
+  {
+   "id": "locbench-011",
+   "class": "external-issue",
+   "query": "interval parsing for postgresql\nHi! I have some problems with parsing postgresql statements that has more that one date units in intervals...\nlib version 25.34.0\n```python3\nimport sqlglot\n\nsql = \"\"\"\nselect *\nfrom table\nwhere \n    some_column >= (current_date + interval '1 day 1 hour')\n    and some_another_column is True;\n\"\"\"\n\nparsed = sqlglot.parse_one(sql, dialect=\"postgres\")\n```\nThis works fine and we have\n```\nexpression=Paren(\n    this=Add(\n        this=CurrentDate(),\n        expression=Interval(this=Literal(this=1 day 1 hour, is_string=True))\n    )\n)\n```\nBut if we drop brackets in where statement\n```sql\nselect *\nfrom table\nwhere \n    some_column >= current_date + interval '1 day 1 hour'\n    and some_another_column is True;\n```\nparser throw exception `sqlglot.errors.ParseError: Invalid expression / Unexpected token. Line 6, Col: 24.`\n```\nexpression=Add(\n    this=CurrentDate(),\n    expression=Interval(\n        this=Literal(this=1 day 1 hour, is_string=True),\n        unit=Var(this=AND)\n    )\n)\n```\n\n**Official Documentation**\nhttps://www.postgresql.org/docs/current/functions-datetime.html",
+   "relevant": [
+    "sqlglot/parser.py"
+   ],
+   "instance_id": "tobymao__sqlglot-4519"
+  },
+  {
+   "id": "locbench-012",
+   "class": "external-issue",
+   "query": "TSQL fails on parsing DATEDIFF function with literals\nHello,\nI just discovered that this code generates an error while parsing DATEDIFF second argument:\n```\nimport sqlglot\nstatement = \"\"\"\nSELECT DATEADD(DAY, DATEDIFF(DAY, -3, CREATION_TIME_NEW), '08:00:00')\nFROM y\n\"\"\"\n\nast = sqlglot.parse_one(statement, 'tsql')\nprint(ast.sql('tsql'))\n```\n\nError:\n```\nPython312\\Lib\\site-packages\\sqlglot\\dialects\\tsql.py:235, in _build_date_delta.<locals>._builder(args)\n\n    232 if start_date and start_date.is_number:\n    233     # Numeric types are valid DATETIME values\n    234     if start_date.is_int:\n--> 235         adds = DEFAULT_START_DATE + datetime.timedelta(days=int(start_date.this))\n    236         start_date = exp.Literal.string(adds.strftime(\"%F\"))\n    237     else:\n    238         # We currently don't handle float values, i.e. they're not converted to equivalent DATETIMEs.\n    239         # This is not a problem when generating T-SQL code, it is when transpiling to other dialects.\n\nTypeError: int() argument must be a string, a bytes-like object or a real number, not 'Literal'\n```\nstart_date at this point is:\n```\nNeg(\n  this=Literal(this=3, is_string=False))\n```\n\nSo `int(start_date.this)` fails.",
+   "relevant": [
+    "sqlglot/dialects/tsql.py"
+   ],
+   "instance_id": "tobymao__sqlglot-4523"
+  },
+  {
+   "id": "locbench-013",
+   "class": "external-issue",
+   "query": "`sqlglot.optimizer.qualify.qualify` fails when using `CONNECT BY` + `level` from a CTE\n## Fully reproducible code snippet\nIn Snowflake, the `SELECT FROM <data_source> START WITH ... CONNECT BY` construct allows a `<level_expression>` by basically allowing to select a `level` column in addition to the existing columns:\n\n```sql\nSELECT\n  employee_ID,\n  manager_ID,\n  title,\n  level --<-- This isn't a column from \"employees\", but a column allowed by Snowflake in `CONNECT BY` constructs\nFROM employees\nSTART WITH title = 'President'\nCONNECT BY manager_ID = PRIOR employee_id\nORDER BY\n  employee_ID NULLS LAST\n```\n\n`sqlglot.optimizer.qualify.qualify` handles this fine ✅\n\nHowever, if the `SELECT` is `FROM` a CTE, it fails!\n\nTaking the same example as before **but** putting all the data in a CTE (instead of a table) breaks `qualify`:\n```py\nfrom sqlglot import parse_one\nfrom sqlglot.optimizer.qualify import qualify\n\nSQL_DIALECT = \"snowflake\"\n\nprint(qualify(parse_one(\"\"\"\nWITH employees AS (\n    SELECT *\n    FROM (VALUES ('President', 1, NULL),\n                 ('Vice President Engineering', 10, 1),\n                 ('Programmer', 100, 10),\n                 ('QA Engineer', 101, 10),\n                 ('Vice President HR', 20, 1),\n                 ('Health Insurance Analyst', 200, 20)\n    ) AS t(title, employee_ID, manager_ID)\n)\nSELECT\n  employee_ID,\n  manager_ID,\n  title,\n  level\nFROM employees\nSTART WITH title = 'President'\nCONNECT BY manager_ID = PRIOR employee_id\nORDER BY\n  employee_ID NULLS LAST\n\"\"\", dialect=\"snowflake\"), schema=None, dialect=\"snowflake\").sql(pretty=True, dialect=SQL_DIALECT))\n```\n\nOutput:\n```\nTraceback (most recent call last):\n  File \"test_sqlglot.py\", line 7, in <module>\n    print(qualify(parse_one(\"\"\"\n          ^^^^^^^^^^^^^^^^^^^^^\n  File \"/sqlglot/optimizer/qualify.py\", line 102, in qualify\n    validate_qualify_columns_func(expression)\n  File \"sqlglot/optimizer/qualify_columns.py\", line 109, in validate_qualify_columns\n    raise OptimizeError(f\"Column '{co",
+   "relevant": [
+    "sqlglot/optimizer/qualify_columns.py"
+   ],
+   "instance_id": "tobymao__sqlglot-4524"
+  },
+  {
+   "id": "locbench-014",
+   "class": "external-issue",
+   "query": "getting UnboundLocalError: cannot access local variable 'aggregate' where it is not associated with a value when running sqlglot.planner.Plan\n**Before you file an issue**\n- Make sure you specify the \"read\" dialect eg. `parse_one(sql, read=\"spark\")`\n- Make sure you specify the \"write\" dialect eg. `ast.sql(dialect=\"duckdb\")`\n- Check if the issue still exists on main\n\n**Fully reproducible code snippet**\n```\nimport sqlglot\nimport sqlglot.planner\n\nr = 'select suma from ( select sum(a) as suma from table1) order by suma'\nparsed = sqlglot.parse_one(r, dialect='snowflake')\np = sqlglot.planner.Plan(parsed)\n```\nThrows:\n```\nFile venv/lib/python3.11/site-packages/sqlglot/planner.py:14, in Plan.__init__(self, expression)\n     12 def __init__(self, expression: exp.Expression) -> None:\n     13     self.expression = expression.copy()\n---> 14     self.root = Step.from_expression(self.expression)\n     15     self._dag: t.Dict[Step, t.Set[Step]] = {}\n\nFile venv/lib/python3.11/site-packages/sqlglot/planner.py:213, in Step.from_expression(cls, expression, ctes)\n    210         if extract_agg_operands(exp.alias_(ordered.this, f\"_o_{i}\", quoted=True)):\n    211             ordered.this.replace(exp.column(f\"_o_{i}\", step.name, quoted=True))\n--> 213     set_ops_and_aggs(aggregate)\n    215 sort = Sort()\n    216 sort.name = step.name\n\nUnboundLocalError: cannot access local variable 'aggregate' where it is not associated with a value\n```\n\nOn sqlglot 25.33.0\n\ndialect seems to be irrelevant, same error with Athena\n\n**Official Documentation**\nPlease include links to official SQL documentation related to your issue.",
+   "relevant": [
+    "sqlglot/planner.py"
+   ],
+   "instance_id": "tobymao__sqlglot-4526"
+  }
+ ]
+}

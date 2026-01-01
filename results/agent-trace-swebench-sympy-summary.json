@@ -1,0 +1,151 @@
+{
+  "backend_stats": {
+    "api_requests": 2153,
+    "empty_contents": 0,
+    "retries": 0,
+    "served_model": "gpt-4.1-2025-04-14"
+  },
+  "containers": [
+    "sympy"
+  ],
+  "csv": "kb-bench-root/kb_bench/data/agent-trace-swebench-sympy.csv",
+  "digest": "71ac277681b2c12d60c29dcceb6e7fe70ef6a556a0ee7478559338083eeff21c",
+  "gen_config": {
+    "api_version": "2025-01-01-preview",
+    "backend": "internal-endpoint-azure-openai",
+    "deployment": "gpt-4.1_2025-04-14",
+    "endpoint": "<internal-inference-endpoint>",
+    "max_tokens": 64,
+    "scope": "<internal-scope>",
+    "temperature": 0,
+    "top_p": null
+  },
+  "gold": "kb-bench-root/kb_bench/gold/swebench_sympy.json",
+  "kind": "llm",
+  "manifest_style": "descriptive",
+  "model": "gpt-4.1_2025-04-14",
+  "n_episodes": 400,
+  "n_files": 1534,
+  "n_queries": 50,
+  "repo": "kb-bench-root/kb_bench/.cache/repos/sympy",
+  "revision": "gpt-4.1-2025-04-14",
+  "rows": [
+    {
+      "budget": 5,
+      "mean_reads_consumed": 3.2,
+      "mean_reads_to_success": 2.4545,
+      "mode": "monolithic",
+      "model_calls": 210,
+      "n": 50,
+      "n_success": 11,
+      "parse_failure_rate": 0.0,
+      "parse_failures": 0,
+      "policy": "llm",
+      "success_at_budget": 0.22
+    },
+    {
+      "budget": 10,
+      "mean_reads_consumed": 5.88,
+      "mean_reads_to_success": 4.2857,
+      "mode": "monolithic",
+      "model_calls": 344,
+      "n": 50,
+      "n_success": 14,
+      "parse_failure_rate": 0.0,
+      "parse_failures": 0,
+      "policy": "llm",
+      "success_at_budget": 0.28
+    },
+    {
+      "budget": 20,
+      "mean_reads_consumed": 7.6,
+      "mean_reads_to_success": 7.9091,
+      "mode": "monolithic",
+      "model_calls": 430,
+      "n": 50,
+      "n_success": 22,
+      "parse_failure_rate": 0.0,
+      "parse_failures": 0,
+      "policy": "llm",
+      "success_at_budget": 0.44
+    },
+    {
+      "budget": 40,
+      "mean_reads_consumed": 7.82,
+      "mean_reads_to_success": 9.1579,
+      "mode": "monolithic",
+      "model_calls": 442,
+      "n": 50,
+      "n_success": 19,
+      "parse_failure_rate": 0.0,
+      "parse_failures": 0,
+      "policy": "llm",
+      "success_at_budget": 0.38
+    },
+    {
+      "budget": 5,
+      "mean_reads_consumed": 2.22,
+      "mean_reads_to_success": 2.1935,
+      "mode": "sharded:directory",
+      "model_calls": 170,
+      "n": 50,
+      "n_success": 31,
+      "parse_failure_rate": 0.0,
+      "parse_failures": 0,
+      "policy": "llm",
+      "success_at_budget": 0.62
+    },
+    {
+      "budget": 10,
+      "mean_reads_consumed": 2.3,
+      "mean_reads_to_success": 2.2414,
+      "mode": "sharded:directory",
+      "model_calls": 187,
+      "n": 50,
+      "n_success": 29,
+      "parse_failure_rate": 0.0,
+      "parse_failures": 0,
+      "policy": "llm",
+      "success_at_budget": 0.58
+    },
+    {
+      "budget": 20,
+      "mean_reads_consumed": 2.36,
+      "mean_reads_to_success": 2.3448,
+      "mode": "sharded:directory",
+      "model_calls": 190,
+      "n": 50,
+      "n_success": 29,
+      "parse_failure_rate": 0.0,
+      "parse_failures": 0,
+      "policy": "llm",
+      "success_at_budget": 0.58
+    },
+    {
+      "budget": 40,
+      "mean_reads_consumed": 2.3,
+      "mean_reads_to_success": 2.3226,
+      "mode": "sharded:directory",
+      "model_calls": 179,
+      "n": 50,
+      "n_success": 31,
+      "parse_failure_rate": 0.0,
+      "parse_failures": 0,
+      "policy": "llm",
+      "success_at_budget": 0.62
+    }
+  ],
+  "skip_dirs": [
+    ".cache",
+    ".git",
+    ".next",
+    ".yarn",
+    "__pycache__",
+    "build",
+    "coverage",
+    "dist",
+    "node_modules",
+    "out"
+  ],
+  "traces": "kb-bench-root/results/agent-trace-swebench-sympy-traces.jsonl"
+}

@@ -1,0 +1,45 @@
+{
+"budgets": [
+2,
+3,
+5,
+10
+],
+"commit": "ad78e251e2f64638a326c038fe130b5ed00a2726",
+"corpus": "react",
+"kind": "dense-strong-rankings",
+"model": "BAAI/bge-large-en-v1.5",
+"n_queries": 28,
+"representations": {
+"path+summary": {
+"recall_at_B": {
+"10": 0.8214,
+"2": 0.5714,
+"3": 0.5714,
+"5": 0.6429
+},
+"recall_counts": {
+"10": 23,
+"2": 16,
+"3": 16,
+"5": 18
+},
+"revision": "d4aa6901d3a41ba39fb536a557fa166f842b0e09"
+},
+"summary": {
+"recall_at_B": {
+"10": 0.5357,
+"2": 0.2143,
+"3": 0.3214,
+"5": 0.3929
+},
+"recall_counts": {
+"10": 15,
+"2": 6,
+"3": 9,
+"5": 11
+},
+"revision": "d4aa6901d3a41ba39fb536a557fa166f842b0e09"
+}
+}
+}

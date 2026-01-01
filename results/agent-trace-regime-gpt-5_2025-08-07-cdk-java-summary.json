@@ -1,0 +1,222 @@
+{
+  "backend": "reasoning",
+  "backend_stats": {
+    "api_requests": 1996,
+    "empty_contents": 2,
+    "retries": 0,
+    "served_models": [
+      "gpt-5-2025-08-07"
+    ],
+    "worker_count": 8
+  },
+  "containers": [
+    "packages"
+  ],
+  "corpus": "react",
+  "csv": "/tmp/opencode/gpt5-run/cdk-java.csv",
+  "gen_config": {
+    "max_completion_tokens": 4096,
+    "max_tokens": null,
+    "temperature": "not_sent",
+    "workers": 8
+  },
+  "gold": "kb-bench-root/kb_bench/gold/codesearchnet_cdk-java.json",
+  "kind": "parallel-llm",
+  "manifest_style": "descriptive",
+  "model": "gpt-5_2025-08-07",
+  "n_episodes": 400,
+  "n_files": 679,
+  "n_queries": 50,
+  "repo": "kb-bench-root/kb_bench/.cache/codesearchnet/cdk__cdk",
+  "rows": [
+    {
+      "budget": 5,
+      "digest": "8a52d6125c108e8574ce05fae0aed1180e5223d9e874ddcc48b0062fac973682",
+      "mean_reads_consumed": 2.62,
+      "mean_reads_to_success": 2.1429,
+      "mode": "monolithic",
+      "model_calls": 181,
+      "n": 50,
+      "n_success": 21,
+      "parse_failure_rate": 0.0,
+      "parse_failures": 0,
+      "policy": "llm",
+      "run_index": 1,
+      "success_at_budget": 0.42
+    },
+    {
+      "budget": 10,
+      "digest": "407827ccbddaa05d5fe7ff747523f2e14b55f4d8ccaf11ead708448f62a6bc5f",
+      "mean_reads_consumed": 3.34,
+      "mean_reads_to_success": 2.3043,
+      "mode": "monolithic",
+      "model_calls": 224,
+      "n": 50,
+      "n_success": 23,
+      "parse_failure_rate": 0.0,
+      "parse_failures": 0,
+      "policy": "llm",
+      "run_index": 1,
+      "success_at_budget": 0.46
+    },
+    {
+      "budget": 20,
+      "digest": "708e629b4e6c67b30945cb35b388aa9742734ddff2d608e479e3bdef28fdd360",
+      "mean_reads_consumed": 4.4,
+      "mean_reads_to_success": 3.375,
+      "mode": "monolithic",
+      "model_calls": 295,
+      "n": 50,
+      "n_success": 24,
+      "parse_failure_rate": 0.0,
+      "parse_failures": 0,
+      "policy": "llm",
+      "run_index": 1,
+      "success_at_budget": 0.48
+    },
+    {
+      "budget": 40,
+      "digest": "6c601ee20499ef6a7f2efc4f9ee4d6923d847d0f43bb641ed1050eff2d7b0028",
+      "mean_reads_consumed": 4.34,
+      "mean_reads_to_success": 2.375,
+      "mode": "monolithic",
+      "model_calls": 293,
+      "n": 50,
+      "n_success": 24,
+      "parse_failure_rate": 0.0,
+      "parse_failures": 0,
+      "policy": "llm",
+      "run_index": 1,
+      "success_at_budget": 0.48
+    },
+    {
+      "budget": 5,
+      "digest": "21315622b1cc8d7270ee83e2f459e165fa330eade5b411da7fda72f7f58e56e3",
+      "mean_reads_consumed": 2.76,
+      "mean_reads_to_success": 2.5,
+      "mode": "sharded:directory",
+      "model_calls": 192,
+      "n": 50,
+      "n_success": 26,
+      "parse_failure_rate": 0.0,
+      "parse_failures": 0,
+      "policy": "llm",
+      "run_index": 1,
+      "success_at_budget": 0.52
+    },
+    {
+      "budget": 10,
+      "digest": "7be82fd4df874b0fc0a1c99770d255c688439c5fd91ce44322d44194cd4efe90",
+      "mean_reads_consumed": 3.14,
+      "mean_reads_to_success": 2.8571,
+      "mode": "sharded:directory",
+      "model_calls": 229,
+      "n": 50,
+      "n_success": 28,
+      "parse_failure_rate": 0.0,
+      "parse_failures": 0,
+      "policy": "llm",
+      "run_index": 1,
+      "success_at_budget": 0.56
+    },
+    {
+      "budget": 20,
+      "digest": "e90e8167fe44f17089f019398aa16cf57b62e7255f756a82db1f7a2dd43f8073",
+      "mean_reads_consumed": 3.62,
+      "mean_reads_to_success": 2.7037,
+      "mode": "sharded:directory",
+      "model_calls": 276,
+      "n": 50,
+      "n_success": 27,
+      "parse_failure_rate": 0.0,
+      "parse_failures": 0,
+      "policy": "llm",
+      "run_index": 1,
+      "success_at_budget": 0.54
+    },
+    {
+      "budget": 40,
+      "digest": "6538d4c2d198c1a924436edb7d76360b97d7a4b4b00f092e495bd2b4ae6bdd5c",
+      "mean_reads_consumed": 4.04,
+      "mean_reads_to_success": 2.96,
+      "mode": "sharded:directory",
+      "model_calls": 298,
+      "n": 50,
+      "n_success": 25,
+      "parse_failure_rate": 0.0,
+      "parse_failures": 0,
+      "policy": "llm",
+      "run_index": 1,
+      "success_at_budget": 0.5
+    }
+  ],
+  "run_digests": [
+    {
+      "digest": "b1d36b9d211e732431903c53aa4a7df6d89f67aecd19cb4dac5bd409660a328d",
+      "run_index": 1
+    }
+  ],
+  "skip_dirs": [
+    ".cache",
+    ".git",
+    ".next",
+    ".yarn",
+    "__pycache__",
+    "build",
+    "coverage",
+    "dist",
+    "node_modules",
+    "out"
+  ],
+  "traces": "/tmp/opencode/gpt5-run/cdk-java-traces.jsonl",
+  "worker_stats": [
+    {
+      "api_requests": 262,
+      "empty_contents": 0,
+      "retries": 0,
+      "served_model": "gpt-5-2025-08-07"
+    },
+    {
+      "api_requests": 237,
+      "empty_contents": 0,
+      "retries": 0,
+      "served_model": "gpt-5-2025-08-07"
+    },
+    {
+      "api_requests": 254,
+      "empty_contents": 0,
+      "retries": 0,
+      "served_model": "gpt-5-2025-08-07"
+    },
+    {
+      "api_requests": 243,
+      "empty_contents": 0,
+      "retries": 0,
+      "served_model": "gpt-5-2025-08-07"
+    },
+    {
+      "api_requests": 266,
+      "empty_contents": 0,
+      "retries": 0,
+      "served_model": "gpt-5-2025-08-07"
+    },
+    {
+      "api_requests": 246,
+      "empty_contents": 1,
+      "retries": 0,
+      "served_model": "gpt-5-2025-08-07"
+    },
+    {
+      "api_requests": 231,
+      "empty_contents": 1,
+      "retries": 0,
+      "served_model": "gpt-5-2025-08-07"
+    },
+    {
+      "api_requests": 257,
+      "empty_contents": 0,
+      "retries": 0,
+      "served_model": "gpt-5-2025-08-07"
+    }
+  ]
+}

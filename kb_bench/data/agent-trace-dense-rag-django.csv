@@ -1,0 +1,5 @@
+mode,policy,budget,n,n_success,success_at_budget,mean_reads_to_success,mean_reads_consumed,parse_failures,model_calls,parse_failure_rate
+dense-rag,llm,2,24,9,0.375,2.0,2.0,0,24,0.0
+dense-rag,llm,3,24,10,0.4167,3.0,3.0,0,24,0.0
+dense-rag,llm,5,24,11,0.4583,5.0,5.0,0,24,0.0
+dense-rag,llm,10,24,15,0.625,10.0,10.0,0,24,0.0

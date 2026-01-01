@@ -1,0 +1,1025 @@
+{
+  "repo": "influxdata/influxdb",
+  "commit": "codesearchnet:go/train@7e3332b8032ff895377dba3e57f0152fcb32ff7d",
+  "k": 10,
+  "_class": "external-docstring",
+  "_protocol": "EXTERNALLY-AUTHORED gold (regime widening). Queries are developer-written docstrings from HuggingFace code_search_net (go config, train split); relevant = the file (func_path_in_repository) that contains the documented function. One representative function per file (longest cleaned first-sentence docstring). NOTHING in this gold is authored by us. Frozen + content-hashed; scored by the UNCHANGED agent harness.",
+  "_source": {
+    "dataset": "code_search_net",
+    "config": "go",
+    "split": "train",
+    "parquet_revision": "7e3332b8032ff895377dba3e57f0152fcb32ff7d",
+    "main_revision": "bd0cf261e357a3eb5c8fba490d23ec1a1cd59555",
+    "parquet_file": "go/train/0000.parquet"
+  },
+  "_corpus": {
+    "documented_files": 501,
+    "documented_functions": 2871,
+    "cap_n": 100,
+    "min_doc_chars": 12,
+    "min_doc_tokens": 3
+  },
+  "_content_hash": "807ea2525c8f0dc7032bfd3b4fa507f75a374bf508c5b415336e19740292a82a",
+  "queries": [
+    {
+      "id": "csn-001",
+      "class": "external-docstring",
+      "query": "// Allowed returns true if the authorization is active and request permission",
+      "relevant": [
+        "auth.go"
+      ],
+      "func_name": "Allowed",
+      "keys_on": "developer docstring of Allowed"
+    },
+    {
+      "id": "csn-002",
+      "class": "external-docstring",
+      "query": "// FindBuckets retrieves all buckets that match the provided filter and then filters the list down to only the resources that are authorized",
+      "relevant": [
+        "authorizer/bucket.go"
+      ],
+      "func_name": "FindBuckets",
+      "keys_on": "developer docstring of FindBuckets"
+    },
+    {
+      "id": "csn-003",
+      "class": "external-docstring",
+      "query": "// Name returns the name for the resource and ID",
+      "relevant": [
+        "bolt/lookup_service.go"
+      ],
+      "func_name": "Name",
+      "keys_on": "developer docstring of Name"
+    },
+    {
+      "id": "csn-004",
+      "class": "external-docstring",
+      "query": "// Collect returns the current state of all metrics of the collector",
+      "relevant": [
+        "bolt/metrics.go"
+      ],
+      "func_name": "Collect",
+      "keys_on": "developer docstring of Collect"
+    },
+    {
+      "id": "csn-005",
+      "class": "external-docstring",
+      "query": "// FindOrganizations retrives all organizations that match an arbitrary organization filter",
+      "relevant": [
+        "bolt/organization.go"
+      ],
+      "func_name": "FindOrganizations",
+      "keys_on": "developer docstring of FindOrganizations"
+    },
+    {
+      "id": "csn-006",
+      "class": "external-docstring",
+      "query": "// FindSources retrives all sources that match an arbitrary source filter",
+      "relevant": [
+        "bolt/source.go"
+      ],
+      "func_name": "FindSources",
+      "keys_on": "developer docstring of FindSources"
+    },
+    {
+      "id": "csn-007",
+      "class": "external-docstring",
+      "query": "// FindTelegrafConfigs returns a list of telegraf configs that match filter and the total count of matching telegraf configs",
+      "relevant": [
+        "bolt/telegraf.go"
+      ],
+      "func_name": "FindTelegrafConfigs",
+      "keys_on": "developer docstring of FindTelegrafConfigs"
+    },
+    {
+      "id": "csn-008",
+      "class": "external-docstring",
+      "query": "// AddIDs is a migration function that adds ID information to existing dashboards",
+      "relevant": [
+        "chronograf/bolt/dashboards.go"
+      ],
+      "func_name": "AddIDs",
+      "keys_on": "developer docstring of AddIDs"
+    },
+    {
+      "id": "csn-009",
+      "class": "external-docstring",
+      "query": "// FindOrCreate gets an OrganizationConfig from the store or creates one if none exists for this organization",
+      "relevant": [
+        "chronograf/bolt/org_config.go"
+      ],
+      "func_name": "FindOrCreate",
+      "keys_on": "developer docstring of FindOrCreate"
+    },
+    {
+      "id": "csn-010",
+      "class": "external-docstring",
+      "query": "// resetActiveServer unsets the Active flag on all sources",
+      "relevant": [
+        "chronograf/bolt/servers.go"
+      ],
+      "func_name": "resetActiveServer",
+      "keys_on": "developer docstring of resetActiveServer"
+    },
+    {
+      "id": "csn-011",
+      "class": "external-docstring",
+      "query": "// get searches the UsersStore for user with id and returns the bolt representation",
+      "relevant": [
+        "chronograf/bolt/users.go"
+      ],
+      "func_name": "get",
+      "keys_on": "developer docstring of get"
+    },
+    {
+      "id": "csn-012",
+      "class": "external-docstring",
+      "query": "// NewDashboards constructs a dashboard store wrapping a file system directory",
+      "relevant": [
+        "chronograf/filestore/dashboards.go"
+      ],
+      "func_name": "NewDashboards",
+      "keys_on": "developer docstring of NewDashboards"
+    },
+    {
+      "id": "csn-013",
+      "class": "external-docstring",
+      "query": "// DefaultOrganization is not allowed for the filesystem organization store",
+      "relevant": [
+        "chronograf/filestore/organizations.go"
+      ],
+      "func_name": "DefaultOrganization",
+      "keys_on": "developer docstring of DefaultOrganization"
+    },
+    {
+      "id": "csn-014",
+      "class": "external-docstring",
+      "query": "// NewSources constructs a source store wrapping a file system directory",
+      "relevant": [
+        "chronograf/filestore/sources.go"
+      ],
+      "func_name": "NewSources",
+      "keys_on": "developer docstring of NewSources"
+    },
+    {
+      "id": "csn-015",
+      "class": "external-docstring",
+      "query": "// MarshalJSON converts AlertNodes to JSON",
+      "relevant": [
+        "chronograf/kapacitor.go"
+      ],
+      "func_name": "MarshalJSON",
+      "keys_on": "developer docstring of MarshalJSON"
+    },
+    {
+      "id": "csn-016",
+      "class": "external-docstring",
+      "query": "// Delete removes the SourcesStore.Soruce if it matches the provided Source",
+      "relevant": [
+        "chronograf/memdb/sources.go"
+      ],
+      "func_name": "Delete",
+      "keys_on": "developer docstring of Delete"
+    },
+    {
+      "id": "csn-017",
+      "class": "external-docstring",
+      "query": "// MarshalJSON returns the res and err as the fake response",
+      "relevant": [
+        "chronograf/mocks/response.go"
+      ],
+      "func_name": "MarshalJSON",
+      "keys_on": "developer docstring of MarshalJSON"
+    },
+    {
+      "id": "csn-018",
+      "class": "external-docstring",
+      "query": "// Add creates a new source in the SourcesStore and returns Source with ID",
+      "relevant": [
+        "chronograf/mocks/sources.go"
+      ],
+      "func_name": "Add",
+      "keys_on": "developer docstring of Add"
+    },
+    {
+      "id": "csn-019",
+      "class": "external-docstring",
+      "query": "// Add the src to the first Store to respond successfully",
+      "relevant": [
+        "chronograf/multistore/sources.go"
+      ],
+      "func_name": "Add",
+      "keys_on": "developer docstring of Add"
+    },
+    {
+      "id": "csn-020",
+      "class": "external-docstring",
+      "query": "// NewAnnotation adds the annotation from a POST body to the annotations store",
+      "relevant": [
+        "chronograf/server/annotations.go"
+      ],
+      "func_name": "NewAnnotation",
+      "keys_on": "developer docstring of NewAnnotation"
+    },
+    {
+      "id": "csn-021",
+      "class": "external-docstring",
+      "query": "// ValidInfluxRequest checks if queries specify a command",
+      "relevant": [
+        "chronograf/server/influx.go"
+      ],
+      "func_name": "ValidInfluxRequest",
+      "keys_on": "developer docstring of ValidInfluxRequest"
+    },
+    {
+      "id": "csn-022",
+      "class": "external-docstring",
+      "query": "// LayoutsID retrieves layout with ID from store",
+      "relevant": [
+        "chronograf/server/layout.go"
+      ],
+      "func_name": "LayoutsID",
+      "keys_on": "developer docstring of LayoutsID"
+    },
+    {
+      "id": "csn-023",
+      "class": "external-docstring",
+      "query": "// NewMux attaches all the route handlers; handler returned servers chronograf",
+      "relevant": [
+        "chronograf/server/mux.go"
+      ],
+      "func_name": "NewMux",
+      "keys_on": "developer docstring of NewMux"
+    },
+    {
+      "id": "csn-024",
+      "class": "external-docstring",
+      "query": "// ReplaceOrganizationLogViewerConfig replaces the log viewer UI section of the organization config",
+      "relevant": [
+        "chronograf/server/org_config.go"
+      ],
+      "func_name": "ReplaceOrganizationLogViewerConfig",
+      "keys_on": "developer docstring of ReplaceOrganizationLogViewerConfig"
+    },
+    {
+      "id": "csn-025",
+      "class": "external-docstring",
+      "query": "// Flush is here because the underlying HTTP chunked transfer response writer",
+      "relevant": [
+        "chronograf/server/prefixing_redirector.go"
+      ],
+      "func_name": "Flush",
+      "keys_on": "developer docstring of Flush"
+    },
+    {
+      "id": "csn-026",
+      "class": "external-docstring",
+      "query": "// OrganizationConfig returns a noop.OrganizationConfigStore if the context has no organization specified",
+      "relevant": [
+        "chronograf/server/stores.go"
+      ],
+      "func_name": "OrganizationConfig",
+      "keys_on": "developer docstring of OrganizationConfig"
+    },
+    {
+      "id": "csn-027",
+      "class": "external-docstring",
+      "query": "// Spec servers the swagger.json file from bindata",
+      "relevant": [
+        "chronograf/server/swagger.go"
+      ],
+      "func_name": "Spec",
+      "keys_on": "developer docstring of Spec"
+    },
+    {
+      "id": "csn-028",
+      "class": "external-docstring",
+      "query": "// ValidTemplateRequest checks if the request sent to the server is the correct format",
+      "relevant": [
+        "chronograf/server/templates.go"
+      ],
+      "func_name": "ValidTemplateRequest",
+      "keys_on": "developer docstring of ValidTemplateRequest"
+    },
+    {
+      "id": "csn-029",
+      "class": "external-docstring",
+      "query": "// maxlen returns the length of the largest []byte provided to it as an argument",
+      "relevant": [
+        "chronograf/server/url_prefixer.go"
+      ],
+      "func_name": "maxlen",
+      "keys_on": "developer docstring of maxlen"
+    },
+    {
+      "id": "csn-030",
+      "class": "external-docstring",
+      "query": "// NewCommand returns a new instance of Command",
+      "relevant": [
+        "cmd/influx_inspect/buildtsi/buildtsi.go"
+      ],
+      "func_name": "NewCommand",
+      "keys_on": "developer docstring of NewCommand"
+    },
+    {
+      "id": "csn-031",
+      "class": "external-docstring",
+      "query": "// NewCommand creates the new command",
+      "relevant": [
+        "cmd/influxd/inspect/inspect.go"
+      ],
+      "func_name": "NewCommand",
+      "keys_on": "developer docstring of NewCommand"
+    },
+    {
+      "id": "csn-032",
+      "class": "external-docstring",
+      "query": "// Start starts a CPU and / or Memory profile if configured and returns a",
+      "relevant": [
+        "cmd/influxd/internal/profile/profile.go"
+      ],
+      "func_name": "Start",
+      "keys_on": "developer docstring of Start"
+    },
+    {
+      "id": "csn-033",
+      "class": "external-docstring",
+      "query": "// TokenAuthorizedWhereOrg ensures that the authorization is allowed to access the org provideds documents and then",
+      "relevant": [
+        "document.go"
+      ],
+      "func_name": "TokenAuthorizedWhereOrg",
+      "keys_on": "developer docstring of TokenAuthorizedWhereOrg"
+    },
+    {
+      "id": "csn-034",
+      "class": "external-docstring",
+      "query": "// Valid validates that the dashboard ID is non zero valued and update has expected values set",
+      "relevant": [
+        "http/dashboard_service.go"
+      ],
+      "func_name": "Valid",
+      "keys_on": "developer docstring of Valid"
+    },
+    {
+      "id": "csn-035",
+      "class": "external-docstring",
+      "query": "// isOnboarding is the HTTP handler for the POST /api/v2/setup route",
+      "relevant": [
+        "http/onboarding.go"
+      ],
+      "func_name": "handlePostSetup",
+      "keys_on": "developer docstring of handlePostSetup"
+    },
+    {
+      "id": "csn-036",
+      "class": "external-docstring",
+      "query": "// NewPlatformHandler returns a platform handler that serves the API and associated assets",
+      "relevant": [
+        "http/platform_handler.go"
+      ],
+      "func_name": "NewPlatformHandler",
+      "keys_on": "developer docstring of NewPlatformHandler"
+    },
+    {
+      "id": "csn-037",
+      "class": "external-docstring",
+      "query": "// handlePing returns a simple response to let the client know the server is running",
+      "relevant": [
+        "http/proxy_query_service.go"
+      ],
+      "func_name": "handlePing",
+      "keys_on": "developer docstring of handlePing"
+    },
+    {
+      "id": "csn-038",
+      "class": "external-docstring",
+      "query": "// NewRouter returns a new router with a 404 handler, a 405 handler, and a panic handler",
+      "relevant": [
+        "http/router.go"
+      ],
+      "func_name": "NewRouter",
+      "keys_on": "developer docstring of NewRouter"
+    },
+    {
+      "id": "csn-039",
+      "class": "external-docstring",
+      "query": "// handleDeleteScraperTarget is the HTTP handler for the DELETE /api/v2/scrapers/:id route",
+      "relevant": [
+        "http/scraper_service.go"
+      ],
+      "func_name": "handleDeleteScraperTarget",
+      "keys_on": "developer docstring of handleDeleteScraperTarget"
+    },
+    {
+      "id": "csn-040",
+      "class": "external-docstring",
+      "query": "// NewSessionBackend creates a new SessionBackend with associated logger",
+      "relevant": [
+        "http/session_handler.go"
+      ],
+      "func_name": "NewSessionBackend",
+      "keys_on": "developer docstring of NewSessionBackend"
+    },
+    {
+      "id": "csn-041",
+      "class": "external-docstring",
+      "query": "// FindSources returns a list of sources that match filter and the total count of matching sources",
+      "relevant": [
+        "http/source_service.go"
+      ],
+      "func_name": "FindSources",
+      "keys_on": "developer docstring of FindSources"
+    },
+    {
+      "id": "csn-042",
+      "class": "external-docstring",
+      "query": "// GetToken will parse the token from http Authorization Header",
+      "relevant": [
+        "http/tokens.go"
+      ],
+      "func_name": "GetToken",
+      "keys_on": "developer docstring of GetToken"
+    },
+    {
+      "id": "csn-043",
+      "class": "external-docstring",
+      "query": "// handleGetUsage is the HTTP handler for the GET /api/v2/usage route",
+      "relevant": [
+        "http/usage_service.go"
+      ],
+      "func_name": "handleGetUsage",
+      "keys_on": "developer docstring of handleGetUsage"
+    },
+    {
+      "id": "csn-044",
+      "class": "external-docstring",
+      "query": "// CreateVariable creates a new variable and assigns it an platform.ID",
+      "relevant": [
+        "http/variable_service.go"
+      ],
+      "func_name": "CreateVariable",
+      "keys_on": "developer docstring of CreateVariable"
+    },
+    {
+      "id": "csn-045",
+      "class": "external-docstring",
+      "query": "// PutDashboardWithMeta sets a dashboard while updating the meta field of a dashboard",
+      "relevant": [
+        "inmem/dashboard.go"
+      ],
+      "func_name": "PutDashboardWithMeta",
+      "keys_on": "developer docstring of PutDashboardWithMeta"
+    },
+    {
+      "id": "csn-046",
+      "class": "external-docstring",
+      "query": "// PutOnboardingStatus will put the isOnboarding to storage",
+      "relevant": [
+        "inmem/onboarding.go"
+      ],
+      "func_name": "PutOnboardingStatus",
+      "keys_on": "developer docstring of PutOnboardingStatus"
+    },
+    {
+      "id": "csn-047",
+      "class": "external-docstring",
+      "query": "// CreateOrganization creates a new organization and sets b.ID with the new identifier",
+      "relevant": [
+        "inmem/organization_service.go"
+      ],
+      "func_name": "CreateOrganization",
+      "keys_on": "developer docstring of CreateOrganization"
+    },
+    {
+      "id": "csn-048",
+      "class": "external-docstring",
+      "query": "// CompareAndSetPassword replaces the old password with the new password if thee old password is correct",
+      "relevant": [
+        "inmem/passwords.go"
+      ],
+      "func_name": "CompareAndSetPassword",
+      "keys_on": "developer docstring of CompareAndSetPassword"
+    },
+    {
+      "id": "csn-049",
+      "class": "external-docstring",
+      "query": "// FindSources retrives all sources that match an arbitrary source filter",
+      "relevant": [
+        "inmem/source.go"
+      ],
+      "func_name": "FindSources",
+      "keys_on": "developer docstring of FindSources"
+    },
+    {
+      "id": "csn-050",
+      "class": "external-docstring",
+      "query": "// Named returns a Checker that will attach a name to the Response from the check",
+      "relevant": [
+        "kit/check/helpers.go"
+      ],
+      "func_name": "Named",
+      "keys_on": "developer docstring of Named"
+    },
+    {
+      "id": "csn-051",
+      "class": "external-docstring",
+      "query": "// NewCommand creates a new cobra command to be executed that respects env vars",
+      "relevant": [
+        "kit/cli/viper.go"
+      ],
+      "func_name": "NewCommand",
+      "keys_on": "developer docstring of NewCommand"
+    },
+    {
+      "id": "csn-052",
+      "class": "external-docstring",
+      "query": "// WithStandardSignals cancels the context on os.Interrupt, syscall.SIGTERM",
+      "relevant": [
+        "kit/signals/context.go"
+      ],
+      "func_name": "WithStandardSignals",
+      "keys_on": "developer docstring of WithStandardSignals"
+    },
+    {
+      "id": "csn-053",
+      "class": "external-docstring",
+      "query": "// StartSpanFromContextWithOperationName is like StartSpanFromContext, but the caller determines the operation name",
+      "relevant": [
+        "kit/tracing/tracing.go"
+      ],
+      "func_name": "StartSpanFromContextWithOperationName",
+      "keys_on": "developer docstring of StartSpanFromContextWithOperationName"
+    },
+    {
+      "id": "csn-054",
+      "class": "external-docstring",
+      "query": "// IsOnboarding means if the initial setup of influxdb has happened",
+      "relevant": [
+        "kv/onboarding.go"
+      ],
+      "func_name": "IsOnboarding",
+      "keys_on": "developer docstring of IsOnboarding"
+    },
+    {
+      "id": "csn-055",
+      "class": "external-docstring",
+      "query": "// FindSources retrives all sources that match an arbitrary source filter",
+      "relevant": [
+        "kv/source.go"
+      ],
+      "func_name": "FindSources",
+      "keys_on": "developer docstring of FindSources"
+    },
+    {
+      "id": "csn-056",
+      "class": "external-docstring",
+      "query": "// Validate returns an error if the mapping is invalid",
+      "relevant": [
+        "label.go"
+      ],
+      "func_name": "Validate",
+      "keys_on": "developer docstring of Validate"
+    },
+    {
+      "id": "csn-057",
+      "class": "external-docstring",
+      "query": "// ReadMeasurement reads the provided measurement name and returns an Org ID and",
+      "relevant": [
+        "measurement.go"
+      ],
+      "func_name": "ReadMeasurement",
+      "keys_on": "developer docstring of ReadMeasurement"
+    },
+    {
+      "id": "csn-058",
+      "class": "external-docstring",
+      "query": "// NewDashboardService returns a mock of DashboardService where its methods will return zero values",
+      "relevant": [
+        "mock/dashboard_service.go"
+      ],
+      "func_name": "NewDashboardService",
+      "keys_on": "developer docstring of NewDashboardService"
+    },
+    {
+      "id": "csn-059",
+      "class": "external-docstring",
+      "query": "// NewDocumentService returns a mock of DocumentService where its methods will return zero values",
+      "relevant": [
+        "mock/document_service.go"
+      ],
+      "func_name": "NewDocumentService",
+      "keys_on": "developer docstring of NewDocumentService"
+    },
+    {
+      "id": "csn-060",
+      "class": "external-docstring",
+      "query": "// NewLookupService returns a mock of LookupService where its methods will return zero values",
+      "relevant": [
+        "mock/lookup_service.go"
+      ],
+      "func_name": "NewLookupService",
+      "keys_on": "developer docstring of NewLookupService"
+    },
+    {
+      "id": "csn-061",
+      "class": "external-docstring",
+      "query": "// GetDashboardOperationLog retrieves the operation log for the dashboard with the provided id",
+      "relevant": [
+        "mock/operation_log_service.go"
+      ],
+      "func_name": "GetDashboardOperationLog",
+      "keys_on": "developer docstring of GetDashboardOperationLog"
+    },
+    {
+      "id": "csn-062",
+      "class": "external-docstring",
+      "query": "// FindUserResourceMappings returns a list of UserResourceMappings that match filter and the total count of matching mappings",
+      "relevant": [
+        "mock/telegraf_service.go"
+      ],
+      "func_name": "FindUserResourceMappings",
+      "keys_on": "developer docstring of FindUserResourceMappings"
+    },
+    {
+      "id": "csn-063",
+      "class": "external-docstring",
+      "query": "// Write calls the mocked WriteF function with arguments",
+      "relevant": [
+        "mock/write_service.go"
+      ],
+      "func_name": "Write",
+      "keys_on": "developer docstring of Write"
+    },
+    {
+      "id": "csn-064",
+      "class": "external-docstring",
+      "query": "// parseFloatBytes is a zero-alloc wrapper around strconv.ParseFloat",
+      "relevant": [
+        "models/inline_strconv_parse.go"
+      ],
+      "func_name": "parseFloatBytes",
+      "keys_on": "developer docstring of parseFloatBytes"
+    },
+    {
+      "id": "csn-065",
+      "class": "external-docstring",
+      "query": "// Merge creates a new map containing the merged contents of tags and t",
+      "relevant": [
+        "models/statistic.go"
+      ],
+      "func_name": "Merge",
+      "keys_on": "developer docstring of Merge"
+    },
+    {
+      "id": "csn-066",
+      "class": "external-docstring",
+      "query": "// MustRegisterCounter registers a new counter metric with the default registry",
+      "relevant": [
+        "pkg/metrics/default_registry.go"
+      ],
+      "func_name": "MustRegisterCounter",
+      "keys_on": "developer docstring of MustRegisterCounter"
+    },
+    {
+      "id": "csn-067",
+      "class": "external-docstring",
+      "query": "// Unmap closes the memory-map",
+      "relevant": [
+        "pkg/mmap/mmap_unix.go"
+      ],
+      "func_name": "Unmap",
+      "keys_on": "developer docstring of Unmap"
+    },
+    {
+      "id": "csn-068",
+      "class": "external-docstring",
+      "query": "// Unmap closes the memory-map",
+      "relevant": [
+        "pkg/mmap/mmap_windows.go"
+      ],
+      "func_name": "Unmap",
+      "keys_on": "developer docstring of Unmap"
+    },
+    {
+      "id": "csn-069",
+      "class": "external-docstring",
+      "query": "// Get returns a item from the pool or a new instance if the pool",
+      "relevant": [
+        "pkg/pool/generic.go"
+      ],
+      "func_name": "Get",
+      "keys_on": "developer docstring of Get"
+    },
+    {
+      "id": "csn-070",
+      "class": "external-docstring",
+      "query": "// CopyChunkedByteSlices deep-copies a [][]byte to a new [][]byte that is backed by a small number of []byte \"chunks\"",
+      "relevant": [
+        "pkg/slices/bytes.go"
+      ],
+      "func_name": "CopyChunkedByteSlices",
+      "keys_on": "developer docstring of CopyChunkedByteSlices"
+    },
+    {
+      "id": "csn-071",
+      "class": "external-docstring",
+      "query": "// Merge uses a k-way merge to merge n collections of sorted byte slices",
+      "relevant": [
+        "pkg/slices/merge.gen.go"
+      ],
+      "func_name": "MergeSortedBytes",
+      "keys_on": "developer docstring of MergeSortedBytes"
+    },
+    {
+      "id": "csn-072",
+      "class": "external-docstring",
+      "query": "// NewInfluxCollector returns a collector which exports influxdb process metrics",
+      "relevant": [
+        "prometheus/influx.go"
+      ],
+      "func_name": "NewInfluxCollector",
+      "keys_on": "developer docstring of NewInfluxCollector"
+    },
+    {
+      "id": "csn-073",
+      "class": "external-docstring",
+      "query": "// PrometheusCollectors exposes the prometheus collectors associated with a metric recorder",
+      "relevant": [
+        "prometheus/metric_recorder.go"
+      ],
+      "func_name": "PrometheusCollectors",
+      "keys_on": "developer docstring of PrometheusCollectors"
+    },
+    {
+      "id": "csn-074",
+      "class": "external-docstring",
+      "query": "// Query writes the results of the query request",
+      "relevant": [
+        "query/mock/service.go"
+      ],
+      "func_name": "Query",
+      "keys_on": "developer docstring of Query"
+    },
+    {
+      "id": "csn-075",
+      "class": "external-docstring",
+      "query": "// UpdateWatermark updates the watermark for the transformation for the to flux function",
+      "relevant": [
+        "query/stdlib/influxdata/influxdb/to.go"
+      ],
+      "func_name": "UpdateWatermark",
+      "keys_on": "developer docstring of UpdateWatermark"
+    },
+    {
+      "id": "csn-076",
+      "class": "external-docstring",
+      "query": "// NewDefaultIDGenerator returns an *IDGenerator that uses the currently set global machine ID",
+      "relevant": [
+        "snowflake/id.go"
+      ],
+      "func_name": "NewDefaultIDGenerator",
+      "keys_on": "developer docstring of NewDefaultIDGenerator"
+    },
+    {
+      "id": "csn-077",
+      "class": "external-docstring",
+      "query": "// Done returns the error of the first open and closes in reverse",
+      "relevant": [
+        "storage/opener.go"
+      ],
+      "func_name": "Done",
+      "keys_on": "developer docstring of Done"
+    },
+    {
+      "id": "csn-078",
+      "class": "external-docstring",
+      "query": "// Next returns true if there are more results available",
+      "relevant": [
+        "storage/reads/resultset.go"
+      ],
+      "func_name": "Next",
+      "keys_on": "developer docstring of Next"
+    },
+    {
+      "id": "csn-079",
+      "class": "external-docstring",
+      "query": "// SetDefaultMetricLabels sets the default labels for the retention metrics",
+      "relevant": [
+        "storage/retention.go"
+      ],
+      "func_name": "SetDefaultMetricLabels",
+      "keys_on": "developer docstring of SetDefaultMetricLabels"
+    },
+    {
+      "id": "csn-080",
+      "class": "external-docstring",
+      "query": "// PrometheusCollectors returns all the metrics associated with the tsdb package",
+      "relevant": [
+        "storage/wal/metrics.go"
+      ],
+      "func_name": "PrometheusCollectors",
+      "keys_on": "developer docstring of PrometheusCollectors"
+    },
+    {
+      "id": "csn-081",
+      "class": "external-docstring",
+      "query": "// NewAnalyticalStorage creates a new analytical store with access to the necessary systems for storing data and to act as a middleware",
+      "relevant": [
+        "task/backend/analytical_storage.go"
+      ],
+      "func_name": "NewAnalyticalStorage",
+      "keys_on": "developer docstring of NewAnalyticalStorage"
+    },
+    {
+      "id": "csn-082",
+      "class": "external-docstring",
+      "query": "// UpdateFlux updates the TaskUpdate to go from updating options to updating a flux string, that now has those updated options in it",
+      "relevant": [
+        "task/backend/store.go"
+      ],
+      "func_name": "UpdateFlux",
+      "keys_on": "developer docstring of UpdateFlux"
+    },
+    {
+      "id": "csn-083",
+      "class": "external-docstring",
+      "query": "// FailNextCallToExecute causes the next call to e.Execute to unconditionally return err",
+      "relevant": [
+        "task/mock/scheduler.go"
+      ],
+      "func_name": "FailNextCallToExecute",
+      "keys_on": "developer docstring of FailNextCallToExecute"
+    },
+    {
+      "id": "csn-084",
+      "class": "external-docstring",
+      "query": "// PollForNumberCreated blocks for a small amount of time waiting for exactly the given count of created and unfinished runs for the given task ID",
+      "relevant": [
+        "task/mock/task_control_service.go"
+      ],
+      "func_name": "PollForNumberCreated",
+      "keys_on": "developer docstring of PollForNumberCreated"
+    },
+    {
+      "id": "csn-085",
+      "class": "external-docstring",
+      "query": "// UnmarshalTOML implements toml.Unmarshaler interface",
+      "relevant": [
+        "telegraf.go"
+      ],
+      "func_name": "UnmarshalTOML",
+      "keys_on": "developer docstring of UnmarshalTOML"
+    },
+    {
+      "id": "csn-086",
+      "class": "external-docstring",
+      "query": "// UnmarshalTOML decodes the parsed data to the object",
+      "relevant": [
+        "telegraf/plugins/inputs/docker.go"
+      ],
+      "func_name": "UnmarshalTOML",
+      "keys_on": "developer docstring of UnmarshalTOML"
+    },
+    {
+      "id": "csn-087",
+      "class": "external-docstring",
+      "query": "// UnmarshalTOML decodes the parsed data to the object",
+      "relevant": [
+        "telegraf/plugins/inputs/logparser.go"
+      ],
+      "func_name": "UnmarshalTOML",
+      "keys_on": "developer docstring of UnmarshalTOML"
+    },
+    {
+      "id": "csn-088",
+      "class": "external-docstring",
+      "query": "// UnmarshalTOML decodes the parsed data to the object",
+      "relevant": [
+        "telegraf/plugins/inputs/prometheus.go"
+      ],
+      "func_name": "UnmarshalTOML",
+      "keys_on": "developer docstring of UnmarshalTOML"
+    },
+    {
+      "id": "csn-089",
+      "class": "external-docstring",
+      "query": "// WriteMessage logs data at Info level",
+      "relevant": [
+        "telemetry/store.go"
+      ],
+      "func_name": "WriteMessage",
+      "keys_on": "developer docstring of WriteMessage"
+    },
+    {
+      "id": "csn-090",
+      "class": "external-docstring",
+      "query": "// Contains returns true if values exist between min and max inclusive",
+      "relevant": [
+        "tsdb/cursors/arrayvalues.gen.go"
+      ],
+      "func_name": "Contains",
+      "keys_on": "developer docstring of Contains"
+    },
+    {
+      "id": "csn-091",
+      "class": "external-docstring",
+      "query": "// GrowBy preallocates the in-memory hashmap to a larger size",
+      "relevant": [
+        "tsdb/series_index.go"
+      ],
+      "func_name": "GrowBy",
+      "keys_on": "developer docstring of GrowBy"
+    },
+    {
+      "id": "csn-092",
+      "class": "external-docstring",
+      "query": "// readMeasurementFrom reads a measurement stat from r in a binary format",
+      "relevant": [
+        "tsdb/tsi1/stats.go"
+      ],
+      "func_name": "readMeasurementFrom",
+      "keys_on": "developer docstring of readMeasurementFrom"
+    },
+    {
+      "id": "csn-093",
+      "class": "external-docstring",
+      "query": "// ensureHeaderWritten writes a single byte to offset the rest of the block",
+      "relevant": [
+        "tsdb/tsi1/tag_block.go"
+      ],
+      "func_name": "ensureHeaderWritten",
+      "keys_on": "developer docstring of ensureHeaderWritten"
+    },
+    {
+      "id": "csn-094",
+      "class": "external-docstring",
+      "query": "// StringArrayEncodeAll encodes src into b, returning b and any error encountered",
+      "relevant": [
+        "tsdb/tsm1/batch_string.go"
+      ],
+      "func_name": "StringArrayEncodeAll",
+      "keys_on": "developer docstring of StringArrayEncodeAll"
+    },
+    {
+      "id": "csn-095",
+      "class": "external-docstring",
+      "query": "// NewIntegerEncoder returns a new integer encoder with an initial buffer of values sized at sz",
+      "relevant": [
+        "tsdb/tsm1/int.go"
+      ],
+      "func_name": "NewIntegerEncoder",
+      "keys_on": "developer docstring of NewIntegerEncoder"
+    },
+    {
+      "id": "csn-096",
+      "class": "external-docstring",
+      "query": "// munmap Windows implementation",
+      "relevant": [
+        "tsdb/tsm1/mmap_windows.go"
+      ],
+      "func_name": "munmap",
+      "keys_on": "developer docstring of munmap"
+    },
+    {
+      "id": "csn-097",
+      "class": "external-docstring",
+      "query": "// ReadUnsignedArrayBlockAt fills vals with the unsigned values corresponding to the given index entry",
+      "relevant": [
+        "tsdb/tsm1/reader.gen.go"
+      ],
+      "func_name": "ReadUnsignedArrayBlockAt",
+      "keys_on": "developer docstring of ReadUnsignedArrayBlockAt"
+    },
+    {
+      "id": "csn-098",
+      "class": "external-docstring",
+      "query": "// OverlapsKeyRange returns true if the min and max keys of the file overlap the arguments min and max",
+      "relevant": [
+        "tsdb/tsm1/reader_index.go"
+      ],
+      "func_name": "OverlapsKeyRange",
+      "keys_on": "developer docstring of OverlapsKeyRange"
+    },
+    {
+      "id": "csn-099",
+      "class": "external-docstring",
+      "query": "// StatsFilename returns the path to the stats file for a given TSM file path",
+      "relevant": [
+        "tsdb/tsm1/stats.go"
+      ],
+      "func_name": "StatsFilename",
+      "keys_on": "developer docstring of StatsFilename"
+    },
+    {
+      "id": "csn-100",
+      "class": "external-docstring",
+      "query": "// NewProxyQueryService creates a new proxy query service with a logger",
+      "relevant": [
+        "zap/proxy_query_service.go"
+      ],
+      "func_name": "NewProxyQueryService",
+      "keys_on": "developer docstring of NewProxyQueryService"
+    }
+  ]
+}
