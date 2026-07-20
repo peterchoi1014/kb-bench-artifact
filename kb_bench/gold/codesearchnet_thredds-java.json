@@ -1,0 +1,1025 @@
+{
+  "repo": "Unidata/thredds",
+  "commit": "codesearchnet:java/test@7e3332b8032ff895377dba3e57f0152fcb32ff7d",
+  "k": 10,
+  "_class": "external-docstring",
+  "_protocol": "EXTERNALLY-AUTHORED gold (regime widening). Queries are developer-written docstrings from HuggingFace code_search_net (java config, test split); relevant = the file (func_path_in_repository) that contains the documented function. One representative function per file (longest cleaned first-sentence docstring). NOTHING in this gold is authored by us. Frozen + content-hashed; scored by the UNCHANGED agent harness.",
+  "_source": {
+    "dataset": "code_search_net",
+    "config": "java",
+    "split": "test",
+    "parquet_revision": "7e3332b8032ff895377dba3e57f0152fcb32ff7d",
+    "main_revision": "bd0cf261e357a3eb5c8fba490d23ec1a1cd59555",
+    "parquet_file": "java/test/0000.parquet"
+  },
+  "_corpus": {
+    "documented_files": 930,
+    "documented_functions": 3688,
+    "cap_n": 100,
+    "min_doc_chars": 12,
+    "min_doc_tokens": 3
+  },
+  "_content_hash": "6da60622cd8b08a0ecc0e3ead8761a042386e2b78cbc63faeb610a9f53973293",
+  "queries": [
+    {
+      "id": "csn-001",
+      "class": "external-docstring",
+      "query": "flatten the compounds (type 3); but dont remove bad ones",
+      "relevant": [
+        "bufr/src/main/java/ucar/nc2/iosp/bufr/DataDescriptorTreeConstructor.java"
+      ],
+      "func_name": "DataDescriptorTreeConstructor.flatten",
+      "keys_on": "developer docstring of DataDescriptorTreeConstructor.flatten"
+    },
+    {
+      "id": "csn-002",
+      "class": "external-docstring",
+      "query": "LOOK - needs to be a directory, or maybe an MFILE collection",
+      "relevant": [
+        "bufr/src/main/java/ucar/nc2/iosp/bufr/writer/BufrSplitter2.java"
+      ],
+      "func_name": "BufrSplitter2.execute",
+      "keys_on": "developer docstring of BufrSplitter2.execute"
+    },
+    {
+      "id": "csn-003",
+      "class": "external-docstring",
+      "query": "Get top level datasets contained directly in this catalog",
+      "relevant": [
+        "cdm/src/main/java/thredds/client/catalog/DatasetNode.java"
+      ],
+      "func_name": "DatasetNode.getDatasetsLocal",
+      "keys_on": "developer docstring of DatasetNode.getDatasetsLocal"
+    },
+    {
+      "id": "csn-004",
+      "class": "external-docstring",
+      "query": "all AND filters must be satisfied",
+      "relevant": [
+        "cdm/src/main/java/thredds/inventory/filter/CompositeMFileFilter.java"
+      ],
+      "func_name": "CompositeMFileFilter.andFilter",
+      "keys_on": "developer docstring of CompositeMFileFilter.andFilter"
+    },
+    {
+      "id": "csn-005",
+      "class": "external-docstring",
+      "query": "this idiom keeps the iterator from escaping, so that we can use try-with-resource, and ensure DirectoryStream closes",
+      "relevant": [
+        "cdm/src/main/java/thredds/inventory/partition/DirectoryCollection.java"
+      ],
+      "func_name": "DirectoryCollection.iterateOverMFileCollection",
+      "keys_on": "developer docstring of DirectoryCollection.iterateOverMFileCollection"
+    },
+    {
+      "id": "csn-006",
+      "class": "external-docstring",
+      "query": "Get the cell spacing",
+      "relevant": [
+        "cdm/src/main/java/ucar/atd/dorade/DoradeRADD.java"
+      ],
+      "func_name": "DoradeRADD.getCellSpacing",
+      "keys_on": "developer docstring of DoradeRADD.getCellSpacing"
+    },
+    {
+      "id": "csn-007",
+      "class": "external-docstring",
+      "query": "Get the array of available parameter names for this volume",
+      "relevant": [
+        "cdm/src/main/java/ucar/atd/dorade/DoradeVOLD.java"
+      ],
+      "func_name": "DoradeVOLD.getParamList",
+      "keys_on": "developer docstring of DoradeVOLD.getParamList"
+    },
+    {
+      "id": "csn-008",
+      "class": "external-docstring",
+      "query": "copy from javaArray to storage using the iterator: used by factory( Object);",
+      "relevant": [
+        "cdm/src/main/java/ucar/ma2/ArrayLong.java"
+      ],
+      "func_name": "ArrayLong.copyFrom1DJavaArray",
+      "keys_on": "developer docstring of ArrayLong.copyFrom1DJavaArray"
+    },
+    {
+      "id": "csn-009",
+      "class": "external-docstring",
+      "query": "Get member data array of any type as an Object, eg, Float, Double, String, StructureData etc",
+      "relevant": [
+        "cdm/src/main/java/ucar/ma2/ArrayStructure.java"
+      ],
+      "func_name": "ArrayStructure.getScalarObject",
+      "keys_on": "developer docstring of ArrayStructure.getScalarObject"
+    },
+    {
+      "id": "csn-010",
+      "class": "external-docstring",
+      "query": "Make deep copy from an ArrayStructure to a ArrayStructureBB whose data is contained in a ByteBuffer",
+      "relevant": [
+        "cdm/src/main/java/ucar/ma2/StructureDataDeep.java"
+      ],
+      "func_name": "StructureDataDeep.copyToArrayBB",
+      "keys_on": "developer docstring of StructureDataDeep.copyToArrayBB"
+    },
+    {
+      "id": "csn-011",
+      "class": "external-docstring",
+      "query": "/* static public StructureData make(String name, String value) {",
+      "relevant": [
+        "cdm/src/main/java/ucar/ma2/StructureDataFactory.java"
+      ],
+      "func_name": "StructureDataFactory.make",
+      "keys_on": "developer docstring of StructureDataFactory.make"
+    },
+    {
+      "id": "csn-012",
+      "class": "external-docstring",
+      "query": "look for an coord_axis or coord_alias attribute",
+      "relevant": [
+        "cdm/src/main/java/ucar/nc2/dataset/conv/GDVConvention.java"
+      ],
+      "func_name": "GDVConvention.findAlias",
+      "keys_on": "developer docstring of GDVConvention.findAlias"
+    },
+    {
+      "id": "csn-013",
+      "class": "external-docstring",
+      "query": "Compute the size of the file without writing",
+      "relevant": [
+        "cdm/src/main/java/ucar/nc2/dt/grid/CFGridWriter2.java"
+      ],
+      "func_name": "CFGridWriter2.makeSizeEstimate",
+      "keys_on": "developer docstring of CFGridWriter2.makeSizeEstimate"
+    },
+    {
+      "id": "csn-014",
+      "class": "external-docstring",
+      "query": "Find first member variable in this struct with given attribute name and value",
+      "relevant": [
+        "cdm/src/main/java/ucar/nc2/ft/point/standard/Evaluator.java"
+      ],
+      "func_name": "Evaluator.findVariableWithAttributeValue",
+      "keys_on": "developer docstring of Evaluator.findVariableWithAttributeValue"
+    },
+    {
+      "id": "csn-015",
+      "class": "external-docstring",
+      "query": "Check if this is a POINT datatype",
+      "relevant": [
+        "cdm/src/main/java/ucar/nc2/ft/point/standard/PointDatasetStandardFactory.java"
+      ],
+      "func_name": "PointDatasetStandardFactory.isMine",
+      "keys_on": "developer docstring of PointDatasetStandardFactory.isMine"
+    },
+    {
+      "id": "csn-016",
+      "class": "external-docstring",
+      "query": "Returns {@code true} if we should add 2D latitude & longitude variables to the output file",
+      "relevant": [
+        "cdm/src/main/java/ucar/nc2/ft2/coverage/writer/CFGridCoverageWriter2.java"
+      ],
+      "func_name": "CFGridCoverageWriter2.shouldAddLatLon2D",
+      "keys_on": "developer docstring of CFGridCoverageWriter2.shouldAddLatLon2D"
+    },
+    {
+      "id": "csn-017",
+      "class": "external-docstring",
+      "query": "Make the level values from the specifications",
+      "relevant": [
+        "cdm/src/main/java/ucar/nc2/iosp/grads/GradsDimension.java"
+      ],
+      "func_name": "GradsDimension.makeLevelValues",
+      "keys_on": "developer docstring of GradsDimension.makeLevelValues"
+    },
+    {
+      "id": "csn-018",
+      "class": "external-docstring",
+      "query": "Does this file definition have a time template in it?",
+      "relevant": [
+        "cdm/src/main/java/ucar/nc2/iosp/grads/GradsTimeDimension.java"
+      ],
+      "func_name": "GradsTimeDimension.hasTimeTemplate",
+      "keys_on": "developer docstring of GradsTimeDimension.hasTimeTemplate"
+    },
+    {
+      "id": "csn-019",
+      "class": "external-docstring",
+      "query": "LOOK compression not used",
+      "relevant": [
+        "cdm/src/main/java/ucar/nc2/stream/NcStreamWriter.java"
+      ],
+      "func_name": "NcStreamWriter.sendData2",
+      "keys_on": "developer docstring of NcStreamWriter.sendData2"
+    },
+    {
+      "id": "csn-020",
+      "class": "external-docstring",
+      "query": "Determine if the given date is included in this date range",
+      "relevant": [
+        "cdm/src/main/java/ucar/nc2/units/DateRange.java"
+      ],
+      "func_name": "DateRange.included",
+      "keys_on": "developer docstring of DateRange.included"
+    },
+    {
+      "id": "csn-021",
+      "class": "external-docstring",
+      "query": "Add the time amount to the given Date, return a new Date",
+      "relevant": [
+        "cdm/src/main/java/ucar/nc2/units/TimeUnit.java"
+      ],
+      "func_name": "TimeUnit.add",
+      "keys_on": "developer docstring of TimeUnit.add"
+    },
+    {
+      "id": "csn-022",
+      "class": "external-docstring",
+      "query": "You must call shutdown() to shut down the background threads in order to get a clean process shutdown",
+      "relevant": [
+        "cdm/src/main/java/ucar/nc2/util/cache/FileCache.java"
+      ],
+      "func_name": "FileCache.shutdown",
+      "keys_on": "developer docstring of FileCache.shutdown"
+    },
+    {
+      "id": "csn-023",
+      "class": "external-docstring",
+      "query": "Convert a LatLonPoint to projection coordinates",
+      "relevant": [
+        "cdm/src/main/java/ucar/unidata/geoloc/projection/Mercator.java"
+      ],
+      "func_name": "Mercator.latLonToProj",
+      "keys_on": "developer docstring of Mercator.latLonToProj"
+    },
+    {
+      "id": "csn-024",
+      "class": "external-docstring",
+      "query": "Transform a \"real\" longitude and latitude into the rotated longitude (X) and",
+      "relevant": [
+        "cdm/src/main/java/ucar/unidata/geoloc/projection/RotatedLatLon.java"
+      ],
+      "func_name": "RotatedLatLon.latLonToProj",
+      "keys_on": "developer docstring of RotatedLatLon.latLonToProj"
+    },
+    {
+      "id": "csn-025",
+      "class": "external-docstring",
+      "query": "Throws UnsupportedOperationException unless the time zone is UTC",
+      "relevant": [
+        "cdm/src/main/java/uk/ac/rdg/resc/edal/time/FixedYearLengthChronology.java"
+      ],
+      "func_name": "FixedYearLengthChronology.withZone",
+      "keys_on": "developer docstring of FixedYearLengthChronology.withZone"
+    },
+    {
+      "id": "csn-026",
+      "class": "external-docstring",
+      "query": "for the compressed data read all out into a array and then parse into requested",
+      "relevant": [
+        "clcommon/src/main/java/ucar/nc2/iosp/fysat/Fysatiosp.java"
+      ],
+      "func_name": "Fysatiosp.readCompressedData",
+      "keys_on": "developer docstring of Fysatiosp.readCompressedData"
+    },
+    {
+      "id": "csn-027",
+      "class": "external-docstring",
+      "query": "for the compressed data read all out into a array and then parse into requested",
+      "relevant": [
+        "clcommon/src/main/java/ucar/nc2/iosp/gini/Giniiosp.java"
+      ],
+      "func_name": "Giniiosp.readCompressedData",
+      "keys_on": "developer docstring of Giniiosp.readCompressedData"
+    },
+    {
+      "id": "csn-028",
+      "class": "external-docstring",
+      "query": "/* Needed to implement Array.getElement()",
+      "relevant": [
+        "dap4/d4cdm/src/main/java/dap4/cdm/CDMTypeFcns.java"
+      ],
+      "func_name": "CDMTypeFcns.cdmElementClass",
+      "keys_on": "developer docstring of CDMTypeFcns.cdmElementClass"
+    },
+    {
+      "id": "csn-029",
+      "class": "external-docstring",
+      "query": "/* Get the size of an equivalent java object; zero if not defined",
+      "relevant": [
+        "dap4/d4core/src/main/java/dap4/core/util/CoreTypeFcns.java"
+      ],
+      "func_name": "CoreTypeFcns.getJavaSize",
+      "keys_on": "developer docstring of CoreTypeFcns.getJavaSize"
+    },
+    {
+      "id": "csn-030",
+      "class": "external-docstring",
+      "query": "Escape selected characters in a string using XML entities",
+      "relevant": [
+        "dap4/d4core/src/main/java/dap4/core/util/Escape.java"
+      ],
+      "func_name": "Escape.entityEscape",
+      "keys_on": "developer docstring of Escape.entityEscape"
+    },
+    {
+      "id": "csn-031",
+      "class": "external-docstring",
+      "query": "Convert this multislice to a string",
+      "relevant": [
+        "dap4/d4core/src/main/java/dap4/core/util/MultiSlice.java"
+      ],
+      "func_name": "MultiSlice.toConstraintString",
+      "keys_on": "developer docstring of MultiSlice.toConstraintString"
+    },
+    {
+      "id": "csn-032",
+      "class": "external-docstring",
+      "query": "Iterator interface extended",
+      "relevant": [
+        "dap4/d4core/src/main/java/dap4/core/util/SliceIterator.java"
+      ],
+      "func_name": "SliceIterator.hasNext",
+      "keys_on": "developer docstring of SliceIterator.hasNext"
+    },
+    {
+      "id": "csn-033",
+      "class": "external-docstring",
+      "query": "Print info from the node that needs to be in the form of xml attributes",
+      "relevant": [
+        "dap4/d4lib/src/main/java/dap4/dap4lib/DMRPrinter.java"
+      ],
+      "func_name": "DMRPrinter.printXMLAttributes",
+      "keys_on": "developer docstring of DMRPrinter.printXMLAttributes"
+    },
+    {
+      "id": "csn-034",
+      "class": "external-docstring",
+      "query": "Convert an array of one type of values to another type",
+      "relevant": [
+        "dap4/d4lib/src/main/java/dap4/dap4lib/LibTypeFcns.java"
+      ],
+      "func_name": "LibTypeFcns.convertVector",
+      "keys_on": "developer docstring of LibTypeFcns.convertVector"
+    },
+    {
+      "id": "csn-035",
+      "class": "external-docstring",
+      "query": "A path is file if it has no base protocol or is file:",
+      "relevant": [
+        "dap4/d4lib/src/main/java/dap4/dap4lib/netcdf/Nc4DMRCompiler.java"
+      ],
+      "func_name": "Nc4DMRCompiler.dspMatch",
+      "keys_on": "developer docstring of Nc4DMRCompiler.dspMatch"
+    },
+    {
+      "id": "csn-036",
+      "class": "external-docstring",
+      "query": "Node specific generators",
+      "relevant": [
+        "dap4/d4servlet/src/main/java/dap4/servlet/Generator.java"
+      ],
+      "func_name": "Generator.dataset",
+      "keys_on": "developer docstring of Generator.dataset"
+    },
+    {
+      "id": "csn-037",
+      "class": "external-docstring",
+      "query": "we are running with only ncx index files, no data",
+      "relevant": [
+        "grib/src/main/java/ucar/nc2/grib/collection/Grib.java"
+      ],
+      "func_name": "Grib.setDebugFlags",
+      "keys_on": "developer docstring of Grib.setDebugFlags"
+    },
+    {
+      "id": "csn-038",
+      "class": "external-docstring",
+      "query": "coord based record finding",
+      "relevant": [
+        "grib/src/main/java/ucar/nc2/grib/collection/GribCollectionImmutable.java"
+      ],
+      "func_name": "VariableIndex.getRecordAt",
+      "keys_on": "developer docstring of VariableIndex.getRecordAt"
+    },
+    {
+      "id": "csn-039",
+      "class": "external-docstring",
+      "query": "/* not currently used",
+      "relevant": [
+        "grib/src/main/java/ucar/nc2/grib/collection/GribCollectionWriter.java"
+      ],
+      "func_name": "GribCollectionWriter.convertAxisType",
+      "keys_on": "developer docstring of GribCollectionWriter.convertAxisType"
+    },
+    {
+      "id": "csn-040",
+      "class": "external-docstring",
+      "query": "/* LOOK heres a place where one could \"post process\" and combine, instead of at coverage level",
+      "relevant": [
+        "grib/src/main/java/ucar/nc2/grib/collection/GribPartitionBuilder.java"
+      ],
+      "func_name": "GribPartitionBuilder.makeDatasetBest",
+      "keys_on": "developer docstring of GribPartitionBuilder.makeDatasetBest"
+    },
+    {
+      "id": "csn-041",
+      "class": "external-docstring",
+      "query": "Implements coverting a \"complete best\" to a \"monotonic best\"",
+      "relevant": [
+        "grib/src/main/java/ucar/nc2/grib/coord/CoordinateTimeAbstract.java"
+      ],
+      "func_name": "CoordinateTimeAbstract.makeBestFromComplete",
+      "keys_on": "developer docstring of CoordinateTimeAbstract.makeBestFromComplete"
+    },
+    {
+      "id": "csn-042",
+      "class": "external-docstring",
+      "query": "Calculate the offset in units of timeUnit from the given reference date?",
+      "relevant": [
+        "grib/src/main/java/ucar/nc2/grib/coord/TimeCoordIntvDateValue.java"
+      ],
+      "func_name": "TimeCoordIntvDateValue.convertReferenceDate",
+      "keys_on": "developer docstring of TimeCoordIntvDateValue.convertReferenceDate"
+    },
+    {
+      "id": "csn-043",
+      "class": "external-docstring",
+      "query": "21-26, 61-64: International Exchange and Family of Services (FOS) grids",
+      "relevant": [
+        "grib/src/main/java/ucar/nc2/grib/grib1/Grib1GdsPredefined.java"
+      ],
+      "func_name": "Grib1GdsPredefined.factoryNCEP",
+      "keys_on": "developer docstring of Grib1GdsPredefined.factoryNCEP"
+    },
+    {
+      "id": "csn-044",
+      "class": "external-docstring",
+      "query": "Reference Date (octet 13-17)",
+      "relevant": [
+        "grib/src/main/java/ucar/nc2/grib/grib1/Grib1SectionProductDefinition.java"
+      ],
+      "func_name": "Grib1SectionProductDefinition.getReferenceDate",
+      "keys_on": "developer docstring of Grib1SectionProductDefinition.getReferenceDate"
+    },
+    {
+      "id": "csn-045",
+      "class": "external-docstring",
+      "query": "The time unit statistical type, derived from code table 5)",
+      "relevant": [
+        "grib/src/main/java/ucar/nc2/grib/grib1/tables/Grib1WmoTimeType.java"
+      ],
+      "func_name": "Grib1WmoTimeType.getStatType",
+      "keys_on": "developer docstring of Grib1WmoTimeType.getStatType"
+    },
+    {
+      "id": "csn-046",
+      "class": "external-docstring",
+      "query": "Apply scale factor to value, return a double result",
+      "relevant": [
+        "grib/src/main/java/ucar/nc2/grib/grib2/Grib2Pds.java"
+      ],
+      "func_name": "Grib2Pds.applyScaleFactor",
+      "keys_on": "developer docstring of Grib2Pds.applyScaleFactor"
+    },
+    {
+      "id": "csn-047",
+      "class": "external-docstring",
+      "query": "Read the bit map array",
+      "relevant": [
+        "grib/src/main/java/ucar/nc2/grib/grib2/Grib2SectionBitMap.java"
+      ],
+      "func_name": "Grib2SectionBitMap.getBitmap",
+      "keys_on": "developer docstring of Grib2SectionBitMap.getBitmap"
+    },
+    {
+      "id": "csn-048",
+      "class": "external-docstring",
+      "query": "shared by all instances",
+      "relevant": [
+        "grib/src/main/java/ucar/nc2/grib/grib2/table/NcepLocalTables.java"
+      ],
+      "func_name": "NcepLocalTables.getGeneratingProcessName",
+      "keys_on": "developer docstring of NcepLocalTables.getGeneratingProcessName"
+    },
+    {
+      "id": "csn-049",
+      "class": "external-docstring",
+      "query": "Given a session url AuthScope and a Method url AuthScope,",
+      "relevant": [
+        "httpservices/src/main/java/ucar/httpservices/HTTPAuthUtil.java"
+      ],
+      "func_name": "HTTPAuthUtil.authscopeCompatible",
+      "keys_on": "developer docstring of HTTPAuthUtil.authscopeCompatible"
+    },
+    {
+      "id": "csn-050",
+      "class": "external-docstring",
+      "query": "It is convenient to be able to directly set the Credentials",
+      "relevant": [
+        "httpservices/src/main/java/ucar/httpservices/HTTPSession.java"
+      ],
+      "func_name": "HTTPSession.setCredentials",
+      "keys_on": "developer docstring of HTTPSession.setCredentials"
+    },
+    {
+      "id": "csn-051",
+      "class": "external-docstring",
+      "query": "Step 1 - read and extract a Bufr Message",
+      "relevant": [
+        "ldm/src/main/thredds/ldm/MessageBroker.java"
+      ],
+      "func_name": "MessageBroker.process",
+      "keys_on": "developer docstring of MessageBroker.process"
+    },
+    {
+      "id": "csn-052",
+      "class": "external-docstring",
+      "query": "Writes a sequence of UTF-8 encoded characters from a string",
+      "relevant": [
+        "ldm/src/main/thredds/ldm/VlenIO.java"
+      ],
+      "func_name": "VlenIO.writeChars",
+      "keys_on": "developer docstring of VlenIO.writeChars"
+    },
+    {
+      "id": "csn-053",
+      "class": "external-docstring",
+      "query": "remove all instances of specified type of documentation",
+      "relevant": [
+        "legacy/src/main/java/thredds/catalog/ThreddsMetadata.java"
+      ],
+      "func_name": "ThreddsMetadata.removeDocumentation",
+      "keys_on": "developer docstring of ThreddsMetadata.removeDocumentation"
+    },
+    {
+      "id": "csn-054",
+      "class": "external-docstring",
+      "query": "Open a catalog and crawl (depth first) all the datasets in it",
+      "relevant": [
+        "legacy/src/main/java/thredds/catalog/crawl/CatalogCrawler.java"
+      ],
+      "func_name": "CatalogCrawler.crawl",
+      "keys_on": "developer docstring of CatalogCrawler.crawl"
+    },
+    {
+      "id": "csn-055",
+      "class": "external-docstring",
+      "query": "- collectionPath + \"/\" + node.getPath().substring( collectionLevel.length) [when service is absolute (i.e., relative to collection)]",
+      "relevant": [
+        "legacy/src/main/java/thredds/cataloggen/CollectionLevelScanner.java"
+      ],
+      "func_name": "CollectionLevelScanner.getUrlPath",
+      "keys_on": "developer docstring of CollectionLevelScanner.getUrlPath"
+    },
+    {
+      "id": "csn-056",
+      "class": "external-docstring",
+      "query": "Find the DatasetSourceStructure that matches this name",
+      "relevant": [
+        "legacy/src/main/java/thredds/cataloggen/config/DatasetSourceStructure.java"
+      ],
+      "func_name": "DatasetSourceStructure.getStructure",
+      "keys_on": "developer docstring of DatasetSourceStructure.getStructure"
+    },
+    {
+      "id": "csn-057",
+      "class": "external-docstring",
+      "query": "Normalize the given path so that it can be used in the creation of a CrawlableDataset",
+      "relevant": [
+        "legacy/src/main/java/thredds/crawlabledataset/CrawlableDatasetFactory.java"
+      ],
+      "func_name": "CrawlableDatasetFactory.normalizePath",
+      "keys_on": "developer docstring of CrawlableDatasetFactory.normalizePath"
+    },
+    {
+      "id": "csn-058",
+      "class": "external-docstring",
+      "query": "Setup needed for all MultiTrajectoryObsDatatypes",
+      "relevant": [
+        "legacy/src/main/java/ucar/nc2/dt/trajectory/MultiTrajectoryObsDataset.java"
+      ],
+      "func_name": "MultiTrajectoryObsDataset.setTrajectoryInfo",
+      "keys_on": "developer docstring of MultiTrajectoryObsDataset.setTrajectoryInfo"
+    },
+    {
+      "id": "csn-059",
+      "class": "external-docstring",
+      "query": "Returns a clone of this <code>Alias</code>",
+      "relevant": [
+        "opendap/src/main/java/opendap/dap/Alias.java"
+      ],
+      "func_name": "Alias.cloneDAG",
+      "keys_on": "developer docstring of Alias.cloneDAG"
+    },
+    {
+      "id": "csn-060",
+      "class": "external-docstring",
+      "query": "This procedure does the actual recursive clone",
+      "relevant": [
+        "opendap/src/main/java/opendap/dap/DAPNode.java"
+      ],
+      "func_name": "DAPNode.cloneDAG",
+      "keys_on": "developer docstring of DAPNode.cloneDAG"
+    },
+    {
+      "id": "csn-061",
+      "class": "external-docstring",
+      "query": "Prints the value of the variable, with its declaration",
+      "relevant": [
+        "opendap/src/main/java/opendap/dap/DUInt32.java"
+      ],
+      "func_name": "DUInt32.printVal",
+      "keys_on": "developer docstring of DUInt32.printVal"
+    },
+    {
+      "id": "csn-062",
+      "class": "external-docstring",
+      "query": "Writes data to a <code>DataOutputStream</code>",
+      "relevant": [
+        "opendap/src/main/java/opendap/dap/Float32PrimitiveVector.java"
+      ],
+      "func_name": "Float32PrimitiveVector.externalize",
+      "keys_on": "developer docstring of Float32PrimitiveVector.externalize"
+    },
+    {
+      "id": "csn-063",
+      "class": "external-docstring",
+      "query": "Reads up to len bytes of data from this input stream into an array of",
+      "relevant": [
+        "opendap/src/main/java/opendap/dap/HeaderInputStream.java"
+      ],
+      "func_name": "HeaderInputStream.read",
+      "keys_on": "developer docstring of HeaderInputStream.read"
+    },
+    {
+      "id": "csn-064",
+      "class": "external-docstring",
+      "query": "Parse the DDX waiting in the <code>InputStream</code> and instantiate all of",
+      "relevant": [
+        "opendap/src/main/java/opendap/dap/parsers/DDSXMLParser.java"
+      ],
+      "func_name": "DDSXMLParser.parse",
+      "keys_on": "developer docstring of DDSXMLParser.parse"
+    },
+    {
+      "id": "csn-065",
+      "class": "external-docstring",
+      "query": "This function sends the variables described in the constrained DDS to",
+      "relevant": [
+        "opendap/src/main/java/opendap/servers/CEEvaluator.java"
+      ],
+      "func_name": "CEEvaluator.send",
+      "keys_on": "developer docstring of CEEvaluator.send"
+    },
+    {
+      "id": "csn-066",
+      "class": "external-docstring",
+      "query": "- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -",
+      "relevant": [
+        "opendap/src/main/java/opendap/servlet/GetInfoHandler.java"
+      ],
+      "func_name": "GetInfoHandler.buildGlobalAttributes",
+      "keys_on": "developer docstring of GetInfoHandler.buildGlobalAttributes"
+    },
+    {
+      "id": "csn-067",
+      "class": "external-docstring",
+      "query": "Returns a string representation of the variables value",
+      "relevant": [
+        "opendap/src/main/java/opendap/servlet/ascii/asciiF32.java"
+      ],
+      "func_name": "asciiF32.toASCII",
+      "keys_on": "developer docstring of asciiF32.toASCII"
+    },
+    {
+      "id": "csn-068",
+      "class": "external-docstring",
+      "query": "method for class testing",
+      "relevant": [
+        "opendap/src/main/java/opendap/util/Getopts.java"
+      ],
+      "func_name": "Getopts.main",
+      "keys_on": "developer docstring of Getopts.main"
+    },
+    {
+      "id": "csn-069",
+      "class": "external-docstring",
+      "query": "dataV is an array of DStructure: DArray with BaseTypePrimitiveVector, whose values are DStructure",
+      "relevant": [
+        "opendap/src/main/java/ucar/nc2/dods/ConvertD2N.java"
+      ],
+      "func_name": "ConvertD2N.iconvertDataStructureArray",
+      "keys_on": "developer docstring of ConvertD2N.iconvertDataStructureArray"
+    },
+    {
+      "id": "csn-070",
+      "class": "external-docstring",
+      "query": "This tracks Dataset elements that have resource control attributes",
+      "relevant": [
+        "tdcommon/src/main/java/thredds/server/catalog/tracker/DatasetTrackerInMem.java"
+      ],
+      "func_name": "DatasetTrackerInMem.putResourceControl",
+      "keys_on": "developer docstring of DatasetTrackerInMem.putResourceControl"
+    },
+    {
+      "id": "csn-071",
+      "class": "external-docstring",
+      "query": "extract info from underlying feature dataset",
+      "relevant": [
+        "tdcommon/src/main/java/thredds/server/catalog/writer/ThreddsMetadataExtractor.java"
+      ],
+      "func_name": "ThreddsMetadataExtractor.extract",
+      "keys_on": "developer docstring of ThreddsMetadataExtractor.extract"
+    },
+    {
+      "id": "csn-072",
+      "class": "external-docstring",
+      "query": "res.setHeader(\"Content-Disposition\", \"attachment; filename=\" + path + \".nc\");",
+      "relevant": [
+        "tdcommon/src/main/java/thredds/util/Constants.java"
+      ],
+      "func_name": "Constants.setContentDispositionValue",
+      "keys_on": "developer docstring of Constants.setContentDispositionValue"
+    },
+    {
+      "id": "csn-073",
+      "class": "external-docstring",
+      "query": "return requested CalendarDateRange",
+      "relevant": [
+        "tds/src/main/java/thredds/server/ncss/params/NcssParamsBean.java"
+      ],
+      "func_name": "NcssParamsBean.getCalendarDateRange",
+      "keys_on": "developer docstring of NcssParamsBean.getCalendarDateRange"
+    },
+    {
+      "id": "csn-074",
+      "class": "external-docstring",
+      "query": "LOOK could do better : \"all\", and maybe HashSet<Name>",
+      "relevant": [
+        "tds/src/main/java/thredds/server/ncss/view/dsg/station/AbstractStationSubsetWriter.java"
+      ],
+      "func_name": "AbstractStationSubsetWriter.getStationsInSubset",
+      "keys_on": "developer docstring of AbstractStationSubsetWriter.getStationsInSubset"
+    },
+    {
+      "id": "csn-075",
+      "class": "external-docstring",
+      "query": "Read the value (parameters are ignored)",
+      "relevant": [
+        "tds/src/main/java/thredds/server/opendap/NcSDInt16.java"
+      ],
+      "func_name": "NcSDInt16.read",
+      "keys_on": "developer docstring of NcSDInt16.read"
+    },
+    {
+      "id": "csn-076",
+      "class": "external-docstring",
+      "query": "Initiate the response with an XML file with an XML header",
+      "relevant": [
+        "tds/src/main/java/thredds/server/wfs/WFSDescribeFeatureTypeWriter.java"
+      ],
+      "func_name": "WFSDescribeFeatureTypeWriter.startXML",
+      "keys_on": "developer docstring of WFSDescribeFeatureTypeWriter.startXML"
+    },
+    {
+      "id": "csn-077",
+      "class": "external-docstring",
+      "query": "Factory method for creating a unit converter",
+      "relevant": [
+        "udunits/src/main/java/ucar/units/ConverterImpl.java"
+      ],
+      "func_name": "ConverterImpl.create",
+      "keys_on": "developer docstring of ConverterImpl.create"
+    },
+    {
+      "id": "csn-078",
+      "class": "external-docstring",
+      "query": "Converts values in the convertible derived unit to the equivalent values",
+      "relevant": [
+        "udunits/src/main/java/ucar/units/LogarithmicUnit.java"
+      ],
+      "func_name": "LogarithmicUnit.fromDerivedUnit",
+      "keys_on": "developer docstring of LogarithmicUnit.fromDerivedUnit"
+    },
+    {
+      "id": "csn-079",
+      "class": "external-docstring",
+      "query": "Factory method for constructing a derived unit",
+      "relevant": [
+        "udunits/src/main/java/ucar/units/SI.java"
+      ],
+      "func_name": "SI.du",
+      "keys_on": "developer docstring of SI.du"
+    },
+    {
+      "id": "csn-080",
+      "class": "external-docstring",
+      "query": "Gets an instance of this database",
+      "relevant": [
+        "udunits/src/main/java/ucar/units/StandardPrefixDB.java"
+      ],
+      "func_name": "StandardPrefixDB.instance",
+      "keys_on": "developer docstring of StandardPrefixDB.instance"
+    },
+    {
+      "id": "csn-081",
+      "class": "external-docstring",
+      "query": "Factory method for constructing an identifier from a name, plural, and",
+      "relevant": [
+        "udunits/src/main/java/ucar/units/UnitID.java"
+      ],
+      "func_name": "UnitID.newUnitID",
+      "keys_on": "developer docstring of UnitID.newUnitID"
+    },
+    {
+      "id": "csn-082",
+      "class": "external-docstring",
+      "query": "Factory method for constructing an unknown unit from a name",
+      "relevant": [
+        "udunits/src/main/java/ucar/units/UnknownUnit.java"
+      ],
+      "func_name": "UnknownUnit.create",
+      "keys_on": "developer docstring of UnknownUnit.create"
+    },
+    {
+      "id": "csn-083",
+      "class": "external-docstring",
+      "query": "Wrap this in a JDialog component",
+      "relevant": [
+        "ui/src/main/java/thredds/ui/catalog/ThreddsDatasetChooser.java"
+      ],
+      "func_name": "ThreddsDatasetChooser.makeDialog",
+      "keys_on": "developer docstring of ThreddsDatasetChooser.makeDialog"
+    },
+    {
+      "id": "csn-084",
+      "class": "external-docstring",
+      "query": "construct the TImeSeries plot for the list of logs passed in",
+      "relevant": [
+        "ui/src/main/java/thredds/ui/monitor/AccessLogTable.java"
+      ],
+      "func_name": "AccessLogTable.showTimeSeriesAll",
+      "keys_on": "developer docstring of AccessLogTable.showTimeSeriesAll"
+    },
+    {
+      "id": "csn-085",
+      "class": "external-docstring",
+      "query": "Draws all the features that are within the graphics clip rectangle,",
+      "relevant": [
+        "ui/src/main/java/ucar/nc2/ui/gis/GisFeatureRenderer.java"
+      ],
+      "func_name": "GisFeatureRenderer.draw",
+      "keys_on": "developer docstring of GisFeatureRenderer.draw"
+    },
+    {
+      "id": "csn-086",
+      "class": "external-docstring",
+      "query": "Look through the collection and find what GDS and PDS templates are used",
+      "relevant": [
+        "ui/src/main/java/ucar/nc2/ui/grib/Grib2ReportPanel.java"
+      ],
+      "func_name": "Grib2ReportPanel.doUniqueTemplates",
+      "keys_on": "developer docstring of Grib2ReportPanel.doUniqueTemplates"
+    },
+    {
+      "id": "csn-087",
+      "class": "external-docstring",
+      "query": "method to stop all background loading except the indicated file",
+      "relevant": [
+        "ui/src/main/java/ucar/nc2/ui/image/PictureCache.java"
+      ],
+      "func_name": "PictureCache.stopBackgroundLoadingExcept",
+      "keys_on": "developer docstring of PictureCache.stopBackgroundLoadingExcept"
+    },
+    {
+      "id": "csn-088",
+      "class": "external-docstring",
+      "query": "private MetadataManager mm;",
+      "relevant": [
+        "ui/src/main/java/ucar/nc2/ui/op/FmrcCollectionTable.java"
+      ],
+      "func_name": "FmrcCollectionTable.save",
+      "keys_on": "developer docstring of FmrcCollectionTable.save"
+    },
+    {
+      "id": "csn-089",
+      "class": "external-docstring",
+      "query": "Read text from textArea through NcMLReader",
+      "relevant": [
+        "ui/src/main/java/ucar/nc2/ui/op/NcmlEditor.java"
+      ],
+      "func_name": "NcmlEditor.checkNcml",
+      "keys_on": "developer docstring of NcmlEditor.checkNcml"
+    },
+    {
+      "id": "csn-090",
+      "class": "external-docstring",
+      "query": "/////////////////////////////////////////// TableColumnModelListener /////////////////////////////////////////////",
+      "relevant": [
+        "ui/src/main/java/ucar/nc2/ui/table/ColumnWidthsResizer.java"
+      ],
+      "func_name": "ColumnWidthsResizer.columnAdded",
+      "keys_on": "developer docstring of ColumnWidthsResizer.columnAdded"
+    },
+    {
+      "id": "csn-091",
+      "class": "external-docstring",
+      "query": "Moves the column from <code>oldIndex</code> to <code>newIndex</code>",
+      "relevant": [
+        "ui/src/main/java/ucar/nc2/ui/table/HidableTableColumnModel.java"
+      ],
+      "func_name": "HidableTableColumnModel.moveColumn",
+      "keys_on": "developer docstring of HidableTableColumnModel.moveColumn"
+    },
+    {
+      "id": "csn-092",
+      "class": "external-docstring",
+      "query": "Allow user to select file, then return the filename, in canonical form,",
+      "relevant": [
+        "ui/src/main/java/ucar/nc2/ui/widget/FileManager.java"
+      ],
+      "func_name": "FileManager.chooseFilename",
+      "keys_on": "developer docstring of FileManager.chooseFilename"
+    },
+    {
+      "id": "csn-093",
+      "class": "external-docstring",
+      "query": "Notifies the TableModel that the data in the specified bean has changed",
+      "relevant": [
+        "ui/src/main/java/ucar/util/prefs/ui/BeanTable.java"
+      ],
+      "func_name": "BeanTable.fireBeanDataChanged",
+      "keys_on": "developer docstring of BeanTable.fireBeanDataChanged"
+    },
+    {
+      "id": "csn-094",
+      "class": "external-docstring",
+      "query": "See if this value is different from current accepted value (using equals());",
+      "relevant": [
+        "ui/src/main/java/ucar/util/prefs/ui/Field.java"
+      ],
+      "func_name": "Field.acceptIfDifferent",
+      "keys_on": "developer docstring of Field.acceptIfDifferent"
+    },
+    {
+      "id": "csn-095",
+      "class": "external-docstring",
+      "query": "Add the vertical coordinate variables if necessary",
+      "relevant": [
+        "visad/src/main/java/ucar/nc2/iosp/gempak/GempakSoundingIOSP.java"
+      ],
+      "func_name": "GempakSoundingIOSP.addVerticalCoordAttribute",
+      "keys_on": "developer docstring of GempakSoundingIOSP.addVerticalCoordAttribute"
+    },
+    {
+      "id": "csn-096",
+      "class": "external-docstring",
+      "query": "This subroutine converts an integer time array containing the date,",
+      "relevant": [
+        "visad/src/main/java/ucar/nc2/iosp/gempak/GempakUtil.java"
+      ],
+      "func_name": "GempakUtil.TG_ITOC",
+      "keys_on": "developer docstring of GempakUtil.TG_ITOC"
+    },
+    {
+      "id": "csn-097",
+      "class": "external-docstring",
+      "query": "Compare GridDefRecords, the numerics will use nearlyEquals so values that",
+      "relevant": [
+        "visad/src/main/java/ucar/nc2/iosp/grid/GridDefRecord.java"
+      ],
+      "func_name": "GridDefRecord.compare",
+      "keys_on": "developer docstring of GridDefRecord.compare"
+    },
+    {
+      "id": "csn-098",
+      "class": "external-docstring",
+      "query": "Make coordinate system without missing data - means that we",
+      "relevant": [
+        "visad/src/main/java/ucar/nc2/iosp/grid/GridIndexToNC.java"
+      ],
+      "func_name": "GridIndexToNC.makeDenseCoordSys",
+      "keys_on": "developer docstring of GridIndexToNC.makeDenseCoordSys"
+    },
+    {
+      "id": "csn-099",
+      "class": "external-docstring",
+      "query": "Initialize the file, read in all the metadata (ala DM_OPEN)",
+      "relevant": [
+        "visad/src/main/java/ucar/nc2/iosp/mcidas/McIDASGridReader.java"
+      ],
+      "func_name": "McIDASGridReader.init",
+      "keys_on": "developer docstring of McIDASGridReader.init"
+    },
+    {
+      "id": "csn-100",
+      "class": "external-docstring",
+      "query": "gets parameter table, then grib1 parameter based on number",
+      "relevant": [
+        "visad/src/main/java/ucar/nc2/iosp/mcidas/McIDASLookup.java"
+      ],
+      "func_name": "McIDASLookup.getParameter",
+      "keys_on": "developer docstring of McIDASLookup.getParameter"
+    }
+  ]
+}

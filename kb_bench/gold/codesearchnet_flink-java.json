@@ -1,0 +1,1025 @@
+{
+  "repo": "apache/flink",
+  "commit": "codesearchnet:java/train@7e3332b8032ff895377dba3e57f0152fcb32ff7d",
+  "k": 10,
+  "_class": "external-docstring",
+  "_protocol": "EXTERNALLY-AUTHORED gold (regime widening). Queries are developer-written docstrings from HuggingFace code_search_net (java config, train split); relevant = the file (func_path_in_repository) that contains the documented function. One representative function per file (longest cleaned first-sentence docstring). NOTHING in this gold is authored by us. Frozen + content-hashed; scored by the UNCHANGED agent harness.",
+  "_source": {
+    "dataset": "code_search_net",
+    "config": "java",
+    "split": "train",
+    "parquet_revision": "7e3332b8032ff895377dba3e57f0152fcb32ff7d",
+    "main_revision": "bd0cf261e357a3eb5c8fba490d23ec1a1cd59555",
+    "parquet_file": "java/train/0000.parquet"
+  },
+  "_corpus": {
+    "documented_files": 1067,
+    "documented_functions": 3515,
+    "cap_n": 100,
+    "min_doc_chars": 12,
+    "min_doc_tokens": 3
+  },
+  "_content_hash": "5e2356c3769f3c78187b2147f72463d1b1b6bc405cffc62cdb656d225bf50f04",
+  "queries": [
+    {
+      "id": "csn-001",
+      "class": "external-docstring",
+      "query": "Executes the given program on a local runtime and waits for the job to finish",
+      "relevant": [
+        "flink-clients/src/main/java/org/apache/flink/client/LocalExecutor.java"
+      ],
+      "func_name": "LocalExecutor.executePlan",
+      "keys_on": "developer docstring of LocalExecutor.executePlan"
+    },
+    {
+      "id": "csn-002",
+      "class": "external-docstring",
+      "query": "Retrieves the {@link ClusterClient} from the given {@link CustomCommandLine} and runs the given",
+      "relevant": [
+        "flink-clients/src/main/java/org/apache/flink/client/cli/CliFrontend.java"
+      ],
+      "func_name": "CliFrontend.runClusterAction",
+      "keys_on": "developer docstring of CliFrontend.runClusterAction"
+    },
+    {
+      "id": "csn-003",
+      "class": "external-docstring",
+      "query": "General purpose method to run a user jar from the CliFrontend in either blocking or detached mode, depending",
+      "relevant": [
+        "flink-clients/src/main/java/org/apache/flink/client/program/ClusterClient.java"
+      ],
+      "func_name": "ClusterClient.run",
+      "keys_on": "developer docstring of ClusterClient.run"
+    },
+    {
+      "id": "csn-004",
+      "class": "external-docstring",
+      "query": "Opens a Session to Cassandra and initializes the prepared statement",
+      "relevant": [
+        "flink-connectors/flink-connector-cassandra/src/main/java/org/apache/flink/batch/connectors/cassandra/CassandraPojoOutputFormat.java"
+      ],
+      "func_name": "CassandraPojoOutputFormat.open",
+      "keys_on": "developer docstring of CassandraPojoOutputFormat.open"
+    },
+    {
+      "id": "csn-005",
+      "class": "external-docstring",
+      "query": "Re-establish broker connection using the next available seed broker address",
+      "relevant": [
+        "flink-connectors/flink-connector-kafka-0.8/src/main/java/org/apache/flink/streaming/connectors/kafka/internals/Kafka08PartitionDiscoverer.java"
+      ],
+      "func_name": "Kafka08PartitionDiscoverer.useNextAddressAsNewContactSeedBroker",
+      "keys_on": "developer docstring of Kafka08PartitionDiscoverer.useNextAddressAsNewContactSeedBroker"
+    },
+    {
+      "id": "csn-006",
+      "class": "external-docstring",
+      "query": "Checks whether an exception has been set via {@link #reportError(Throwable)}",
+      "relevant": [
+        "flink-connectors/flink-connector-kafka-base/src/main/java/org/apache/flink/streaming/connectors/kafka/internals/ExceptionProxy.java"
+      ],
+      "func_name": "ExceptionProxy.checkAndThrowException",
+      "keys_on": "developer docstring of ExceptionProxy.checkAndThrowException"
+    },
+    {
+      "id": "csn-007",
+      "class": "external-docstring",
+      "query": "--------------------------- Lifecycle methods ---------------------------",
+      "relevant": [
+        "flink-connectors/flink-connector-kinesis/src/main/java/org/apache/flink/streaming/connectors/kinesis/FlinkKinesisProducer.java"
+      ],
+      "func_name": "FlinkKinesisProducer.open",
+      "keys_on": "developer docstring of FlinkKinesisProducer.open"
+    },
+    {
+      "id": "csn-008",
+      "class": "external-docstring",
+      "query": "Utility function to create an initial map of the last discovered shard id of each subscribed stream, set to null;",
+      "relevant": [
+        "flink-connectors/flink-connector-kinesis/src/main/java/org/apache/flink/streaming/connectors/kinesis/internals/KinesisDataFetcher.java"
+      ],
+      "func_name": "KinesisDataFetcher.createInitialSubscribedStreamsToLastDiscoveredShardsState",
+      "keys_on": "developer docstring of KinesisDataFetcher.createInitialSubscribedStreamsToLastDiscoveredShardsState"
+    },
+    {
+      "id": "csn-009",
+      "class": "external-docstring",
+      "query": "Merge HadoopConfiguration into Configuration",
+      "relevant": [
+        "flink-connectors/flink-hadoop-compatibility/src/main/java/org/apache/flink/api/java/hadoop/mapreduce/utils/HadoopUtils.java"
+      ],
+      "func_name": "HadoopUtils.mergeHadoopConf",
+      "keys_on": "developer docstring of HadoopUtils.mergeHadoopConf"
+    },
+    {
+      "id": "csn-010",
+      "class": "external-docstring",
+      "query": "Returns the HBase identifiers of all registered column qualifiers for a specific column family",
+      "relevant": [
+        "flink-connectors/flink-hbase/src/main/java/org/apache/flink/addons/hbase/HBaseTableSchema.java"
+      ],
+      "func_name": "HBaseTableSchema.getQualifierKeys",
+      "keys_on": "developer docstring of HBaseTableSchema.getQualifierKeys"
+    },
+    {
+      "id": "csn-011",
+      "class": "external-docstring",
+      "query": "Connects to the source database and executes the query in a <b>parallel",
+      "relevant": [
+        "flink-connectors/flink-jdbc/src/main/java/org/apache/flink/api/java/io/jdbc/JDBCInputFormat.java"
+      ],
+      "func_name": "JDBCInputFormat.open",
+      "keys_on": "developer docstring of JDBCInputFormat.open"
+    },
+    {
+      "id": "csn-012",
+      "class": "external-docstring",
+      "query": "Gets the accumulator with the given name as an integer",
+      "relevant": [
+        "flink-core/src/main/java/org/apache/flink/api/common/JobExecutionResult.java"
+      ],
+      "func_name": "JobExecutionResult.getIntCounterResult",
+      "keys_on": "developer docstring of JobExecutionResult.getIntCounterResult"
+    },
+    {
+      "id": "csn-013",
+      "class": "external-docstring",
+      "query": "Creates a new ordering the represents an ordering on a prefix of the fields",
+      "relevant": [
+        "flink-core/src/main/java/org/apache/flink/api/common/operators/Ordering.java"
+      ],
+      "func_name": "Ordering.createNewOrderingUpToIndex",
+      "keys_on": "developer docstring of Ordering.createNewOrderingUpToIndex"
+    },
+    {
+      "id": "csn-014",
+      "class": "external-docstring",
+      "query": "Gets the information about the operators input/output types",
+      "relevant": [
+        "flink-core/src/main/java/org/apache/flink/api/common/operators/SingleInputOperator.java"
+      ],
+      "func_name": "SingleInputOperator.getOperatorInfo",
+      "keys_on": "developer docstring of SingleInputOperator.getOperatorInfo"
+    },
+    {
+      "id": "csn-015",
+      "class": "external-docstring",
+      "query": "Adds, to the existing information, a field that is forwarded directly",
+      "relevant": [
+        "flink-core/src/main/java/org/apache/flink/api/common/operators/SingleInputSemanticProperties.java"
+      ],
+      "func_name": "SingleInputSemanticProperties.addForwardedField",
+      "keys_on": "developer docstring of SingleInputSemanticProperties.addForwardedField"
+    },
+    {
+      "id": "csn-016",
+      "class": "external-docstring",
+      "query": "Creates a serializer using this configuration, that is capable of reading data",
+      "relevant": [
+        "flink-core/src/main/java/org/apache/flink/api/common/typeutils/TypeSerializerConfigSnapshot.java"
+      ],
+      "func_name": "TypeSerializerConfigSnapshot.restoreSerializer",
+      "keys_on": "developer docstring of TypeSerializerConfigSnapshot.restoreSerializer"
+    },
+    {
+      "id": "csn-017",
+      "class": "external-docstring",
+      "query": "Reads from a data input view a list of serializers and their corresponding config snapshots",
+      "relevant": [
+        "flink-core/src/main/java/org/apache/flink/api/common/typeutils/TypeSerializerSerializationUtil.java"
+      ],
+      "func_name": "TypeSerializerSerializationUtil.readSerializersAndConfigsWithResilience",
+      "keys_on": "developer docstring of TypeSerializerSerializationUtil.readSerializersAndConfigsWithResilience"
+    },
+    {
+      "id": "csn-018",
+      "class": "external-docstring",
+      "query": "Creates a new tuple and assigns the given values to the tuple's fields",
+      "relevant": [
+        "flink-core/src/main/java/org/apache/flink/api/java/tuple/Tuple12.java"
+      ],
+      "func_name": "Tuple12.of",
+      "keys_on": "developer docstring of Tuple12.of"
+    },
+    {
+      "id": "csn-019",
+      "class": "external-docstring",
+      "query": "Creates a new tuple and assigns the given values to the tuple's fields",
+      "relevant": [
+        "flink-core/src/main/java/org/apache/flink/api/java/tuple/Tuple3.java"
+      ],
+      "func_name": "Tuple3.of",
+      "keys_on": "developer docstring of Tuple3.of"
+    },
+    {
+      "id": "csn-020",
+      "class": "external-docstring",
+      "query": "Creates a new tuple and assigns the given values to the tuple's fields",
+      "relevant": [
+        "flink-core/src/main/java/org/apache/flink/api/java/tuple/Tuple5.java"
+      ],
+      "func_name": "Tuple5.of",
+      "keys_on": "developer docstring of Tuple5.of"
+    },
+    {
+      "id": "csn-021",
+      "class": "external-docstring",
+      "query": "Creates a {@link PojoSerializerSnapshotData} from existing snapshotted configuration of a {@link PojoSerializer}",
+      "relevant": [
+        "flink-core/src/main/java/org/apache/flink/api/java/typeutils/runtime/PojoSerializerSnapshotData.java"
+      ],
+      "func_name": "PojoSerializerSnapshotData.createFrom",
+      "keys_on": "developer docstring of PojoSerializerSnapshotData.createFrom"
+    },
+    {
+      "id": "csn-022",
+      "class": "external-docstring",
+      "query": "Returns all GenericTypeInfos contained in a composite type",
+      "relevant": [
+        "flink-core/src/main/java/org/apache/flink/api/java/typeutils/runtime/kryo/Serializers.java"
+      ],
+      "func_name": "Serializers.getContainedGenericTypes",
+      "keys_on": "developer docstring of Serializers.getContainedGenericTypes"
+    },
+    {
+      "id": "csn-023",
+      "class": "external-docstring",
+      "query": "Reads a long value (64bit, 8 bytes) from the given position, in the system's native byte order",
+      "relevant": [
+        "flink-core/src/main/java/org/apache/flink/core/memory/MemorySegment.java"
+      ],
+      "func_name": "MemorySegment.getLong",
+      "keys_on": "developer docstring of MemorySegment.getLong"
+    },
+    {
+      "id": "csn-024",
+      "class": "external-docstring",
+      "query": "Checks if a part of a byte array matches another byte array with chars (case-insensitive)",
+      "relevant": [
+        "flink-core/src/main/java/org/apache/flink/types/parser/BooleanParser.java"
+      ],
+      "func_name": "BooleanParser.byteArrayEquals",
+      "keys_on": "developer docstring of BooleanParser.byteArrayEquals"
+    },
+    {
+      "id": "csn-025",
+      "class": "external-docstring",
+      "query": "Checks whether a throwable chain contains a specific error message and returns the corresponding throwable",
+      "relevant": [
+        "flink-core/src/main/java/org/apache/flink/util/ExceptionUtils.java"
+      ],
+      "func_name": "ExceptionUtils.findThrowableWithMessage",
+      "keys_on": "developer docstring of ExceptionUtils.findThrowableWithMessage"
+    },
+    {
+      "id": "csn-026",
+      "class": "external-docstring",
+      "query": "Assuming all the entries of this map are present (keys and values) this method would return",
+      "relevant": [
+        "flink-core/src/main/java/org/apache/flink/util/LinkedOptionalMap.java"
+      ],
+      "func_name": "LinkedOptionalMap.unwrapOptionals",
+      "keys_on": "developer docstring of LinkedOptionalMap.unwrapOptionals"
+    },
+    {
+      "id": "csn-027",
+      "class": "external-docstring",
+      "query": "This method generates html tables from set of classes containing {@link ConfigOption ConfigOptions}",
+      "relevant": [
+        "flink-docs/src/main/java/org/apache/flink/docs/configuration/ConfigOptionsDocGenerator.java"
+      ],
+      "func_name": "ConfigOptionsDocGenerator.main",
+      "keys_on": "developer docstring of ConfigOptionsDocGenerator.main"
+    },
+    {
+      "id": "csn-028",
+      "class": "external-docstring",
+      "query": "Main entry point for the program",
+      "relevant": [
+        "flink-examples/flink-examples-streaming/src/main/java/org/apache/flink/streaming/examples/statemachine/StateMachineExample.java"
+      ],
+      "func_name": "StateMachineExample.main",
+      "keys_on": "developer docstring of StateMachineExample.main"
+    },
+    {
+      "id": "csn-029",
+      "class": "external-docstring",
+      "query": "Gets the kind of the file system from its scheme",
+      "relevant": [
+        "flink-filesystems/flink-hadoop-fs/src/main/java/org/apache/flink/runtime/fs/hdfs/HadoopFileSystem.java"
+      ],
+      "func_name": "HadoopFileSystem.getKindForScheme",
+      "keys_on": "developer docstring of HadoopFileSystem.getKindForScheme"
+    },
+    {
+      "id": "csn-030",
+      "class": "external-docstring",
+      "query": "Sets the class of the Avro specific record",
+      "relevant": [
+        "flink-formats/flink-avro/src/main/java/org/apache/flink/table/descriptors/Avro.java"
+      ],
+      "func_name": "Avro.recordClass",
+      "keys_on": "developer docstring of Avro.recordClass"
+    },
+    {
+      "id": "csn-031",
+      "class": "external-docstring",
+      "query": "Returns the {@link org.apache.flink.api.java.io.SplitDataProperties} for the",
+      "relevant": [
+        "flink-java/src/main/java/org/apache/flink/api/java/operators/DataSource.java"
+      ],
+      "func_name": "DataSource.getSplitDataProperties",
+      "keys_on": "developer docstring of DataSource.getSplitDataProperties"
+    },
+    {
+      "id": "csn-032",
+      "class": "external-docstring",
+      "query": "Sets the minimum and preferred resources for this operator",
+      "relevant": [
+        "flink-java/src/main/java/org/apache/flink/api/java/operators/Operator.java"
+      ],
+      "func_name": "Operator.setResources",
+      "keys_on": "developer docstring of Operator.setResources"
+    },
+    {
+      "id": "csn-033",
+      "class": "external-docstring",
+      "query": "Sample the input elements, for each input element, take a Bernoulli trail for sampling",
+      "relevant": [
+        "flink-java/src/main/java/org/apache/flink/api/java/sampling/BernoulliSampler.java"
+      ],
+      "func_name": "BernoulliSampler.sample",
+      "keys_on": "developer docstring of BernoulliSampler.sample"
+    },
+    {
+      "id": "csn-034",
+      "class": "external-docstring",
+      "query": "Sample the input elements, for each input element, generate its count following a poisson",
+      "relevant": [
+        "flink-java/src/main/java/org/apache/flink/api/java/sampling/PoissonSampler.java"
+      ],
+      "func_name": "PoissonSampler.sample",
+      "keys_on": "developer docstring of PoissonSampler.sample"
+    },
+    {
+      "id": "csn-035",
+      "class": "external-docstring",
+      "query": "Check whether the edge type of the {@link DataSet} is {@link NullValue}",
+      "relevant": [
+        "flink-libraries/flink-gelly-examples/src/main/java/org/apache/flink/graph/drivers/EdgeList.java"
+      ],
+      "func_name": "EdgeList.hasNullValueEdges",
+      "keys_on": "developer docstring of EdgeList.hasNullValueEdges"
+    },
+    {
+      "id": "csn-036",
+      "class": "external-docstring",
+      "query": "Creates a new scatter-gather iteration operator for graphs where the edges are associated with a value (such as",
+      "relevant": [
+        "flink-libraries/flink-gelly/src/main/java/org/apache/flink/graph/spargel/ScatterGatherIteration.java"
+      ],
+      "func_name": "ScatterGatherIteration.withEdges",
+      "keys_on": "developer docstring of ScatterGatherIteration.withEdges"
+    },
+    {
+      "id": "csn-037",
+      "class": "external-docstring",
+      "query": "Count the number of elements in a DataSet",
+      "relevant": [
+        "flink-libraries/flink-gelly/src/main/java/org/apache/flink/graph/utils/GraphUtils.java"
+      ],
+      "func_name": "GraphUtils.count",
+      "keys_on": "developer docstring of GraphUtils.count"
+    },
+    {
+      "id": "csn-038",
+      "class": "external-docstring",
+      "query": "Entry point for the execution of a python plan",
+      "relevant": [
+        "flink-libraries/flink-python/src/main/java/org/apache/flink/python/api/PythonPlanBinder.java"
+      ],
+      "func_name": "PythonPlanBinder.main",
+      "keys_on": "developer docstring of PythonPlanBinder.main"
+    },
+    {
+      "id": "csn-039",
+      "class": "external-docstring",
+      "query": "Calls the external python function",
+      "relevant": [
+        "flink-libraries/flink-python/src/main/java/org/apache/flink/python/api/functions/PythonCoGroup.java"
+      ],
+      "func_name": "PythonCoGroup.coGroup",
+      "keys_on": "developer docstring of PythonCoGroup.coGroup"
+    },
+    {
+      "id": "csn-040",
+      "class": "external-docstring",
+      "query": "Sends all values contained in both iterators to the external process and collects all results",
+      "relevant": [
+        "flink-libraries/flink-python/src/main/java/org/apache/flink/python/api/streaming/data/PythonDualInputStreamer.java"
+      ],
+      "func_name": "PythonDualInputStreamer.streamBufferWithGroups",
+      "keys_on": "developer docstring of PythonDualInputStreamer.streamBufferWithGroups"
+    },
+    {
+      "id": "csn-041",
+      "class": "external-docstring",
+      "query": "A thin wrapper layer over {@link IterativeStream#closeWith(org.apache.flink.streaming.api.datastream.DataStream)}",
+      "relevant": [
+        "flink-libraries/flink-streaming-python/src/main/java/org/apache/flink/streaming/python/api/datastream/PythonIterativeStream.java"
+      ],
+      "func_name": "PythonIterativeStream.close_with",
+      "keys_on": "developer docstring of PythonIterativeStream.close_with"
+    },
+    {
+      "id": "csn-042",
+      "class": "external-docstring",
+      "query": "A thin wrapper layer over {@link WindowedStream#reduce(org.apache.flink.api.common.functions.ReduceFunction)}",
+      "relevant": [
+        "flink-libraries/flink-streaming-python/src/main/java/org/apache/flink/streaming/python/api/datastream/PythonWindowedStream.java"
+      ],
+      "func_name": "PythonWindowedStream.reduce",
+      "keys_on": "developer docstring of PythonWindowedStream.reduce"
+    },
+    {
+      "id": "csn-043",
+      "class": "external-docstring",
+      "query": "Loads the global configuration, adds the given dynamic properties configuration, and sets",
+      "relevant": [
+        "flink-mesos/src/main/java/org/apache/flink/mesos/entrypoint/MesosEntrypointUtils.java"
+      ],
+      "func_name": "MesosEntrypointUtils.loadConfiguration",
+      "keys_on": "developer docstring of MesosEntrypointUtils.loadConfiguration"
+    },
+    {
+      "id": "csn-044",
+      "class": "external-docstring",
+      "query": "Build a list of URIs for providing custom artifacts to Mesos tasks",
+      "relevant": [
+        "flink-mesos/src/main/java/org/apache/flink/mesos/runtime/clusterframework/MesosTaskManagerParameters.java"
+      ],
+      "func_name": "MesosTaskManagerParameters.buildUris",
+      "keys_on": "developer docstring of MesosTaskManagerParameters.buildUris"
+    },
+    {
+      "id": "csn-045",
+      "class": "external-docstring",
+      "query": "Caches the given statistics",
+      "relevant": [
+        "flink-optimizer/src/main/java/org/apache/flink/optimizer/DataStatistics.java"
+      ],
+      "func_name": "DataStatistics.cacheBaseStatistics",
+      "keys_on": "developer docstring of DataStatistics.cacheBaseStatistics"
+    },
+    {
+      "id": "csn-046",
+      "class": "external-docstring",
+      "query": "Filters these LocalProperties by the fields that are forwarded to the output",
+      "relevant": [
+        "flink-optimizer/src/main/java/org/apache/flink/optimizer/dataproperties/LocalProperties.java"
+      ],
+      "func_name": "LocalProperties.filterBySemanticProperties",
+      "keys_on": "developer docstring of LocalProperties.filterBySemanticProperties"
+    },
+    {
+      "id": "csn-047",
+      "class": "external-docstring",
+      "query": "Returns a {@link CompletableFuture} that has failed with the exception",
+      "relevant": [
+        "flink-queryable-state/flink-queryable-state-client-java/src/main/java/org/apache/flink/queryablestate/FutureUtils.java"
+      ],
+      "func_name": "FutureUtils.getFailedFuture",
+      "keys_on": "developer docstring of FutureUtils.getFailedFuture"
+    },
+    {
+      "id": "csn-048",
+      "class": "external-docstring",
+      "query": "Response when running with leading JobManager",
+      "relevant": [
+        "flink-runtime-web/src/main/java/org/apache/flink/runtime/webmonitor/history/HistoryServerStaticFileServerHandler.java"
+      ],
+      "func_name": "HistoryServerStaticFileServerHandler.respondWithFile",
+      "keys_on": "developer docstring of HistoryServerStaticFileServerHandler.respondWithFile"
+    },
+    {
+      "id": "csn-049",
+      "class": "external-docstring",
+      "query": "Gets the user-defined accumulators values",
+      "relevant": [
+        "flink-runtime/src/main/java/org/apache/flink/runtime/accumulators/AccumulatorSnapshot.java"
+      ],
+      "func_name": "AccumulatorSnapshot.deserializeUserAccumulators",
+      "keys_on": "developer docstring of AccumulatorSnapshot.deserializeUserAccumulators"
+    },
+    {
+      "id": "csn-050",
+      "class": "external-docstring",
+      "query": "Creates an empty map with a {@link TaskStateStats} instance per task",
+      "relevant": [
+        "flink-runtime/src/main/java/org/apache/flink/runtime/checkpoint/CheckpointStatsTracker.java"
+      ],
+      "func_name": "CheckpointStatsTracker.createEmptyTaskStateStatsMap",
+      "keys_on": "developer docstring of CheckpointStatsTracker.createEmptyTaskStateStatsMap"
+    },
+    {
+      "id": "csn-051",
+      "class": "external-docstring",
+      "query": "Converts the {@link Savepoint} containing {@link TaskState TaskStates} to an equivalent savepoint containing",
+      "relevant": [
+        "flink-runtime/src/main/java/org/apache/flink/runtime/checkpoint/savepoint/SavepointV2.java"
+      ],
+      "func_name": "SavepointV2.convertToOperatorStateSavepointV2",
+      "keys_on": "developer docstring of SavepointV2.convertToOperatorStateSavepointV2"
+    },
+    {
+      "id": "csn-052",
+      "class": "external-docstring",
+      "query": "Builds the ExecutionGraph from the JobGraph",
+      "relevant": [
+        "flink-runtime/src/main/java/org/apache/flink/runtime/executiongraph/ExecutionGraphBuilder.java"
+      ],
+      "func_name": "ExecutionGraphBuilder.buildGraph",
+      "keys_on": "developer docstring of ExecutionGraphBuilder.buildGraph"
+    },
+    {
+      "id": "csn-053",
+      "class": "external-docstring",
+      "query": "Creates a FixedDelayRestartStrategy from the given Configuration",
+      "relevant": [
+        "flink-runtime/src/main/java/org/apache/flink/runtime/executiongraph/restart/FixedDelayRestartStrategy.java"
+      ],
+      "func_name": "FixedDelayRestartStrategy.createFactory",
+      "keys_on": "developer docstring of FixedDelayRestartStrategy.createFactory"
+    },
+    {
+      "id": "csn-054",
+      "class": "external-docstring",
+      "query": "Creates a {@link RestartStrategy} instance from the given {@link org.apache.flink.api.common.restartstrategy.RestartStrategies.RestartStrategyConfiguration}",
+      "relevant": [
+        "flink-runtime/src/main/java/org/apache/flink/runtime/executiongraph/restart/RestartStrategyFactory.java"
+      ],
+      "func_name": "RestartStrategyFactory.createRestartStrategy",
+      "keys_on": "developer docstring of RestartStrategyFactory.createRestartStrategy"
+    },
+    {
+      "id": "csn-055",
+      "class": "external-docstring",
+      "query": "Callback from leader contenders when they confirm a leader grant",
+      "relevant": [
+        "flink-runtime/src/main/java/org/apache/flink/runtime/highavailability/nonha/embedded/EmbeddedLeaderService.java"
+      ],
+      "func_name": "EmbeddedLeaderService.confirmLeader",
+      "keys_on": "developer docstring of EmbeddedLeaderService.confirmLeader"
+    },
+    {
+      "id": "csn-056",
+      "class": "external-docstring",
+      "query": "Destroys all buffer pools that allocate their buffers from this",
+      "relevant": [
+        "flink-runtime/src/main/java/org/apache/flink/runtime/io/network/buffer/NetworkBufferPool.java"
+      ],
+      "func_name": "NetworkBufferPool.destroyAllBufferPools",
+      "keys_on": "developer docstring of NetworkBufferPool.destroyAllBufferPools"
+    },
+    {
+      "id": "csn-057",
+      "class": "external-docstring",
+      "query": "Retriggers a subpartition request",
+      "relevant": [
+        "flink-runtime/src/main/java/org/apache/flink/runtime/io/network/partition/consumer/LocalInputChannel.java"
+      ],
+      "func_name": "LocalInputChannel.retriggerSubpartitionRequest",
+      "keys_on": "developer docstring of LocalInputChannel.retriggerSubpartitionRequest"
+    },
+    {
+      "id": "csn-058",
+      "class": "external-docstring",
+      "query": "Same as above, but the number of bucket segments of the new table can be specified",
+      "relevant": [
+        "flink-runtime/src/main/java/org/apache/flink/runtime/operators/hash/InPlaceMutableHashTable.java"
+      ],
+      "func_name": "InPlaceMutableHashTable.rebuild",
+      "keys_on": "developer docstring of InPlaceMutableHashTable.rebuild"
+    },
+    {
+      "id": "csn-059",
+      "class": "external-docstring",
+      "query": "Initializes the {@link KvStateClientProxy client proxy} responsible for",
+      "relevant": [
+        "flink-runtime/src/main/java/org/apache/flink/runtime/query/QueryableStateUtils.java"
+      ],
+      "func_name": "QueryableStateUtils.createKvStateClientProxy",
+      "keys_on": "developer docstring of QueryableStateUtils.createKvStateClientProxy"
+    },
+    {
+      "id": "csn-060",
+      "class": "external-docstring",
+      "query": "Stop and clear the currently registered job leader id listeners",
+      "relevant": [
+        "flink-runtime/src/main/java/org/apache/flink/runtime/resourcemanager/JobLeaderIdService.java"
+      ],
+      "func_name": "JobLeaderIdService.clear",
+      "keys_on": "developer docstring of JobLeaderIdService.clear"
+    },
+    {
+      "id": "csn-061",
+      "class": "external-docstring",
+      "query": "If the given uuid is null, this returns null, otherwise a ResourceManagerId that",
+      "relevant": [
+        "flink-runtime/src/main/java/org/apache/flink/runtime/resourcemanager/ResourceManagerId.java"
+      ],
+      "func_name": "ResourceManagerId.fromUuidOrNull",
+      "keys_on": "developer docstring of ResourceManagerId.fromUuidOrNull"
+    },
+    {
+      "id": "csn-062",
+      "class": "external-docstring",
+      "query": "Returns the value of the {@link MessageQueryParameter} for the given class",
+      "relevant": [
+        "flink-runtime/src/main/java/org/apache/flink/runtime/rest/handler/HandlerRequest.java"
+      ],
+      "func_name": "HandlerRequest.getQueryParameter",
+      "keys_on": "developer docstring of HandlerRequest.getQueryParameter"
+    },
+    {
+      "id": "csn-063",
+      "class": "external-docstring",
+      "query": "Returns the back pressure level as a String",
+      "relevant": [
+        "flink-runtime/src/main/java/org/apache/flink/runtime/rest/handler/job/JobVertexBackPressureHandler.java"
+      ],
+      "func_name": "JobVertexBackPressureHandler.getBackPressureLevel",
+      "keys_on": "developer docstring of JobVertexBackPressureHandler.getBackPressureLevel"
+    },
+    {
+      "id": "csn-064",
+      "class": "external-docstring",
+      "query": "Extracts and aggregates all requested metrics from the given metric stores, and maps the result to a JSON string",
+      "relevant": [
+        "flink-runtime/src/main/java/org/apache/flink/runtime/rest/handler/job/metrics/AbstractAggregatingMetricsHandler.java"
+      ],
+      "func_name": "AbstractAggregatingMetricsHandler.getAggregatedMetricValues",
+      "keys_on": "developer docstring of AbstractAggregatingMetricsHandler.getAggregatedMetricValues"
+    },
+    {
+      "id": "csn-065",
+      "class": "external-docstring",
+      "query": "This method can be used to signal this MetricFetcher that the metrics are still in use and should be updated",
+      "relevant": [
+        "flink-runtime/src/main/java/org/apache/flink/runtime/rest/handler/legacy/metrics/MetricFetcherImpl.java"
+      ],
+      "func_name": "MetricFetcherImpl.update",
+      "keys_on": "developer docstring of MetricFetcherImpl.update"
+    },
+    {
+      "id": "csn-066",
+      "class": "external-docstring",
+      "query": "If there's no match, returns the result with {@link #notFound(Object) notFound}",
+      "relevant": [
+        "flink-runtime/src/main/java/org/apache/flink/runtime/rest/handler/router/Router.java"
+      ],
+      "func_name": "Router.route",
+      "keys_on": "developer docstring of Router.route"
+    },
+    {
+      "id": "csn-067",
+      "class": "external-docstring",
+      "query": "Returns a key-group range with offsets which is the intersection of the internal key-group range with the given",
+      "relevant": [
+        "flink-runtime/src/main/java/org/apache/flink/runtime/state/KeyGroupRangeOffsets.java"
+      ],
+      "func_name": "KeyGroupRangeOffsets.getIntersection",
+      "keys_on": "developer docstring of KeyGroupRangeOffsets.getIntersection"
+    },
+    {
+      "id": "csn-068",
+      "class": "external-docstring",
+      "query": "User code can call this method to signal that it begins to write a new key group with the given key group id",
+      "relevant": [
+        "flink-runtime/src/main/java/org/apache/flink/runtime/state/KeyedStateCheckpointOutputStream.java"
+      ],
+      "func_name": "KeyedStateCheckpointOutputStream.startNewKeyGroup",
+      "keys_on": "developer docstring of KeyedStateCheckpointOutputStream.startNewKeyGroup"
+    },
+    {
+      "id": "csn-069",
+      "class": "external-docstring",
+      "query": "Loads the state backend from the configuration, from the parameter 'state.backend', as defined",
+      "relevant": [
+        "flink-runtime/src/main/java/org/apache/flink/runtime/state/StateBackendLoader.java"
+      ],
+      "func_name": "StateBackendLoader.loadStateBackendFromConfig",
+      "keys_on": "developer docstring of StateBackendLoader.loadStateBackendFromConfig"
+    },
+    {
+      "id": "csn-070",
+      "class": "external-docstring",
+      "query": "Decrements the reference count and returns whether the reference counter entered the disposed",
+      "relevant": [
+        "flink-runtime/src/main/java/org/apache/flink/runtime/util/AtomicDisposableReferenceCounter.java"
+      ],
+      "func_name": "AtomicDisposableReferenceCounter.decrement",
+      "keys_on": "developer docstring of AtomicDisposableReferenceCounter.decrement"
+    },
+    {
+      "id": "csn-071",
+      "class": "external-docstring",
+      "query": "Returns the code revision (commit and commit date) of Flink, as generated by the Maven builds",
+      "relevant": [
+        "flink-runtime/src/main/java/org/apache/flink/runtime/util/EnvironmentInformation.java"
+      ],
+      "func_name": "EnvironmentInformation.getRevisionInformation",
+      "keys_on": "developer docstring of EnvironmentInformation.getRevisionInformation"
+    },
+    {
+      "id": "csn-072",
+      "class": "external-docstring",
+      "query": "Checks whether the flink-runtime-web dependency is available and if so returns a",
+      "relevant": [
+        "flink-runtime/src/main/java/org/apache/flink/runtime/webmonitor/WebMonitorUtils.java"
+      ],
+      "func_name": "WebMonitorUtils.tryLoadWebContent",
+      "keys_on": "developer docstring of WebMonitorUtils.tryLoadWebContent"
+    },
+    {
+      "id": "csn-073",
+      "class": "external-docstring",
+      "query": "Releases the lock for the given state node and tries to remove the state node if it is no longer locked",
+      "relevant": [
+        "flink-runtime/src/main/java/org/apache/flink/runtime/zookeeper/ZooKeeperStateHandleStore.java"
+      ],
+      "func_name": "ZooKeeperStateHandleStore.releaseAndTryRemove",
+      "keys_on": "developer docstring of ZooKeeperStateHandleStore.releaseAndTryRemove"
+    },
+    {
+      "id": "csn-074",
+      "class": "external-docstring",
+      "query": "This implementation comes at a relatively high cost per invocation",
+      "relevant": [
+        "flink-state-backends/flink-statebackend-rocksdb/src/main/java/org/apache/flink/contrib/streaming/state/RocksDBCachingPriorityQueueSet.java"
+      ],
+      "func_name": "RocksDBCachingPriorityQueueSet.size",
+      "keys_on": "developer docstring of RocksDBCachingPriorityQueueSet.size"
+    },
+    {
+      "id": "csn-075",
+      "class": "external-docstring",
+      "query": "Necessary clean up iff restore operation failed",
+      "relevant": [
+        "flink-state-backends/flink-statebackend-rocksdb/src/main/java/org/apache/flink/contrib/streaming/state/restore/AbstractRocksDBRestoreOperation.java"
+      ],
+      "func_name": "AbstractRocksDBRestoreOperation.close",
+      "keys_on": "developer docstring of AbstractRocksDBRestoreOperation.close"
+    },
+    {
+      "id": "csn-076",
+      "class": "external-docstring",
+      "query": "Restore the KV-state / ColumnFamily meta data for all key-groups referenced by the current state handle",
+      "relevant": [
+        "flink-state-backends/flink-statebackend-rocksdb/src/main/java/org/apache/flink/contrib/streaming/state/restore/RocksDBFullRestoreOperation.java"
+      ],
+      "func_name": "RocksDBFullRestoreOperation.restoreKVStateMetaData",
+      "keys_on": "developer docstring of RocksDBFullRestoreOperation.restoreKVStateMetaData"
+    },
+    {
+      "id": "csn-077",
+      "class": "external-docstring",
+      "query": "Creates a {@link SinkFunction.Context} that",
+      "relevant": [
+        "flink-streaming-java/src/main/java/org/apache/flink/streaming/api/functions/sink/SinkContextUtil.java"
+      ],
+      "func_name": "SinkContextUtil.forTimestamp",
+      "keys_on": "developer docstring of SinkContextUtil.forTimestamp"
+    },
+    {
+      "id": "csn-078",
+      "class": "external-docstring",
+      "query": "Verifies that all elements in the collection are non-null, and are of the given class, or",
+      "relevant": [
+        "flink-streaming-java/src/main/java/org/apache/flink/streaming/api/functions/source/FromElementsFunction.java"
+      ],
+      "func_name": "FromElementsFunction.checkCollection",
+      "keys_on": "developer docstring of FromElementsFunction.checkCollection"
+    },
+    {
+      "id": "csn-079",
+      "class": "external-docstring",
+      "query": "De-serializes an array of SerializedCheckpointData back into an ArrayDeque of element checkpoints",
+      "relevant": [
+        "flink-streaming-java/src/main/java/org/apache/flink/streaming/api/functions/source/SerializedCheckpointData.java"
+      ],
+      "func_name": "SerializedCheckpointData.toDeque",
+      "keys_on": "developer docstring of SerializedCheckpointData.toDeque"
+    },
+    {
+      "id": "csn-080",
+      "class": "external-docstring",
+      "query": "This method takes the two data point and runs the set extractor on it",
+      "relevant": [
+        "flink-streaming-java/src/main/java/org/apache/flink/streaming/api/functions/windowing/delta/ExtractionAwareDeltaFunction.java"
+      ],
+      "func_name": "ExtractionAwareDeltaFunction.getDelta",
+      "keys_on": "developer docstring of ExtractionAwareDeltaFunction.getDelta"
+    },
+    {
+      "id": "csn-081",
+      "class": "external-docstring",
+      "query": "Adds a new virtual node that is used to connect a downstream vertex to only the outputs with",
+      "relevant": [
+        "flink-streaming-java/src/main/java/org/apache/flink/streaming/api/graph/StreamGraph.java"
+      ],
+      "func_name": "StreamGraph.addVirtualSideOutputNode",
+      "keys_on": "developer docstring of StreamGraph.addVirtualSideOutputNode"
+    },
+    {
+      "id": "csn-082",
+      "class": "external-docstring",
+      "query": "Returns the output type of this {@code StreamTransformation} as a {@link TypeInformation}",
+      "relevant": [
+        "flink-streaming-java/src/main/java/org/apache/flink/streaming/api/transformations/StreamTransformation.java"
+      ],
+      "func_name": "StreamTransformation.getOutputType",
+      "keys_on": "developer docstring of StreamTransformation.getOutputType"
+    },
+    {
+      "id": "csn-083",
+      "class": "external-docstring",
+      "query": "Called at {@link #open()} to clean-up the pending handle list",
+      "relevant": [
+        "flink-streaming-java/src/main/java/org/apache/flink/streaming/runtime/operators/GenericWriteAheadSink.java"
+      ],
+      "func_name": "GenericWriteAheadSink.cleanRestoredHandles",
+      "keys_on": "developer docstring of GenericWriteAheadSink.cleanRestoredHandles"
+    },
+    {
+      "id": "csn-084",
+      "class": "external-docstring",
+      "query": "Feed a {@link StreamStatus} into the valve",
+      "relevant": [
+        "flink-streaming-java/src/main/java/org/apache/flink/streaming/runtime/streamstatus/StatusWatermarkValve.java"
+      ],
+      "func_name": "StatusWatermarkValve.inputStreamStatus",
+      "keys_on": "developer docstring of StatusWatermarkValve.inputStreamStatus"
+    },
+    {
+      "id": "csn-085",
+      "class": "external-docstring",
+      "query": "Execute {@link StreamOperator#dispose()} of each operator in the chain of this",
+      "relevant": [
+        "flink-streaming-java/src/main/java/org/apache/flink/streaming/runtime/tasks/StreamTask.java"
+      ],
+      "func_name": "StreamTask.tryDisposeAllOperators",
+      "keys_on": "developer docstring of StreamTask.tryDisposeAllOperators"
+    },
+    {
+      "id": "csn-086",
+      "class": "external-docstring",
+      "query": "Registers a task to be executed no sooner than time {@code timestamp}, but without strong",
+      "relevant": [
+        "flink-streaming-java/src/main/java/org/apache/flink/streaming/runtime/tasks/SystemProcessingTimeService.java"
+      ],
+      "func_name": "SystemProcessingTimeService.registerTimer",
+      "keys_on": "developer docstring of SystemProcessingTimeService.registerTimer"
+    },
+    {
+      "id": "csn-087",
+      "class": "external-docstring",
+      "query": "Opens the CLI client for executing SQL statements",
+      "relevant": [
+        "flink-table/flink-sql-client/src/main/java/org/apache/flink/table/client/SqlClient.java"
+      ],
+      "func_name": "SqlClient.openCli",
+      "keys_on": "developer docstring of SqlClient.openCli"
+    },
+    {
+      "id": "csn-088",
+      "class": "external-docstring",
+      "query": "Specifies a minimum and a maximum time interval for how long idle state, i.e., state which",
+      "relevant": [
+        "flink-table/flink-table-api-java/src/main/java/org/apache/flink/table/api/StreamQueryConfig.java"
+      ],
+      "func_name": "StreamQueryConfig.withIdleStateRetentionTime",
+      "keys_on": "developer docstring of StreamQueryConfig.withIdleStateRetentionTime"
+    },
+    {
+      "id": "csn-089",
+      "class": "external-docstring",
+      "query": "Specifies the previously defined field as a processing-time attribute",
+      "relevant": [
+        "flink-table/flink-table-common/src/main/java/org/apache/flink/table/descriptors/Schema.java"
+      ],
+      "func_name": "Schema.proctime",
+      "keys_on": "developer docstring of Schema.proctime"
+    },
+    {
+      "id": "csn-090",
+      "class": "external-docstring",
+      "query": "Sets the number of distinct values statistic for the given column",
+      "relevant": [
+        "flink-table/flink-table-common/src/main/java/org/apache/flink/table/descriptors/Statistics.java"
+      ],
+      "func_name": "Statistics.columnDistinctCount",
+      "keys_on": "developer docstring of Statistics.columnDistinctCount"
+    },
+    {
+      "id": "csn-091",
+      "class": "external-docstring",
+      "query": "Merge inputs of {@link #mergeExpressions()}, these inputs are agg buffer generated by user definition",
+      "relevant": [
+        "flink-table/flink-table-planner-blink/src/main/java/org/apache/flink/table/functions/aggfunctions/DeclarativeAggregateFunction.java"
+      ],
+      "func_name": "DeclarativeAggregateFunction.mergeOperands",
+      "keys_on": "developer docstring of DeclarativeAggregateFunction.mergeOperands"
+    },
+    {
+      "id": "csn-092",
+      "class": "external-docstring",
+      "query": "Gives all fields of underlying inputs in order of those inputs and order of fields within input",
+      "relevant": [
+        "flink-table/flink-table-planner/src/main/java/org/apache/flink/table/expressions/lookups/FieldReferenceLookup.java"
+      ],
+      "func_name": "FieldReferenceLookup.getAllInputFields",
+      "keys_on": "developer docstring of FieldReferenceLookup.getAllInputFields"
+    },
+    {
+      "id": "csn-093",
+      "class": "external-docstring",
+      "query": "Creates a projection list that adds new or replaces existing (if a column with corresponding name already exists)",
+      "relevant": [
+        "flink-table/flink-table-planner/src/main/java/org/apache/flink/table/operations/ColumnOperationUtils.java"
+      ],
+      "func_name": "ColumnOperationUtils.addOrReplaceColumns",
+      "keys_on": "developer docstring of ColumnOperationUtils.addOrReplaceColumns"
+    },
+    {
+      "id": "csn-094",
+      "class": "external-docstring",
+      "query": "Ensures that all expressions have a derivable name",
+      "relevant": [
+        "flink-table/flink-table-planner/src/main/java/org/apache/flink/table/operations/ProjectionOperationFactory.java"
+      ],
+      "func_name": "ProjectionOperationFactory.nameExpressions",
+      "keys_on": "developer docstring of ProjectionOperationFactory.nameExpressions"
+    },
+    {
+      "id": "csn-095",
+      "class": "external-docstring",
+      "query": "Adds offset to the underlying {@link SortTableOperation} if it is a valid one",
+      "relevant": [
+        "flink-table/flink-table-planner/src/main/java/org/apache/flink/table/operations/SortOperationFactory.java"
+      ],
+      "func_name": "SortOperationFactory.createLimitWithOffset",
+      "keys_on": "developer docstring of SortOperationFactory.createLimitWithOffset"
+    },
+    {
+      "id": "csn-096",
+      "class": "external-docstring",
+      "query": "If it is a fixed-length field, we can call this BinaryRow's setXX method for in-place updates",
+      "relevant": [
+        "flink-table/flink-table-runtime-blink/src/main/java/org/apache/flink/table/dataformat/BinaryRow.java"
+      ],
+      "func_name": "BinaryRow.isInFixedLengthPart",
+      "keys_on": "developer docstring of BinaryRow.isInFixedLengthPart"
+    },
+    {
+      "id": "csn-097",
+      "class": "external-docstring",
+      "query": "Returns the string str right-padded with the string pad to a length of len characters",
+      "relevant": [
+        "flink-table/flink-table-runtime-blink/src/main/java/org/apache/flink/table/runtime/functions/SqlFunctionUtils.java"
+      ],
+      "func_name": "SqlFunctionUtils.rpad",
+      "keys_on": "developer docstring of SqlFunctionUtils.rpad"
+    },
+    {
+      "id": "csn-098",
+      "class": "external-docstring",
+      "query": "Returns an iterator for all the values for the given key, or null if no value found",
+      "relevant": [
+        "flink-table/flink-table-runtime-blink/src/main/java/org/apache/flink/table/runtime/hashtable/LongHashPartition.java"
+      ],
+      "func_name": "LongHashPartition.get",
+      "keys_on": "developer docstring of LongHashPartition.get"
+    },
+    {
+      "id": "csn-099",
+      "class": "external-docstring",
+      "query": "Initialization method for the function",
+      "relevant": [
+        "flink-table/flink-table-runtime-blink/src/main/java/org/apache/flink/table/runtime/window/internal/InternalWindowProcessFunction.java"
+      ],
+      "func_name": "InternalWindowProcessFunction.open",
+      "keys_on": "developer docstring of InternalWindowProcessFunction.open"
+    },
+    {
+      "id": "csn-100",
+      "class": "external-docstring",
+      "query": "Recursively uploads (and registers) any (user and system) files in <tt>shipFiles</tt> except",
+      "relevant": [
+        "flink-yarn/src/main/java/org/apache/flink/yarn/AbstractYarnClusterDescriptor.java"
+      ],
+      "func_name": "AbstractYarnClusterDescriptor.uploadAndRegisterFiles",
+      "keys_on": "developer docstring of AbstractYarnClusterDescriptor.uploadAndRegisterFiles"
+    }
+  ]
+}

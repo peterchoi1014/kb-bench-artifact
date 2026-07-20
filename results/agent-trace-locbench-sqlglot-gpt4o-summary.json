@@ -1,0 +1,151 @@
+{
+  "backend_stats": {
+    "api_requests": 294,
+    "empty_contents": 0,
+    "retries": 0,
+    "served_model": "gpt-4o-2024-11-20"
+  },
+  "containers": [
+    "sqlglot"
+  ],
+  "csv": "kb-bench-root/kb_bench/data/agent-trace-locbench-sqlglot-gpt4o.csv",
+  "digest": "44d68200347ae94876c1a669caae26f6bd3c2923eba618be7dd46184e86eb183",
+  "gen_config": {
+    "api_version": "2025-01-01-preview",
+    "backend": "internal-endpoint-azure-openai",
+    "deployment": "gpt-4o_2024-11-20",
+    "endpoint": "<internal-inference-endpoint>",
+    "max_tokens": 64,
+    "scope": "<internal-scope>",
+    "temperature": 0,
+    "top_p": null
+  },
+  "gold": "kb-bench-root/kb_bench/gold/locbench_sqlglot.json",
+  "kind": "llm",
+  "manifest_style": "descriptive",
+  "model": "gpt-4o_2024-11-20",
+  "n_episodes": 112,
+  "n_files": 136,
+  "n_queries": 14,
+  "repo": "kb-bench-root/kb_bench/.cache/repos/sqlglot",
+  "revision": "gpt-4o-2024-11-20",
+  "rows": [
+    {
+      "budget": 5,
+      "mean_reads_consumed": 1.0,
+      "mean_reads_to_success": 1.0,
+      "mode": "monolithic",
+      "model_calls": 28,
+      "n": 14,
+      "n_success": 8,
+      "parse_failure_rate": 0.0,
+      "parse_failures": 0,
+      "policy": "llm",
+      "success_at_budget": 0.5714
+    },
+    {
+      "budget": 10,
+      "mean_reads_consumed": 1.0,
+      "mean_reads_to_success": 1.0,
+      "mode": "monolithic",
+      "model_calls": 29,
+      "n": 14,
+      "n_success": 8,
+      "parse_failure_rate": 0.0,
+      "parse_failures": 0,
+      "policy": "llm",
+      "success_at_budget": 0.5714
+    },
+    {
+      "budget": 20,
+      "mean_reads_consumed": 1.0,
+      "mean_reads_to_success": 1.0,
+      "mode": "monolithic",
+      "model_calls": 28,
+      "n": 14,
+      "n_success": 8,
+      "parse_failure_rate": 0.0,
+      "parse_failures": 0,
+      "policy": "llm",
+      "success_at_budget": 0.5714
+    },
+    {
+      "budget": 40,
+      "mean_reads_consumed": 1.0,
+      "mean_reads_to_success": 1.0,
+      "mode": "monolithic",
+      "model_calls": 28,
+      "n": 14,
+      "n_success": 8,
+      "parse_failure_rate": 0.0,
+      "parse_failures": 0,
+      "policy": "llm",
+      "success_at_budget": 0.5714
+    },
+    {
+      "budget": 5,
+      "mean_reads_consumed": 2.0,
+      "mean_reads_to_success": 2.0,
+      "mode": "sharded:directory",
+      "model_calls": 45,
+      "n": 14,
+      "n_success": 9,
+      "parse_failure_rate": 0.0,
+      "parse_failures": 0,
+      "policy": "llm",
+      "success_at_budget": 0.6429
+    },
+    {
+      "budget": 10,
+      "mean_reads_consumed": 2.0714,
+      "mean_reads_to_success": 2.1,
+      "mode": "sharded:directory",
+      "model_calls": 45,
+      "n": 14,
+      "n_success": 10,
+      "parse_failure_rate": 0.0,
+      "parse_failures": 0,
+      "policy": "llm",
+      "success_at_budget": 0.7143
+    },
+    {
+      "budget": 20,
+      "mean_reads_consumed": 2.0,
+      "mean_reads_to_success": 2.0,
+      "mode": "sharded:directory",
+      "model_calls": 45,
+      "n": 14,
+      "n_success": 9,
+      "parse_failure_rate": 0.0,
+      "parse_failures": 0,
+      "policy": "llm",
+      "success_at_budget": 0.6429
+    },
+    {
+      "budget": 40,
+      "mean_reads_consumed": 2.0,
+      "mean_reads_to_success": 2.0,
+      "mode": "sharded:directory",
+      "model_calls": 45,
+      "n": 14,
+      "n_success": 9,
+      "parse_failure_rate": 0.0,
+      "parse_failures": 0,
+      "policy": "llm",
+      "success_at_budget": 0.6429
+    }
+  ],
+  "skip_dirs": [
+    ".cache",
+    ".git",
+    ".next",
+    ".yarn",
+    "__pycache__",
+    "build",
+    "coverage",
+    "dist",
+    "node_modules",
+    "out"
+  ],
+  "traces": "kb-bench-root/results/agent-trace-locbench-sqlglot-gpt4o-traces.jsonl"
+}

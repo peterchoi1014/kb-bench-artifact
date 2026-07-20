@@ -1,0 +1,1025 @@
+{
+  "repo": "juju/juju",
+  "commit": "codesearchnet:go/train@7e3332b8032ff895377dba3e57f0152fcb32ff7d",
+  "k": 10,
+  "_class": "external-docstring",
+  "_protocol": "EXTERNALLY-AUTHORED gold (regime widening). Queries are developer-written docstrings from HuggingFace code_search_net (go config, train split); relevant = the file (func_path_in_repository) that contains the documented function. One representative function per file (longest cleaned first-sentence docstring). NOTHING in this gold is authored by us. Frozen + content-hashed; scored by the UNCHANGED agent harness.",
+  "_source": {
+    "dataset": "code_search_net",
+    "config": "go",
+    "split": "train",
+    "parquet_revision": "7e3332b8032ff895377dba3e57f0152fcb32ff7d",
+    "main_revision": "bd0cf261e357a3eb5c8fba490d23ec1a1cd59555",
+    "parquet_file": "go/train/0000.parquet"
+  },
+  "_corpus": {
+    "documented_files": 1711,
+    "documented_functions": 9043,
+    "cap_n": 100,
+    "min_doc_chars": 12,
+    "min_doc_tokens": 3
+  },
+  "_content_hash": "03da8b1332132aac9565c2b50f5c33932d9d03fb40dac3cd54bc66d11831538b",
+  "queries": [
+    {
+      "id": "csn-001",
+      "class": "external-docstring",
+      "query": "// Life returns the lifecycle state for the specified CAAS application",
+      "relevant": [
+        "api/caasfirewaller/client.go"
+      ],
+      "func_name": "Life",
+      "keys_on": "developer docstring of Life"
+    },
+    {
+      "id": "csn-002",
+      "class": "external-docstring",
+      "query": "// NewClient returns a client used to access the CAAS Operator API",
+      "relevant": [
+        "api/caasoperator/client.go"
+      ],
+      "func_name": "NewClient",
+      "keys_on": "developer docstring of NewClient"
+    },
+    {
+      "id": "csn-003",
+      "class": "external-docstring",
+      "query": "// CreateCertPool creates a new x509.CertPool and adds in the caCert passed",
+      "relevant": [
+        "api/certpool.go"
+      ],
+      "func_name": "CreateCertPool",
+      "keys_on": "developer docstring of CreateCertPool"
+    },
+    {
+      "id": "csn-004",
+      "class": "external-docstring",
+      "query": "// PinMachineApplications pins leadership for applications represented by units",
+      "relevant": [
+        "api/common/leadership.go"
+      ],
+      "func_name": "PinMachineApplications",
+      "keys_on": "developer docstring of PinMachineApplications"
+    },
+    {
+      "id": "csn-005",
+      "class": "external-docstring",
+      "query": "// ModelStatus returns a status summary for each model tag passed in",
+      "relevant": [
+        "api/common/modelstatus.go"
+      ],
+      "func_name": "ModelStatus",
+      "keys_on": "developer docstring of ModelStatus"
+    },
+    {
+      "id": "csn-006",
+      "class": "external-docstring",
+      "query": "// Watch starts a NotifyWatcher for the entity with the specified tag",
+      "relevant": [
+        "api/common/watch.go"
+      ],
+      "func_name": "Watch",
+      "keys_on": "developer docstring of Watch"
+    },
+    {
+      "id": "csn-007",
+      "class": "external-docstring",
+      "query": "// BestFacadeVersion indicates an expected call of BestFacadeVersion",
+      "relevant": [
+        "api/instancemutater/mocks/caller_mock.go"
+      ],
+      "func_name": "BestFacadeVersion",
+      "keys_on": "developer docstring of BestFacadeVersion"
+    },
+    {
+      "id": "csn-008",
+      "class": "external-docstring",
+      "query": "// SetObservedNetworkConfig sets the machine network config as observed on the",
+      "relevant": [
+        "api/machiner/machine.go"
+      ],
+      "func_name": "SetObservedNetworkConfig",
+      "keys_on": "developer docstring of SetObservedNetworkConfig"
+    },
+    {
+      "id": "csn-009",
+      "class": "external-docstring",
+      "query": "// NewClient creates a new client for accessing the metricsadder API",
+      "relevant": [
+        "api/metricsadder/client.go"
+      ],
+      "func_name": "NewClient",
+      "keys_on": "developer docstring of NewClient"
+    },
+    {
+      "id": "csn-010",
+      "class": "external-docstring",
+      "query": "// RelationUnitSettings returns the relation unit settings for the given relation units in the local model",
+      "relevant": [
+        "api/remoterelations/remoterelations.go"
+      ],
+      "func_name": "RelationUnitSettings",
+      "keys_on": "developer docstring of RelationUnitSettings"
+    },
+    {
+      "id": "csn-011",
+      "class": "external-docstring",
+      "query": "// ListSubnets fetches all the subnets known by the model",
+      "relevant": [
+        "api/subnets/subnets.go"
+      ],
+      "func_name": "ListSubnets",
+      "keys_on": "developer docstring of ListSubnets"
+    },
+    {
+      "id": "csn-012",
+      "class": "external-docstring",
+      "query": "// FindMethod conforms to the same API as initialRoot, but we'll always return (nil, err)",
+      "relevant": [
+        "apiserver/admin.go"
+      ],
+      "func_name": "FindMethod",
+      "keys_on": "developer docstring of FindMethod"
+    },
+    {
+      "id": "csn-013",
+      "class": "external-docstring",
+      "query": "// AdminFacadeDetails returns information on the Admin facade provided",
+      "relevant": [
+        "apiserver/allfacades.go"
+      ],
+      "func_name": "AdminFacadeDetails",
+      "keys_on": "developer docstring of AdminFacadeDetails"
+    },
+    {
+      "id": "csn-014",
+      "class": "external-docstring",
+      "query": "// InvalidateModelCredential marks the cloud credential for this model as invalid",
+      "relevant": [
+        "apiserver/common/credentialcommon/cloudcredential.go"
+      ],
+      "func_name": "InvalidateModelCredential",
+      "keys_on": "developer docstring of InvalidateModelCredential"
+    },
+    {
+      "id": "csn-015",
+      "class": "external-docstring",
+      "query": "// MaxWait is how far in the future the backstop force cleanup will be scheduled",
+      "relevant": [
+        "apiserver/common/remove.go"
+      ],
+      "func_name": "MaxWait",
+      "keys_on": "developer docstring of MaxWait"
+    },
+    {
+      "id": "csn-016",
+      "class": "external-docstring",
+      "query": "// SetStatus sets the status on the service given by the unit in args if the unit is the leader",
+      "relevant": [
+        "apiserver/common/setstatus.go"
+      ],
+      "func_name": "SetStatus",
+      "keys_on": "developer docstring of SetStatus"
+    },
+    {
+      "id": "csn-017",
+      "class": "external-docstring",
+      "query": "// UnitStatus returns the unit agent and workload status for a given",
+      "relevant": [
+        "apiserver/common/unitstatus.go"
+      ],
+      "func_name": "UnitStatus",
+      "keys_on": "developer docstring of UnitStatus"
+    },
+    {
+      "id": "csn-018",
+      "class": "external-docstring",
+      "query": "// CurrentModel returns the name and UUID for the current juju model",
+      "relevant": [
+        "apiserver/facades/agent/caasoperator/operator.go"
+      ],
+      "func_name": "CurrentModel",
+      "keys_on": "developer docstring of CurrentModel"
+    },
+    {
+      "id": "csn-019",
+      "class": "external-docstring",
+      "query": "// WatchModelCredential returns a NotifyWatcher that watches what cloud credential a model uses",
+      "relevant": [
+        "apiserver/facades/agent/credentialvalidator/credentialvalidator.go"
+      ],
+      "func_name": "WatchModelCredential",
+      "keys_on": "developer docstring of WatchModelCredential"
+    },
+    {
+      "id": "csn-020",
+      "class": "external-docstring",
+      "query": "// NewMeterStatusAPI creates a new API endpoint for dealing with unit meter status",
+      "relevant": [
+        "apiserver/facades/agent/meterstatus/meterstatus.go"
+      ],
+      "func_name": "NewMeterStatusAPI",
+      "keys_on": "developer docstring of NewMeterStatusAPI"
+    },
+    {
+      "id": "csn-021",
+      "class": "external-docstring",
+      "query": "// oneWatch does auth, and watcher creation/registration, for a single",
+      "relevant": [
+        "apiserver/facades/agent/migrationflag/facade.go"
+      ],
+      "func_name": "oneWatch",
+      "keys_on": "developer docstring of oneWatch"
+    },
+    {
+      "id": "csn-022",
+      "class": "external-docstring",
+      "query": "// NewFacade provides the signature required for facade registration",
+      "relevant": [
+        "apiserver/facades/agent/migrationminion/register.go"
+      ],
+      "func_name": "NewFacade",
+      "keys_on": "developer docstring of NewFacade"
+    },
+    {
+      "id": "csn-023",
+      "class": "external-docstring",
+      "query": "// WatchMachineManagedFilesystems returns a strings watcher that reports both",
+      "relevant": [
+        "apiserver/facades/agent/storageprovisioner/internal/filesystemwatcher/watchers.go"
+      ],
+      "func_name": "WatchMachineManagedFilesystems",
+      "keys_on": "developer docstring of WatchMachineManagedFilesystems"
+    },
+    {
+      "id": "csn-024",
+      "class": "external-docstring",
+      "query": "// NewStateApplication converts a state.Application into an Application",
+      "relevant": [
+        "apiserver/facades/client/application/backend.go"
+      ],
+      "func_name": "NewStateApplication",
+      "keys_on": "developer docstring of NewStateApplication"
+    },
+    {
+      "id": "csn-025",
+      "class": "external-docstring",
+      "query": "// AddTrustSchemaAndDefaults adds trust schema fields and defaults to an existing set of schema fields and defaults",
+      "relevant": [
+        "apiserver/facades/client/application/trust.go"
+      ],
+      "func_name": "AddTrustSchemaAndDefaults",
+      "keys_on": "developer docstring of AddTrustSchemaAndDefaults"
+    },
+    {
+      "id": "csn-026",
+      "class": "external-docstring",
+      "query": "// TODO(axw) find a better way to pass the mongo info to the facade,",
+      "relevant": [
+        "apiserver/facades/client/backups/mongoinfo.go"
+      ],
+      "func_name": "mongoInfo",
+      "keys_on": "developer docstring of mongoInfo"
+    },
+    {
+      "id": "csn-027",
+      "class": "external-docstring",
+      "query": "// GetMachineForEntity takes a machine or unit tag (as a string) and",
+      "relevant": [
+        "apiserver/facades/client/sshclient/shim.go"
+      ],
+      "func_name": "GetMachineForEntity",
+      "keys_on": "developer docstring of GetMachineForEntity"
+    },
+    {
+      "id": "csn-028",
+      "class": "external-docstring",
+      "query": "// RemoveUser permanently removes a user from the current controller for each",
+      "relevant": [
+        "apiserver/facades/client/usermanager/usermanager.go"
+      ],
+      "func_name": "RemoveUser",
+      "keys_on": "developer docstring of RemoveUser"
+    },
+    {
+      "id": "csn-029",
+      "class": "external-docstring",
+      "query": "// BlockUntilLeadershipReleased is part of the leadership.Claimer interface",
+      "relevant": [
+        "apiserver/leadership.go"
+      ],
+      "func_name": "BlockUntilLeadershipReleased",
+      "keys_on": "developer docstring of BlockUntilLeadershipReleased"
+    },
+    {
+      "id": "csn-030",
+      "class": "external-docstring",
+      "query": "// funcName returns the name of the function/method that called",
+      "relevant": [
+        "apiserver/observer/fakeobserver/instance.go"
+      ],
+      "func_name": "funcName",
+      "keys_on": "developer docstring of funcName"
+    },
+    {
+      "id": "csn-031",
+      "class": "external-docstring",
+      "query": "// EncodeChecksum base64 encodes a sha256 checksum according to RFC 4648 and",
+      "relevant": [
+        "apiserver/params/http.go"
+      ],
+      "func_name": "EncodeChecksum",
+      "keys_on": "developer docstring of EncodeChecksum"
+    },
+    {
+      "id": "csn-032",
+      "class": "external-docstring",
+      "query": "// DetectClouds implements environs.CloudDetector",
+      "relevant": [
+        "caas/kubernetes/provider/detectcloud.go"
+      ],
+      "func_name": "DetectClouds",
+      "keys_on": "developer docstring of DetectClouds"
+    },
+    {
+      "id": "csn-033",
+      "class": "external-docstring",
+      "query": "// listHostCloudRegions lists all the cloud regions that this cluster has worker nodes/instances running in",
+      "relevant": [
+        "caas/kubernetes/provider/metadata.go"
+      ],
+      "func_name": "listHostCloudRegions",
+      "keys_on": "developer docstring of listHostCloudRegions"
+    },
+    {
+      "id": "csn-034",
+      "class": "external-docstring",
+      "query": "// CustomResourceDefinitions indicates an expected call of CustomResourceDefinitions",
+      "relevant": [
+        "caas/kubernetes/provider/mocks/apiextensions_mock.go"
+      ],
+      "func_name": "CustomResourceDefinitions",
+      "keys_on": "developer docstring of CustomResourceDefinitions"
+    },
+    {
+      "id": "csn-035",
+      "class": "external-docstring",
+      "query": "// fileAsConfigMap reads the file at the input path and returns its contents as",
+      "relevant": [
+        "cloudconfig/machinecloudconfig.go"
+      ],
+      "func_name": "fileAsConfigMap",
+      "keys_on": "developer docstring of fileAsConfigMap"
+    },
+    {
+      "id": "csn-036",
+      "class": "external-docstring",
+      "query": "// createJujuRegistryKeyCmds is going to create a juju registry key and set",
+      "relevant": [
+        "cloudconfig/userdatacfg_win.go"
+      ],
+      "func_name": "createJujuRegistryKeyCmds",
+      "keys_on": "developer docstring of createJujuRegistryKeyCmds"
+    },
+    {
+      "id": "csn-037",
+      "class": "external-docstring",
+      "query": "// Set up the output",
+      "relevant": [
+        "cmd/juju/action/cancel.go"
+      ],
+      "func_name": "SetFlags",
+      "keys_on": "developer docstring of SetFlags"
+    },
+    {
+      "id": "csn-038",
+      "class": "external-docstring",
+      "query": "// IncompatibleModel returns an error if the command is being run against",
+      "relevant": [
+        "cmd/juju/application/addunit.go"
+      ],
+      "func_name": "IncompatibleModel",
+      "keys_on": "developer docstring of IncompatibleModel"
+    },
+    {
+      "id": "csn-039",
+      "class": "external-docstring",
+      "query": "// NewRemoveSaasCommand returns a command which removes a consumed application",
+      "relevant": [
+        "cmd/juju/application/removesaas.go"
+      ],
+      "func_name": "NewRemoveSaasCommand",
+      "keys_on": "developer docstring of NewRemoveSaasCommand"
+    },
+    {
+      "id": "csn-040",
+      "class": "external-docstring",
+      "query": "// Init is where the preconditions for this command can be checked",
+      "relevant": [
+        "cmd/juju/backups/restore.go"
+      ],
+      "func_name": "Init",
+      "keys_on": "developer docstring of Init"
+    },
+    {
+      "id": "csn-041",
+      "class": "external-docstring",
+      "query": "// will list resource groups used by the passed clusters",
+      "relevant": [
+        "cmd/juju/caas/aks.go"
+      ],
+      "func_name": "listResourceGroups",
+      "keys_on": "developer docstring of listResourceGroups"
+    },
+    {
+      "id": "csn-042",
+      "class": "external-docstring",
+      "query": "// addCertificate reads the cloud certificate file if available and adds the contents",
+      "relevant": [
+        "cmd/juju/cloud/add.go"
+      ],
+      "func_name": "addCertificate",
+      "keys_on": "developer docstring of addCertificate"
+    },
+    {
+      "id": "csn-043",
+      "class": "external-docstring",
+      "query": "// formatFoundEndpointsTabular returns a tabular summary of offered applications' endpoints",
+      "relevant": [
+        "cmd/juju/crossmodel/findformatter.go"
+      ],
+      "func_name": "formatFoundEndpointsTabular",
+      "keys_on": "developer docstring of formatFoundEndpointsTabular"
+    },
+    {
+      "id": "csn-044",
+      "class": "external-docstring",
+      "query": "// formatFirewallRulesTabular returns a tabular summary of firewall rules",
+      "relevant": [
+        "cmd/juju/firewall/listformatter.go"
+      ],
+      "func_name": "formatFirewallRulesTabular",
+      "keys_on": "developer docstring of formatFirewallRulesTabular"
+    },
+    {
+      "id": "csn-045",
+      "class": "external-docstring",
+      "query": "// Info implements Command.Info",
+      "relevant": [
+        "cmd/juju/model/show.go"
+      ],
+      "func_name": "Info",
+      "keys_on": "developer docstring of Info"
+    },
+    {
+      "id": "csn-046",
+      "class": "external-docstring",
+      "query": "// NewSLACommand returns a new command that is used to set SLA credentials for a",
+      "relevant": [
+        "cmd/juju/romulus/sla/sla.go"
+      ],
+      "func_name": "NewSLACommand",
+      "keys_on": "developer docstring of NewSLACommand"
+    },
+    {
+      "id": "csn-047",
+      "class": "external-docstring",
+      "query": "// generateListFilesystemOutput returns a map filesystem IDs to filesystem info",
+      "relevant": [
+        "cmd/juju/storage/filesystem.go"
+      ],
+      "func_name": "generateListFilesystemsOutput",
+      "keys_on": "developer docstring of generateListFilesystemsOutput"
+    },
+    {
+      "id": "csn-048",
+      "class": "external-docstring",
+      "query": "// SetFlags implements Command.SetFlags",
+      "relevant": [
+        "cmd/juju/user/info.go"
+      ],
+      "func_name": "SetFlags",
+      "keys_on": "developer docstring of SetFlags"
+    },
+    {
+      "id": "csn-049",
+      "class": "external-docstring",
+      "query": "// populateGUIArchive stores the uploaded Juju GUI archive in provider storage,",
+      "relevant": [
+        "cmd/jujud/agent/bootstrap.go"
+      ],
+      "func_name": "populateGUIArchive",
+      "keys_on": "developer docstring of populateGUIArchive"
+    },
+    {
+      "id": "csn-050",
+      "class": "external-docstring",
+      "query": "// commonManifolds returns a set of interdependent dependency manifolds that will",
+      "relevant": [
+        "cmd/jujud/agent/model/manifolds.go"
+      ],
+      "func_name": "commonManifolds",
+      "keys_on": "developer docstring of commonManifolds"
+    },
+    {
+      "id": "csn-051",
+      "class": "external-docstring",
+      "query": "// Prepare applies changes to the host machine that are necessary to create",
+      "relevant": [
+        "container/broker/host_preparer.go"
+      ],
+      "func_name": "Prepare",
+      "keys_on": "developer docstring of Prepare"
+    },
+    {
+      "id": "csn-052",
+      "class": "external-docstring",
+      "query": "// MaintainInstance ensures the container's host has the required iptables and",
+      "relevant": [
+        "container/broker/lxd-broker.go"
+      ],
+      "func_name": "MaintainInstance",
+      "keys_on": "developer docstring of MaintainInstance"
+    },
+    {
+      "id": "csn-053",
+      "class": "external-docstring",
+      "query": "// LXDProfile returns the lxd profile of this charm",
+      "relevant": [
+        "core/cache/charm.go"
+      ],
+      "func_name": "LXDProfile",
+      "keys_on": "developer docstring of LXDProfile"
+    },
+    {
+      "id": "csn-054",
+      "class": "external-docstring",
+      "query": "// ValidateLXDProfile will validate the profile to determin if the configuration",
+      "relevant": [
+        "core/lxdprofile/validate.go"
+      ],
+      "func_name": "ValidateLXDProfile",
+      "keys_on": "developer docstring of ValidateLXDProfile"
+    },
+    {
+      "id": "csn-055",
+      "class": "external-docstring",
+      "query": "// Download starts a new download, waits for it to complete, and",
+      "relevant": [
+        "downloader/downloader.go"
+      ],
+      "func_name": "Download",
+      "keys_on": "developer docstring of Download"
+    },
+    {
+      "id": "csn-056",
+      "class": "external-docstring",
+      "query": "// FindInstanceSpec returns an InstanceSpec satisfying the supplied InstanceConstraint",
+      "relevant": [
+        "environs/instances/image.go"
+      ],
+      "func_name": "FindInstanceSpec",
+      "keys_on": "developer docstring of FindInstanceSpec"
+    },
+    {
+      "id": "csn-057",
+      "class": "external-docstring",
+      "query": "// Encode signs the data returned by the reader and returns an inline signed copy",
+      "relevant": [
+        "environs/simplestreams/encode.go"
+      ],
+      "func_name": "Encode",
+      "keys_on": "developer docstring of Encode"
+    },
+    {
+      "id": "csn-058",
+      "class": "external-docstring",
+      "query": "// UpdateSSLKey writes a new SSL key used by mongo to validate connections from Juju controller(s)",
+      "relevant": [
+        "mongo/mongo.go"
+      ],
+      "func_name": "UpdateSSLKey",
+      "keys_on": "developer docstring of UpdateSSLKey"
+    },
+    {
+      "id": "csn-059",
+      "class": "external-docstring",
+      "query": "// TODO(ericsnow) The context machinery is not actually using this yet",
+      "relevant": [
+        "payload/context/context.go"
+      ],
+      "func_name": "Flush",
+      "keys_on": "developer docstring of Flush"
+    },
+    {
+      "id": "csn-060",
+      "class": "external-docstring",
+      "query": "// EqualOrGreaterModelAccessThan returns true if the current access is equal",
+      "relevant": [
+        "permission/access.go"
+      ],
+      "func_name": "EqualOrGreaterModelAccessThan",
+      "keys_on": "developer docstring of EqualOrGreaterModelAccessThan"
+    },
+    {
+      "id": "csn-061",
+      "class": "external-docstring",
+      "query": "// Destroy is a common implementation of the Destroy method defined on",
+      "relevant": [
+        "provider/common/destroy.go"
+      ],
+      "func_name": "Destroy",
+      "keys_on": "developer docstring of Destroy"
+    },
+    {
+      "id": "csn-062",
+      "class": "external-docstring",
+      "query": "// BootstrapEnv bootstraps the Juju environment",
+      "relevant": [
+        "provider/common/provider.go"
+      ],
+      "func_name": "BootstrapEnv",
+      "keys_on": "developer docstring of BootstrapEnv"
+    },
+    {
+      "id": "csn-063",
+      "class": "external-docstring",
+      "query": "// ExtendLease is part of lease.Store",
+      "relevant": [
+        "provider/dummy/leasestore.go"
+      ],
+      "func_name": "ExtendLease",
+      "keys_on": "developer docstring of ExtendLease"
+    },
+    {
+      "id": "csn-064",
+      "class": "external-docstring",
+      "query": "// findInstanceSpec returns an InstanceSpec satisfying the supplied instanceConstraint",
+      "relevant": [
+        "provider/ec2/image.go"
+      ],
+      "func_name": "findInstanceSpec",
+      "keys_on": "developer docstring of findInstanceSpec"
+    },
+    {
+      "id": "csn-065",
+      "class": "external-docstring",
+      "query": "// It appears that instances sometimes show up in the offer list which aren't",
+      "relevant": [
+        "provider/ec2/internal/ec2instancetypes/process_cost_data.go"
+      ],
+      "func_name": "supported",
+      "keys_on": "developer docstring of supported"
+    },
+    {
+      "id": "csn-066",
+      "class": "external-docstring",
+      "query": "// FinalizeCredential is part of the environs.ProviderCredentials interface",
+      "relevant": [
+        "provider/joyent/credentials.go"
+      ],
+      "func_name": "FinalizeCredential",
+      "keys_on": "developer docstring of FinalizeCredential"
+    },
+    {
+      "id": "csn-067",
+      "class": "external-docstring",
+      "query": "// RegisterCredentials is part of the environs.ProviderCredentialsRegister interface",
+      "relevant": [
+        "provider/lxd/credentials.go"
+      ],
+      "func_name": "RegisterCredentials",
+      "keys_on": "developer docstring of RegisterCredentials"
+    },
+    {
+      "id": "csn-068",
+      "class": "external-docstring",
+      "query": "// checkForExistingDevice checks to see if we've already registered a device",
+      "relevant": [
+        "provider/maas/devices.go"
+      ],
+      "func_name": "checkForExistingDevice",
+      "keys_on": "developer docstring of checkForExistingDevice"
+    },
+    {
+      "id": "csn-069",
+      "class": "external-docstring",
+      "query": "// Config returns a new ociCommon.ConfigurationProvider instance",
+      "relevant": [
+        "provider/oci/common/client.go"
+      ],
+      "func_name": "Config",
+      "keys_on": "developer docstring of Config"
+    },
+    {
+      "id": "csn-070",
+      "class": "external-docstring",
+      "query": "// AllocatePublicIP is part of the Networking interface",
+      "relevant": [
+        "provider/openstack/legacy_networking.go"
+      ],
+      "func_name": "AllocatePublicIP",
+      "keys_on": "developer docstring of AllocatePublicIP"
+    },
+    {
+      "id": "csn-071",
+      "class": "external-docstring",
+      "query": "// GetMacAndIp is a helper function that returns a mac and an IP,",
+      "relevant": [
+        "provider/oracle/network/util.go"
+      ],
+      "func_name": "GetMacAndIP",
+      "keys_on": "developer docstring of GetMacAndIP"
+    },
+    {
+      "id": "csn-072",
+      "class": "external-docstring",
+      "query": "// validateCloudSpec validates the given configuration against the oracle cloud spec",
+      "relevant": [
+        "provider/oracle/provider.go"
+      ],
+      "func_name": "validateCloudSpec",
+      "keys_on": "developer docstring of validateCloudSpec"
+    },
+    {
+      "id": "csn-073",
+      "class": "external-docstring",
+      "query": "// GenerateContent returns a new Content for the given data stream",
+      "relevant": [
+        "resource/content.go"
+      ],
+      "func_name": "GenerateContent",
+      "keys_on": "developer docstring of GenerateContent"
+    },
+    {
+      "id": "csn-074",
+      "class": "external-docstring",
+      "query": "// CloseAndLog calls the closer's Close() and logs any error returned therefrom",
+      "relevant": [
+        "resource/context/internal/util.go"
+      ],
+      "func_name": "CloseAndLog",
+      "keys_on": "developer docstring of CloseAndLog"
+    },
+    {
+      "id": "csn-075",
+      "class": "external-docstring",
+      "query": "// ShutdownAfterConf builds a service conf that will cause the host to",
+      "relevant": [
+        "service/agent.go"
+      ],
+      "func_name": "ShutdownAfterConf",
+      "keys_on": "developer docstring of ShutdownAfterConf"
+    },
+    {
+      "id": "csn-076",
+      "class": "external-docstring",
+      "query": "// fillInCloudUserAccess fills in the Access rights for this user on the clouds (but not other users)",
+      "relevant": [
+        "state/clouduser.go"
+      ],
+      "func_name": "fillInCloudUserAccess",
+      "keys_on": "developer docstring of fillInCloudUserAccess"
+    },
+    {
+      "id": "csn-077",
+      "class": "external-docstring",
+      "query": "// ensureClock creates the initial epoch document if it doesn't already exist",
+      "relevant": [
+        "state/globalclock/updater.go"
+      ],
+      "func_name": "ensureClock",
+      "keys_on": "developer docstring of ensureClock"
+    },
+    {
+      "id": "csn-078",
+      "class": "external-docstring",
+      "query": "// AllEndpointBindings returns all endpoint->space bindings for every application",
+      "relevant": [
+        "state/model.go"
+      ],
+      "func_name": "AllEndpointBindings",
+      "keys_on": "developer docstring of AllEndpointBindings"
+    },
+    {
+      "id": "csn-079",
+      "class": "external-docstring",
+      "query": "// AssignApplication indicates that the application with the input name has had",
+      "relevant": [
+        "state/modelgeneration.go"
+      ],
+      "func_name": "AssignApplication",
+      "keys_on": "developer docstring of AssignApplication"
+    },
+    {
+      "id": "csn-080",
+      "class": "external-docstring",
+      "query": "// migStatusHistoryAndOps sets the model's status history and returns ops for",
+      "relevant": [
+        "state/modelmigration.go"
+      ],
+      "func_name": "migStatusHistoryAndOps",
+      "keys_on": "developer docstring of migStatusHistoryAndOps"
+    },
+    {
+      "id": "csn-081",
+      "class": "external-docstring",
+      "query": "// mungeBsonDUpdate modifies a txn.Op's Update field values expressed",
+      "relevant": [
+        "state/txns.go"
+      ],
+      "func_name": "mungeBsonDUpdate",
+      "keys_on": "developer docstring of mungeBsonDUpdate"
+    },
+    {
+      "id": "csn-082",
+      "class": "external-docstring",
+      "query": "// FilesystemSource is defined on the Provider interface",
+      "relevant": [
+        "storage/provider/tmpfs.go"
+      ],
+      "func_name": "FilesystemSource",
+      "keys_on": "developer docstring of FilesystemSource"
+    },
+    {
+      "id": "csn-083",
+      "class": "external-docstring",
+      "query": "// stateStepsFor231 returns upgrade steps for Juju 2.3.1 that manipulate state directly",
+      "relevant": [
+        "upgrades/steps_23.go"
+      ],
+      "func_name": "stateStepsFor231",
+      "keys_on": "developer docstring of stateStepsFor231"
+    },
+    {
+      "id": "csn-084",
+      "class": "external-docstring",
+      "query": "// PerformUpgrade runs the business logic needed to upgrade the current \"from\" version to this",
+      "relevant": [
+        "upgrades/upgrade.go"
+      ],
+      "func_name": "PerformUpgrade",
+      "keys_on": "developer docstring of PerformUpgrade"
+    },
+    {
+      "id": "csn-085",
+      "class": "external-docstring",
+      "query": "// Manifold returns a dependency.Manifold which wraps an agent's",
+      "relevant": [
+        "worker/apiconfigwatcher/manifold.go"
+      ],
+      "func_name": "Manifold",
+      "keys_on": "developer docstring of Manifold"
+    },
+    {
+      "id": "csn-086",
+      "class": "external-docstring",
+      "query": "// NewWorker returns a new API server worker, with the given configuration",
+      "relevant": [
+        "worker/apiserver/worker.go"
+      ],
+      "func_name": "NewWorker",
+      "keys_on": "developer docstring of NewWorker"
+    },
+    {
+      "id": "csn-087",
+      "class": "external-docstring",
+      "query": "// Manifold returns a dependency.Manifold that will run a FlagWorker and",
+      "relevant": [
+        "worker/featureflag/manifold.go"
+      ],
+      "func_name": "Manifold",
+      "keys_on": "developer docstring of Manifold"
+    },
+    {
+      "id": "csn-088",
+      "class": "external-docstring",
+      "query": "// Occupy launches a Visit to fortress that creates a worker and holds the",
+      "relevant": [
+        "worker/fortress/occupy.go"
+      ],
+      "func_name": "Occupy",
+      "keys_on": "developer docstring of Occupy"
+    },
+    {
+      "id": "csn-089",
+      "class": "external-docstring",
+      "query": "// NewWorker wraps NewManager to return worker.Worker for testability",
+      "relevant": [
+        "worker/lease/manifold/manifold.go"
+      ],
+      "func_name": "NewWorker",
+      "keys_on": "developer docstring of NewWorker"
+    },
+    {
+      "id": "csn-090",
+      "class": "external-docstring",
+      "query": "// OpenTrackingSink opens a log record sender to use with a worker",
+      "relevant": [
+        "worker/logforwarder/tracker.go"
+      ],
+      "func_name": "OpenTrackingSink",
+      "keys_on": "developer docstring of OpenTrackingSink"
+    },
+    {
+      "id": "csn-091",
+      "class": "external-docstring",
+      "query": "// NewConnectedStatusHandler creates a new meter status handler for handling meter status",
+      "relevant": [
+        "worker/meterstatus/connected.go"
+      ],
+      "func_name": "NewConnectedStatusHandler",
+      "keys_on": "developer docstring of NewConnectedStatusHandler"
+    },
+    {
+      "id": "csn-092",
+      "class": "external-docstring",
+      "query": "// NewSender creates a new periodic worker that sends metrics",
+      "relevant": [
+        "worker/metricworker/sender.go"
+      ],
+      "func_name": "newSender",
+      "keys_on": "developer docstring of newSender"
+    },
+    {
+      "id": "csn-093",
+      "class": "external-docstring",
+      "query": "// New returns a Worker that tracks the result of the configured",
+      "relevant": [
+        "worker/migrationflag/worker.go"
+      ],
+      "func_name": "New",
+      "keys_on": "developer docstring of New"
+    },
+    {
+      "id": "csn-094",
+      "class": "external-docstring",
+      "query": "// SelectMongoAddress returns the best address on the machine for MongoDB peer",
+      "relevant": [
+        "worker/peergrouper/machinetracker.go"
+      ],
+      "func_name": "SelectMongoAddressFromSpace",
+      "keys_on": "developer docstring of SelectMongoAddressFromSpace"
+    },
+    {
+      "id": "csn-095",
+      "class": "external-docstring",
+      "query": "// Validate returns an error if config cannot drive a Worker",
+      "relevant": [
+        "worker/remoterelations/remoterelations.go"
+      ],
+      "func_name": "Validate",
+      "keys_on": "developer docstring of Validate"
+    },
+    {
+      "id": "csn-096",
+      "class": "external-docstring",
+      "query": "// Next returns a channel which will send after the next scheduled item's time",
+      "relevant": [
+        "worker/storageprovisioner/internal/schedule/schedule.go"
+      ],
+      "func_name": "Next",
+      "keys_on": "developer docstring of Next"
+    },
+    {
+      "id": "csn-097",
+      "class": "external-docstring",
+      "query": "// MachineManifold returns a dependency.Manifold that runs a storage provisioner",
+      "relevant": [
+        "worker/storageprovisioner/manifold_machine.go"
+      ],
+      "func_name": "MachineManifold",
+      "keys_on": "developer docstring of MachineManifold"
+    },
+    {
+      "id": "csn-098",
+      "class": "external-docstring",
+      "query": "// NextOp is defined on the Resolver interface",
+      "relevant": [
+        "worker/uniter/leadership/resolver.go"
+      ],
+      "func_name": "NextOp",
+      "keys_on": "developer docstring of NextOp"
+    },
+    {
+      "id": "csn-099",
+      "class": "external-docstring",
+      "query": "// validate returns an error if the state violates expectations",
+      "relevant": [
+        "worker/uniter/operation/state.go"
+      ],
+      "func_name": "validate",
+      "keys_on": "developer docstring of validate"
+    },
+    {
+      "id": "csn-100",
+      "class": "external-docstring",
+      "query": "// stopUnitError returns the error to use when exiting from stopping the unit",
+      "relevant": [
+        "worker/uniter/uniter.go"
+      ],
+      "func_name": "stopUnitError",
+      "keys_on": "developer docstring of stopUnitError"
+    }
+  ]
+}

@@ -1,0 +1,1934 @@
+{
+  "budgets": [
+    2,
+    3,
+    5,
+    10
+  ],
+  "commit": "ad78e251e2f64638a326c038fe130b5ed00a2726",
+  "corpus": "react",
+  "embedding": {
+    "cache_dir": "kb-bench-root/kb_bench/.cache/emb-content",
+    "model": "BAAI/bge-small-en-v1.5",
+    "query_prefix": "BGE default query prefix from bench.DenseRetriever",
+    "representation": "content_bench semantic_embeddings: Doc(title='', aliases=[], body=file summary)",
+    "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+  },
+  "kind": "dense-rag-rankings",
+  "n_queries": 28,
+  "prompt_sha256": "41196e7c48f10ff4d855d86c84ad646a25c97c9c44d30632867fa95f717b5a0b",
+  "rankings": {
+    "cb-01": {
+      "gold": [
+        "packages/react-reconciler/src/ReactFiberWorkLoop.js"
+      ],
+      "query": "where is the fiber work loop that drives reconciliation implemented",
+      "top": [
+        {
+          "path": "packages/react-reconciler/src/ReactFiberNewContext.js",
+          "rank": 1,
+          "score": 0.70296574,
+          "summary": "Fiber, | symbols: resetContextDependencies enterDisallowedContextReadInDEV exitDisallowedContextReadInDEV pushProvider popProvider scheduleContextWorkOnParentPath propagateContextChange lazilyPropagateParentContextChanges propagateParentContextChangesToDeferredTree checkIfContextChanged prepareToReadContext readContext readContextDuringReconciliation propaga"
+        },
+        {
+          "path": "packages/react-noop-renderer/src/createReactNoop.js",
+          "rank": 2,
+          "score": 0.66888714,
+          "summary": "Fiber, | symbols: createReactNoop"
+        },
+        {
+          "path": "fixtures/fiber-debugger/README.md",
+          "rank": 3,
+          "score": 0.66078579,
+          "summary": "Fiber Debugger"
+        },
+        {
+          "path": "packages/react-reconciler/src/ReactCurrentFiber.js",
+          "rank": 4,
+          "score": 0.65519243,
+          "summary": "export let current: Fiber | null = null; | symbols: getCurrentFiberOwnerNameInDevOrNull runWithFiberInDEV resetCurrentFiber setCurrentFiber setIsRendering getIsRendering current isRendering getCurrentFiberStackInDev"
+        },
+        {
+          "path": "packages/react-reconciler/src/ReactFiberTracingMarkerComponent.js",
+          "rank": 5,
+          "score": 0.64731312,
+          "summary": "TransitionTracingCallbacks, | symbols: processTransitionCallbacks pushRootMarkerInstance popRootMarkerInstance pushMarkerInstance popMarkerInstance getMarkerInstances TransitionRoot TransitionTracingMarker"
+        },
+        {
+          "path": "packages/react-reconciler/README.md",
+          "rank": 6,
+          "score": 0.6398052,
+          "summary": "react-reconciler"
+        },
+        {
+          "path": "compiler/packages/babel-plugin-react-compiler/docs/passes/16-mergeOverlappingReactiveScopesHIR.md",
+          "rank": 7,
+          "score": 0.63779306,
+          "summary": "mergeOverlappingReactiveScopesHIR | symbols: foo"
+        },
+        {
+          "path": "packages/react-devtools-shared/src/backend/fiber/shared/DevToolsFiberChangeDetection.js",
+          "rank": 8,
+          "score": 0.62911683,
+          "summary": "export function getContextChanged(prevFiber: Fiber, nextFiber: Fiber): boolean { | symbols: getContextChanged didStatefulHookChange getChangedHooksIndices getChangedKeys didFiberRender"
+        },
+        {
+          "path": "packages/react-reconciler/src/ReactFiberHotReloading.js",
+          "rank": 9,
+          "score": 0.62789524,
+          "summary": "flushSyncWork, | symbols: resolveFunctionForHotReloading resolveClassForHotReloading resolveForwardRefForHotReloading isCompatibleFamilyForHotReloading markFailedErrorBoundaryForHotReloading setRefreshHandler scheduleRefresh scheduleRoot scheduleFibersWithFamiliesRecursively"
+        },
+        {
+          "path": "packages/react-reconciler/src/ReactFiberUnwindWork.js",
+          "rank": 10,
+          "score": 0.62779433,
+          "summary": "SuspenseState, | symbols: unwindWork unwindInterruptedWork"
+        }
+      ]
+    },
+    "cb-02": {
+      "gold": [
+        "packages/react-reconciler/src/ReactFiberHooks.js"
+      ],
+      "query": "where are React hooks like useState and useEffect implemented in the reconciler",
+      "top": [
+        {
+          "path": "packages/react-reconciler/README.md",
+          "rank": 1,
+          "score": 0.81268108,
+          "summary": "react-reconciler"
+        },
+        {
+          "path": "packages/react-reconciler/src/ReactFiberBeginWork.js",
+          "rank": 2,
+          "score": 0.76123184,
+          "summary": "ReactConsumerType, | symbols: reconcileChildren replayFunctionComponent markWorkInProgressReceivedUpdate checkIfWorkInProgressReceivedUpdate SelectiveHydrationException didWarnAboutReassigningProps forceUnmountCurrentAndReconcile updateForwardRef updateMemoComponent updateSimpleMemoComponent updateOffscreenComponent bailoutOffscreenComponent deferHiddenOffsc"
+        },
+        {
+          "path": "packages/react-devtools-shell/src/app/InspectableElements/UseEffectEvent.js",
+          "rank": 3,
+          "score": 0.7603057,
+          "summary": "const {useState, useEffect} = React; | symbols: UseEffectEvent SingleHookCase useCustomHook HookTreeCase"
+        },
+        {
+          "path": "packages/react-native-renderer/src/__tests__/ResponderEventPlugin-test.internal.js",
+          "rank": 4,
+          "score": 0.75848913,
+          "summary": "const {HostComponent} = require('react-reconciler/src/ReactWorkTags'); | symbols: injectComponentTree getInstanceFromNode getNodeFromInstance getFiberCurrentPropsFromNode putListener deleteAllListeners"
+        },
+        {
+          "path": "compiler/packages/react-compiler-runtime/src/index.ts",
+          "rank": 5,
+          "score": 0.75626767,
+          "summary": "const {useRef, useEffect, isValidElement} = React; | symbols: $dispatcherGuard $reset $makeReadOnly clearRenderCounterRegistry useRenderCounter $structuralCheck c renderCounterRegistry setCurrent registerRenderCounter removeRenderCounter"
+        },
+        {
+          "path": "packages/react-devtools-shell/src/app/InspectableElements/UseSyncExternalStore.js",
+          "rank": 6,
+          "score": 0.74999207,
+          "summary": "const {useState, useEffect, useSyncExternalStore} = React; | symbols: UseSyncExternalStore createStore SingleHookCase useCounter HookTreeCase useTheme MultipleStoresCase"
+        },
+        {
+          "path": "packages/react-server/src/ReactFizzHooks.js",
+          "rank": 7,
+          "score": 0.74918139,
+          "summary": "ReactContext, | symbols: prepareToUseHooks prepareToUseThenableState finishHooks getThenableStateAfterSuspending checkDidRenderIdHook getActionStateCount getActionStateMatchingIndex resetHooksState useState useReducer useCallback useEffectEvent unwrapThenable readPreviousThenableFromState"
+        },
+        {
+          "path": "packages/use-sync-external-store/src/useSyncExternalStoreShimClient.js",
+          "rank": 8,
+          "score": 0.74499929,
+          "summary": "const {useState, useEffect, useLayoutEffect, useDebugValue} = React; | symbols: useSyncExternalStore checkIfSnapshotChanged"
+        },
+        {
+          "path": "compiler/packages/babel-plugin-react-compiler/src/__tests__/fixtures/compiler/rules-of-hooks/todo.invalid.invalid-rules-of-hooks-191029ac48c8.js",
+          "rank": 9,
+          "score": 0.73878163,
+          "summary": "useState();"
+        },
+        {
+          "path": "packages/react/src/ReactHooks.js",
+          "rank": 10,
+          "score": 0.73589659,
+          "summary": "ReactContext, | symbols: getCacheForType useContext useState useReducer useRef useEffect useInsertionEffect useLayoutEffect useCallback useMemo useImperativeHandle useDebugValue useTransition useDeferredValue"
+        }
+      ]
+    },
+    "cb-03": {
+      "gold": [
+        "packages/react-reconciler/src/ReactFiberLane.js"
+      ],
+      "query": "which file defines React's lane-based priority model and lane bitmasks",
+      "top": [
+        {
+          "path": "fixtures/flight-ssr-bench/bench.js",
+          "rank": 1,
+          "score": 0.71369302,
+          "summary": "presets: [['@babel/preset-react', {runtime: 'automatic'}]], | symbols: build renderFizzNode renderFizzEdge renderFlightFizzNode renderFlightFizzEdge runBenchmark printResult runConcurrent printConcurrentResult startProfiler stopProfiler printTopFunctions profileRun main"
+        },
+        {
+          "path": "packages/react-devtools-shared/src/devtools/views/Profiler/ProfilingNotSupported.js",
+          "rank": 2,
+          "score": 0.70390242,
+          "summary": "export default function ProfilingNotSupported(): React.Node { | symbols: ProfilingNotSupported"
+        },
+        {
+          "path": "compiler/scripts/test-e2e.ts",
+          "rank": 3,
+          "score": 0.69758689,
+          "summary": "const REPO_ROOT = path.resolve(__dirname, '../..'); | symbols: discoverFixtures formatCode compileBabel sortAndStrip stripPipelineErrorStack normalizeEvents unifiedDiff makeStats writeProgress clearProgress runVariant"
+        },
+        {
+          "path": "packages/react-devtools-timeline/src/constants.js",
+          "rank": 4,
+          "score": 0.69442767,
+          "summary": "COMFORTABLE_LINE_HEIGHT, | symbols: REACT_TOTAL_NUM_LANES SCHEDULING_PROFILER_VERSION SNAPSHOT_MAX_HEIGHT"
+        },
+        {
+          "path": "packages/react-devtools-shared/src/__tests__/utils.js",
+          "rank": 5,
+          "score": 0.69409454,
+          "summary": "const requestedReactVersion = process.env.REACT_VERSION || ReactVersion; | symbols: getActDOMImplementation getActTestRendererImplementation act actAsync getLegacyRenderImplementation getModernRenderImplementation beforeEachProfiling createDisplayNameFilter createHOCFilter createEnvironmentNameFilter createElementTypeFilter createLocationFilter createActivit"
+        },
+        {
+          "path": "packages/scheduler/src/SchedulerPriorities.js",
+          "rank": 6,
+          "score": 0.69397199,
+          "summary": "export type PriorityLevel = 0 | 1 | 2 | 3 | 4 | 5; | symbols: NoPriority ImmediatePriority UserBlockingPriority NormalPriority LowPriority IdlePriority"
+        },
+        {
+          "path": "compiler/scripts/profile-rust-port.ts",
+          "rank": 7,
+          "score": 0.69346392,
+          "summary": "const REPO_ROOT = path.resolve(__dirname, '../..'); | symbols: discoverFixtures compileWithTS compileWithRustProfile compileWithRustDirect addPassTiming percentile"
+        },
+        {
+          "path": "packages/react-server/src/forks/ReactFizzConfig.markup.js",
+          "rank": 8,
+          "score": 0.6934157,
+          "summary": "export * from 'react-markup/src/ReactFizzConfigMarkup.js'; | symbols: isWorkLoopExternallyDriven supportsRequestStorage requestStorage"
+        },
+        {
+          "path": "scripts/flow/react-native-host-hooks.js",
+          "rank": 9,
+          "score": 0.68887752,
+          "summary": "type __MeasureOnSuccessCallback = ( | symbols: deepFreezeAndThrowOnMutationInDev getNodeFromPublicInstance getNativeTagFromPublicInstance createPublicInstance createPublicRootInstance createPublicTextInstance getInternalInstanceHandleFromPublicInstance dispatchNativeEvent createAttributePayload diffAttributePayloads ReactFiberErrorDialog ReactNativeViewConfi"
+        },
+        {
+          "path": "compiler/packages/babel-plugin-react-compiler/src/__tests__/fixtures/compiler/reduce-reactive-deps/cfg-nested-ifelse-missing.js",
+          "rank": 10,
+          "score": 0.68357241,
+          "summary": "function useCondDepInNestedIfElse(props, cond) { | symbols: FIXTURE_ENTRYPOINT useCondDepInNestedIfElse"
+        }
+      ]
+    },
+    "cb-04": {
+      "gold": [
+        "packages/react-reconciler/src/ReactChildFiber.js"
+      ],
+      "query": "where is child fiber reconciliation and the list-diffing algorithm implemented",
+      "top": [
+        {
+          "path": "packages/react-reconciler/src/ReactFiberNewContext.js",
+          "rank": 1,
+          "score": 0.67977917,
+          "summary": "Fiber, | symbols: resetContextDependencies enterDisallowedContextReadInDEV exitDisallowedContextReadInDEV pushProvider popProvider scheduleContextWorkOnParentPath propagateContextChange lazilyPropagateParentContextChanges propagateParentContextChangesToDeferredTree checkIfContextChanged prepareToReadContext readContext readContextDuringReconciliation propaga"
+        },
+        {
+          "path": "fixtures/fiber-debugger/README.md",
+          "rank": 2,
+          "score": 0.67890573,
+          "summary": "Fiber Debugger"
+        },
+        {
+          "path": "packages/react-reconciler/src/ReactFiberBeginWork.js",
+          "rank": 3,
+          "score": 0.67201638,
+          "summary": "ReactConsumerType, | symbols: reconcileChildren replayFunctionComponent markWorkInProgressReceivedUpdate checkIfWorkInProgressReceivedUpdate SelectiveHydrationException didWarnAboutReassigningProps forceUnmountCurrentAndReconcile updateForwardRef updateMemoComponent updateSimpleMemoComponent updateOffscreenComponent bailoutOffscreenComponent deferHiddenOffsc"
+        },
+        {
+          "path": "packages/react-reconciler/src/ReactChildFiber.js",
+          "rank": 4,
+          "score": 0.66585839,
+          "summary": "ReactPortal, | symbols: resetChildReconcilerOnUnwind cloneChildFibers resetChildFibers validateSuspenseListChildren reconcileChildFibers mountChildFibers pushDebugInfo getCurrentDebugTask validateFragmentProps unwrapThenable coerceRef throwOnInvalidObjectTypeImpl throwOnInvalidObjectType warnOnFunctionTypeImpl"
+        },
+        {
+          "path": "compiler/packages/babel-plugin-react-compiler/src/ReactiveScopes/CodegenReactiveFunction.ts",
+          "rank": 5,
+          "score": 0.65849453,
+          "summary": "pruneHoistedContexts, | symbols: codegenFunction MEMO_CACHE_SENTINEL EARLY_RETURN_SENTINEL CountMemoBlockVisitor Context codegenReactiveFunction convertParameter codegenBlock codegenBlockNoReset codegenReactiveScope codegenTerminal codegenInstructionNullable codegenForInit codegenDependency"
+        },
+        {
+          "path": "packages/react-noop-renderer/src/createReactNoop.js",
+          "rank": 6,
+          "score": 0.65585256,
+          "summary": "Fiber, | symbols: createReactNoop"
+        },
+        {
+          "path": "compiler/packages/make-read-only-util/README.md",
+          "rank": 7,
+          "score": 0.65410751,
+          "summary": "Utility package to track mutations to objects marked as \"read-only\"."
+        },
+        {
+          "path": "compiler/packages/babel-plugin-react-compiler/src/HIR/Dominator.ts",
+          "rank": 8,
+          "score": 0.64617062,
+          "summary": "export function computeDominatorTree(fn: HIRFunction): Dominator<BlockId> { | symbols: computeDominatorTree computePostDominatorTree Dominator PostDominator computeImmediateDominators intersect buildGraph buildReverseGraph"
+        },
+        {
+          "path": "packages/react-reconciler/src/ReactStrictModeWarnings.js",
+          "rank": 9,
+          "score": 0.64601874,
+          "summary": "type FiberArray = Array<Fiber>;"
+        },
+        {
+          "path": "packages/react-reconciler/src/ReactCurrentFiber.js",
+          "rank": 10,
+          "score": 0.64492452,
+          "summary": "export let current: Fiber | null = null; | symbols: getCurrentFiberOwnerNameInDevOrNull runWithFiberInDEV resetCurrentFiber setCurrentFiber setIsRendering getIsRendering current isRendering getCurrentFiberStackInDev"
+        }
+      ]
+    },
+    "cb-05": {
+      "gold": [
+        "packages/react-reconciler/src/ReactFiber.js"
+      ],
+      "query": "which file defines the Fiber data structure and the createFiber factory function",
+      "top": [
+        {
+          "path": "packages/react-noop-renderer/src/createReactNoop.js",
+          "rank": 1,
+          "score": 0.73406208,
+          "summary": "Fiber, | symbols: createReactNoop"
+        },
+        {
+          "path": "packages/react-reconciler/src/ReactFiberRoot.js",
+          "rank": 2,
+          "score": 0.73382151,
+          "summary": "FiberRoot, | symbols: createFiberRoot FiberRootNode"
+        },
+        {
+          "path": "packages/react-reconciler/src/ReactCurrentFiber.js",
+          "rank": 3,
+          "score": 0.73280472,
+          "summary": "export let current: Fiber | null = null; | symbols: getCurrentFiberOwnerNameInDevOrNull runWithFiberInDEV resetCurrentFiber setCurrentFiber setIsRendering getIsRendering current isRendering getCurrentFiberStackInDev"
+        },
+        {
+          "path": "packages/react-reconciler/src/ReactStrictModeWarnings.js",
+          "rank": 4,
+          "score": 0.70231104,
+          "summary": "type FiberArray = Array<Fiber>;"
+        },
+        {
+          "path": "packages/react-reconciler/src/ReactFiberReconciler.js",
+          "rank": 5,
+          "score": 0.69578826,
+          "summary": "Fiber, | symbols: createContainer createHydrationContainer updateContainer updateContainerSync getPublicRootInstance attemptSynchronousHydration attemptContinuousHydration attemptHydrationAtCurrentPriority findHostInstanceWithNoPortals shouldError shouldSuspend injectIntoDevTools getContextForSubtree findHostInstance"
+        },
+        {
+          "path": "packages/react-reconciler/src/ReactFiberNewContext.js",
+          "rank": 6,
+          "score": 0.69470114,
+          "summary": "Fiber, | symbols: resetContextDependencies enterDisallowedContextReadInDEV exitDisallowedContextReadInDEV pushProvider popProvider scheduleContextWorkOnParentPath propagateContextChange lazilyPropagateParentContextChanges propagateParentContextChangesToDeferredTree checkIfContextChanged prepareToReadContext readContext readContextDuringReconciliation propaga"
+        },
+        {
+          "path": "packages/react-devtools-shared/src/backend/fiber/DevToolsFiberComponentStack.js",
+          "rank": 7,
+          "score": 0.69170213,
+          "summary": "describeBuiltInComponentFrame, | symbols: describeFiber getStackByFiberInDevAndProd getSourceLocationByFiber supportsConsoleTasks supportsOwnerStacks getOwnerStackByFiberInDev"
+        },
+        {
+          "path": "packages/react-reconciler/src/ReactFiberComponentStack.js",
+          "rank": 8,
+          "score": 0.68834531,
+          "summary": "HostComponent, | symbols: getStackByFiberInDevAndProd getOwnerStackByFiberInDev describeFiber describeFunctionComponentFrameWithoutLineNumber"
+        },
+        {
+          "path": "fixtures/fiber-debugger/src/Fibers.js",
+          "rank": 9,
+          "score": 0.6866858,
+          "summary": "function getFiberColor(fibers, id) { | symbols: Fibers getFiberColor Graph Vertex Edge formatPriority"
+        },
+        {
+          "path": "fixtures/fiber-debugger/README.md",
+          "rank": 10,
+          "score": 0.68505985,
+          "summary": "Fiber Debugger"
+        }
+      ]
+    },
+    "cb-06": {
+      "gold": [
+        "packages/react-reconciler/src/ReactFiberBeginWork.js"
+      ],
+      "query": "where is beginWork implemented — the per-fiber-type render dispatch during the render phase",
+      "top": [
+        {
+          "path": "packages/react-flight-server-fb/src/client/ReactFlightClientConfigDOMFB.js",
+          "rank": 1,
+          "score": 0.69324076,
+          "summary": "HintCode, | symbols: dispatchHint preinitModuleForSSR preinitScriptForSSR"
+        },
+        {
+          "path": "packages/react-dom-bindings/src/shared/ReactFlightClientConfigDOM.js",
+          "rank": 2,
+          "score": 0.68562925,
+          "summary": "export function dispatchHint<Code: HintCode>( | symbols: dispatchHint preinitModuleForSSR preinitScriptForSSR refineModel"
+        },
+        {
+          "path": "fixtures/flight-ssr-bench/bench.js",
+          "rank": 3,
+          "score": 0.68291253,
+          "summary": "presets: [['@babel/preset-react', {runtime: 'automatic'}]], | symbols: build renderFizzNode renderFizzEdge renderFlightFizzNode renderFlightFizzEdge runBenchmark printResult runConcurrent printConcurrentResult startProfiler stopProfiler printTopFunctions profileRun main"
+        },
+        {
+          "path": "packages/react-server-dom-parcel/src/server/ReactFlightDOMServerNode.js",
+          "rank": 4,
+          "score": 0.68203902,
+          "summary": "Request, | symbols: renderToPipeableStream renderToReadableStream prerenderToNodeStream prerender registerServerActions decodeReplyFromBusboy decodeReply decodeReplyFromAsyncIterable decodeAction decodeFormState loadServerAction createDrainHandler createCancelHandler startReadingFromDebugChannelReadable"
+        },
+        {
+          "path": "fixtures/attribute-behavior/src/App.test.js",
+          "rank": 5,
+          "score": 0.6800195,
+          "summary": "it('renders without crashing', () => {"
+        },
+        {
+          "path": "packages/react-dom-bindings/src/server/ReactFizzConfigDOMLegacy.js",
+          "rank": 6,
+          "score": 0.67505687,
+          "summary": "RenderState as BaseRenderState, | symbols: createRenderState getViewTransitionFormatContext canHavePreamble pushTextInstance pushSegmentFinale pushStartActivityBoundary pushEndActivityBoundary writeStartCompletedSuspenseBoundary writeStartClientRenderedSuspenseBoundary writeEndCompletedSuspenseBoundary writeEndClientRenderedSuspenseBoundary writePreambleStar"
+        },
+        {
+          "path": "packages/react-devtools-shared/src/__tests__/treeContext-test.js",
+          "rank": 7,
+          "score": 0.67290187,
+          "summary": "DispatcherContext,"
+        },
+        {
+          "path": "compiler/packages/babel-plugin-react-compiler/src/__tests__/fixtures/compiler/reduce-reactive-deps/cfg-switch-missing-default.js",
+          "rank": 8,
+          "score": 0.67210627,
+          "summary": "function useCondDepInSwitchMissingDefault(props, other) { | symbols: FIXTURE_ENTRYPOINT useCondDepInSwitchMissingDefault"
+        },
+        {
+          "path": "packages/react-reconciler/src/ReactCurrentFiber.js",
+          "rank": 9,
+          "score": 0.66821223,
+          "summary": "export let current: Fiber | null = null; | symbols: getCurrentFiberOwnerNameInDevOrNull runWithFiberInDEV resetCurrentFiber setCurrentFiber setIsRendering getIsRendering current isRendering getCurrentFiberStackInDev"
+        },
+        {
+          "path": "packages/react-server-dom-turbopack/src/server/ReactFlightDOMServerEdge.js",
+          "rank": 10,
+          "score": 0.66390067,
+          "summary": "Request, | symbols: startReadingFromDebugChannelReadableStream renderToReadableStream prerender decodeReply decodeReplyFromAsyncIterable"
+        }
+      ]
+    },
+    "cb-07": {
+      "gold": [
+        "packages/react-reconciler/src/ReactFiberCompleteWork.js"
+      ],
+      "query": "where is completeWork implemented for building the effect list and host instances",
+      "top": [
+        {
+          "path": "packages/react-reconciler/src/ReactWorkTags.js",
+          "rank": 1,
+          "score": 0.64164037,
+          "summary": "export type WorkTag = | symbols: FunctionComponent ClassComponent HostRoot HostPortal HostComponent HostText Fragment Mode ContextConsumer ContextProvider ForwardRef Profiler SuspenseComponent MemoComponent"
+        },
+        {
+          "path": "packages/react-native-renderer/src/__tests__/ResponderEventPlugin-test.internal.js",
+          "rank": 2,
+          "score": 0.64081222,
+          "summary": "const {HostComponent} = require('react-reconciler/src/ReactWorkTags'); | symbols: injectComponentTree getInstanceFromNode getNodeFromInstance getFiberCurrentPropsFromNode putListener deleteAllListeners"
+        },
+        {
+          "path": "compiler/packages/babel-plugin-react-compiler/src/HIR/ScopeDependencyUtils.ts",
+          "rank": 3,
+          "score": 0.64000255,
+          "summary": "Place, | symbols: buildDependencyInstructions writeNonOptionalDependency writeOptionalDependency"
+        },
+        {
+          "path": "compiler/packages/babel-plugin-react-compiler/src/HIR/ObjectShape.ts",
+          "rank": 4,
+          "score": 0.63973022,
+          "summary": "Effect, | symbols: addFunction addHook addObject signatureArgument BuiltInPropsId BuiltInArrayId BuiltInSetId BuiltInMapId BuiltInWeakSetId BuiltInWeakMapId BuiltInFunctionId BuiltInJsxId BuiltInObjectId BuiltInUseStateId"
+        },
+        {
+          "path": "packages/react-dom-bindings/src/server/ReactDOMLegacyServerStreamConfig.js",
+          "rank": 5,
+          "score": 0.63922173,
+          "summary": "export interface Destination { | symbols: scheduleWork scheduleMicrotask flushBuffered beginWriting writeChunk writeChunkAndReturn completeWriting close stringToChunk stringToPrecomputedChunk typedArrayToBinaryChunk byteLengthOfBinaryChunk closeWithError readAsDataURL"
+        },
+        {
+          "path": "compiler/CLAUDE.md",
+          "rank": 6,
+          "score": 0.63868719,
+          "summary": "React Compiler Knowledge Base"
+        },
+        {
+          "path": "packages/react-reconciler/src/ReactFiberCompleteWork.js",
+          "rank": 7,
+          "score": 0.63815856,
+          "summary": "Instance, | symbols: markUpdate markCloned doesRequireClone appendAllChildren appendAllChildrenToContainer updateHostContainer updateHostComponent preloadInstanceAndSuspendIfNeeded preloadResourceAndSuspendIfNeeded scheduleRetryEffect updateHostText cutOffTailIfNeeded isOnlyNewMounts bubbleProperties"
+        },
+        {
+          "path": "packages/react-reconciler/src/ReactTestSelectors.js",
+          "rank": 8,
+          "score": 0.63800466,
+          "summary": "HostComponent, | symbols: createComponentSelector createHasPseudoClassSelector createRoleSelector createTextSelector createTestNameSelector findAllNodes getFindAllNodesFailureDescription findBoundingRects focusWithin onCommitRoot observeVisibleRects findFiberRootForHostRoot matchSelector selectorToString"
+        },
+        {
+          "path": "packages/react-reconciler/src/ReactFiberHydrationDiffs.js",
+          "rank": 9,
+          "score": 0.634112,
+          "summary": "HostComponent, | symbols: describeDiff findNotableNode indentation added removed describeFiberType describeTextNode describeTextDiff objectName describeValue describePropValue describeCollapsedElement describeExpandedElement describePropertiesDiff"
+        },
+        {
+          "path": "compiler/docs/rust-port/rust-compiler-workflow-guide.md",
+          "rank": 10,
+          "score": 0.63357425,
+          "summary": "React Compiler Rust Port — Workflow Guide"
+        }
+      ]
+    },
+    "cb-08": {
+      "gold": [
+        "packages/react-reconciler/src/ReactFiberCommitWork.js"
+      ],
+      "query": "where is the commit phase logic that applies DOM mutations and runs layout effects",
+      "top": [
+        {
+          "path": "packages/react-reconciler/src/ReactFiberCommitEffects.js",
+          "rank": 1,
+          "score": 0.69485283,
+          "summary": "ViewTransitionProps, | symbols: commitHookLayoutEffects commitHookLayoutUnmountEffects commitHookEffectListMount commitHookEffectListUnmount commitHookPassiveMountEffects commitHookPassiveUnmountEffects commitClassLayoutLifecycles commitClassDidMount commitClassCallbacks commitClassHiddenCallbacks commitRootCallbacks commitClassSnapshot safelyCallComponentWi"
+        },
+        {
+          "path": "packages/react-reconciler/src/ReactFiberCommitViewTransitions.js",
+          "rank": 2,
+          "score": 0.68662107,
+          "summary": "HostComponent, | symbols: resetShouldStartViewTransition resetAppearingViewTransitions trackAppearingViewTransition trackEnterViewTransitions pushViewTransitionCancelableScope popViewTransitionCancelableScope commitEnterViewTransitions commitExitViewTransitions commitBeforeUpdateViewTransition commitNestedViewTransitions restoreEnterOrExitViewTransitions res"
+        },
+        {
+          "path": "packages/react-reconciler/src/ReactFiberCommitWork.js",
+          "rank": 3,
+          "score": 0.67958593,
+          "summary": "Instance, | symbols: commitBeforeMutationEffects commitMutationEffects commitAfterMutationEffects commitLayoutEffects disappearLayoutEffects reappearLayoutEffects commitPassiveMountEffects reconnectPassiveEffects commitPassiveUnmountEffects accumulateSuspenseyCommit disconnectPassiveEffect invokeLayoutEffectMountInDEV invokePassiveEffectMountInDEV invokeLayo"
+        },
+        {
+          "path": "packages/react-reconciler/src/ReactFiberApplyGesture.js",
+          "rank": 4,
+          "score": 0.67850208,
+          "summary": "cloneMutableInstance, | symbols: insertDestinationClones applyDepartureTransitions startGestureAnimations detectMutationOrInsertClones applyViewTransitionToClones trackDeletedPairViewTransitions trackEnterViewTransitions applyAppearingPairViewTransition applyExitViewTransition applyNestedViewTransition applyUpdateViewTransition recursivelyInsertNew recursive"
+        },
+        {
+          "path": "compiler/packages/babel-plugin-react-compiler/src/HIR/Dominator.ts",
+          "rank": 5,
+          "score": 0.67541534,
+          "summary": "export function computeDominatorTree(fn: HIRFunction): Dominator<BlockId> { | symbols: computeDominatorTree computePostDominatorTree Dominator PostDominator computeImmediateDominators intersect buildGraph buildReverseGraph"
+        },
+        {
+          "path": "compiler/packages/babel-plugin-react-compiler/src/Inference/InferReactivePlaces.ts",
+          "rank": 6,
+          "score": 0.67430216,
+          "summary": "Effect, | symbols: inferReactivePlaces StableSidemap ReactivityMap"
+        },
+        {
+          "path": "compiler/packages/babel-plugin-react-compiler/docs/passes/10-inferReactivePlaces.md",
+          "rank": 7,
+          "score": 0.67407274,
+          "summary": "inferReactivePlaces | symbols: ReactivityMap StableSidemap Component"
+        },
+        {
+          "path": "fixtures/flight-ssr-bench/bench.js",
+          "rank": 8,
+          "score": 0.66991353,
+          "summary": "presets: [['@babel/preset-react', {runtime: 'automatic'}]], | symbols: build renderFizzNode renderFizzEdge renderFlightFizzNode renderFlightFizzEdge runBenchmark printResult runConcurrent printConcurrentResult startProfiler stopProfiler printTopFunctions profileRun main"
+        },
+        {
+          "path": "packages/react-native-renderer/src/legacy-events/ResponderEventPlugin.js",
+          "rank": 9,
+          "score": 0.66681898,
+          "summary": "executeDirectDispatch, | symbols: getLowestCommonAncestor changeResponder getParent isAncestor traverseTwoPhase getListener listenerAtPhase accumulateDirectionalDispatches accumulateDispatches accumulateDirectDispatchesSingle accumulateDirectDispatches accumulateTwoPhaseDispatchesSingleSkipTarget accumulateTwoPhaseDispatchesSkipTarget accumulateTwoPhaseDispa"
+        },
+        {
+          "path": "packages/jest-react/src/JestReact.js",
+          "rank": 10,
+          "score": 0.66518551,
+          "summary": "const {assertConsoleLogsCleared} = require('internal-test-utils/consoleMock'); | symbols: unstable_toMatchRenderedOutput captureAssertion assertYieldsWereCleared createJSXElementForTestComparison jsonChildToJSXChild jsonChildrenToJSXChildren"
+        }
+      ]
+    },
+    "cb-09": {
+      "gold": [
+        "packages/react-reconciler/src/ReactFiberSuspenseComponent.js"
+      ],
+      "query": "where is Suspense boundary state and dehydration handling implemented in the reconciler",
+      "top": [
+        {
+          "path": "packages/react-reconciler/README.md",
+          "rank": 1,
+          "score": 0.67043722,
+          "summary": "react-reconciler"
+        },
+        {
+          "path": "packages/react-suspense-test-utils/README.md",
+          "rank": 2,
+          "score": 0.65371722,
+          "summary": "react-suspense-test-utils"
+        },
+        {
+          "path": "packages/react-devtools-shared/src/devtools/views/SuspenseTab/SuspenseTimeline.js",
+          "rank": 3,
+          "score": 0.64265054,
+          "summary": "SuspenseTreeDispatcherContext, | symbols: SuspenseTimeline SuspenseTimelineInput"
+        },
+        {
+          "path": "packages/react-reconciler/src/ReactFiberUnwindWork.js",
+          "rank": 4,
+          "score": 0.63423145,
+          "summary": "SuspenseState, | symbols: unwindWork unwindInterruptedWork"
+        },
+        {
+          "path": "packages/react-reconciler/src/__tests__/ErrorBoundaryReconciliation-test.internal.js",
+          "rank": 5,
+          "score": 0.62753451,
+          "summary": "describe('ErrorBoundaryReconciliation', () => {"
+        },
+        {
+          "path": "packages/react-reconciler/src/ReactFiberSuspenseContext.js",
+          "rank": 6,
+          "score": 0.6261723,
+          "summary": "const suspenseHandlerStackCursor: StackCursor<Fiber | null> = | symbols: getShellBoundary pushPrimaryTreeSuspenseHandler pushFallbackTreeSuspenseHandler pushDehydratedActivitySuspenseHandler pushOffscreenSuspenseHandler reuseSuspenseHandlerOnStack getSuspenseHandler popSuspenseHandler hasSuspenseListContext setDefaultShallowSuspenseListContext setShallowSusp"
+        },
+        {
+          "path": "packages/react-native-renderer/src/legacy-events/ResponderEventPlugin.js",
+          "rank": 7,
+          "score": 0.6260097,
+          "summary": "executeDirectDispatch, | symbols: getLowestCommonAncestor changeResponder getParent isAncestor traverseTwoPhase getListener listenerAtPhase accumulateDirectionalDispatches accumulateDispatches accumulateDirectDispatchesSingle accumulateDirectDispatches accumulateTwoPhaseDispatchesSingleSkipTarget accumulateTwoPhaseDispatchesSkipTarget accumulateTwoPhaseDispa"
+        },
+        {
+          "path": "packages/react-dom-bindings/src/client/ReactFiberConfigDOM.js",
+          "rank": 8,
+          "score": 0.62573051,
+          "summary": "BoundingRect, | symbols: getRootHostContext getChildHostContext getPublicInstance prepareForCommit beforeActiveInstanceBlur afterActiveInstanceBlur resetAfterCommit createHoistableInstance createInstance cloneMutableInstance appendInitialChild finalizeInitialChildren finalizeHydratedChildren shouldSetTextContent"
+        },
+        {
+          "path": "packages/react-reconciler/src/ReactFiberBeginWork.js",
+          "rank": 9,
+          "score": 0.61805665,
+          "summary": "ReactConsumerType, | symbols: reconcileChildren replayFunctionComponent markWorkInProgressReceivedUpdate checkIfWorkInProgressReceivedUpdate SelectiveHydrationException didWarnAboutReassigningProps forceUnmountCurrentAndReconcile updateForwardRef updateMemoComponent updateSimpleMemoComponent updateOffscreenComponent bailoutOffscreenComponent deferHiddenOffsc"
+        },
+        {
+          "path": "packages/react-devtools-shared/src/devtools/views/SuspenseTab/SuspenseRects.js",
+          "rank": 10,
+          "score": 0.61235321,
+          "summary": "Element, | symbols: ScaledRect SuspenseRects getBoundingBox computeBoundingRectRecursively getDocumentBoundingRect findTitleBox SuspenseRectsRoot SuspenseRectsInitialPaint SuspenseRectsTransition SuspenseRectsContainer"
+        }
+      ]
+    },
+    "cb-10": {
+      "gold": [
+        "packages/react-reconciler/src/ReactFiberThrow.js"
+      ],
+      "query": "where is error boundary catching and the throwException logic handled during render",
+      "top": [
+        {
+          "path": "packages/react-devtools-timeline/src/content-views/ThrownErrorsView.js",
+          "rank": 1,
+          "score": 0.77443975,
+          "summary": "Interaction, | symbols: ThrownErrorsView"
+        },
+        {
+          "path": "fixtures/stacks/Example.js",
+          "rank": 2,
+          "score": 0.76432234,
+          "summary": "Throw, | symbols: Example ErrorBoundary"
+        },
+        {
+          "path": "packages/react-reconciler/src/ReactFiberThrow.js",
+          "rank": 3,
+          "score": 0.75820655,
+          "summary": "OffscreenQueue, | symbols: createRootErrorUpdate createClassErrorUpdate initializeClassErrorUpdate resetSuspendedComponent markSuspenseBoundaryShouldCapture throwException"
+        },
+        {
+          "path": "fixtures/attribute-behavior/src/App.js",
+          "rank": 4,
+          "score": 0.7503016,
+          "summary": "inject as injectErrorOverlay, | symbols: Result App getCanonicalizedValue warn renderToString getRenderedAttributeValue prepareState RendererResult ResultPopover ColumnHeader RowHeader CellContent saveToLocalStorage restoreFromLocalStorage"
+        },
+        {
+          "path": "packages/react-native-renderer/src/legacy-events/EventPluginUtils.js",
+          "rank": 5,
+          "score": 0.74874353,
+          "summary": "let hasError = false; | symbols: setComponentTree executeDispatch executeDispatchesInOrder executeDispatchesInOrderStopAtTrue executeDirectDispatch hasDispatches rethrowCaughtError getFiberCurrentPropsFromNode getInstanceFromNode getNodeFromInstance validateEventDispatches executeDispatchesInOrderStopAtTrueImpl"
+        },
+        {
+          "path": "packages/react-devtools-shared/src/devtools/views/ErrorBoundary/CaughtErrorView.js",
+          "rank": 6,
+          "score": 0.74665916,
+          "summary": "type Props = { | symbols: CaughtErrorView"
+        },
+        {
+          "path": "compiler/packages/babel-plugin-react-compiler/src/__tests__/fixtures/compiler/gating/multi-arrow-expr-export-gating-test.js",
+          "rank": 7,
+          "score": 0.73546529,
+          "summary": "const ErrorView = (error, _retry) => <Stringify error={error}></Stringify>; | symbols: Renderer FIXTURE_ENTRYPOINT"
+        },
+        {
+          "path": "packages/react-server-dom-fb/src/ReactDOMServerFB.js",
+          "rank": 8,
+          "score": 0.73456252,
+          "summary": "createRequest, | symbols: renderToStream abortStream renderNextChunk hasFinished debug"
+        },
+        {
+          "path": "packages/react-devtools-shell/src/app/ErrorBoundaries/index.js",
+          "rank": 9,
+          "score": 0.73377115,
+          "summary": "class ErrorBoundary extends React.Component { | symbols: ErrorBoundaries ErrorBoundary Component"
+        },
+        {
+          "path": "packages/react-devtools-shared/src/backend/types.js",
+          "rank": 10,
+          "score": 0.72846496,
+          "summary": "ReactContext, | symbols: InspectElementErrorType InspectElementFullDataType InspectElementNoChangeType InspectElementNotFoundType"
+        }
+      ]
+    },
+    "cb-11": {
+      "gold": [
+        "packages/react-reconciler/src/ReactFiberNewContext.js"
+      ],
+      "query": "where is React context propagation and consumer updates implemented in the fiber tree",
+      "top": [
+        {
+          "path": "packages/react-devtools-shared/src/devtools/views/Components/TreeFocusedContext.js",
+          "rank": 1,
+          "score": 0.74142218,
+          "summary": "const TreeFocusedContext: ReactContext<boolean> = createContext<boolean>(false);"
+        },
+        {
+          "path": "packages/react-devtools-extensions/README.md",
+          "rank": 2,
+          "score": 0.73889172,
+          "summary": "This is the source code for the React DevTools browser extension."
+        },
+        {
+          "path": "compiler/apps/playground/README.md",
+          "rank": 3,
+          "score": 0.73304427,
+          "summary": "React Compiler Playground"
+        },
+        {
+          "path": "packages/react-devtools-shared/src/backend/fiber/shared/DevToolsFiberChangeDetection.js",
+          "rank": 4,
+          "score": 0.72238147,
+          "summary": "export function getContextChanged(prevFiber: Fiber, nextFiber: Fiber): boolean { | symbols: getContextChanged didStatefulHookChange getChangedHooksIndices getChangedKeys didFiberRender"
+        },
+        {
+          "path": "compiler/CLAUDE.md",
+          "rank": 5,
+          "score": 0.72114038,
+          "summary": "React Compiler Knowledge Base"
+        },
+        {
+          "path": "compiler/docs/DESIGN_GOALS.md",
+          "rank": 6,
+          "score": 0.71987718,
+          "summary": "React Compiler — Goals, Design Principles, and Architecture"
+        },
+        {
+          "path": "packages/react-reconciler/src/ReactFiberNewContext.js",
+          "rank": 7,
+          "score": 0.71830916,
+          "summary": "Fiber, | symbols: resetContextDependencies enterDisallowedContextReadInDEV exitDisallowedContextReadInDEV pushProvider popProvider scheduleContextWorkOnParentPath propagateContextChange lazilyPropagateParentContextChanges propagateParentContextChangesToDeferredTree checkIfContextChanged prepareToReadContext readContext readContextDuringReconciliation propaga"
+        },
+        {
+          "path": "packages/react-reconciler/src/ReactFiberBeginWork.js",
+          "rank": 8,
+          "score": 0.71797597,
+          "summary": "ReactConsumerType, | symbols: reconcileChildren replayFunctionComponent markWorkInProgressReceivedUpdate checkIfWorkInProgressReceivedUpdate SelectiveHydrationException didWarnAboutReassigningProps forceUnmountCurrentAndReconcile updateForwardRef updateMemoComponent updateSimpleMemoComponent updateOffscreenComponent bailoutOffscreenComponent deferHiddenOffsc"
+        },
+        {
+          "path": "packages/react-devtools-shared/src/__tests__/utils.js",
+          "rank": 9,
+          "score": 0.7178207,
+          "summary": "const requestedReactVersion = process.env.REACT_VERSION || ReactVersion; | symbols: getActDOMImplementation getActTestRendererImplementation act actAsync getLegacyRenderImplementation getModernRenderImplementation beforeEachProfiling createDisplayNameFilter createHOCFilter createEnvironmentNameFilter createElementTypeFilter createLocationFilter createActivit"
+        },
+        {
+          "path": "packages/react-reconciler/src/ReactFiberHooks.js",
+          "rank": 10,
+          "score": 0.71557677,
+          "summary": "ReactContext, | symbols: renderWithHooks replaySuspendedComponentWithHooks renderTransitionAwareHostComponentWithHooks TransitionAwareHostComponent checkDidRenderIdHook bailoutHooks resetHooksAfterThrow resetHooksOnUnwind startHostTransition requestFormReset ContextOnlyDispatcher mountHookTypesDev updateHookTypesDev checkDepsAreArrayDev"
+        }
+      ]
+    },
+    "cb-12": {
+      "gold": [
+        "packages/react-reconciler/src/ReactFiberHydrationContext.js"
+      ],
+      "query": "where is server-side hydration of a React tree into existing DOM markup handled",
+      "top": [
+        {
+          "path": "fixtures/dom/src/components/fixtures/hydration/index.js",
+          "rank": 1,
+          "score": 0.79482609,
+          "summary": "const React = window.React; | symbols: Hydration"
+        },
+        {
+          "path": "packages/react-dom/src/__tests__/ReactDOMComponentTree-test.js",
+          "rank": 2,
+          "score": 0.76071274,
+          "summary": "describe('ReactDOMComponentTree', () => {"
+        },
+        {
+          "path": "packages/react-dom/src/__tests__/ReactDOMLegacyComponentTree-test.internal.js",
+          "rank": 3,
+          "score": 0.76071274,
+          "summary": "describe('ReactDOMComponentTree', () => {"
+        },
+        {
+          "path": "packages/react-devtools-shell/src/app/Hydration/index.js",
+          "rank": 4,
+          "score": 0.74715501,
+          "summary": "const div = document.createElement('div'); | symbols: Hydration DigestError IgnoreErrors useOuterFoo useInnerFoo useOuterBar useInnerBar useOuterBaz useInnerBaz Use DehydratableProps DeepHooks"
+        },
+        {
+          "path": "packages/react-native-renderer/src/__tests__/ResponderEventPlugin-test.internal.js",
+          "rank": 5,
+          "score": 0.74646121,
+          "summary": "const {HostComponent} = require('react-reconciler/src/ReactWorkTags'); | symbols: injectComponentTree getInstanceFromNode getNodeFromInstance getFiberCurrentPropsFromNode putListener deleteAllListeners"
+        },
+        {
+          "path": "packages/react-dom/README.md",
+          "rank": 6,
+          "score": 0.74262786,
+          "summary": "`react-dom` | symbols: App handleRequest"
+        },
+        {
+          "path": "packages/react-server-dom-webpack/README.md",
+          "rank": 7,
+          "score": 0.73878241,
+          "summary": "react-server-dom-webpack"
+        },
+        {
+          "path": "packages/react-dom/unstable_server-external-runtime.js",
+          "rank": 8,
+          "score": 0.73725826,
+          "summary": "export * from 'react-dom-bindings/src/server/ReactDOMServerExternalRuntime';"
+        },
+        {
+          "path": "packages/react/src/__tests__/testDefinitions/ReactDOMClient.d.ts",
+          "rank": 9,
+          "score": 0.73721814,
+          "summary": "declare module 'react-dom/client' { | symbols: createRoot hydrateRoot"
+        },
+        {
+          "path": "packages/react-server/src/forks/ReactServerStreamConfig.dom-legacy.js",
+          "rank": 10,
+          "score": 0.73698378,
+          "summary": "export * from 'react-dom-bindings/src/server/ReactDOMLegacyServerStreamConfig';"
+        }
+      ]
+    },
+    "cb-13": {
+      "gold": [
+        "packages/react-reconciler/src/ReactFiberClassComponent.js"
+      ],
+      "query": "where is the class component lifecycle (setState, getDerivedStateFromProps, componentDidUpdate) processed",
+      "top": [
+        {
+          "path": "packages/react-reconciler/src/ReactFiberClassComponent.js",
+          "rank": 1,
+          "score": 0.69548321,
+          "summary": "LayoutStatic, | symbols: resolveClassComponentProps warnOnInvalidCallback warnOnUndefinedDerivedState applyDerivedStateFromProps checkShouldComponentUpdate checkClassInstance constructClassInstance callComponentWillMount callComponentWillReceiveProps mountClassInstance resumeMountClassInstance updateClassInstance"
+        },
+        {
+          "path": "compiler/packages/babel-plugin-react-compiler/src/__tests__/fixtures/compiler/rules-of-hooks/todo.invalid.invalid-rules-of-hooks-99b5c750d1d1.js",
+          "rank": 2,
+          "score": 0.68964875,
+          "summary": "class ClassComponentWithFeatureFlag extends React.Component { | symbols: ClassComponentWithFeatureFlag"
+        },
+        {
+          "path": "packages/react-server/src/ReactFizzClassComponent.js",
+          "rank": 3,
+          "score": 0.68757182,
+          "summary": "const didWarnAboutNoopUpdateForComponent: {[string]: boolean} = {}; | symbols: constructClassInstance mountClassInstance warnOnInvalidCallback warnOnUndefinedDerivedState warnNoop applyDerivedStateFromProps checkClassInstance callComponentWillMount processUpdateQueue"
+        },
+        {
+          "path": "compiler/packages/babel-plugin-react-compiler/src/__tests__/fixtures/compiler/rules-of-hooks/todo.invalid.invalid-rules-of-hooks-8303403b8e4c.js",
+          "rank": 4,
+          "score": 0.68551958,
+          "summary": "class ClassComponentWithHook extends React.Component { | symbols: ClassComponentWithHook"
+        },
+        {
+          "path": "compiler/CLAUDE.md",
+          "rank": 5,
+          "score": 0.67842764,
+          "summary": "React Compiler Knowledge Base"
+        },
+        {
+          "path": "packages/react-dom-bindings/src/client/ReactDOMComponentTree.js",
+          "rank": 6,
+          "score": 0.673549,
+          "summary": "ReactDOMEventHandle, | symbols: detachDeletedInstance precacheFiberNode markContainerAsRoot unmarkContainerAsRoot isContainerMarkedAsRoot getClosestInstanceFromNode getInstanceFromNode getNodeFromInstance getFiberCurrentPropsFromNode updateFiberProps getEventListenerSet getFiberFromScopeInstance setEventHandlerListeners getEventHandlerListeners"
+        },
+        {
+          "path": "packages/shared/__tests__/ReactDOMFrameScheduling-test.js",
+          "rank": 7,
+          "score": 0.67306566,
+          "summary": "describe('ReactDOMFrameScheduling', () => {"
+        },
+        {
+          "path": "packages/react-dom/src/__tests__/ReactDOMComponent-test.js",
+          "rank": 8,
+          "score": 0.67261642,
+          "summary": "describe('ReactDOMComponent', () => {"
+        },
+        {
+          "path": "packages/react-native-renderer/src/ReactFabric.js",
+          "rank": 9,
+          "score": 0.67113459,
+          "summary": "batchedUpdates as batchedUpdatesImpl, | symbols: nativeOnUncaughtError nativeOnCaughtError nativeOnDefaultTransitionIndicator render unmountComponentAtNode stopSurface createPortal getPublicInstanceFromRootTag"
+        },
+        {
+          "path": "packages/react-is/README.md",
+          "rank": 10,
+          "score": 0.6707021,
+          "summary": "`react-is` | symbols: ClassComponent"
+        }
+      ]
+    },
+    "cb-14": {
+      "gold": [
+        "packages/react-dom-bindings/src/events/DOMPluginEventSystem.js"
+      ],
+      "query": "where is the DOM event delegation and plugin-based event dispatch system implemented",
+      "top": [
+        {
+          "path": "packages/dom-event-testing-library/README.md",
+          "rank": 1,
+          "score": 0.71161228,
+          "summary": "`dom-event-testing-library`"
+        },
+        {
+          "path": "packages/react-native-renderer/src/__tests__/EventPluginRegistry-test.internal.js",
+          "rank": 2,
+          "score": 0.70665538,
+          "summary": "describe('EventPluginRegistry', () => {"
+        },
+        {
+          "path": "packages/internal-test-utils/simulateBrowserEventDispatch.js",
+          "rank": 3,
+          "score": 0.70001727,
+          "summary": "const DOMException = require('domexception/webidl2js-wrapper'); | symbols: wrapperForImpl simulateEventDispatch _dispatch invokeEventListeners innerInvokeEventListeners appendToEventPath"
+        },
+        {
+          "path": "packages/react-dom/src/__tests__/ReactDOMServerSelectiveHydration-test.internal.js",
+          "rank": 4,
+          "score": 0.6906423,
+          "summary": "let React; | symbols: dispatchMouseHoverEvent dispatchClickEvent TODO_scheduleIdleDOMSchedulerTask TODO_scheduleContinuousSchedulerTask"
+        },
+        {
+          "path": "packages/react-dom/src/__tests__/ReactDOMServerSelectiveHydrationActivity-test.internal.js",
+          "rank": 5,
+          "score": 0.6906423,
+          "summary": "let React; | symbols: dispatchMouseHoverEvent dispatchClickEvent TODO_scheduleIdleDOMSchedulerTask TODO_scheduleContinuousSchedulerTask"
+        },
+        {
+          "path": "packages/react-dom-bindings/src/events/plugins/FormActionEventPlugin.js",
+          "rank": 6,
+          "score": 0.68823564,
+          "summary": "function coerceFormActionProp( | symbols: dispatchReplayedFormAction coerceFormActionProp extractEvents"
+        },
+        {
+          "path": "packages/react-native-renderer/src/ReactFabricEventEmitter.js",
+          "rank": 7,
+          "score": 0.68306774,
+          "summary": "AnyNativeEvent, | symbols: dispatchEvent extractPluginEvents runExtractedPluginEventsInBatch"
+        },
+        {
+          "path": "packages/react-devtools-shared/src/__tests__/treeContext-test.js",
+          "rank": 8,
+          "score": 0.6755414,
+          "summary": "DispatcherContext,"
+        },
+        {
+          "path": "packages/react-dom-bindings/src/events/plugins/ScrollEndEventPlugin.js",
+          "rank": 9,
+          "score": 0.67426008,
+          "summary": "processDispatchQueue, | symbols: registerEvents manualDispatchScrollEndEvent runEventInBatch fireScrollEnd debounceScrollEnd extractEvents"
+        },
+        {
+          "path": "packages/react-dom/src/__tests__/ReactDOMNestedEvents-test.js",
+          "rank": 10,
+          "score": 0.67028189,
+          "summary": "describe('ReactDOMNestedEvents', () => {"
+        }
+      ]
+    },
+    "cb-15": {
+      "gold": [
+        "packages/react-dom-bindings/src/events/SyntheticEvent.js"
+      ],
+      "query": "which file defines the SyntheticEvent base class used to normalize browser events",
+      "top": [
+        {
+          "path": "packages/react-dom-bindings/src/events/plugins/SimpleEventPlugin.js",
+          "rank": 1,
+          "score": 0.74663532,
+          "summary": "SyntheticEvent, | symbols: extractEvents"
+        },
+        {
+          "path": "packages/react-dom-bindings/src/events/SyntheticEvent.js",
+          "rank": 2,
+          "score": 0.74185872,
+          "summary": "type EventInterfaceType = { | symbols: SyntheticEvent SyntheticUIEvent SyntheticMouseEvent SyntheticDragEvent SyntheticFocusEvent SyntheticAnimationEvent SyntheticClipboardEvent SyntheticCompositionEvent SyntheticInputEvent SyntheticKeyboardEvent SyntheticPointerEvent SyntheticSubmitEvent SyntheticTouchEvent SyntheticTransitionEvent"
+        },
+        {
+          "path": "packages/react-native-renderer/src/legacy-events/ResponderSyntheticEvent.js",
+          "rank": 3,
+          "score": 0.72485971,
+          "summary": "const ResponderSyntheticEvent = SyntheticEvent.extend({"
+        },
+        {
+          "path": "packages/react-devtools-shared/src/events.js",
+          "rank": 4,
+          "score": 0.72133148,
+          "summary": "export default class EventEmitter<Events: Object> {"
+        },
+        {
+          "path": "packages/react-dom/src/events/__tests__/SyntheticFocusEvent-test.js",
+          "rank": 5,
+          "score": 0.72061658,
+          "summary": "describe('SyntheticFocusEvent', () => {"
+        },
+        {
+          "path": "packages/react-native-renderer/src/LegacySyntheticEvent.js",
+          "rank": 6,
+          "score": 0.71936756,
+          "summary": "export default class LegacySyntheticEvent extends Event {"
+        },
+        {
+          "path": "packages/react-dom/src/__tests__/ReactDOMServerPartialHydrationActivity-test.internal.js",
+          "rank": 7,
+          "score": 0.70033109,
+          "summary": "let Activity; | symbols: normalizeError dispatchMouseEvent"
+        },
+        {
+          "path": "packages/react-dom/src/__tests__/ReactDOMServerPartialHydration-test.internal.js",
+          "rank": 8,
+          "score": 0.6956411,
+          "summary": "let Activity; | symbols: TestAppClass normalizeError dispatchMouseEvent"
+        },
+        {
+          "path": "packages/react-dom-bindings/src/events/EventSystemFlags.js",
+          "rank": 9,
+          "score": 0.6858477,
+          "summary": "export type EventSystemFlags = number; | symbols: IS_EVENT_HANDLE_NON_MANAGED_NODE IS_NON_DELEGATED IS_CAPTURE_PHASE IS_PASSIVE IS_LEGACY_FB_SUPPORT_MODE SHOULD_NOT_DEFER_CLICK_FOR_FB_SUPPORT_MODE SHOULD_NOT_PROCESS_POLYFILL_EVENT_PLUGINS"
+        },
+        {
+          "path": "packages/react-native-renderer/src/legacy-events/EventPluginRegistry.js",
+          "rank": 10,
+          "score": 0.68562776,
+          "summary": "AnyNativeEvent, | symbols: injectEventPluginOrder injectEventPluginsByName plugins eventNameDispatchConfigs registrationNameModules registrationNameDependencies possibleRegistrationNames recomputePluginOrdering publishEventForPlugin publishRegistrationName"
+        }
+      ]
+    },
+    "cb-16": {
+      "gold": [
+        "packages/react-dom-bindings/src/events/ReactDOMEventListener.js"
+      ],
+      "query": "where does the DOM event listener that routes native events into React's event system get set up",
+      "top": [
+        {
+          "path": "packages/react-dom/src/__tests__/ReactDOMNestedEvents-test.js",
+          "rank": 1,
+          "score": 0.781048,
+          "summary": "describe('ReactDOMNestedEvents', () => {"
+        },
+        {
+          "path": "packages/react-dom-bindings/src/events/getEventTarget.js",
+          "rank": 2,
+          "score": 0.76127028,
+          "summary": "function getEventTarget(nativeEvent) { | symbols: getEventTarget"
+        },
+        {
+          "path": "packages/react-dom/src/__tests__/ReactDOMEventListener-test.js",
+          "rank": 3,
+          "score": 0.76100171,
+          "summary": "describe('ReactDOMEventListener', () => {"
+        },
+        {
+          "path": "packages/react-dom/src/__tests__/ReactDOMEventPropagation-test.js",
+          "rank": 4,
+          "score": 0.76100171,
+          "summary": "describe('ReactDOMEventListener', () => {"
+        },
+        {
+          "path": "packages/react-dom/src/events/__tests__/DOMPluginEventSystem-test.internal.js",
+          "rank": 5,
+          "score": 0.74750352,
+          "summary": "let React; | symbols: dispatchEvent dispatchClickEvent startNativeEventListenerClearDown endNativeEventListenerClearDown"
+        },
+        {
+          "path": "fixtures/dom/src/components/fixtures/fragment-refs/EventDispatchCase.js",
+          "rank": 6,
+          "score": 0.73915339,
+          "summary": "const React = window.React; | symbols: EventListenerCase WrapperComponent"
+        },
+        {
+          "path": "fixtures/dom/src/components/fixtures/fragment-refs/EventListenerCase.js",
+          "rank": 7,
+          "score": 0.73915339,
+          "summary": "const React = window.React; | symbols: EventListenerCase WrapperComponent"
+        },
+        {
+          "path": "fixtures/dom/src/components/fixtures/event-pooling/index.js",
+          "rank": 8,
+          "score": 0.72933078,
+          "summary": "const React = window.React; | symbols: EventPooling"
+        },
+        {
+          "path": "packages/react-dom/README.md",
+          "rank": 9,
+          "score": 0.72905469,
+          "summary": "`react-dom` | symbols: App handleRequest"
+        },
+        {
+          "path": "packages/react-dom/src/__tests__/ReactLegacyRootWarnings-test.js",
+          "rank": 10,
+          "score": 0.72373486,
+          "summary": "let ReactDOM = require('react-dom');"
+        }
+      ]
+    },
+    "cb-17": {
+      "gold": [
+        "packages/react-dom-bindings/src/events/ReactDOMEventReplaying.js"
+      ],
+      "query": "where is deferred/replayed event logic for events that fire before React hydrates the root",
+      "top": [
+        {
+          "path": "packages/react-dom/src/__tests__/ReactDOMNestedEvents-test.js",
+          "rank": 1,
+          "score": 0.70597148,
+          "summary": "describe('ReactDOMNestedEvents', () => {"
+        },
+        {
+          "path": "packages/react-dom-bindings/src/client/ReactDOMComponentTree.js",
+          "rank": 2,
+          "score": 0.70115602,
+          "summary": "ReactDOMEventHandle, | symbols: detachDeletedInstance precacheFiberNode markContainerAsRoot unmarkContainerAsRoot isContainerMarkedAsRoot getClosestInstanceFromNode getInstanceFromNode getNodeFromInstance getFiberCurrentPropsFromNode updateFiberProps getEventListenerSet getFiberFromScopeInstance setEventHandlerListeners getEventHandlerListeners"
+        },
+        {
+          "path": "packages/react-dom/src/__tests__/ReactDOMEventListener-test.js",
+          "rank": 3,
+          "score": 0.69841665,
+          "summary": "describe('ReactDOMEventListener', () => {"
+        },
+        {
+          "path": "packages/react-dom/src/__tests__/ReactDOMEventPropagation-test.js",
+          "rank": 4,
+          "score": 0.69841665,
+          "summary": "describe('ReactDOMEventListener', () => {"
+        },
+        {
+          "path": "packages/react-dom-bindings/src/client/ReactDOMEventHandle.js",
+          "rank": 5,
+          "score": 0.69374621,
+          "summary": "ReactDOMEventHandle, | symbols: createEventHandle isValidEventTarget isReactScope createEventHandleListener registerReactDOMEvent"
+        },
+        {
+          "path": "fixtures/dom/src/components/fixtures/event-pooling/index.js",
+          "rank": 6,
+          "score": 0.69316161,
+          "summary": "const React = window.React; | symbols: EventPooling"
+        },
+        {
+          "path": "packages/react-native-renderer/src/legacy-events/EventBatching.js",
+          "rank": 7,
+          "score": 0.69154966,
+          "summary": "let eventQueue: ?(Array<ReactSyntheticEvent> | ReactSyntheticEvent) = null; | symbols: runEventsInBatch executeDispatchesAndRelease executeDispatchesAndReleaseTopLevel"
+        },
+        {
+          "path": "packages/react-dom/src/__tests__/ReactDOMServerSelectiveHydration-test.internal.js",
+          "rank": 8,
+          "score": 0.68957722,
+          "summary": "let React; | symbols: dispatchMouseHoverEvent dispatchClickEvent TODO_scheduleIdleDOMSchedulerTask TODO_scheduleContinuousSchedulerTask"
+        },
+        {
+          "path": "packages/react-dom/src/__tests__/ReactDOMServerSelectiveHydrationActivity-test.internal.js",
+          "rank": 9,
+          "score": 0.68957722,
+          "summary": "let React; | symbols: dispatchMouseHoverEvent dispatchClickEvent TODO_scheduleIdleDOMSchedulerTask TODO_scheduleContinuousSchedulerTask"
+        },
+        {
+          "path": "packages/react-dom/src/__tests__/ReactTestUtilsAct-test.js",
+          "rank": 10,
+          "score": 0.68314236,
+          "summary": "let React; | symbols: sleep runActTests"
+        }
+      ]
+    },
+    "cb-18": {
+      "gold": [
+        "packages/react-dom-bindings/src/client/CSSPropertyOperations.js"
+      ],
+      "query": "which file applies inline CSS styles and CSS custom property values to DOM nodes",
+      "top": [
+        {
+          "path": "packages/react-dom-bindings/src/shared/warnValidStyle.js",
+          "rank": 1,
+          "score": 0.70831388,
+          "summary": "const badVendoredStyleNamePattern = /^(?:webkit|moz|o)[A-Z]/; | symbols: camelize warnHyphenatedStyleName warnBadVendoredStyleName warnStyleValueWithSemicolon warnStyleValueIsNaN warnStyleValueIsInfinity warnValidStyle"
+        },
+        {
+          "path": "packages/react-devtools-shared/src/backend/StyleX/utils.js",
+          "rank": 2,
+          "score": 0.69870842,
+          "summary": "const cachedStyleNameToValueMap: Map<string, string> = new Map(); | symbols: getStyleXData crawlData crawlObjectProperties getPropertyValueForStyleName"
+        },
+        {
+          "path": "packages/react-dom-bindings/src/client/CSSPropertyOperations.js",
+          "rank": 3,
+          "score": 0.69319201,
+          "summary": "export function createDangerousStringForStyles(styles) { | symbols: createDangerousStringForStyles setValueForStyles setValueForStyle isValueEmpty expandShorthandMap validateShorthandPropertyCollisionInDev"
+        },
+        {
+          "path": "fixtures/view-transition/server/render.js",
+          "rank": 4,
+          "score": 0.68736017,
+          "summary": "let assets; | symbols: render"
+        },
+        {
+          "path": "packages/react-dom-bindings/src/events/getVendorPrefixedEventName.js",
+          "rank": 5,
+          "score": 0.6860652,
+          "summary": "function makePrefixMap(styleProp, eventName) { | symbols: makePrefixMap getVendorPrefixedEventName"
+        },
+        {
+          "path": "compiler/packages/babel-plugin-react-compiler/src/__tests__/fixtures/compiler/round3_effect_read_vs_capture.js",
+          "rank": 6,
+          "score": 0.68551856,
+          "summary": "function useParseProfile(node) { | symbols: useParseProfile"
+        },
+        {
+          "path": "fixtures/fizz/server/render-to-buffer.js",
+          "rank": 7,
+          "score": 0.68468916,
+          "summary": "let assets = { | symbols: HtmlWritable"
+        },
+        {
+          "path": "packages/react-devtools-shared/src/devtools/views/Profiler/HoveredFiberInfo.js",
+          "rank": 8,
+          "score": 0.68394446,
+          "summary": "export type TooltipFiberData = { | symbols: HoveredFiberInfo"
+        },
+        {
+          "path": "packages/react-devtools-shared/src/backend/NativeStyleEditor/setupNativeStyleEditor.js",
+          "rank": 9,
+          "score": 0.67577398,
+          "summary": "export type ResolveNativeStyle = (stylesheetID: any) => ?Object; | symbols: setupNativeStyleEditor measureStyle shallowClone renameStyle setStyle"
+        },
+        {
+          "path": "fixtures/dom/src/components/fixtures/fragment-refs/TextNodesCase.js",
+          "rank": 10,
+          "score": 0.67430031,
+          "summary": "const React = window.React; | symbols: TextNodesCase GetClientRectsTextOnly GetClientRectsMixed FocusTextOnlyNoop ScrollIntoViewTextOnly ScrollIntoViewMixed CompareDocumentPositionTextNodes ObserveTextOnlyWarning EventTextOnly EventMixed GetRootNodeTextOnly GetRootNodeMixed"
+        }
+      ]
+    },
+    "cb-19": {
+      "gold": [
+        "packages/react-dom/src/client/ReactDOMRoot.js"
+      ],
+      "query": "where is the createRoot and ReactDOMRoot class that backs the React 18 concurrent root API defined",
+      "top": [
+        {
+          "path": "fixtures/owner-stacks/src/index.js",
+          "rank": 1,
+          "score": 0.79359084,
+          "summary": "const root = ReactDOM.createRoot(document.getElementById('root'));"
+        },
+        {
+          "path": "packages/react-dom/src/client/ReactDOMRoot.js",
+          "rank": 2,
+          "score": 0.76416504,
+          "summary": "FiberRoot, | symbols: createRoot hydrateRoot ReactDOMRoot ReactDOMHydrationRoot scheduleHydration warnIfReactDOMContainerInDEV"
+        },
+        {
+          "path": "packages/react-dom/src/client/ReactDOMRootFB.js",
+          "rank": 3,
+          "score": 0.75767004,
+          "summary": "RootType, | symbols: createRoot hydrateRoot findDOMNode render unmountComponentAtNode wwwOnUncaughtError wwwOnCaughtError getReactRootElementInContainer legacyCreateRootFromDOMContainer warnOnInvalidCallback legacyRenderSubtreeIntoContainer"
+        },
+        {
+          "path": "packages/react/src/__tests__/testDefinitions/ReactDOMClient.d.ts",
+          "rank": 4,
+          "score": 0.74551433,
+          "summary": "declare module 'react-dom/client' { | symbols: createRoot hydrateRoot"
+        },
+        {
+          "path": "packages/react-reconciler/src/ReactRootTags.js",
+          "rank": 5,
+          "score": 0.73586631,
+          "summary": "export type RootTag = 0 | 1; | symbols: LegacyRoot ConcurrentRoot"
+        },
+        {
+          "path": "packages/react-client/src/ReactFlightClient.js",
+          "rank": 6,
+          "score": 0.72101748,
+          "summary": "JSONValue, | symbols: getRoot reportGlobalError createResponse createStreamState processBinaryChunk processStringChunk close injectIntoDevTools ReactPromise hasGCedResponse unwrapWeakResponse getWeakResponse closeDebugChannel readChunk"
+        },
+        {
+          "path": "packages/react-server/src/ReactFlightReplyServer.js",
+          "rank": 7,
+          "score": 0.71677428,
+          "summary": "ServerReferenceId, | symbols: getRoot reportGlobalError createResponse resolveField resolveFile resolveFileInfo resolveFileChunk resolveFileComplete close MAX_BOUND_ARGS ReactPromise createPendingChunk wakeChunk rejectChunk"
+        },
+        {
+          "path": "scripts/flow/react-native-host-hooks.js",
+          "rank": 8,
+          "score": 0.71660602,
+          "summary": "type __MeasureOnSuccessCallback = ( | symbols: deepFreezeAndThrowOnMutationInDev getNodeFromPublicInstance getNativeTagFromPublicInstance createPublicInstance createPublicRootInstance createPublicTextInstance getInternalInstanceHandleFromPublicInstance dispatchNativeEvent createAttributePayload diffAttributePayloads ReactFiberErrorDialog ReactNativeViewConfi"
+        },
+        {
+          "path": "packages/react-server/src/forks/ReactFlightServerConfig.custom.js",
+          "rank": 9,
+          "score": 0.71521175,
+          "summary": "export * from '../ReactFlightServerConfigBundlerCustom'; | symbols: createHints createRootFormatContext getChildFormatContext supportsRequestStorage requestStorage supportsComponentStorage componentStorage"
+        },
+        {
+          "path": "packages/react-server/src/forks/ReactFlightServerConfig.dom-legacy.js",
+          "rank": 10,
+          "score": 0.71521175,
+          "summary": "export * from '../ReactFlightServerConfigBundlerCustom'; | symbols: createHints createRootFormatContext getChildFormatContext supportsRequestStorage requestStorage supportsComponentStorage componentStorage"
+        }
+      ]
+    },
+    "cb-20": {
+      "gold": [
+        "packages/shared/ReactSymbols.js"
+      ],
+      "query": "which file defines the well-known React symbols like REACT_ELEMENT_TYPE and REACT_LAZY_TYPE",
+      "top": [
+        {
+          "path": "packages/shared/ReactSymbols.js",
+          "rank": 1,
+          "score": 0.78822917,
+          "summary": "export const REACT_LEGACY_ELEMENT_TYPE: symbol = Symbol.for('react.element'); | symbols: getIteratorFn REACT_LEGACY_ELEMENT_TYPE REACT_ELEMENT_TYPE REACT_PORTAL_TYPE REACT_FRAGMENT_TYPE REACT_STRICT_MODE_TYPE REACT_PROFILER_TYPE REACT_CONSUMER_TYPE REACT_CONTEXT_TYPE REACT_FORWARD_REF_TYPE REACT_SUSPENSE_TYPE REACT_SUSPENSE_LIST_TYPE REACT_MEMO_TYPE REACT_LA"
+        },
+        {
+          "path": "packages/react/src/jsx/ReactJSXElement.js",
+          "rank": 2,
+          "score": 0.78464317,
+          "summary": "REACT_ELEMENT_TYPE, | symbols: jsxProd jsxProdSignatureRunningInDevWithDynamicChildren jsxProdSignatureRunningInDevWithStaticChildren jsxDEV createElement cloneAndReplaceKey cloneElement isValidElement isLazyType getTaskName getOwner UnknownOwner hasValidRef hasValidKey"
+        },
+        {
+          "path": "packages/shared/ReactSerializationErrors.js",
+          "rank": 3,
+          "score": 0.78258198,
+          "summary": "REACT_ELEMENT_TYPE, | symbols: isGetter isSimpleObject objectName describeValueForErrorMessage describeObjectForErrorMessage jsxPropsParents jsxChildrenParents isObjectPrototype describeKeyForErrorMessage describeElementType describeClientReference"
+        },
+        {
+          "path": "fixtures/flight/src/Client.js",
+          "rank": 4,
+          "score": 0.75745189,
+          "summary": "let LazyDynamic = React.lazy(() => | symbols: Client"
+        },
+        {
+          "path": "packages/react-devtools-shared/src/devtools/views/ReactLogo.js",
+          "rank": 5,
+          "score": 0.74854398,
+          "summary": "type Props = { | symbols: ReactLogo"
+        },
+        {
+          "path": "packages/react-devtools-shared/src/utils.js",
+          "rank": 6,
+          "score": 0.74772048,
+          "summary": "REACT_CONSUMER_TYPE, | symbols: alphaSortKeys getAllEnumerableKeys getWrappedDisplayName getDisplayName getUID utfDecodeStringWithRanges utfEncodeString printOperationsArray getDefaultComponentFilters getSavedComponentFilters setSavedComponentFilters persistableComponentFilters getDefaultPreset getDefaultOpenInEditorURL"
+        },
+        {
+          "path": "packages/react-is/src/ReactIs.js",
+          "rank": 7,
+          "score": 0.73968768,
+          "summary": "REACT_CONTEXT_TYPE, | symbols: typeOf isValidElementType isContextConsumer isContextProvider isElement isForwardRef isFragment isLazy isMemo isPortal isProfiler isStrictMode isSuspense isSuspenseList"
+        },
+        {
+          "path": "packages/shared/getComponentNameFromType.js",
+          "rank": 8,
+          "score": 0.73920846,
+          "summary": "REACT_CONTEXT_TYPE, | symbols: getComponentNameFromType getWrappedName getContextName"
+        },
+        {
+          "path": "packages/react-devtools-shared/src/devtools/views/Components/ElementBadges.js",
+          "rank": 9,
+          "score": 0.73866034,
+          "summary": "type Props = { | symbols: ElementBadges"
+        },
+        {
+          "path": "packages/react-devtools-shared/src/backend/types.js",
+          "rank": 10,
+          "score": 0.73458064,
+          "summary": "ReactContext, | symbols: InspectElementErrorType InspectElementFullDataType InspectElementNoChangeType InspectElementNotFoundType"
+        }
+      ]
+    },
+    "cb-21": {
+      "gold": [
+        "packages/shared/ReactFeatureFlags.js"
+      ],
+      "query": "which file contains all the feature flags that gate experimental and unstable React features",
+      "top": [
+        {
+          "path": "packages/react/src/__tests__/ReactMismatchedVersions-test.js",
+          "rank": 1,
+          "score": 0.69227302,
+          "summary": "describe('ReactMismatchedVersions-test', () => {"
+        },
+        {
+          "path": "packages/react-devtools-shell/src/app/ActivityTree/index.js",
+          "rank": 2,
+          "score": 0.68401718,
+          "summary": "const Activity = React.Activity || React.unstable_Activity; | symbols: ActivityTree Profile Bio"
+        },
+        {
+          "path": "packages/shared/forks/ReactFeatureFlags.www.js",
+          "rank": 3,
+          "score": 0.68215811,
+          "summary": "const dynamicFeatureFlags: DynamicFeatureFlags = require('ReactFeatureFlags'); | symbols: enableProfilerTimer enableProfilerCommitHooks enableProfilerNestedUpdatePhase enableUpdaterTracking enableTrustedTypesIntegration enableSuspenseAvoidThisFallback enableAsyncDebugInfo enableCPUSuspense enableMoveBefore disableInputAttributeSyncing enableLegacyFBSupport e"
+        },
+        {
+          "path": "packages/react-devtools-shared/src/__tests__/utils.js",
+          "rank": 4,
+          "score": 0.68100274,
+          "summary": "const requestedReactVersion = process.env.REACT_VERSION || ReactVersion; | symbols: getActDOMImplementation getActTestRendererImplementation act actAsync getLegacyRenderImplementation getModernRenderImplementation beforeEachProfiling createDisplayNameFilter createHOCFilter createEnvironmentNameFilter createElementTypeFilter createLocationFilter createActivit"
+        },
+        {
+          "path": "fixtures/flight-ssr-bench/bench.js",
+          "rank": 5,
+          "score": 0.67502749,
+          "summary": "presets: [['@babel/preset-react', {runtime: 'automatic'}]], | symbols: build renderFizzNode renderFizzEdge renderFlightFizzNode renderFlightFizzEdge runBenchmark printResult runConcurrent printConcurrentResult startProfiler stopProfiler printTopFunctions profileRun main"
+        },
+        {
+          "path": "packages/react-reconciler/src/forks/ReactFiberConfig.noop.js",
+          "rank": 6,
+          "score": 0.67319107,
+          "summary": "export * from 'react-noop-renderer/src/ReactFiberConfigNoop'; | symbols: rendererVersion rendererPackageName extraDevToolsConfig getPublicInstance getRootHostContext getChildHostContext prepareForCommit resetAfterCommit createInstance cloneMutableInstance appendInitialChild finalizeInitialChildren shouldSetTextContent createTextInstance"
+        },
+        {
+          "path": "fixtures/dom/src/components/fixtures/suspense/index.js",
+          "rank": 7,
+          "score": 0.67290235,
+          "summary": "const React = window.React; | symbols: SuspendyTreeChild SuspendyTree TextInputFixtures AsyncStep"
+        },
+        {
+          "path": "packages/shared/ReactSymbols.js",
+          "rank": 8,
+          "score": 0.67153585,
+          "summary": "export const REACT_LEGACY_ELEMENT_TYPE: symbol = Symbol.for('react.element'); | symbols: getIteratorFn REACT_LEGACY_ELEMENT_TYPE REACT_ELEMENT_TYPE REACT_PORTAL_TYPE REACT_FRAGMENT_TYPE REACT_STRICT_MODE_TYPE REACT_PROFILER_TYPE REACT_CONSUMER_TYPE REACT_CONTEXT_TYPE REACT_FORWARD_REF_TYPE REACT_SUSPENSE_TYPE REACT_SUSPENSE_LIST_TYPE REACT_MEMO_TYPE REACT_LA"
+        },
+        {
+          "path": "fixtures/dom/src/components/fixtures/progress/index.js",
+          "rank": 9,
+          "score": 0.67054737,
+          "summary": "const React = window.React; | symbols: ProgressFixture"
+        },
+        {
+          "path": "packages/shared/forks/ReactFeatureFlags.native-fb-dynamic.js",
+          "rank": 10,
+          "score": 0.66831064,
+          "summary": "export const alwaysThrottleRetries = __VARIANT__; | symbols: alwaysThrottleRetries enableObjectFiber enableEagerAlternateStateNodeCleanup passChildrenWhenCloningPersistedNodes enableFragmentRefs enableFragmentRefsScrollIntoView enableFragmentRefsInstanceHandles enableEffectEventMutationPhase enableFragmentRefsTextNodes enableViewTransitionForPersistenceMode"
+        }
+      ]
+    },
+    "cb-22": {
+      "gold": [
+        "packages/scheduler/src/SchedulerMinHeap.js"
+      ],
+      "query": "where is the scheduler's task priority queue (min-heap) data structure implemented",
+      "top": [
+        {
+          "path": "packages/scheduler/src/__tests__/SchedulerProfiling-test.js",
+          "rank": 1,
+          "score": 0.74509495,
+          "summary": "let Scheduler; | symbols: priorityLevelToString"
+        },
+        {
+          "path": "packages/scheduler/README.md",
+          "rank": 2,
+          "score": 0.73504728,
+          "summary": "`scheduler`"
+        },
+        {
+          "path": "packages/scheduler/src/__tests__/Scheduler-test.js",
+          "rank": 3,
+          "score": 0.6910547,
+          "summary": "let Scheduler;"
+        },
+        {
+          "path": "packages/scheduler/src/__tests__/SchedulerMock-test.js",
+          "rank": 4,
+          "score": 0.6910547,
+          "summary": "let Scheduler;"
+        },
+        {
+          "path": "packages/scheduler/src/__tests__/SchedulerPostTask-test.js",
+          "rank": 5,
+          "score": 0.6910547,
+          "summary": "let Scheduler;"
+        },
+        {
+          "path": "packages/scheduler/src/__tests__/SchedulerSetImmediate-test.js",
+          "rank": 6,
+          "score": 0.6910547,
+          "summary": "let Scheduler;"
+        },
+        {
+          "path": "packages/scheduler/src/__tests__/SchedulerSetTimeout-test.js",
+          "rank": 7,
+          "score": 0.6910547,
+          "summary": "let Scheduler;"
+        },
+        {
+          "path": "packages/scheduler/src/forks/SchedulerMock.js",
+          "rank": 8,
+          "score": 0.67858732,
+          "summary": "ImmediatePriority, | symbols: unstable_Profiling setDisableYieldValue advanceTimers handleTimeout flushWork workLoop unstable_runWithPriority unstable_next unstable_wrapCallback unstable_scheduleCallback unstable_cancelCallback unstable_getCurrentPriorityLevel requestHostCallback requestHostTimeout"
+        },
+        {
+          "path": "packages/react-flight-server-fb/src/ReactServerStreamConfigFB.js",
+          "rank": 9,
+          "score": 0.67270786,
+          "summary": "interface MightBeFlushable { | symbols: scheduleWork scheduleMicrotask flushBuffered beginWriting writeChunk writeChunkAndReturn completeWriting close stringToChunk stringToPrecomputedChunk typedArrayToBinaryChunk byteLengthOfChunk byteLengthOfBinaryChunk closeWithError"
+        },
+        {
+          "path": "packages/react-server/src/ReactServerStreamConfigNode.js",
+          "rank": 10,
+          "score": 0.66975409,
+          "summary": "interface MightBeFlushable { | symbols: scheduleWork flushBuffered beginWriting writeChunk writeChunkAndReturn completeWriting close stringToChunk stringToPrecomputedChunk typedArrayToBinaryChunk byteLengthOfChunk byteLengthOfBinaryChunk closeWithError createFastHash"
+        }
+      ]
+    },
+    "cb-23": {
+      "gold": [
+        "packages/scheduler/src/SchedulerPriorities.js"
+      ],
+      "query": "which file defines the named scheduler priority levels like ImmediatePriority and NormalPriority",
+      "top": [
+        {
+          "path": "packages/scheduler/src/__tests__/SchedulerProfiling-test.js",
+          "rank": 1,
+          "score": 0.77789962,
+          "summary": "let Scheduler; | symbols: priorityLevelToString"
+        },
+        {
+          "path": "packages/scheduler/src/forks/SchedulerMock.js",
+          "rank": 2,
+          "score": 0.76484084,
+          "summary": "ImmediatePriority, | symbols: unstable_Profiling setDisableYieldValue advanceTimers handleTimeout flushWork workLoop unstable_runWithPriority unstable_next unstable_wrapCallback unstable_scheduleCallback unstable_cancelCallback unstable_getCurrentPriorityLevel requestHostCallback requestHostTimeout"
+        },
+        {
+          "path": "packages/scheduler/src/SchedulerPriorities.js",
+          "rank": 3,
+          "score": 0.73280704,
+          "summary": "export type PriorityLevel = 0 | 1 | 2 | 3 | 4 | 5; | symbols: NoPriority ImmediatePriority UserBlockingPriority NormalPriority LowPriority IdlePriority"
+        },
+        {
+          "path": "packages/scheduler/README.md",
+          "rank": 4,
+          "score": 0.70454025,
+          "summary": "`scheduler`"
+        },
+        {
+          "path": "packages/react-reconciler/src/Scheduler.js",
+          "rank": 5,
+          "score": 0.68909502,
+          "summary": "export const scheduleCallback = Scheduler.unstable_scheduleCallback; | symbols: scheduleCallback cancelCallback shouldYield requestPaint now getCurrentPriorityLevel ImmediatePriority UserBlockingPriority NormalPriority LowPriority IdlePriority log unstable_setDisableYieldValue"
+        },
+        {
+          "path": "packages/scheduler/src/__tests__/Scheduler-test.js",
+          "rank": 6,
+          "score": 0.67198229,
+          "summary": "let Scheduler;"
+        },
+        {
+          "path": "packages/scheduler/src/__tests__/SchedulerMock-test.js",
+          "rank": 7,
+          "score": 0.67198229,
+          "summary": "let Scheduler;"
+        },
+        {
+          "path": "packages/scheduler/src/__tests__/SchedulerPostTask-test.js",
+          "rank": 8,
+          "score": 0.67198229,
+          "summary": "let Scheduler;"
+        },
+        {
+          "path": "packages/scheduler/src/__tests__/SchedulerSetImmediate-test.js",
+          "rank": 9,
+          "score": 0.67198229,
+          "summary": "let Scheduler;"
+        },
+        {
+          "path": "packages/scheduler/src/__tests__/SchedulerSetTimeout-test.js",
+          "rank": 10,
+          "score": 0.67198229,
+          "summary": "let Scheduler;"
+        }
+      ]
+    },
+    "cb-24": {
+      "gold": [
+        "packages/scheduler/src/forks/Scheduler.js"
+      ],
+      "query": "where is the browser scheduler implementation that uses MessageChannel or postTask for yielding",
+      "top": [
+        {
+          "path": "packages/scheduler/README.md",
+          "rank": 1,
+          "score": 0.72655243,
+          "summary": "`scheduler`"
+        },
+        {
+          "path": "packages/react-server/src/ReactServerStreamConfigBun.js",
+          "rank": 2,
+          "score": 0.69016254,
+          "summary": "type BunReadableStreamController = ReadableStreamController & { | symbols: scheduleWork flushBuffered beginWriting writeChunk writeChunkAndReturn completeWriting close stringToChunk stringToPrecomputedChunk typedArrayToBinaryChunk byteLengthOfChunk byteLengthOfBinaryChunk closeWithError createFastHash"
+        },
+        {
+          "path": "packages/react-reconciler/src/ReactPostPaintCallback.js",
+          "rank": 3,
+          "score": 0.68956339,
+          "summary": "let postPaintCallbackScheduled = false; | symbols: schedulePostPaintCallback"
+        },
+        {
+          "path": "packages/react-dom-bindings/src/server/ReactDOMLegacyServerStreamConfig.js",
+          "rank": 4,
+          "score": 0.68910348,
+          "summary": "export interface Destination { | symbols: scheduleWork scheduleMicrotask flushBuffered beginWriting writeChunk writeChunkAndReturn completeWriting close stringToChunk stringToPrecomputedChunk typedArrayToBinaryChunk byteLengthOfBinaryChunk closeWithError readAsDataURL"
+        },
+        {
+          "path": "packages/internal-test-utils/enqueueTask.js",
+          "rank": 5,
+          "score": 0.68360817,
+          "summary": "const {MessageChannel} = require('node:worker_threads'); | symbols: enqueueTask"
+        },
+        {
+          "path": "packages/react-server/src/ReactServerStreamConfigBrowser.js",
+          "rank": 6,
+          "score": 0.67580932,
+          "summary": "export type Destination = ReadableStreamController; | symbols: scheduleWork flushBuffered beginWriting writeChunk writeChunkAndReturn completeWriting close stringToChunk stringToPrecomputedChunk typedArrayToBinaryChunk byteLengthOfChunk byteLengthOfBinaryChunk closeWithError readAsDataURL"
+        },
+        {
+          "path": "packages/react-server/src/ReactServerStreamConfigEdge.js",
+          "rank": 7,
+          "score": 0.67580932,
+          "summary": "export type Destination = ReadableStreamController; | symbols: scheduleWork flushBuffered beginWriting writeChunk writeChunkAndReturn completeWriting close stringToChunk stringToPrecomputedChunk typedArrayToBinaryChunk byteLengthOfChunk byteLengthOfBinaryChunk closeWithError readAsDataURL"
+        },
+        {
+          "path": "packages/scheduler/index.js",
+          "rank": 8,
+          "score": 0.67287493,
+          "summary": "export * from './src/forks/Scheduler';"
+        },
+        {
+          "path": "packages/scheduler/unstable_post_task.js",
+          "rank": 9,
+          "score": 0.67279899,
+          "summary": "export * from './src/forks/SchedulerPostTask';"
+        },
+        {
+          "path": "scripts/jest/devtools/setupTests.build-devtools-regression.js",
+          "rank": 10,
+          "score": 0.67168713,
+          "summary": "jest.mock('scheduler/tracing', () => {"
+        }
+      ]
+    },
+    "cb-25": {
+      "gold": [
+        "packages/react-server/src/ReactFizzServer.js"
+      ],
+      "query": "where is the server-side streaming HTML renderer (Fizz) implemented",
+      "top": [
+        {
+          "path": "fixtures/flight-ssr-bench/render-helpers.js",
+          "rank": 1,
+          "score": 0.72220057,
+          "summary": "const {PassThrough, Transform} = require('stream'); | symbols: renderFizzNode renderFizzEdge renderFlightFizzNode renderFlightFizzEdge nodeStreamToString webStreamToString"
+        },
+        {
+          "path": "packages/react-markup/src/ReactMarkupClient.js",
+          "rank": 2,
+          "score": 0.70572019,
+          "summary": "createRequest as createFizzRequest, | symbols: experimental_renderToHTML"
+        },
+        {
+          "path": "packages/react-dom/src/server/react-dom-server.browser.js",
+          "rank": 3,
+          "score": 0.70322597,
+          "summary": "export * from './ReactDOMFizzServerBrowser.js';"
+        },
+        {
+          "path": "fixtures/flight-parcel/types.d.ts",
+          "rank": 4,
+          "score": 0.69066083,
+          "summary": "declare module 'react-server-dom-parcel/client' { | symbols: createFromFetch encodeReply setServerCallback createFromReadableStream renderToReadableStream loadServerAction decodeReply decodeAction Resources"
+        },
+        {
+          "path": "packages/react-client/src/forks/ReactFlightClientConfig.dom-browser-turbopack.js",
+          "rank": 5,
+          "score": 0.68989247,
+          "summary": "export const rendererPackageName = 'react-server-dom-turbopack'; | symbols: rendererPackageName usedWithSSR"
+        },
+        {
+          "path": "packages/react-client/src/forks/ReactFlightClientConfig.dom-edge-turbopack.js",
+          "rank": 6,
+          "score": 0.68989247,
+          "summary": "export const rendererPackageName = 'react-server-dom-turbopack'; | symbols: rendererPackageName usedWithSSR"
+        },
+        {
+          "path": "packages/react-client/src/forks/ReactFlightClientConfig.dom-node-turbopack.js",
+          "rank": 7,
+          "score": 0.68989247,
+          "summary": "export const rendererPackageName = 'react-server-dom-turbopack'; | symbols: rendererPackageName usedWithSSR"
+        },
+        {
+          "path": "packages/react-client/src/forks/ReactFlightClientConfig.dom-bun.js",
+          "rank": 8,
+          "score": 0.68775183,
+          "summary": "export const rendererPackageName = 'react-server-dom-bun'; | symbols: rendererPackageName resolveClientReference resolveServerReference preloadModule requireModule getModuleDebugInfo prepareDestinationForModule usedWithSSR"
+        },
+        {
+          "path": "packages/react-client/src/forks/ReactFlightClientConfig.dom-browser.js",
+          "rank": 9,
+          "score": 0.68686175,
+          "summary": "export const rendererPackageName = 'react-server-dom-webpack'; | symbols: rendererPackageName usedWithSSR"
+        },
+        {
+          "path": "packages/react-client/src/forks/ReactFlightClientConfig.dom-edge-webpack.js",
+          "rank": 10,
+          "score": 0.68686175,
+          "summary": "export const rendererPackageName = 'react-server-dom-webpack'; | symbols: rendererPackageName usedWithSSR"
+        }
+      ]
+    },
+    "cb-26": {
+      "gold": [
+        "packages/react-server/src/ReactFlightServer.js"
+      ],
+      "query": "where is the React Server Components Flight protocol serialization and streaming logic implemented",
+      "top": [
+        {
+          "path": "packages/react-server/src/forks/ReactFlightServerConfig.dom-browser-fb.js",
+          "rank": 1,
+          "score": 0.77207941,
+          "summary": "export * from 'react-flight-server-fb/src/server/ReactFlightServerConfigFBBundler'; | symbols: supportsRequestStorage requestStorage supportsComponentStorage componentStorage"
+        },
+        {
+          "path": "packages/react-server/src/forks/ReactFlightServerConfig.dom-node-fb.js",
+          "rank": 2,
+          "score": 0.77207941,
+          "summary": "export * from 'react-flight-server-fb/src/server/ReactFlightServerConfigFBBundler'; | symbols: supportsRequestStorage requestStorage supportsComponentStorage componentStorage"
+        },
+        {
+          "path": "packages/react-server/src/forks/ReactFlightServerConfig.dom-browser-turbopack.js",
+          "rank": 3,
+          "score": 0.76855385,
+          "summary": "export * from 'react-server-dom-turbopack/src/server/ReactFlightServerConfigTurbopackBundler'; | symbols: supportsRequestStorage requestStorage supportsComponentStorage componentStorage"
+        },
+        {
+          "path": "packages/react-server/src/forks/ReactFlightServerConfig.dom-edge-turbopack.js",
+          "rank": 4,
+          "score": 0.76855385,
+          "summary": "export * from 'react-server-dom-turbopack/src/server/ReactFlightServerConfigTurbopackBundler'; | symbols: supportsRequestStorage requestStorage supportsComponentStorage componentStorage"
+        },
+        {
+          "path": "packages/react-server/src/forks/ReactFlightServerConfig.dom-node-turbopack.js",
+          "rank": 5,
+          "score": 0.76855385,
+          "summary": "export * from 'react-server-dom-turbopack/src/server/ReactFlightServerConfigTurbopackBundler'; | symbols: supportsRequestStorage requestStorage supportsComponentStorage componentStorage"
+        },
+        {
+          "path": "packages/react-server/src/forks/ReactFlightServerConfig.dom-browser.js",
+          "rank": 6,
+          "score": 0.76049358,
+          "summary": "export * from 'react-server-dom-webpack/src/server/ReactFlightServerConfigWebpackBundler'; | symbols: supportsRequestStorage requestStorage supportsComponentStorage componentStorage"
+        },
+        {
+          "path": "packages/react-server/src/forks/ReactFlightServerConfig.dom-edge.js",
+          "rank": 7,
+          "score": 0.76049358,
+          "summary": "export * from 'react-server-dom-webpack/src/server/ReactFlightServerConfigWebpackBundler'; | symbols: supportsRequestStorage requestStorage supportsComponentStorage componentStorage"
+        },
+        {
+          "path": "packages/react-server/src/forks/ReactFlightServerConfig.dom-node.js",
+          "rank": 8,
+          "score": 0.76049358,
+          "summary": "export * from 'react-server-dom-webpack/src/server/ReactFlightServerConfigWebpackBundler'; | symbols: supportsRequestStorage requestStorage supportsComponentStorage componentStorage"
+        },
+        {
+          "path": "fixtures/flight-parcel/types.d.ts",
+          "rank": 9,
+          "score": 0.75838733,
+          "summary": "declare module 'react-server-dom-parcel/client' { | symbols: createFromFetch encodeReply setServerCallback createFromReadableStream renderToReadableStream loadServerAction decodeReply decodeAction Resources"
+        },
+        {
+          "path": "packages/react-server/src/forks/ReactFlightServerConfig.dom-browser-esm.js",
+          "rank": 10,
+          "score": 0.75606537,
+          "summary": "export * from 'react-server-dom-esm/src/server/ReactFlightServerConfigESMBundler'; | symbols: supportsRequestStorage requestStorage supportsComponentStorage componentStorage"
+        }
+      ]
+    },
+    "cb-27": {
+      "gold": [
+        "packages/react-refresh/src/ReactFreshRuntime.js"
+      ],
+      "query": "where is the Fast Refresh hot-reloading runtime that tracks component signatures at module boundary",
+      "top": [
+        {
+          "path": "packages/react-devtools-shared/src/__tests__/FastRefreshDevToolsIntegration-test.js",
+          "rank": 1,
+          "score": 0.74718678,
+          "summary": "describe('Fast Refresh', () => { | symbols: Component"
+        },
+        {
+          "path": "scripts/bench/runner.js",
+          "rank": 2,
+          "score": 0.71334624,
+          "summary": "const {readdirSync, statSync} = require('fs'); | symbols: getBenchmarkNames wait runBenchmarks benchmarkRemoteMaster benchmarkLocal runLocalBenchmarks runRemoteBenchmarks compareLocalToMaster"
+        },
+        {
+          "path": "packages/react-dom/src/client/ReactDOMClientFB.js",
+          "rank": 3,
+          "score": 0.70827127,
+          "summary": "flushSyncFromReconciler as flushSyncWithoutWarningIfAlreadyRendering, | symbols: createPortal flushSyncFromReconciler findDOMNode unstable_batchedUpdates"
+        },
+        {
+          "path": "packages/react-reconciler/src/ReactFiberHotReloading.js",
+          "rank": 4,
+          "score": 0.69447649,
+          "summary": "flushSyncWork, | symbols: resolveFunctionForHotReloading resolveClassForHotReloading resolveForwardRefForHotReloading isCompatibleFamilyForHotReloading markFailedErrorBoundaryForHotReloading setRefreshHandler scheduleRefresh scheduleRoot scheduleFibersWithFamiliesRecursively"
+        },
+        {
+          "path": "compiler/docs/rust-port/rust-port-research.md",
+          "rank": 5,
+          "score": 0.69230586,
+          "summary": "React Compiler: Rust Port Feasibility Research"
+        },
+        {
+          "path": "packages/react-server/src/ReactFlightReplyBackingFormData.js",
+          "rank": 6,
+          "score": 0.69169426,
+          "summary": "export opaque type BackingFormData = { | symbols: peekBackingEntry advanceBackingEntryIterator consumeBackingEntry appendBackingEntry appendBackingFile getBackingEntry getAllBackingEntries createBackingFormData"
+        },
+        {
+          "path": "fixtures/flight-ssr-bench/bench.js",
+          "rank": 7,
+          "score": 0.68895173,
+          "summary": "presets: [['@babel/preset-react', {runtime: 'automatic'}]], | symbols: build renderFizzNode renderFizzEdge renderFlightFizzNode renderFlightFizzEdge runBenchmark printResult runConcurrent printConcurrentResult startProfiler stopProfiler printTopFunctions profileRun main"
+        },
+        {
+          "path": "packages/react-reconciler/src/ReactFiberCommitViewTransitions.js",
+          "rank": 8,
+          "score": 0.68450075,
+          "summary": "HostComponent, | symbols: resetShouldStartViewTransition resetAppearingViewTransitions trackAppearingViewTransition trackEnterViewTransitions pushViewTransitionCancelableScope popViewTransitionCancelableScope commitEnterViewTransitions commitExitViewTransitions commitBeforeUpdateViewTransition commitNestedViewTransitions restoreEnterOrExitViewTransitions res"
+        },
+        {
+          "path": "compiler/docs/rust-port/rust-compiler-workflow-guide.md",
+          "rank": 9,
+          "score": 0.6833936,
+          "summary": "React Compiler Rust Port — Workflow Guide"
+        },
+        {
+          "path": "packages/react-devtools-shared/src/backend/views/utils.js",
+          "rank": 10,
+          "score": 0.68188578,
+          "summary": "export interface Rect { | symbols: getOwnerWindow getOwnerIframe getBoundingClientRectWithBorderOffset mergeRectOffsets getNestedBoundingClientRect getElementDimensions extractHOCNames"
+        }
+      ]
+    },
+    "cb-28": {
+      "gold": [
+        "ReactVersions.js"
+      ],
+      "query": "which file at the repo root declares the canonical React package version numbers",
+      "top": [
+        {
+          "path": "compiler/scripts/test-internal-files.ts",
+          "rank": 1,
+          "score": 0.74100381,
+          "summary": "const REPO_ROOT = path.resolve(__dirname, '../..'); | symbols: walkDir discoverFiles makePluginOptions compileFile formatEvents unifiedDiff formatCode generatePragma createFixture"
+        },
+        {
+          "path": "compiler/scripts/test-e2e.ts",
+          "rank": 2,
+          "score": 0.73086739,
+          "summary": "const REPO_ROOT = path.resolve(__dirname, '../..'); | symbols: discoverFixtures formatCode compileBabel sortAndStrip stripPipelineErrorStack normalizeEvents unifiedDiff makeStats writeProgress clearProgress runVariant"
+        },
+        {
+          "path": "scripts/tasks/generate-changelog/index.js",
+          "rank": 3,
+          "score": 0.72932494,
+          "summary": "const {stablePackages} = require('../../../ReactVersions'); | symbols: main"
+        },
+        {
+          "path": "ReactVersions.js",
+          "rank": 4,
+          "score": 0.72745258,
+          "summary": "const ReactVersion = '19.3.0';"
+        },
+        {
+          "path": "packages/react-devtools-shared/src/__tests__/preprocessData-test.js",
+          "rank": 5,
+          "score": 0.72345591,
+          "summary": "const ReactVersionTestingAgainst = process.env.REACT_VERSION || ReactVersion;"
+        },
+        {
+          "path": "packages/react-devtools-shared/src/__tests__/store-test.js",
+          "rank": 6,
+          "score": 0.72345591,
+          "summary": "const ReactVersionTestingAgainst = process.env.REACT_VERSION || ReactVersion;"
+        },
+        {
+          "path": "compiler/scripts/test-rust-port.ts",
+          "rank": 7,
+          "score": 0.7195704,
+          "summary": "const REPO_ROOT = path.resolve(__dirname, '../..'); | symbols: derivePassOrder detectLastPortedPass discoverFixtures formatLoc compileFixture formatLogItem formatLog normalizeIds unifiedDiff formatCode findDivergencePass"
+        },
+        {
+          "path": "packages/react-devtools-shared/src/__tests__/utils.js",
+          "rank": 8,
+          "score": 0.71840298,
+          "summary": "const requestedReactVersion = process.env.REACT_VERSION || ReactVersion; | symbols: getActDOMImplementation getActTestRendererImplementation act actAsync getLegacyRenderImplementation getModernRenderImplementation beforeEachProfiling createDisplayNameFilter createHOCFilter createEnvironmentNameFilter createElementTypeFilter createLocationFilter createActivit"
+        },
+        {
+          "path": "fixtures/dom/src/components/VersionPicker.js",
+          "rank": 9,
+          "score": 0.71652806,
+          "summary": "const React = window.React; | symbols: VersionPicker"
+        },
+        {
+          "path": "compiler/CLAUDE.md",
+          "rank": 10,
+          "score": 0.7134217,
+          "summary": "React Compiler Knowledge Base"
+        }
+      ]
+    }
+  },
+  "recall_counts": {
+    "10": 12,
+    "2": 4,
+    "3": 8,
+    "5": 10
+  },
+  "repo": "facebook/react",
+  "topk": 10
+}

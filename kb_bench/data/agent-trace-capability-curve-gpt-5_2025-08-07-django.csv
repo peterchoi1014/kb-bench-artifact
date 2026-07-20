@@ -1,0 +1,7 @@
+run_index,mode,policy,budget,n,n_success,success_at_budget,mean_reads_to_success,mean_reads_consumed,parse_failures,model_calls,parse_failure_rate,digest
+1,monolithic,llm,10,24,22,0.9167,8.5,8.0833,0,218,0.0,1251642783a21f2395d3afff35d184d898d31cc1a51759db873be5ed6c487153
+1,sharded:directory,llm,10,24,15,0.625,2.1333,1.7083,0,65,0.0,bd538fe71ea3e01c9083309922a0bf1c6962f86ec67a4a8c01c89b9e43ea1c79
+2,monolithic,llm,10,24,22,0.9167,7.9091,7.5,0,204,0.0,13e051c49758ee428aa62ff131ad7be63ce7768c0ddd168308b97b2187371a76
+2,sharded:directory,llm,10,24,16,0.6667,2.125,1.75,0,66,0.0,b78d33a604fc3a5e8e7d0bd5534cf51f9eba0268c65e8b318a8c0eccf791cee8
+3,monolithic,llm,10,24,21,0.875,8.5238,7.9167,0,214,0.0,0bd35fed4ccc5bbdc976630a0c07e3548853e6c4d3e90f52accc0ada19813887
+3,sharded:directory,llm,10,24,15,0.625,2.1333,1.6667,0,64,0.0,cb18d8450eb423d9e430ac15a3f9cd502f9660b4134659206562c5d43f8180e8

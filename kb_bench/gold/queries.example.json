@@ -1,0 +1,11 @@
+{
+  "_comment": "Seed gold-query set. Copy to gold/queries.json and replace with queries + relevant page slugs from YOUR vault. Aim for 60-100 queries spread across the classes below. 'relevant' is a list of page slugs (filename without .md) that a correct retriever should surface. 'class' is free-form but these five are the recommended buckets.",
+  "k": 10,
+  "queries": [
+    {"id": "q-exact-01", "class": "exact", "query": "<a query naming a specific page/entity>", "relevant": ["<slug-of-that-page>"]},
+    {"id": "q-semantic-01", "class": "semantic", "query": "<a paraphrase that does not use the page's title words>", "relevant": ["<slug>"]},
+    {"id": "q-provenance-01", "class": "provenance", "query": "<a query about where a claim/decision came from>", "relevant": ["<slug>"]},
+    {"id": "q-freshness-01", "class": "freshness", "query": "<a query whose best answer is the most recently updated page>", "relevant": ["<slug>"]},
+    {"id": "q-adversarial-01", "class": "adversarial", "query": "<a query with a near-synonym or misleading lexical overlap>", "relevant": ["<slug>"]}
+  ]
+}

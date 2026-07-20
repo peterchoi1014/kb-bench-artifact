@@ -1,0 +1,226 @@
+{
+  "repo": "gohugoio/hugoDocs",
+  "commit": "edc02f64025ced707dd49b9d33567bb8acb1045b",
+  "k": 10,
+  "_protocol": "BLIND HugoDocs eval queries: authored by reading only the pinned corpus tree and Markdown content (no router, BM25, shard assignment, recall, tax, or score was run or inspected before these gold files were written and committed). The primary fourth-corpus scoring set is the union of this single-target file and codebase_multitarget_queries_hugodocs.json (N=48 mixed queries). Directory sharding is pre-declared as codebase_bench.shard_key(containers={'content/en'}), so documentation under content/en/<section>/... shards by the natural docs section. HS-B1 PASS iff oracle-routing mean read-reduction >= 50% on the mixed set; HS-B2 PASS iff the predictor's predicted shard-key routing-tax ordering exactly matches the measured ordering at route_topk=3 (Kendall tau = 1.0). The 9-cell Spearman over keys x route_topk={1,2,3} is report-only for the k=4 Fisher-z corpus meta-analysis. No query may be edited after any score is observed; git history is the blindness proof. This file contains SINGLE-target docs queries: relevant=[one canonical doc path].",
+  "_corpus": "Non-code public Markdown documentation corpus; natural top-level docs sections under content/en.",
+  "_shard_scheme": "containers={'content/en'}; default codebase_bench skip dirs; content keys use K equal to directory shard count.",
+  "queries": [
+    {
+      "id": "hd-01",
+      "class": "where-is",
+      "query": "where does Hugo document the project directory structure and the purpose of archetypes assets content data layouts and static directories",
+      "relevant": [
+        "content/en/getting-started/directory-structure.md"
+      ],
+      "keys_on": "directory-structure.md explains the project skeleton and directories in a Hugo site"
+    },
+    {
+      "id": "hd-02",
+      "class": "where-is",
+      "query": "where is the quick start guide that creates a first Hugo project from prerequisites through serving the site",
+      "relevant": [
+        "content/en/getting-started/quick-start.md"
+      ],
+      "keys_on": "quick-start.md covers prerequisites, create a project, commands, and first site workflow"
+    },
+    {
+      "id": "hd-03",
+      "class": "which-doc",
+      "query": "which doc explains basic Hugo CLI usage for testing installation building a project and running the development server",
+      "relevant": [
+        "content/en/getting-started/usage.md"
+      ],
+      "keys_on": "usage.md documents command-line basics: test installation, display commands, build, and server"
+    },
+    {
+      "id": "hd-04",
+      "class": "where-is",
+      "query": "where does Hugo explain content organization sections and the relationship between source paths and published paths",
+      "relevant": [
+        "content/en/content-management/organization/index.md"
+      ],
+      "keys_on": "organization/index.md describes content source organization, sections, path breakdown, and bundles"
+    },
+    {
+      "id": "hd-05",
+      "class": "which-doc",
+      "query": "which doc defines Hugo page bundles and compares leaf bundles branch bundles and regular pages",
+      "relevant": [
+        "content/en/content-management/page-bundles.md"
+      ],
+      "keys_on": "page-bundles.md introduces page bundles and compares bundle types"
+    },
+    {
+      "id": "hd-06",
+      "class": "where-is",
+      "query": "where are page resources documented including colocated assets metadata and resource matching within a page bundle",
+      "relevant": [
+        "content/en/content-management/page-resources.md"
+      ],
+      "keys_on": "page-resources.md explains assets associated with a page, examples, and metadata"
+    },
+    {
+      "id": "hd-07",
+      "class": "which-doc",
+      "query": "which doc explains front matter metadata fields such as title date draft layout aliases slug and params",
+      "relevant": [
+        "content/en/content-management/front-matter.md"
+      ],
+      "keys_on": "front-matter.md covers front matter overview and fields for content metadata"
+    },
+    {
+      "id": "hd-08",
+      "class": "where-is",
+      "query": "where does Hugo document taxonomies terms and assigning content to categories or tags",
+      "relevant": [
+        "content/en/content-management/taxonomies.md"
+      ],
+      "keys_on": "taxonomies.md explains what a taxonomy is, terms, definitions, and examples"
+    },
+    {
+      "id": "hd-09",
+      "class": "which-doc",
+      "query": "which doc explains multilingual mode translations language-specific files and localization of a Hugo project",
+      "relevant": [
+        "content/en/content-management/multilingual.md"
+      ],
+      "keys_on": "multilingual.md covers multilingual configuration, translated content, and translation by filename"
+    },
+    {
+      "id": "hd-10",
+      "class": "where-is",
+      "query": "where does Hugo explain defining menu entries automatically in front matter or configuration and rendering site navigation",
+      "relevant": [
+        "content/en/content-management/menus.md"
+      ],
+      "keys_on": "menus.md documents menu creation, automatic entries, front matter entries, and rendering"
+    },
+    {
+      "id": "hd-11",
+      "class": "which-doc",
+      "query": "which doc explains Hugo image processing operations for resizing cropping fitting filtering and processing images",
+      "relevant": [
+        "content/en/content-management/image-processing/index.md"
+      ],
+      "keys_on": "image-processing/index.md covers image resources and transformations"
+    },
+    {
+      "id": "hd-12",
+      "class": "where-is",
+      "query": "where are multilingual language settings configured including base settings language settings and sort order",
+      "relevant": [
+        "content/en/configuration/languages.md"
+      ],
+      "keys_on": "configuration/languages.md documents language configuration for multilingual projects"
+    },
+    {
+      "id": "hd-13",
+      "class": "which-doc",
+      "query": "which configuration doc explains permalink maps arrays and tokens for controlling generated URLs",
+      "relevant": [
+        "content/en/configuration/permalinks.md"
+      ],
+      "keys_on": "configuration/permalinks.md covers permalink map form, array form, and tokens"
+    },
+    {
+      "id": "hd-14",
+      "class": "where-is",
+      "query": "where does Hugo document module configuration including imports mounts and Hugo version settings",
+      "relevant": [
+        "content/en/configuration/module.md"
+      ],
+      "keys_on": "configuration/module.md documents module top-level settings, imports, mounts, and version constraints"
+    },
+    {
+      "id": "hd-15",
+      "class": "which-doc",
+      "query": "which render hook doc explains overriding Markdown link rendering with link render hook templates",
+      "relevant": [
+        "content/en/render-hooks/links.md"
+      ],
+      "keys_on": "render-hooks/links.md describes link render hooks, context, and examples"
+    },
+    {
+      "id": "hd-16",
+      "class": "where-is",
+      "query": "where is the ref shortcode documented for inserting permalinks to another page reference",
+      "relevant": [
+        "content/en/shortcodes/ref.md"
+      ],
+      "keys_on": "shortcodes/ref.md documents the ref shortcode usage, arguments, and examples"
+    },
+    {
+      "id": "hd-17",
+      "class": "which-doc",
+      "query": "which Hugo Pipes doc explains transpiling Sass to CSS with the ToCSS pipeline function",
+      "relevant": [
+        "content/en/hugo-pipes/transpile-sass-to-css.md"
+      ],
+      "keys_on": "transpile-sass-to-css.md documents ToCSS and Sass-to-CSS asset processing"
+    },
+    {
+      "id": "hd-18",
+      "class": "where-is",
+      "query": "where does Hugo document bundling transpiling tree shaking code splitting and minifying JavaScript resources",
+      "relevant": [
+        "content/en/hugo-pipes/js.md"
+      ],
+      "keys_on": "hugo-pipes/js.md documents the JavaScript asset pipeline"
+    },
+    {
+      "id": "hd-19",
+      "class": "which-doc",
+      "query": "which hosting guide explains deploying a Hugo site with GitHub Pages including site types prerequisites and procedure",
+      "relevant": [
+        "content/en/host-and-deploy/host-on-github-pages/index.md"
+      ],
+      "keys_on": "host-on-github-pages/index.md covers GitHub Pages types, prerequisites, and procedure"
+    },
+    {
+      "id": "hd-20",
+      "class": "where-is",
+      "query": "where does Hugo document hosting on Netlify and the Netlify-specific deployment procedure",
+      "relevant": [
+        "content/en/host-and-deploy/host-on-netlify/index.md"
+      ],
+      "keys_on": "host-on-netlify/index.md documents Netlify prerequisites and procedure"
+    },
+    {
+      "id": "hd-21",
+      "class": "which-doc",
+      "query": "which function doc explains filtering a slice or page collection with collections.Where",
+      "relevant": [
+        "content/en/functions/collections/Where.md"
+      ],
+      "keys_on": "collections/Where.md documents collections.Where arguments and operators"
+    },
+    {
+      "id": "hd-22",
+      "class": "where-is",
+      "query": "where is resources.Get documented for retrieving a global asset resource by path",
+      "relevant": [
+        "content/en/functions/resources/Get.md"
+      ],
+      "keys_on": "resources/Get.md documents returning a global resource from a path"
+    },
+    {
+      "id": "hd-23",
+      "class": "which-doc",
+      "query": "which Page method doc explains retrieving another Page object by path with GetPage",
+      "relevant": [
+        "content/en/methods/page/GetPage.md"
+      ],
+      "keys_on": "methods/page/GetPage.md documents Page.GetPage"
+    },
+    {
+      "id": "hd-24",
+      "class": "where-is",
+      "query": "where does the command reference document hugo mod vendor and its options",
+      "relevant": [
+        "content/en/commands/hugo_mod_vendor.md"
+      ],
+      "keys_on": "commands/hugo_mod_vendor.md documents the hugo mod vendor command synopsis and options"
+    }
+  ]
+}

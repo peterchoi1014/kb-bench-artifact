@@ -1,0 +1,494 @@
+{
+  "artifacts": {
+    "dense_django_digest": "7a48b36bf06eba886f7eeade58a0ce0a4d5d9421432a8d710abeed733cd3724a",
+    "dense_django_rankings_sha256": "350a15a5bded1819ad94b014948e915266f648e095c752335682d2deefdfd6d2",
+    "dense_django_traces_sha256": "202d98a6a61f6e9259db08905cd603651c0232371313a46858b6d1af1803e501",
+    "dense_react_digest": "c8f13d1cfe76f7a6cc239bff63786b8c2827b4dfd7d21d84f30bb5f890b3698f",
+    "dense_react_rankings_sha256": "a1e297d90a1ae9dbb41cb0ef4911bfc6d265b724397c3d2dfe263731daf7727f",
+    "dense_react_traces_sha256": "5e58d68926d4207ee5f91946995fbe649fde4aec5ecab391484d872339719410",
+    "sharded_tight_django_digest": "10c346b68a2eac021169aec1695b1d95f38956071d1bbfa612c6c6d6ec5e9572",
+    "sharded_tight_react_digest": "33a3d4bf49867c564d424ccef9f7e741765487749a4be8aba9abed482ab51fc3"
+  },
+  "confound_fix": "Initial uncommitted dense scoring clipped displayed snippets to 80 lines; corrected to expose the full 20KB-truncated read and reran dense scoring with unchanged thresholds.",
+  "dense_recall": [
+    {
+      "B": 2,
+      "ci": [
+        0.05699005319749392,
+        0.31489802163525293
+      ],
+      "corpus": "react",
+      "k": 4,
+      "n": 28,
+      "rate": 0.14285714285714285
+    },
+    {
+      "B": 3,
+      "ci": [
+        0.15253996056669095,
+        0.4705928843329572
+      ],
+      "corpus": "react",
+      "k": 8,
+      "n": 28,
+      "rate": 0.2857142857142857
+    },
+    {
+      "B": 5,
+      "ci": [
+        0.20705829507737683,
+        0.541696934855722
+      ],
+      "corpus": "react",
+      "k": 10,
+      "n": 28,
+      "rate": 0.35714285714285715
+    },
+    {
+      "B": 10,
+      "ci": [
+        0.26508547124123705,
+        0.6092921437253124
+      ],
+      "corpus": "react",
+      "k": 12,
+      "n": 28,
+      "rate": 0.42857142857142855
+    },
+    {
+      "B": 2,
+      "ci": [
+        0.2115936755954878,
+        0.5729003755732572
+      ],
+      "corpus": "django",
+      "k": 9,
+      "n": 24,
+      "rate": 0.375
+    },
+    {
+      "B": 3,
+      "ci": [
+        0.24467602609811767,
+        0.6116533413477124
+      ],
+      "corpus": "django",
+      "k": 10,
+      "n": 24,
+      "rate": 0.4166666666666667
+    },
+    {
+      "B": 5,
+      "ci": [
+        0.2789133373121099,
+        0.6492513464108051
+      ],
+      "corpus": "django",
+      "k": 11,
+      "n": 24,
+      "rate": 0.4583333333333333
+    },
+    {
+      "B": 10,
+      "ci": [
+        0.42709962442674276,
+        0.7884063244045122
+      ],
+      "corpus": "django",
+      "k": 15,
+      "n": 24,
+      "rate": 0.625
+    }
+  ],
+  "frontier": [
+    {
+      "B": 2,
+      "ci": [
+        0.4583030651442781,
+        0.7929417049226233
+      ],
+      "corpus": "react",
+      "k": 18,
+      "mean_reads": 2.0,
+      "mean_reads_success": 2.0,
+      "n": 28,
+      "rate": 0.6428571428571429,
+      "regime": "sharded-manifest"
+    },
+    {
+      "B": 3,
+      "ci": [
+        0.42409044296597187,
+        0.7643431345842041
+      ],
+      "corpus": "react",
+      "k": 17,
+      "mean_reads": 2.0,
+      "mean_reads_success": 2.0,
+      "n": 28,
+      "rate": 0.6071428571428571,
+      "regime": "sharded-manifest"
+    },
+    {
+      "B": 5,
+      "ci": [
+        0.5294071156670428,
+        0.8474600394333092
+      ],
+      "corpus": "react",
+      "k": 20,
+      "mean_reads": 2.3214285714285716,
+      "mean_reads_success": 2.15,
+      "n": 28,
+      "rate": 0.7142857142857143,
+      "regime": "sharded-manifest"
+    },
+    {
+      "B": 10,
+      "ci": [
+        0.6046141434627813,
+        0.8978753966710212
+      ],
+      "corpus": "react",
+      "k": 22,
+      "mean_reads": 2.357142857142857,
+      "mean_reads_success": 2.3181818181818183,
+      "n": 28,
+      "rate": 0.7857142857142857,
+      "regime": "sharded-manifest"
+    },
+    {
+      "B": 2,
+      "ci": [
+        0.05699005319749392,
+        0.31489802163525293
+      ],
+      "corpus": "react",
+      "k": 4,
+      "mean_reads": 2.0,
+      "mean_reads_success": 2.0,
+      "n": 28,
+      "rate": 0.14285714285714285,
+      "regime": "dense-RAG"
+    },
+    {
+      "B": 3,
+      "ci": [
+        0.15253996056669095,
+        0.4705928843329572
+      ],
+      "corpus": "react",
+      "k": 8,
+      "mean_reads": 3.0,
+      "mean_reads_success": 3.0,
+      "n": 28,
+      "rate": 0.2857142857142857,
+      "regime": "dense-RAG"
+    },
+    {
+      "B": 5,
+      "ci": [
+        0.20705829507737683,
+        0.541696934855722
+      ],
+      "corpus": "react",
+      "k": 10,
+      "mean_reads": 5.0,
+      "mean_reads_success": 5.0,
+      "n": 28,
+      "rate": 0.35714285714285715,
+      "regime": "dense-RAG"
+    },
+    {
+      "B": 10,
+      "ci": [
+        0.26508547124123705,
+        0.6092921437253124
+      ],
+      "corpus": "react",
+      "k": 12,
+      "mean_reads": 10.0,
+      "mean_reads_success": 10.0,
+      "n": 28,
+      "rate": 0.42857142857142855,
+      "regime": "dense-RAG"
+    },
+    {
+      "B": 2,
+      "ci": [
+        0.6899611872949993,
+        0.9565566591987655
+      ],
+      "corpus": "django",
+      "k": 21,
+      "mean_reads": 1.9583333333333333,
+      "mean_reads_success": 2.0,
+      "n": 24,
+      "rate": 0.875,
+      "regime": "sharded-manifest"
+    },
+    {
+      "B": 3,
+      "ci": [
+        0.7415119780678932,
+        0.9768411847029566
+      ],
+      "corpus": "django",
+      "k": 22,
+      "mean_reads": 2.0416666666666665,
+      "mean_reads_success": 2.0,
+      "n": 24,
+      "rate": 0.9166666666666666,
+      "regime": "sharded-manifest"
+    },
+    {
+      "B": 5,
+      "ci": [
+        0.7975819352134406,
+        0.9926065438344942
+      ],
+      "corpus": "django",
+      "k": 23,
+      "mean_reads": 2.1666666666666665,
+      "mean_reads_success": 2.130434782608696,
+      "n": 24,
+      "rate": 0.9583333333333334,
+      "regime": "sharded-manifest"
+    },
+    {
+      "B": 10,
+      "ci": [
+        0.7975819352134406,
+        0.9926065438344942
+      ],
+      "corpus": "django",
+      "k": 23,
+      "mean_reads": 2.25,
+      "mean_reads_success": 2.130434782608696,
+      "n": 24,
+      "rate": 0.9583333333333334,
+      "regime": "sharded-manifest"
+    },
+    {
+      "B": 2,
+      "ci": [
+        0.2115936755954878,
+        0.5729003755732572
+      ],
+      "corpus": "django",
+      "k": 9,
+      "mean_reads": 2.0,
+      "mean_reads_success": 2.0,
+      "n": 24,
+      "rate": 0.375,
+      "regime": "dense-RAG"
+    },
+    {
+      "B": 3,
+      "ci": [
+        0.24467602609811767,
+        0.6116533413477124
+      ],
+      "corpus": "django",
+      "k": 10,
+      "mean_reads": 3.0,
+      "mean_reads_success": 3.0,
+      "n": 24,
+      "rate": 0.4166666666666667,
+      "regime": "dense-RAG"
+    },
+    {
+      "B": 5,
+      "ci": [
+        0.2789133373121099,
+        0.6492513464108051
+      ],
+      "corpus": "django",
+      "k": 11,
+      "mean_reads": 5.0,
+      "mean_reads_success": 5.0,
+      "n": 24,
+      "rate": 0.4583333333333333,
+      "regime": "dense-RAG"
+    },
+    {
+      "B": 10,
+      "ci": [
+        0.42709962442674276,
+        0.7884063244045122
+      ],
+      "corpus": "django",
+      "k": 15,
+      "mean_reads": 10.0,
+      "mean_reads_success": 10.0,
+      "n": 24,
+      "rate": 0.625,
+      "regime": "dense-RAG"
+    }
+  ],
+  "hc1": {
+    "cells": [
+      {
+        "B": 2,
+        "corpus": "react",
+        "dense": 0.14285714285714285,
+        "pass_cell": true,
+        "sharded": 0.6428571428571429
+      },
+      {
+        "B": 3,
+        "corpus": "react",
+        "dense": 0.2857142857142857,
+        "pass_cell": true,
+        "sharded": 0.6071428571428571
+      },
+      {
+        "B": 2,
+        "corpus": "django",
+        "dense": 0.375,
+        "pass_cell": true,
+        "sharded": 0.875
+      },
+      {
+        "B": 3,
+        "corpus": "django",
+        "dense": 0.4166666666666667,
+        "pass_cell": true,
+        "sharded": 0.9166666666666666
+      }
+    ],
+    "pass": true
+  },
+  "hc2": {
+    "cells": [
+      {
+        "corpus": "react",
+        "dense_B": 2,
+        "dense_reads": 2.0,
+        "dense_success": 0.14285714285714285,
+        "pass_cell": true,
+        "sharded_B": 2,
+        "sharded_reads": 2.0,
+        "sharded_success": 0.6428571428571429
+      },
+      {
+        "corpus": "react",
+        "dense_B": 3,
+        "dense_reads": 3.0,
+        "dense_success": 0.2857142857142857,
+        "pass_cell": true,
+        "sharded_B": 2,
+        "sharded_reads": 2.0,
+        "sharded_success": 0.6428571428571429
+      },
+      {
+        "corpus": "react",
+        "dense_B": 5,
+        "dense_reads": 5.0,
+        "dense_success": 0.35714285714285715,
+        "pass_cell": true,
+        "sharded_B": 2,
+        "sharded_reads": 2.0,
+        "sharded_success": 0.6428571428571429
+      },
+      {
+        "corpus": "react",
+        "dense_B": 10,
+        "dense_reads": 10.0,
+        "dense_success": 0.42857142857142855,
+        "pass_cell": true,
+        "sharded_B": 2,
+        "sharded_reads": 2.0,
+        "sharded_success": 0.6428571428571429
+      },
+      {
+        "corpus": "django",
+        "dense_B": 2,
+        "dense_reads": 2.0,
+        "dense_success": 0.375,
+        "pass_cell": true,
+        "sharded_B": 2,
+        "sharded_reads": 1.9583333333333333,
+        "sharded_success": 0.875
+      },
+      {
+        "corpus": "django",
+        "dense_B": 3,
+        "dense_reads": 3.0,
+        "dense_success": 0.4166666666666667,
+        "pass_cell": true,
+        "sharded_B": 2,
+        "sharded_reads": 1.9583333333333333,
+        "sharded_success": 0.875
+      },
+      {
+        "corpus": "django",
+        "dense_B": 5,
+        "dense_reads": 5.0,
+        "dense_success": 0.4583333333333333,
+        "pass_cell": true,
+        "sharded_B": 2,
+        "sharded_reads": 1.9583333333333333,
+        "sharded_success": 0.875
+      },
+      {
+        "corpus": "django",
+        "dense_B": 10,
+        "dense_reads": 10.0,
+        "dense_success": 0.625,
+        "pass_cell": true,
+        "sharded_B": 2,
+        "sharded_reads": 1.9583333333333333,
+        "sharded_success": 0.875
+      }
+    ],
+    "pass": true
+  },
+  "mcnemar_B10": [
+    {
+      "b": 10,
+      "c": 0,
+      "corpus": "react",
+      "dense": 12,
+      "n": 28,
+      "p": 0.001953125,
+      "sharded": 22
+    },
+    {
+      "b": 9,
+      "c": 1,
+      "corpus": "django",
+      "dense": 15,
+      "n": 24,
+      "p": 0.021484375,
+      "sharded": 23
+    }
+  ],
+  "report_digest": "5d89454a2bec30ecaafb970b328af54c8c1619859979a5084adf3721dcd8ae92",
+  "run_meta": {
+    "dense_django": {
+      "api_requests": 97,
+      "empty_contents": 0,
+      "retries": 0,
+      "served_model": "gpt-4.1-2025-04-14"
+    },
+    "dense_react": {
+      "api_requests": 113,
+      "empty_contents": 0,
+      "retries": 0,
+      "served_model": "gpt-4.1-2025-04-14"
+    },
+    "sharded_tight_django": {
+      "api_requests": 145,
+      "empty_contents": 0,
+      "retries": 0,
+      "served_model": "gpt-4.1-2025-04-14"
+    },
+    "sharded_tight_react": {
+      "api_requests": 169,
+      "empty_contents": 0,
+      "retries": 0,
+      "served_model": "gpt-4.1-2025-04-14"
+    }
+  }
+}

@@ -1,0 +1,713 @@
+{
+ "repo": "sympy/sympy",
+ "commit": "swebench-full@mixed-pins",
+ "k": 10,
+ "_class": "external-issue-multitarget",
+ "_protocol": "EXTERNALLY-AUTHORED MULTI-TARGET gold (which-key OOS). Queries are GitHub issue texts from the full princeton-nlp/SWE-bench; relevant = the SET of .py files the developer fix patch modifies (2-5, present in the pinned clone). Nothing authored by us. Frozen + content-hashed; consumed by the UNCHANGED whichkey_corpus.py.",
+ "_source": {
+  "dataset": "princeton-nlp/SWE-bench",
+  "split": "test(full)",
+  "dataset_sha": "e48e2bd1e9fecd5bbd641e9414ac59da9f2e69f6",
+  "parquet_file": "data/test-00000-of-00001.parquet",
+  "min_files": 2,
+  "max_files": 5
+ },
+ "_corpus": {
+  "n_queries": 64
+ },
+ "_content_hash": "sha256:49575e4a54394a2e883b7888cf32e234ba7f6614b604f019508074031b9c0d22",
+ "queries": [
+  {
+   "id": "wk-swebench-001",
+   "class": "external-issue-multitarget",
+   "query": "cse leaves behind unevaluated subexpressions\n``` python\n>>> cse((j*l**2*y, j*l*o*r*y, k*o*r*s))\n([(x0, j*y)], [l**2*x0, l*o*r*x0, (k*s)*(o*r)])\n>>> u = _[1][-1]\n>>> u.args\n(k*s, o*r)\n\nThis can lead to problems when trying to work with the result:\n\n>>> u.subs(s*o, 2)\n(k*s)*(o*r)\n>>> Mul(*flatten([i.args for i in u.args]))\nk*o*r*s\n>>> _.subs(s*o,2)\n2*k*r\n```",
+   "relevant": [
+    "sympy/core/expr.py",
+    "sympy/matrices/expressions/matmul.py",
+    "sympy/printing/llvmjitcode.py",
+    "sympy/simplify/cse_main.py"
+   ],
+   "instance_id": "sympy__sympy-11232"
+  },
+  {
+   "id": "wk-swebench-002",
+   "class": "external-issue-multitarget",
+   "query": "fps should print as a formal power series\nWhen I first used `fps`, I didn't realize it really was a formal power series as it claims to be, because it prints like a normal series (same as `series`)\n\n```\nIn [21]: fps(sin(x))\nOut[21]:\n     3     5\n    x     x     ⎛ 6⎞\nx - ── + ─── + O⎝x ⎠\n    6    120\n```\n\nBut if you look at the string form, you see\n\n```\nIn [22]: print(fps(sin(x)))\nFormalPowerSeries(sin(x), x, 0, 1, (SeqFormula(Piecewise(((-1/4)**(_k/2 - 1/2)/(RisingFactorial(3/2, _k/2 - 1/2)*factorial(_k/2 - 1/2)), Eq(Mod(_k, 2), 1)), (0, True)), (_k, 2, oo)), SeqFormula(x**_k, (_k, 0, oo)), x))\n```\n\nThat is, it really does represent it as the formula `Sum((-1)**n/factorial(2*n + 1)*x**n, (n, 0, oo))` (albiet, not simplified). It out to print it like this, so you can see that that's what it's working with.\n\nSide question: if you enter something it can't compute, it just returns the function\n\n```\nIn [25]: fps(tan(x))\nOut[25]: tan(x)\n```\n\nIs that intentional? It seems like it ought to raise an exception in that case. \n\n@leosartaj",
+   "relevant": [
+    "sympy/printing/latex.py",
+    "sympy/printing/pretty/pretty.py"
+   ],
+   "instance_id": "sympy__sympy-11384"
+  },
+  {
+   "id": "wk-swebench-003",
+   "class": "external-issue-multitarget",
+   "query": "Union(FiniteSet(oo), S.Complexes) gives S.Complexes (should remain unevaluated)\nHi, well searching i found this:\n\n``` python\n>>> oo in S.UniversalSet\nTrue\n>>> oo in S.Complexes\nFalse\n>>> Union(FiniteSet(oo), S.Complexes)\nS.Complexes\n```\n\ni don't know with this where `oo` belongs, is part of Complexes or not?\n\nThx. Cya.",
+   "relevant": [
+    "sympy/sets/fancysets.py",
+    "sympy/sets/sets.py"
+   ],
+   "instance_id": "sympy__sympy-11818"
+  },
+  {
+   "id": "wk-swebench-004",
+   "class": "external-issue-multitarget",
+   "query": "Dummy fails when is re-evaluated in S and srepr\nHi all!\n\nWell, i found this little problem, Dummy is a nice function but in the way is implemented exist this:\n```\n>>> alpha = Dummy(\"alpha\")\n>>> i = Integral(1/sqrt(1 - sin(alpha)**2), (alpha, 0, pi/2))\n>>> N(i)\n0.e+2\n>>> i = S(srepr(i))\n>>> N(i)\nIntegral(1/sqrt(-sin(_alpha)**2 + 1), (_alpha, 0, pi/2))\n```\nBasically, if you works with Dummy, and you get the expression with srepr or similar, when you eval it every Dummy will be interpreted as a new Dummy, so it fails, in the example you can see we can't eval the second expression because the 2 Dummy expression are interpreted as differents, other ex:\n```\n>>> m=Dummy(\"m\")\n>>> a=Matrix([m, m])\n>>> a[0]==a[1]\nTrue\n>>> b=S(srepr(a))\n>>> b[0]==b[1]\nFalse\n```\n\nSo thinking a solution can be use a hash or similar function, like:\n```\n>>> m=Dummy(\"m\")\n>>> srepr(m)\n\"Dummy('m', hash=987654321)\"\n>>> m=Dummy(\"m\")\n>>> srepr(m)\n\"Dummy('m', hash=754619474)\"\n```\nAlways will exist the hash collision, but at least to cover all possible can be sympy check the existents Dummy expressions and check the hash never by equal to other, the probability of the hash collision, to be equal, in the same context, with the same name, and in the same expression, i think is very low.\n\nMaybe instead use a hash can be a random expression, with chars like ```8waerfn23jb89a```, that can help to avoid hash collision.\n\nThx. Cya.",
+   "relevant": [
+    "sympy/core/function.py",
+    "sympy/core/symbol.py",
+    "sympy/printing/repr.py"
+   ],
+   "instance_id": "sympy__sympy-12144"
+  },
+  {
+   "id": "wk-swebench-005",
+   "class": "external-issue-multitarget",
+   "query": "Float constructor should allow to set binary precision\nI discussed this in some other issues, but I don't think I've opened an issue for it. \n\nThe Float constructor only allows you to set the decimal precision. It then converts this to binary precision and saves that in `Float._prec`. \n\nThe problem here is that there are fewer decimal precisions than binary precisions. For example:\n\n```\nIn [9]: Float(1.0, 15)._prec\nOut[9]: 53\n\nIn [10]: Float(1.0, 16)._prec\nOut[10]: 56\n```\n\nSo for instance, if you had a float that used 54 binary digits, it would be difficult to create a Float from it. I'm not even sure if it's possible, since in the current constructor, the `prec` argument overrides the fourth argument of a tuple input. \n\nOne issue here is that everywhere else in the Sympy and mpmath code, `prec` refers to binary precision and `dps` refers to decimal precision. But currently, the second argument to `Float` is called `prec`, but refers to the decimal precision. So ideally, it should be \n\n```\nFloat(s, dps=15, prec=53)\n```\n\nwhere `Float(s, prec=54)` would override the default value of `dps=15`, and calling both (even consistently), like `Float(s, dps=15, prec=54)` would be an error.\n\nSince the keyword argument name has to change, it would be a backwards compatibility break for anyone who calls Float like `Float(s, prec=20)`.  Ideally this would require a deprecation cycle, but it's not possible to detect if someone is calling `Float(s, prec=20)` meaning the old way (20 decimal digits) or the new way (20 binary digits). The good news is that `N` and `evalf` call this argument `n`, so there's no need to change things there.",
+   "relevant": [
+    "sympy/core/numbers.py",
+    "sympy/printing/repr.py"
+   ],
+   "instance_id": "sympy__sympy-12227"
+  },
+  {
+   "id": "wk-swebench-006",
+   "class": "external-issue-multitarget",
+   "query": "Dummy fails when is re-evaluated in S and srepr\nHi all!\n\nWell, i found this little problem, Dummy is a nice function but in the way is implemented exist this:\n```\n>>> alpha = Dummy(\"alpha\")\n>>> i = Integral(1/sqrt(1 - sin(alpha)**2), (alpha, 0, pi/2))\n>>> N(i)\n0.e+2\n>>> i = S(srepr(i))\n>>> N(i)\nIntegral(1/sqrt(-sin(_alpha)**2 + 1), (_alpha, 0, pi/2))\n```\nBasically, if you works with Dummy, and you get the expression with srepr or similar, when you eval it every Dummy will be interpreted as a new Dummy, so it fails, in the example you can see we can't eval the second expression because the 2 Dummy expression are interpreted as differents, other ex:\n```\n>>> m=Dummy(\"m\")\n>>> a=Matrix([m, m])\n>>> a[0]==a[1]\nTrue\n>>> b=S(srepr(a))\n>>> b[0]==b[1]\nFalse\n```\n\nSo thinking a solution can be use a hash or similar function, like:\n```\n>>> m=Dummy(\"m\")\n>>> srepr(m)\n\"Dummy('m', hash=987654321)\"\n>>> m=Dummy(\"m\")\n>>> srepr(m)\n\"Dummy('m', hash=754619474)\"\n```\nAlways will exist the hash collision, but at least to cover all possible can be sympy check the existents Dummy expressions and check the hash never by equal to other, the probability of the hash collision, to be equal, in the same context, with the same name, and in the same expression, i think is very low.\n\nMaybe instead use a hash can be a random expression, with chars like ```8waerfn23jb89a```, that can help to avoid hash collision.\n\nThx. Cya.",
+   "relevant": [
+    "sympy/core/function.py",
+    "sympy/core/symbol.py",
+    "sympy/printing/repr.py"
+   ],
+   "instance_id": "sympy__sympy-12286"
+  },
+  {
+   "id": "wk-swebench-007",
+   "class": "external-issue-multitarget",
+   "query": "ff and rf definitions changed in SymPy 1.0\nSee https://github.com/sympy/sympy/pull/8941. We should revert the change.",
+   "relevant": [
+    "sympy/functions/combinatorial/factorials.py",
+    "sympy/polys/polytools.py"
+   ],
+   "instance_id": "sympy__sympy-12798"
+  },
+  {
+   "id": "wk-swebench-008",
+   "class": "external-issue-multitarget",
+   "query": "Poly(x,x,y).free_symbols -> {x, y} instead of just {x}\nNo free symbols of generators that don't appear in the expression of the polynomial should appear in the set of free symbols.\n\n```\ndef free_symbols(poly):\n free = set()\n for i in range(len(poly.gens)):\n    for m in poly.monoms():\n        if i in m:\n            free |= poly.gens[i].free_symbols\n            break\n return free | poly.free_symbols_in_domain  # not sure about the domain part....\n```",
+   "relevant": [
+    "sympy/polys/polytools.py",
+    "sympy/solvers/polysys.py"
+   ],
+   "instance_id": "sympy__sympy-12881"
+  },
+  {
+   "id": "wk-swebench-009",
+   "class": "external-issue-multitarget",
+   "query": "Relational.canonical does not yield canonical\n```\n>>> r = x**2 > -y/x\n>>> r.canonical == r.canonical.canonical\nFalse\n```",
+   "relevant": [
+    "sympy/concrete/summations.py",
+    "sympy/core/relational.py"
+   ],
+   "instance_id": "sympy__sympy-12906"
+  },
+  {
+   "id": "wk-swebench-010",
+   "class": "external-issue-multitarget",
+   "query": "Assumptions do not work for Functions\n```\nIn [73]: Function('W', real=True)(x).expand(complex=True)\nOut[73]: re(W(re(x) + ⅈ⋅im(x))) + ⅈ⋅im(W(re(x) + ⅈ⋅im(x)))\n\nIn [74]: Function('W', real=True)(x).is_real\nNone\n\nIt should also inherit any assumptions from Symbol if created using Symbol.__call__.\n```\n\nOriginal issue for #6494: http://code.google.com/p/sympy/issues/detail?id=3395\nOriginal author: https://code.google.com/u/asmeurer@gmail.com/",
+   "relevant": [
+    "sympy/core/basic.py",
+    "sympy/core/function.py",
+    "sympy/utilities/lambdify.py"
+   ],
+   "instance_id": "sympy__sympy-12945"
+  },
+  {
+   "id": "wk-swebench-011",
+   "class": "external-issue-multitarget",
+   "query": "simplify: wrong simplification with trigonometric functions with complex arguments\nsympy version is 1.0\n\n```\n>>> from sympy import *\n>>> a = 2*sqrt(2)*I*cos(pi/6 - `I*asinh(5*sqrt(2)/2)/3)/3`\n>>> a\n2*sqrt(2)*I*cos(pi/6 - I*asinh(5*sqrt(2)/2)/3)/3\n>>> a.evalf()\n-0.333333333333333 + 1.0*I\n>>> b = a.simplify()\n>>> b\n2*sqrt(2)*I*cosh(pi/6 + asinh(5*sqrt(2)/2)/3)/3\n>>> b.evalf()\n1.6818694524863*I\n```\n\n> > > So **a** should equal **b** numerically, which is not at all the case. The reason seems to be  that \n> > > `cos(pi/6 -I*asinh() )` is converted into `cosh(pi/6 + asinh())` instead of \n> > > `cosh(I*pi/6 + asinh())`\n\nRemarkably: if we remove the factors in the expression above, simplify leaves the expression unchanged \n\n```\n>>> c= cos(pi/6 - I*asinh(5*sqrt(2)/2)/3)\n>>> c.simplify()\ncos(pi/6 - I*asinh(5*sqrt(2)/2)/3)\n```",
+   "relevant": [
+    "sympy/functions/elementary/hyperbolic.py",
+    "sympy/functions/elementary/trigonometric.py",
+    "sympy/simplify/fu.py"
+   ],
+   "instance_id": "sympy__sympy-13259"
+  },
+  {
+   "id": "wk-swebench-012",
+   "class": "external-issue-multitarget",
+   "query": "Simplification fails to recognize sin expressed as exponentials\n```\n\nIn [2]: exp(Matrix([[0, -1, 0], [1, 0, 0], [0, 0, 0]]))\nOut[2]: \n⎡    -ⅈ    ⅈ          -ⅈ      ⅈ   ⎤\n⎢   ℯ     ℯ        ⅈ⋅ℯ     ⅈ⋅ℯ    ⎥\n⎢   ─── + ──     - ───── + ────  0⎥\n⎢    2    2          2      2     ⎥\n⎢                                 ⎥\n⎢     ⅈ      -ⅈ      -ⅈ    ⅈ      ⎥\n⎢  ⅈ⋅ℯ    ⅈ⋅ℯ       ℯ     ℯ       ⎥\n⎢- ──── + ─────     ─── + ──     0⎥\n⎢   2       2        2    2       ⎥\n⎢                                 ⎥\n⎣      0               0         1⎦\n\nIn [3]: simplify(_)\nOut[3]: \n⎡     cos(1)       -sin(1)  0⎤\n⎢                            ⎥\n⎢  ⎛     2⋅ⅈ⎞  -ⅈ            ⎥\n⎢ⅈ⋅⎝1 - ℯ   ⎠⋅ℯ              ⎥\n⎢────────────────  cos(1)   0⎥\n⎢       2                    ⎥\n⎢                            ⎥\n⎣       0             0     1⎦\n\nIn [4]: m = _\n\nIn [5]: fu(_)\nOut[5]: \n⎡     cos(1)       -sin(1)  0⎤\n⎢                            ⎥\n⎢  ⎛     2⋅ⅈ⎞  -ⅈ            ⎥\n⎢ⅈ⋅⎝1 - ℯ   ⎠⋅ℯ              ⎥\n⎢────────────────  cos(1)   0⎥\n⎢       2                    ⎥\n⎢                            ⎥\n⎣       0             0     1⎦\n\nIn [6]: sqrt\nsqrt           sqrt_mod       sqrt_mod_iter  sqrtdenest     \n\nIn [6]: sqrtdenest(_)\nOut[6]: \n⎡    cos(1)      -sin(1)  0⎤\n⎢                          ⎥\n⎢     ⅈ      -ⅈ            ⎥\n⎢  ⅈ⋅ℯ    ⅈ⋅ℯ              ⎥\n⎢- ──── + ─────  cos(1)   0⎥\n⎢   2       2              ⎥\n⎢                          ⎥\n⎣      0            0     1⎦\n\nIn [7]: trig\ntrigamma      trigonometry  trigsimp      \n\nIn [7]: trigsimp(_)\nOut[7]: \n⎡    cos(1)      -sin(1)  0⎤\n⎢                          ⎥\n⎢     ⅈ      -ⅈ            ⎥\n⎢  ⅈ⋅ℯ    ⅈ⋅ℯ              ⎥\n⎢- ──── + ─────  cos(1)   0⎥\n⎢   2       2              ⎥\n⎢                          ⎥\n⎣      0            0     1⎦\n\n```\n\nThe expression for `sin(1)` has not been recognized, while expressions for `cos` and `-sin(1)` have.",
+   "relevant": [
+    "sympy/simplify/simplify.py",
+    "sympy/simplify/trigsimp.py"
+   ],
+   "instance_id": "sympy__sympy-13265"
+  },
+  {
+   "id": "wk-swebench-013",
+   "class": "external-issue-multitarget",
+   "query": "TypeErrors encountered when doing subs with Matrices\n```\n>>> Mul(zeros(2), y, evaluate=False).subs(y, 0)\n0  # instead of zeros(2)\n>>> (x + y).subs({x: zeros(2), y: zeros(2)})\nTraceback (most recent call last):\n...\nTypeError: cannot add <class 'sympy.matrices.immutable.ImmutableDenseMatrix'> and <class 'sympy.core.numbers.Zero'>\n```\n\nAs reported at [StackOverflow](https://stackoverflow.com/questions/46097382/substituting-matrix-for-a-scalar-in-sympy)",
+   "relevant": [
+    "sympy/core/add.py",
+    "sympy/core/mul.py"
+   ],
+   "instance_id": "sympy__sympy-13279"
+  },
+  {
+   "id": "wk-swebench-014",
+   "class": "external-issue-multitarget",
+   "query": "periodicity(Abs(sin(x)),x) return 2*pi\nperiodicity(Abs(sin(x)),x) returns 2*pi instead of pi\n```\n>>> from sympy import *\n>>> x=Symbol('x')\n>>> periodicity(Abs(sin(x)),x,check=True)\n2*pi\n>>> periodicity(Abs(sin(x)),x)\n2*pi\n```\n\n#13205 periodicity(x > 2, x) give recursion error and #13207\nIt fixes issue #13205 it will stop any relational Expression from entering into infinite recursion and return None\nIt improves the periodicity of absolute trigonometric function issue #13207",
+   "relevant": [
+    "sympy/calculus/util.py",
+    "sympy/solvers/decompogen.py"
+   ],
+   "instance_id": "sympy__sympy-13286"
+  },
+  {
+   "id": "wk-swebench-015",
+   "class": "external-issue-multitarget",
+   "query": "AccumBounds needs recreatable str/srepr\n```\n>>> str(AccumBounds(-1, 1))\n'<-1, 1>'\n>>> srepr(AccumBounds(-1, 1))\n'<-1, 1>'\n```\n\nThe str and srepr should be recreatable. The pretty printer should be the only thing that prints the pretty form.",
+   "relevant": [
+    "sympy/calculus/util.py",
+    "sympy/printing/pretty/pretty.py",
+    "sympy/printing/str.py"
+   ],
+   "instance_id": "sympy__sympy-13301"
+  },
+  {
+   "id": "wk-swebench-016",
+   "class": "external-issue-multitarget",
+   "query": "count_ops is slow for large expressions\nIt seems that this script was hanging inside `count_ops`:\n\n```\nmoorepants@garuda:pydy.wiki(master)$ SYMPY_CACHE_SIZE=10000 ipython\nPython 3.5.1 |Continuum Analytics, Inc.| (default, Dec  7 2015, 11:16:01) \nType \"copyright\", \"credits\" or \"license\" for more information.\n\nIPython 4.1.2 -- An enhanced Interactive Python.\n?         -> Introduction and overview of IPython's features.\n%quickref -> Quick reference.\nhelp      -> Python's own help system.\nobject?   -> Details about 'object', use 'object??' for extra details.\n\nIn [1]: %paste\n   In [1]: from pydy.models import n_link_pendulum_on_cart\n\n   In [2]: sys = n_link_pendulum_on_cart(3)\n\n   In [3]: x_dot = sys.eom_method.rhs()\n\n   In [4]: %time jac = x_dot.jacobian(sys.states)\n## -- End pasted text --\nCPU times: user 2.2 s, sys: 4 ms, total: 2.21 s\nWall time: 2.2 s\n\nIn [2]: %paste\n   In [5]: sys = n_link_pendulum_on_cart(4)\n\n   In [6]: x_dot = sys.eom_method.rhs()\n\n   In [7]: %time jac = x_dot.jacobian(sys.states)\n## -- End pasted text --\n^C---------------------------------------------------------------------------\nKeyboardInterrupt                         Traceback (most recent call last)\n<ipython-input-2-1039ec729c05> in <module>()\n      3 x_dot = sys.eom_method.rhs()\n      4 \n----> 5 get_ipython().magic('time jac = x_dot.jacobian(sys.states)')\n\n/home/moorepants/miniconda3/lib/python3.5/site-packages/IPython/core/interactiveshell.py in magic(self, arg_s)\n   2161         magic_name, _, magic_arg_s = arg_s.partition(' ')\n   2162         magic_name = magic_name.lstrip(prefilter.ESC_MAGIC)\n-> 2163         return self.run_line_magic(magic_name, magic_arg_s)\n   2164 \n   2165     #-------------------------------------------------------------------------\n\n/home/moorepants/miniconda3/lib/python3.5/site-packages/IPython/core/interactiveshell.py in run_line_magic(self, magic_name, line)\n   2082                 kwargs['local_ns'] = sys._getframe(stack_depth).f_locals\n   2083             wit",
+   "relevant": [
+    "sympy/core/add.py",
+    "sympy/core/function.py",
+    "sympy/core/operations.py"
+   ],
+   "instance_id": "sympy__sympy-13441"
+  },
+  {
+   "id": "wk-swebench-017",
+   "class": "external-issue-multitarget",
+   "query": "Undefined functions with number arguments should have is_number be False\n```\n>>> Function('f')(1).is_number\nTrue\n\nPerhaps it would be better to have this be False since it can't be evaluated to a number with evalf. Alternatively, such quantitites should be disallowed in solve (solve(f(1) - 2, f(1)) gives [2]) and Indexed variables used instead.\n```\n\nOriginal issue for #6646: http://code.google.com/p/sympy/issues/detail?id=3547\nOriginal author: https://code.google.com/u/117933771799683895267/",
+   "relevant": [
+    "sympy/calculus/util.py",
+    "sympy/core/basic.py",
+    "sympy/core/expr.py",
+    "sympy/core/function.py",
+    "sympy/functions/elementary/miscellaneous.py"
+   ],
+   "instance_id": "sympy__sympy-13619"
+  },
+  {
+   "id": "wk-swebench-018",
+   "class": "external-issue-multitarget",
+   "query": "Python code printer (pycode) should support Assignment\nThere is a lookup on 'contract', either we should give it a default in the `PythonCodePrinter` or we should make the code accessing `_settings` use `.get` with a default.\n\n```\nIn [3]: from sympy.printing.pycode import pycode\n\nIn [4]: from sympy.codegen.ast import Assignment\n\nIn [5]: pycode(Assignment(x, 3))\nKeyError\n...\n/home/bjorn/vc/sympy/sympy/printing/codeprinter.pyc in _print_Assignment(self, expr)\n    309                 lines.append(code0)\n    310             return \"\\n\".join(lines)\n--> 311         elif self._settings[\"contract\"] and (lhs.has(IndexedBase) or\n    312                 rhs.has(IndexedBase)):\n    313             # Here we check if there is looping to be done, and if so\n\nKeyError: 'contract'\n```",
+   "relevant": [
+    "sympy/printing/codeprinter.py",
+    "sympy/printing/pycode.py"
+   ],
+   "instance_id": "sympy__sympy-13624"
+  },
+  {
+   "id": "wk-swebench-019",
+   "class": "external-issue-multitarget",
+   "query": "is_real returns False instead of None for many trigonometric and hyperbolic functions\nAll the following assertions fail at the moment. I'm going to submit a pull request.\n```py\nassert sinh(Symbol('z', real=False)).is_real is None\nassert cosh(Symbol('z', real=False)).is_real is None\nassert tanh(Symbol('z', real=False)).is_real is None\nassert sech(Symbol('z', real=False)).is_real is None\nassert csch(Symbol('z', real=False)).is_real is None\n\nassert sin(Symbol('z', real=False)).is_real is None\nassert cos(Symbol('z', real=False)).is_real is None\nassert sec(Symbol('z', real=False)).is_real is None\nassert csc(Symbol('z', real=False)).is_real is None\n\nassert asin(Symbol('x', positive=True)).is_real is None\nassert asin(Symbol('x', negative=True)).is_real is None\nassert asec(Symbol('x', positive=True)).is_real is None\nassert asec(Symbol('x', negative=True)).is_real is None\nassert acot(Symbol('x', negative=True)).is_negative is True\n```",
+   "relevant": [
+    "sympy/functions/elementary/hyperbolic.py",
+    "sympy/functions/elementary/trigonometric.py"
+   ],
+   "instance_id": "sympy__sympy-13678"
+  },
+  {
+   "id": "wk-swebench-020",
+   "class": "external-issue-multitarget",
+   "query": "Ordinal arithmetic\nIt would be nice if SymPy would have provided ordinal arithmetic.\n\nThat would require either definining a new object called `OrdinalNumber`, that will either inherit from `Symbol` or from `Basic` (option 1), or new assumption(s) that will allow the current symbols to be ordinals.\n\nHow can it work with assumptions? Roughly as follows:\n\n``` python\n    ...\n    'natural            ==  integer & nonnegative & finite',\n    'natural            ->  ordinal',\n    'limit_ordinal      == ordinal & !successor_ordinal',\n    'successor_ordinal  == ordinal & !limit_ordinal',\n    ...\n```\n\nand arithmetic should be defined: addition, multiplication and exponentiation (all are not commutative in general), and some other useful methods, such as:\n- relationals supporting ordinals\n- cantor normal form\n- prime ordinals (perhaps also with the `prime` assumption)\n- limits of sequences of ordinals\n- cardinals (related to #2995)\n- some \"known\" ordinals such as omega, omega_1, ..., epsilon numbers, etc.\n\n[Here](http://web.mit.edu/dmytro/www/other/OrdinalArithmetic.py) you can find a python implementation of non-symbolic ordinal arithmetic. I can be up to the task of defining a symbolic variation, but I don't think I can implement it in SymPy.",
+   "relevant": [
+    "sympy/printing/str.py",
+    "sympy/sets/__init__.py",
+    "sympy/sets/ordinals.py"
+   ],
+   "instance_id": "sympy__sympy-13682"
+  },
+  {
+   "id": "wk-swebench-021",
+   "class": "external-issue-multitarget",
+   "query": "coset_table doctest failure (Fatal Python error: Cannot recover from stack overflow.)\nSee https://travis-ci.org/sympy/sympy/jobs/315588322\n\n```\nsympy/combinatorics/coset_table.py[3] \n.\nFatal Python error: Cannot recover from stack overflow.\nCurrent thread 0x00007f7fef7dd740 (most recent call first):\n  File \"/home/travis/virtualenv/python3.5.4/lib/python3.5/site-packages/sympy/core/symbol.py\", line 257 in assumptions0\n  File \"/home/travis/virtualenv/python3.5.4/lib/python3.5/site-packages/sympy/core/symbol.py\", line 252 in _hashable_content\n  File \"/home/travis/virtualenv/python3.5.4/lib/python3.5/site-packages/sympy/core/basic.py\", line 331 in __eq__\n  File \"/home/travis/virtualenv/python3.5.4/lib/python3.5/site-packages/sympy/core/cache.py\", line 93 in wrapper\n  File \"/home/travis/virtualenv/python3.5.4/lib/python3.5/site-packages/sympy/core/expr.py\", line 111 in __neg__\n  File \"/home/travis/virtualenv/python3.5.4/lib/python3.5/site-packages/sympy/combinatorics/free_groups.py\", line 435 in <listcomp>\n  File \"/home/travis/virtualenv/python3.5.4/lib/python3.5/site-packages/sympy/combinatorics/free_groups.py\", line 435 in letter_form\n  File \"/home/travis/virtualenv/python3.5.4/lib/python3.5/site-packages/sympy/combinatorics/free_groups.py\", line 927 in subword_index\n  File \"/home/travis/virtualenv/python3.5.4/lib/python3.5/site-packages/sympy/combinatorics/free_groups.py\", line 964 in is_dependent\n  File \"/home/travis/virtualenv/python3.5.4/lib/python3.5/site-packages/sympy/combinatorics/free_groups.py\", line 976 in is_independent\n  File \"/home/travis/virtualenv/python3.5.4/lib/python3.5/site-packages/sympy/combinatorics/free_groups.py\", line 663 in eliminate_word\n  File \"/home/travis/virtualenv/python3.5.4/lib/python3.5/site-packages/sympy/combinatorics/free_groups.py\", line 684 in eliminate_word\n  File \"/home/travis/virtualenv/python3.5.4/lib/python3.5/site-packages/sympy/combinatorics/free_groups.py\", line 687 in eliminate_word\n  File \"/home/travis/virtualenv/pytho",
+   "relevant": [
+    "sympy/combinatorics/free_groups.py",
+    "sympy/combinatorics/rewritingsystem.py"
+   ],
+   "instance_id": "sympy__sympy-13744"
+  },
+  {
+   "id": "wk-swebench-022",
+   "class": "external-issue-multitarget",
+   "query": "No support for \\[{90^^\\circ }\\]\nI have latex \\[{90^^\\circ }\\], which means angle ninety degree, for example (cos(90 degree)) = 0, please add support for that? I appreate your reply.",
+   "relevant": [
+    "sympy/printing/latex.py",
+    "sympy/printing/pretty/pretty.py",
+    "sympy/printing/pretty/stringpict.py"
+   ],
+   "instance_id": "sympy__sympy-13806"
+  },
+  {
+   "id": "wk-swebench-023",
+   "class": "external-issue-multitarget",
+   "query": "Matrix determinant raises Invalid NaN comparison with particular symbolic entries\n    >>> from sympy import *\n    >>> from sympy.abc import a\n    >>> f = lambda n: det(Matrix([[i + a*j for i in range(n)] for j in range(n)]))\n    >>> f(1)\n    0\n    >>> f(2)\n    -a\n    >>> f(3)\n    2*a*(a + 2) + 2*a*(2*a + 1) - 3*a*(2*a + 2)\n    >>> f(4)\n    0\n    >>> f(5)\n    nan\n    >>> f(6)\n    Traceback (most recent call last):\n      File \"<pyshell#4>\", line 1, in <module>\n            f(6)\n      File \"<pyshell#2>\", line 1, in <lambda>\n            f = lambda n: det(Matrix([[i + a*j for i in range(n)] for j in range(n)]))\n      File \"C:\\Users\\E\\AppData\\Local\\Programs\\Python\\Python36\\lib\\site-packages\\sympy\\matrices\\expressions\\determinant.py\", line 53, in det\n            return Determinant(matexpr).doit()\n      File \"C:\\Users\\E\\AppData\\Local\\Programs\\Python\\Python36\\lib\\site-packages\\sympy\\matrices\\expressions\\determinant.py\", line 37, in doit\n            return self.arg._eval_determinant()\n      File \"C:\\Users\\E\\AppData\\Local\\Programs\\Python\\Python36\\lib\\site-packages\\sympy\\matrices\\matrices.py\", line 270, in _eval_determinant\n            return self.det()\n      File \"C:\\Users\\E\\AppData\\Local\\Programs\\Python\\Python36\\lib\\site-packages\\sympy\\matrices\\matrices.py\", line 416, in det\n            return self._eval_det_bareiss()\n      File \"C:\\Users\\E\\AppData\\Local\\Programs\\Python\\Python36\\lib\\site-packages\\sympy\\matrices\\matrices.py\", line 213, in _eval_det_bareiss\n            return cancel(bareiss(self))\n      File \"C:\\Users\\E\\AppData\\Local\\Programs\\Python\\Python36\\lib\\site-packages\\sympy\\matrices\\matrices.py\", line 211, in bareiss\n            return sign*bareiss(self._new(mat.rows - 1, mat.cols - 1, entry), pivot_val)\n      File \"C:\\Users\\E\\AppData\\Local\\Programs\\Python\\Python36\\lib\\site-packages\\sympy\\matrices\\matrices.py\", line 211, in bareiss\n            return sign*bareiss(self._new(mat.rows - 1, mat.cols - 1, entry), pivot_val)\n      File \"C:\\Users\\E\\AppData\\Local\\Programs\\Python",
+   "relevant": [
+    "sympy/matrices/matrices.py",
+    "sympy/utilities/randtest.py"
+   ],
+   "instance_id": "sympy__sympy-13877"
+  },
+  {
+   "id": "wk-swebench-024",
+   "class": "external-issue-multitarget",
+   "query": "Necessary parenthesis in printing of some multiplications\nReproducer:\n\n```\nfrom sympy import *\n\na = Symbol('a')\nu = Symbol('u')\n\na2inv = Pow(Mul(a,a,evaluate=False), -1, evaluate=False)\nd = Mul(-2, u, a2inv, evaluate=False)\n\nprint(\"This should be -2*u/(a*a)\")\nprint(d)\n```\n\nOutput:\n\n```\nThis should be -2*u/(a*a)\n-2*u/a*a\n```\n\nThe evaluate=False's are necessary because this is being used in a code-generation context, and the desired code is ``float lhs = -2*u/(a*a)`` not ``float lhs = -2*u*pow(a,-2)`` (which promotes the operations to double precision).\n\nPython 3.6\nSympy Version: latest master (sympy-1.1.1-2784-g98d5dd9) but present before that.\nAlso occurs (importantly, in this case) in the C and Python code generation printers (which duplicate a lot of the logic in print_Mul, so may possibly need duplicated fixes).",
+   "relevant": [
+    "sympy/printing/codeprinter.py",
+    "sympy/printing/julia.py",
+    "sympy/printing/octave.py",
+    "sympy/printing/str.py"
+   ],
+   "instance_id": "sympy__sympy-14207"
+  },
+  {
+   "id": "wk-swebench-025",
+   "class": "external-issue-multitarget",
+   "query": "The difference of MatrixSymbols prints as a sum with (-1) coefficient\nInternally, differences like a-b are represented as the sum of a with `(-1)*b`, but they are supposed to print like a-b. This does not happen with MatrixSymbols. I tried three printers: str, pretty, and latex: \n```\nfrom sympy import *\nA = MatrixSymbol('A', 2, 2)\nB = MatrixSymbol('B', 2, 2)\nprint(A - A*B - B)\npprint(A - A*B - B)\nlatex(A - A*B - B)\n```\nOutput:\n```\n(-1)*B + (-1)*A*B + A\n-B + -A⋅B + A\n'-1 B + -1 A B + A'\n```\n\nBased on a [Stack Overflow post](https://stackoverflow.com/q/48826611)",
+   "relevant": [
+    "sympy/printing/latex.py",
+    "sympy/printing/pretty/pretty.py",
+    "sympy/printing/str.py"
+   ],
+   "instance_id": "sympy__sympy-14248"
+  },
+  {
+   "id": "wk-swebench-026",
+   "class": "external-issue-multitarget",
+   "query": "ambiguous behavior of ConditionSet\n```\nHelp on class ConditionSet in module sympy.sets.conditionset:\n\nclass ConditionSet(sympy.sets.sets.Set)\n |  Set of elements which satisfies a given condition.\n |\n |  {x | condition(x) is True for x in S}\n\n...\n```\nDoes that mean the \"set of all x in S for which condition(x) is True\" or \"the set S if the condition(x) is True\"?\n```\n>>> c = ConditionSet(x,x>5,Interval(1,7))\n>>> c.subs(x,8)  # 8 is not in S\nInterval(1, 7)\n>>> 8 in c\nFalse\n\n>>> c = ConditionSet(x,x>5,S.Integers)\n>>> c.subs(x,2*pi)  # 2pi is not an integer\nS.Integers\n>>> 2*pi in c\nFalse\n\n>>> c=ConditionSet(y,x>5,S.Integers)\n>>> c.subs(x,4)\nEmptySet()\n>>> c.subs(x,6)\nS.Integers\n>>> 6 in c\nTraceback (most recent call last):\n  File \"<stdin>\", line 1, in <module>\n  File \"...sympy\\sets\\sets.py\", line 556, in __contains__\n    raise TypeError('contains did not evaluate to a bool: %r' % symb)\nTypeError: contains did not evaluate to a bool: x > 5\n>>> 3 in c\nTraceback (most recent call last):\n  File \"<stdin>\", line 1, in <module>\n  File \"...sympy\\sets\\sets.py\", line 556, in __contains__\n    raise TypeError('contains did not evaluate to a bool: %r' % symb)\nTypeError: contains did not evaluate to a bool: x > 5\n\nPerhaps an error at instantiation should be raise if the condition is not a function of the given variable?\n```\nAlso, should there be a doit method or autoevaluation for something like this?\n```\n>>> ConditionSet(x,x>5,Interval(1,3))\nConditionSet(x, x > 5, Interval(1, 3))  <--- should this evaluate to False?\n```\n\nOther fixes:\n`ConditionSet(x,x>5,Interval(1,7)).subs(x, 8)` should be S.EmptySet\n\n`ConditionSet(x,x>5,Interval(1,7)).subs(x, Symbol('n', negative=True)` should be unchanged: the dummy is not there to help with the condition, only to test idientify where the element from the base_set should be tested in the condition.",
+   "relevant": [
+    "sympy/printing/latex.py",
+    "sympy/printing/pretty/pretty.py",
+    "sympy/printing/str.py",
+    "sympy/sets/conditionset.py"
+   ],
+   "instance_id": "sympy__sympy-14564"
+  },
+  {
+   "id": "wk-swebench-027",
+   "class": "external-issue-multitarget",
+   "query": "Create a geometry object from an equation\nSee https://stackoverflow.com/questions/36694813/convert-equation-in-string-format-to-linegeometry-object. There should be a function (or maybe class constructors) to create geometry objects from an equation. \n\nAdded conversion to line and circle object from an equation given as input\nadded conversion to line and circle object from an equation given as input\n\nFixes #11028\n\nmethods named `object_from_equation` have been added to each `line.py` and `circle.py` to add implementation of conversion of equation given as input into object of class `line` and `circle` respectively\n\nPlease take a look and suggest improvements.\nThanks\n\n#### Release Notes\n\n<!-- BEGIN RELEASE NOTES -->\n* geometry\n   * added methods named `object_from_equation` to class `Line` and `Circle` in Line.py and Circle.py respectively\n<!-- END RELEASE NOTES -->",
+   "relevant": [
+    "sympy/geometry/ellipse.py",
+    "sympy/geometry/line.py",
+    "sympy/geometry/util.py"
+   ],
+   "instance_id": "sympy__sympy-15273"
+  },
+  {
+   "id": "wk-swebench-028",
+   "class": "external-issue-multitarget",
+   "query": "Can't get an inverted float matrix with sympy and numpy\nTrying to get an inverted matrix with sympy and numpy.\n\n```\nimport numpy as np\nfrom sympy import *\ninit_printing()\n\nX0 = MatrixSymbol('X0',2,2)\nxx = np.random.rand(4,4) \n#xx = np.random.randint(10,size=(4,4)) # this line makes it workable\nX0Inv = X0**-1\nnp.linalg.inv(xx)\nsymInv = lambdify(X0,X0Inv)\nsymInv(xx)\n```\n\nlambify fails with the following message:\n```\nTypeError                                 Traceback (most recent call last)\n<ipython-input-20-c2193b2ae217> in <module>()\n     10 np.linalg.inv(xx)\n     11 symInv = lambdify(X0,X0Inv)\n---> 12 symInv(xx)\n\n/opt/anaconda3/lib/python3.6/site-packages/numpy/__init__.py in <lambda>(X0)\n\nTypeError: ufunc 'bitwise_xor' not supported for the input types, and the inputs could not be safely coerced to any supported types according to the casting rule ''safe''\n```\n[stackoverflow discussion](https://stackoverflow.com/questions/53488588/python-get-an-inverted-float-matrix-with-sympy-and-numpy)\n\n[live version of the code](https://pyfiddle.io/fiddle/5d120532-1198-40a1-9fdc-4eb988bce2f7/?i=true)",
+   "relevant": [
+    "sympy/matrices/expressions/inverse.py",
+    "sympy/printing/pycode.py",
+    "sympy/printing/str.py",
+    "sympy/utilities/lambdify.py"
+   ],
+   "instance_id": "sympy__sympy-15586"
+  },
+  {
+   "id": "wk-swebench-029",
+   "class": "external-issue-multitarget",
+   "query": "The behavior of degree(f, x) on rational functions\nI wanted to know if SymPy can compute degrees of rational functions, so I tried\n```\n>>> degree((x-2)/(x**2+1), x)\n1\n```\nPerhaps the degree of a rational function is not implemented, but if so, should this fail instead?",
+   "relevant": [
+    "sympy/calculus/util.py",
+    "sympy/polys/polytools.py"
+   ],
+   "instance_id": "sympy__sympy-15596"
+  },
+  {
+   "id": "wk-swebench-030",
+   "class": "external-issue-multitarget",
+   "query": "Wrong measurement for one qubit state.\nHi, sympy developers.\n\n    measure_all(qapply(Qubit('0')))\n\nreturns [(|01>, 1)] but should be [(|0>, 1)]\n\nbest, Vladimir.",
+   "relevant": [
+    "examples/advanced/grover_example.py",
+    "sympy/physics/quantum/grover.py",
+    "sympy/physics/quantum/qexpr.py",
+    "sympy/physics/quantum/qubit.py"
+   ],
+   "instance_id": "sympy__sympy-15933"
+  },
+  {
+   "id": "wk-swebench-031",
+   "class": "external-issue-multitarget",
+   "query": "LaTeX priniting: \\mathrm vs. \\text\nIt turns out that both `\\mathrm` and `\\text` is used for printing \"text\" in the LaTeX printing routines. It seems like there should be one that is standard and that it should be possible to change that by configuration.\n\n### \\text\n * **Pro** adapts the font to the used math-font, not necessarily a Roman font\n * **Con** Relies on the `amsmath` (or some other `ams*` package\n\n### \\mathrm\n * **Pro** works in default LaTeX without importing any packages\n * **Con** always gives a Roman (Serif) font, even if the current math font is not Roman\n\nSome quick grep:ing tells us that there are 123 instances of `\\mathrm` and 46 instances of `\\text` in the .py-files.\n\nIdeally, this should be configurable, but even then we need to decide on a standard. Personally, I will set it to `\\text` the second it is implemented, but the package dependency may be confusing for newer users. (It seems like both options works in e.g. iPython but I have not explicitly tested, just not noted any issue.)\n\nProbably the easiest way to implement it is to add a helper function `print_text` or something so people do not have to test at every single instance.",
+   "relevant": [
+    "sympy/core/numbers.py",
+    "sympy/diffgeom/diffgeom.py",
+    "sympy/printing/latex.py"
+   ],
+   "instance_id": "sympy__sympy-16056"
+  },
+  {
+   "id": "wk-swebench-032",
+   "class": "external-issue-multitarget",
+   "query": "Using Simplify in Integral will pull out the constant term\n<!-- Your title above should be a short description of what\nwas changed. Do not include the issue number in the title. -->\n\n#### References to other Issues or PRs\n<!-- If this pull request fixes an issue, write \"Fixes #NNNN\" in that exact\nformat, e.g. \"Fixes #1234\". See\nhttps://github.com/blog/1506-closing-issues-via-pull-requests . Please also\nwrite a comment on that issue linking back to this pull request once it is\nopen. -->\nFixes##15965\n\n#### Brief description of what is fixed or changed\nUsing simplify in `Sum `pulls out the constant term(independent term) outside the summation but this property is not present in `Integral` \nExample-\n```\n>>> Sum(x*y, (x, 1, n)).simplify()\n    n    \n   __    \n   \\ `   \ny*  )   x\n   /_,   \n  x = 1  \n>>> Integral(x*y, (x, 1, n)).simplify()\n  n       \n  /       \n |        \n |  x*y dx\n |        \n/         \n1\n```\nNow it is working -\n```\nIn [4]: (Integral(x*y-z,x)).simplify()                                              \nOut[4]: \n  ⌠          ⌠     \ny⋅⎮ x dx - z⋅⎮ 1 dx\n  ⌡          ⌡     \n\nIn [5]:  Integral(x*y, (x, 1, n)).simplify()                                        \nOut[5]: \n  n     \n  ⌠     \ny⋅⎮ x dx\n  ⌡     \n  1   \n\n```\n#### Other comments\nprevious issue about this -#7971\nand they talked about `doit`  by using simplify .\nI don't have any idea about adding `doit`method in simplify.\n#### Release Notes\n\n<!-- Write the release notes for this release below. See\nhttps://github.com/sympy/sympy/wiki/Writing-Release-Notes for more `inIntegeralformation`\non how to write release notes. The bot will check your release notes\nautomatically to see if they are formatted correctly. -->\n\n<!-- BEGIN RELEASE NOTES -->\n- simplify\n  -  simplify now pulls independent factors out of integrals\n<!-- END RELEASE NOTES -->",
+   "relevant": [
+    "sympy/core/exprtools.py",
+    "sympy/integrals/integrals.py",
+    "sympy/physics/continuum_mechanics/beam.py",
+    "sympy/simplify/simplify.py"
+   ],
+   "instance_id": "sympy__sympy-16088"
+  },
+  {
+   "id": "wk-swebench-033",
+   "class": "external-issue-multitarget",
+   "query": "Add LaTeX and pretty printers for HadamardPower\nFurthermore, HadamardProduct may be extended to support the division symbol.\n\n- [ ] Add latex printer\n- [ ] Add mathml printer\n- [ ] Add pretty printer",
+   "relevant": [
+    "sympy/printing/latex.py",
+    "sympy/printing/precedence.py"
+   ],
+   "instance_id": "sympy__sympy-16474"
+  },
+  {
+   "id": "wk-swebench-034",
+   "class": "external-issue-multitarget",
+   "query": "Added missing checks and attributes to sympy.stats\n<!-- Your title above should be a short description of what\nwas changed. Do not include the issue number in the title. -->\n\n#### References to other Issues or PRs\n<!-- If this pull request fixes an issue, write \"Fixes #NNNN\" in that exact\nformat, e.g. \"Fixes #1234\". See\nhttps://github.com/blog/1506-closing-issues-via-pull-requests . Please also\nwrite a comment on that issue linking back to this pull request once it is\nopen. -->\nN/A\n\n#### Brief description of what is fixed or changed\nMissing checks for parameters and set\nattributes have been added to various\ndistributions to enhance consistency\nand correctness.\n\n#### Other comments\nThese changes are made for enhancement of the code. This PR is made for receiving regular feedback on the code additions.\nStatus - Work In Progress\nPlease discuss with me on the changes I have made, so that I can present my view if I haven't made satisfactory changes. \n\n#### Release Notes\n\n<!-- Write the release notes for this release below. See\nhttps://github.com/sympy/sympy/wiki/Writing-Release-Notes for more information\non how to write release notes. The bot will check your release notes\nautomatically to see if they are formatted correctly. -->\n\n<!-- BEGIN RELEASE NOTES -->\n* stats\n  * missing checks and attributes added to sympy.stats for distributions.\n<!-- END RELEASE NOTES -->",
+   "relevant": [
+    "sympy/stats/crv_types.py",
+    "sympy/stats/joint_rv_types.py"
+   ],
+   "instance_id": "sympy__sympy-16858"
+  },
+  {
+   "id": "wk-swebench-035",
+   "class": "external-issue-multitarget",
+   "query": "Pycode does not generate fully qualified name for `sqrt`.\n**Problem:**\n\nWhen using `sympy.pycode` to generate code for an expression containing `sqrt`, the generated code does not produce fully qualified name like `math.sqrt`. This leads to \n`NameError: name 'sqrt' is not defined` errors in generated code. It is also inconsistent with code generated for other functions like `sin`, `cos`, `log`, `exp` etc. The following is a minimum code to demonstrate the issue.\n\n```python\nPython 3.7.3 (default, Mar 26 2019, 21:43:19) \n[GCC 8.2.1 20181127] on linux\nType \"help\", \"copyright\", \"credits\" or \"license\" for more information.\n>>> import sympy\n>>> sympy.pycode('sin(x)')\n'math.sin(x)'\n>>> sympy.pycode('cos(x)')\n'math.cos(x)'\n>>> sympy.pycode('log(x)')\n'math.log(x)'\n>>> sympy.pycode('exp(x)')\n'math.exp(x)'\n>>> sympy.pycode('sqrt(x)')\n'sqrt(x)'\n```\n\n**Version:**\n1. Sympy 1.4 - installed from Arch Linux official repository.\n2. Python 3.7.3",
+   "relevant": [
+    "sympy/codegen/pyutils.py",
+    "sympy/printing/lambdarepr.py",
+    "sympy/printing/pycode.py",
+    "sympy/printing/str.py"
+   ],
+   "instance_id": "sympy__sympy-16901"
+  },
+  {
+   "id": "wk-swebench-036",
+   "class": "external-issue-multitarget",
+   "query": "Added OneMatrix str, pretty, and MathML presentation printing\n<!-- Your title above should be a short description of what\nwas changed. Do not include the issue number in the title. -->\n\n#### References to other Issues or PRs\n<!-- If this pull request fixes an issue, write \"Fixes #NNNN\" in that exact\nformat, e.g. \"Fixes #1234\". See\nhttps://github.com/blog/1506-closing-issues-via-pull-requests . Please also\nwrite a comment on that issue linking back to this pull request once it is\nopen. -->\nFollow up to #16692\n\n#### Brief description of what is fixed or changed\nAdded printing of `OneMatrix` to str, pretty and MathML presentation printers\nAlso improved unicode pretty printing of ZeroMatrix and Identity to use unicode double struck characters.\n\nBefore:\n<img width=\"373\" alt=\"beforezeroone\" src=\"https://user-images.githubusercontent.com/8114497/56459244-1ed20980-6391-11e9-81fa-1a7618691c47.PNG\">\n\nAfter:\n<img width=\"249\" alt=\"afterzeroone\" src=\"https://user-images.githubusercontent.com/8114497/56459247-28f40800-6391-11e9-9f98-fe99377c6447.PNG\">\n\n(Not clear why the LaTeX renders as it does, it is a correct LaTeX expression...)\n\n#### Other comments\n\n#### Release Notes\n\n<!-- Write the release notes for this release below. See\nhttps://github.com/sympy/sympy/wiki/Writing-Release-Notes for more information\non how to write release notes. The bot will check your release notes\nautomatically to see if they are formatted correctly. -->\n\n<!-- BEGIN RELEASE NOTES -->\n* printing\n    * Added printing of OneMatrix to str, pretty, and MathML presentation printers.\n<!-- END RELEASE NOTES -->",
+   "relevant": [
+    "sympy/matrices/expressions/hadamard.py",
+    "sympy/printing/latex.py",
+    "sympy/printing/mathml.py",
+    "sympy/printing/pretty/pretty.py",
+    "sympy/printing/str.py"
+   ],
+   "instance_id": "sympy__sympy-16906"
+  },
+  {
+   "id": "wk-swebench-037",
+   "class": "external-issue-multitarget",
+   "query": "Deprecation warnings for tensorflow tests\nSome deprecation warnings are being raised\n\nhttps://travis-ci.org/sympy/sympy/jobs/550709866#L5339\n\n```\nsympy/utilities/tests/test_lambdify.py[94] .....................................\n..........WARNING: Logging before flag parsing goes to stderr.\nW0626 10:19:13.783303 139710713874240 deprecation_wrapper.py:119] From /home/travis/miniconda/envs/test-environment/lib/python3.6/site-packages/sympy-1.5.dev0-py3.6.egg/sympy/utilities/tests/test_lambdify.py:564: The name tf.Session is deprecated. Please use tf.compat.v1.Session instead.\nOMP: Info #212: KMP_AFFINITY: decoding x2APIC ids.\nOMP: Info #210: KMP_AFFINITY: Affinity capable, using global cpuid leaf 11 info\nOMP: Info #154: KMP_AFFINITY: Initial OS proc set respected: 0,1\nOMP: Info #156: KMP_AFFINITY: 2 available OS procs\nOMP: Info #157: KMP_AFFINITY: Uniform topology\nOMP: Info #179: KMP_AFFINITY: 1 packages x 1 cores/pkg x 2 threads/core (1 total cores)\nOMP: Info #214: KMP_AFFINITY: OS proc to physical thread map:\nOMP: Info #171: KMP_AFFINITY: OS proc 0 maps to package 0 thread 0 \nOMP: Info #171: KMP_AFFINITY: OS proc 1 maps to package 0 thread 1 \nOMP: Info #250: KMP_AFFINITY: pid 24658 tid 24658 thread 0 bound to OS proc set 0\n.W0626 10:19:13.808431 139710713874240 deprecation_wrapper.py:119] From /home/travis/miniconda/envs/test-environment/lib/python3.6/site-packages/sympy-1.5.dev0-py3.6.egg/sympy/utilities/tests/test_lambdify.py:573: The name tf.placeholder is deprecated. Please use tf.compat.v1.placeholder instead.\n.W0626 10:19:13.841703 139710713874240 deprecation_wrapper.py:119] From /home/travis/miniconda/envs/test-environment/lib/python3.6/site-packages/sympy-1.5.dev0-py3.6.egg/sympy/utilities/tests/test_lambdify.py:588: The name tf.global_variables_initializer is deprecated. Please use tf.compat.v1.global_variables_initializer instead.\n..W0626 10:19:13.888353 139710713874240 deprecation.py:323] From <lambdifygenerated-143>:2: add_dispatch_support.<locals>.wrapper",
+   "relevant": [
+    "sympy/printing/tensorflow.py",
+    "sympy/utilities/lambdify.py"
+   ],
+   "instance_id": "sympy__sympy-17103"
+  },
+  {
+   "id": "wk-swebench-038",
+   "class": "external-issue-multitarget",
+   "query": "exp doesn't simplify based on its periodicity\nIn current master, `exp` doesn't use its periodicity to automatically reduce its argument, not even for purely imaginary arguments:\n```\n>>> exp(9*I*pi/4)\n 9⋅ⅈ⋅π\n ─────\n   4\nℯ\n>>> simplify(exp(9*I*pi/4))\n 9⋅ⅈ⋅π\n ─────\n   4\nℯ\n>>> a = exp(9*I*pi/4) - exp(I*pi/4); a\n   ⅈ⋅π    9⋅ⅈ⋅π\n   ───    ─────\n    4       4\n- ℯ    + ℯ\n>>> simplify(a)\n            9⋅ⅈ⋅π\n            ─────\n  4 ____      4\n- ╲╱ -1  + ℯ\n>>> expand_complex(a)\n0\n```",
+   "relevant": [
+    "sympy/functions/elementary/exponential.py",
+    "sympy/physics/matrices.py"
+   ],
+   "instance_id": "sympy__sympy-17251"
+  },
+  {
+   "id": "wk-swebench-039",
+   "class": "external-issue-multitarget",
+   "query": "frac(zoo) gives TypeError\n```\n\nIn [1]: from sympy import frac, zoo\n\nIn [2]: frac(zoo)\nTraceback (most recent call last):\n\n  File \"<ipython-input-2-eb6875922196>\", line 1, in <module>\n    frac(zoo)\n\n  File \"C:\\Users\\Oscar\\sympy\\sympy\\core\\function.py\", line 458, in __new__\n    result = super(Function, cls).__new__(cls, *args, **options)\n\n  File \"C:\\Users\\Oscar\\sympy\\sympy\\core\\function.py\", line 277, in __new__\n    evaluated = cls.eval(*args)\n\n  File \"C:\\Users\\Oscar\\sympy\\sympy\\functions\\elementary\\integers.py\", line 333, in eval\n    return real + S.ImaginaryUnit*imag\n\nTypeError: unsupported operand type(s) for +: 'NoneType' and 'Zero'\n```\n\nNot sure what should happen, but not this. \n\nI am trying to cover these lines in a test:\nhttps://github.com/sympy/sympy/blob/51630a792b1ff403151e70bdd692a0d290eb09ca/sympy/functions/elementary/integers.py#L311-L312\n\nClearly, they are covered by calling `frac(zoo)` since the `NoneType` comes from that line, but I do not really want an exception...",
+   "relevant": [
+    "sympy/functions/elementary/integers.py",
+    "sympy/printing/latex.py"
+   ],
+   "instance_id": "sympy__sympy-17271"
+  },
+  {
+   "id": "wk-swebench-040",
+   "class": "external-issue-multitarget",
+   "query": "Incorrect value for hbar in sympy.physics.units\nThe numerical value given for hbar differs from the CODATA recommended one of: [1.054571817e-34 J s](https://physics.nist.gov/cuu/pdf/wallet_2018.pdf).",
+   "relevant": [
+    "sympy/physics/units/__init__.py",
+    "sympy/physics/units/util.py"
+   ],
+   "instance_id": "sympy__sympy-17273"
+  },
+  {
+   "id": "wk-swebench-041",
+   "class": "external-issue-multitarget",
+   "query": "sqrtdenest raises IndexError\n```\n>>> sqrtdenest((3 - sqrt(2)*sqrt(4 + 3*I) + 3*I)/2)\nTraceback (most recent call last):\n  File \"<stdin>\", line 1, in <module>\n  File \"sympy\\simplify\\sqrtdenest.py\", line 132, in sqrtdenest\n    z = _sqrtdenest0(expr)\n  File \"sympy\\simplify\\sqrtdenest.py\", line 242, in _sqrtdenest0\n    return expr.func(*[_sqrtdenest0(a) for a in args])\n  File \"sympy\\simplify\\sqrtdenest.py\", line 242, in _sqrtdenest0\n    return expr.func(*[_sqrtdenest0(a) for a in args])\n  File \"sympy\\simplify\\sqrtdenest.py\", line 235, in _sqrtdenest0\n    return _sqrtdenest1(expr)\n  File \"sympy\\simplify\\sqrtdenest.py\", line 319, in _sqrtdenest1\n    val = _sqrt_match(a)\n  File \"sympy\\simplify\\sqrtdenest.py\", line 159, in _sqrt_match\n    r, b, a = split_surds(p)\n  File \"sympy\\simplify\\radsimp.py\", line 1032, in split_surds\n    g, b1, b2 = _split_gcd(*surds)\n  File \"sympy\\simplify\\radsimp.py\", line 1068, in _split_gcd\n    g = a[0]\nIndexError: tuple index out of range\n```\n\nIf an expression cannot be denested it should be returned unchanged.\nIndexError fixed for sqrtdenest.\nFixes #12420 \nNow if the expression can't be **denested**, it will be returned unchanged.\nOld Result:\n```\n>>> sqrtdenest((3 - sqrt(2)*sqrt(4 + 3*I) + 3*I)/2)\nTraceback (most recent call last):\n  File \"<stdin>\", line 1, in <module>\n  File \"sympy\\simplify\\sqrtdenest.py\", line 132, in sqrtdenest\n    z = _sqrtdenest0(expr)\n  File \"sympy\\simplify\\sqrtdenest.py\", line 242, in _sqrtdenest0\n    return expr.func(*[_sqrtdenest0(a) for a in args])\n  File \"sympy\\simplify\\sqrtdenest.py\", line 242, in _sqrtdenest0\n    return expr.func(*[_sqrtdenest0(a) for a in args])\n  File \"sympy\\simplify\\sqrtdenest.py\", line 235, in _sqrtdenest0\n    return _sqrtdenest1(expr)\n  File \"sympy\\simplify\\sqrtdenest.py\", line 319, in _sqrtdenest1\n    val = _sqrt_match(a)\n  File \"sympy\\simplify\\sqrtdenest.py\", line 159, in _sqrt_match\n    r, b, a = split_surds(p)\n  File \"sympy\\simplify\\radsimp.py\", line 1032, in split_surds\n    g, b1, b2 = _s",
+   "relevant": [
+    "sympy/simplify/radsimp.py",
+    "sympy/simplify/sqrtdenest.py"
+   ],
+   "instance_id": "sympy__sympy-17318"
+  },
+  {
+   "id": "wk-swebench-042",
+   "class": "external-issue-multitarget",
+   "query": "Permutation args are now subtypes of Basic\nPermutation has currently a `list` subtype in its args. I changed that to `Tuple`",
+   "relevant": [
+    "sympy/combinatorics/perm_groups.py",
+    "sympy/combinatorics/permutations.py",
+    "sympy/printing/pycode.py",
+    "sympy/printing/tensorflow.py"
+   ],
+   "instance_id": "sympy__sympy-17340"
+  },
+  {
+   "id": "wk-swebench-043",
+   "class": "external-issue-multitarget",
+   "query": "lambdify[scipy]: upper/lowergamma should print as gammainc (and scale)\nLet\n```\nf = lowergamma(a, x)\n```\nThen here are some attempts at lambdifying:\n```\nF = lambdify((a, x), f, modules='scipy')\nF?\nIn [78]: F?\nSignature: F(a, x)\nDocstring:\nCreated with lambdify. Signature:\n\nfunc(a, x)\n\nExpression:\n\nlowergamma(a, x)\n\nSource code:\n\ndef _lambdifygenerated(a, x):\n    return (lowergamma(a, x))\n```\n\n  * This is wrong.  It should be `gammainc` and `gammaincc` for the upper incomplete gamma fcn.\n  * SciPy implements the *regularized* incomplete gamma function:\nhttps://docs.scipy.org/doc/scipy/reference/generated/scipy.special.gammainc.html\nSo some care will need to be taken (see #16533).\n  * `modules='numpy'` should fail with the unsupported function thing (see #16535 for `modules='math'`)\n  * See also #15134.",
+   "relevant": [
+    "sympy/functions/special/beta_functions.py",
+    "sympy/printing/codeprinter.py",
+    "sympy/printing/pycode.py",
+    "sympy/stats/crv_types.py"
+   ],
+   "instance_id": "sympy__sympy-17394"
+  },
+  {
+   "id": "wk-swebench-044",
+   "class": "external-issue-multitarget",
+   "query": "interpolate could provide value instead of nan\n```python\n>>> y = (18,25,43,70,115)\n>>> interpolate(y,5)\nnan\n```\nSince the default x value for interpolation is `range(1, len(y)+1)` the interpolation at 5 could just return 115 instead of nan.",
+   "relevant": [
+    "sympy/polys/polyfuncs.py",
+    "sympy/polys/specialpolys.py"
+   ],
+   "instance_id": "sympy__sympy-18030"
+  },
+  {
+   "id": "wk-swebench-045",
+   "class": "external-issue-multitarget",
+   "query": "Range(1).intersect(FiniteSet(n)) raises TypeError: cannot determine truth value of Relational\n```\nn = Symbol('n', integer=True)\nRange(1).intersect(FiniteSet(n))\n---------------------------------------------------------------------------\nTypeError                                 Traceback (most recent call last)\n<ipython-input-66-74dcb9ca2d9f> in <module>\n----> 1 Range(1).intersect(FiniteSet(n))\n\n/opt/tljh/user/lib/python3.6/site-packages/sympy/sets/sets.py in intersect(self, other)\n    138 \n    139         \"\"\"\n--> 140         return Intersection(self, other)\n    141 \n    142     def intersection(self, other):\n\n/opt/tljh/user/lib/python3.6/site-packages/sympy/sets/sets.py in __new__(cls, *args, **kwargs)\n   1310         if evaluate:\n   1311             args = list(cls._new_args_filter(args))\n-> 1312             return simplify_intersection(args)\n   1313 \n   1314         args = list(ordered(args, Set._infimum_key))\n\n/opt/tljh/user/lib/python3.6/site-packages/sympy/sets/sets.py in simplify_intersection(args)\n   2176 \n   2177     # Handle Finite sets\n-> 2178     rv = Intersection._handle_finite_sets(args)\n   2179 \n   2180     if rv is not None:\n\n/opt/tljh/user/lib/python3.6/site-packages/sympy/sets/sets.py in _handle_finite_sets(args)\n   1395         definite = set()\n   1396         for e in all_elements:\n-> 1397             inall = fuzzy_and(s.contains(e) for s in args)\n   1398             if inall is True:\n   1399                 definite.add(e)\n\n/opt/tljh/user/lib/python3.6/site-packages/sympy/core/logic.py in fuzzy_and(args)\n    137 \n    138     rv = True\n--> 139     for ai in args:\n    140         ai = fuzzy_bool(ai)\n    141         if ai is False:\n\n/opt/tljh/user/lib/python3.6/site-packages/sympy/sets/sets.py in <genexpr>(.0)\n   1395         definite = set()\n   1396         for e in all_elements:\n-> 1397             inall = fuzzy_and(s.contains(e) for s in args)\n   1398             if inall is True:\n   1399                 definite.add(e)\n\n/opt/tljh/user/lib/pytho",
+   "relevant": [
+    "sympy/sets/fancysets.py",
+    "sympy/sets/handlers/issubset.py",
+    "sympy/sets/sets.py"
+   ],
+   "instance_id": "sympy__sympy-18137"
+  },
+  {
+   "id": "wk-swebench-046",
+   "class": "external-issue-multitarget",
+   "query": "Are `is_closed, is_open` of `S.Rationals`'s properties valid?\ncurrently, there properties `is_closed, is_open` aren't initialized .\n\n```python\nfrom sympy import S\n\nS.Rationals.is_closed, S.Rationals.is_open\n> True, None\n```\n\nif there properties are thought wheather Q(S.Rationals) is open or closed set in R (S.Reals), should return `is_open=False` and `is_closed=False`.\nif use there properties as undefined, should return a exception `Not Implemented Error` ?\n\nAre `is_closed, is_open` of `S.Rationals`'s properties valid?\ncurrently, there properties `is_closed, is_open` aren't initialized .\n\n```python\nfrom sympy import S\n\nS.Rationals.is_closed, S.Rationals.is_open\n> True, None\n```\n\nif there properties are thought wheather Q(S.Rationals) is open or closed set in R (S.Reals), should return `is_open=False` and `is_closed=False`.\nif use there properties as undefined, should return a exception `Not Implemented Error` ?",
+   "relevant": [
+    "sympy/sets/fancysets.py",
+    "sympy/sets/handlers/union.py",
+    "sympy/sets/sets.py"
+   ],
+   "instance_id": "sympy__sympy-18168"
+  },
+  {
+   "id": "wk-swebench-047",
+   "class": "external-issue-multitarget",
+   "query": "Allow to set min_fixed and max_fixed for Float in the printers\nThe mpmath printer has `min_fixed` and `max_fixed` settings, which should be exposed to the printers. Right now, only the `strip_zeros` option is exposed. \n\nWe should also unify the Float printer for the various printers. For example, the LaTeX printer doesn't have the same behavior as the string printer.",
+   "relevant": [
+    "sympy/printing/glsl.py",
+    "sympy/printing/jscode.py",
+    "sympy/printing/latex.py",
+    "sympy/printing/pycode.py",
+    "sympy/printing/str.py"
+   ],
+   "instance_id": "sympy__sympy-18477"
+  },
+  {
+   "id": "wk-swebench-048",
+   "class": "external-issue-multitarget",
+   "query": "combinatorics.Permutation - exception not raised if wrong size is passed to constructor\nIf I create `Permutation` object from list, which length is greater than `size` argument, then the `size` argument is ignored (and exception is not raised):\n\n``` python\nIn [1]: from sympy.combinatorics import Permutation\n\nIn [2]: Permutation.print_cyclic = False\n\nIn [2]: p = Permutation([3, 0, 1, 2], size = 2)\n\nIn [3]: p\nOut[3]: Permutation[3, 0, 1, 2]\n\nIn [4]: p.size\nOut[4]: 4\n```\n\nIs there any reason for such behaviour? It seems to me that it would be better to raise an exception.",
+   "relevant": [
+    "sympy/combinatorics/permutations.py",
+    "sympy/matrices/common.py"
+   ],
+   "instance_id": "sympy__sympy-18587"
+  },
+  {
+   "id": "wk-swebench-049",
+   "class": "external-issue-multitarget",
+   "query": "Introduce 'evaluate' keyword argument in MatAdd and MatMul\n``MatAdd`` and ``MatMul`` are behaving differently from ``Add`` and ``Mul``.\n\nHere is an example:\n```python\n>>> from sympy import Add, MatAdd, Symbol, MatrixSymbol\n>>> x = Symbol('x')\n>>> Add(x, x, evaluate=True)\n2*x\n>>> Add(x, x, evaluate=False)\nx + x\n\n>> A = MatrixSymbol('A', 2,2)\n>>> MatAdd(A, A)\nA + A\n>>> MatAdd(A, A, evaluate=True)\nA + A\n```\n\nI believe it would be better to add ``evaluate`` option which canonicallizes the object, so that\n\n```python\n>>> MatAdd(A, A, evaluate=True)\n2*A\n```",
+   "relevant": [
+    "sympy/matrices/expressions/hadamard.py",
+    "sympy/matrices/expressions/matadd.py",
+    "sympy/matrices/expressions/matmul.py",
+    "sympy/matrices/expressions/matpow.py"
+   ],
+   "instance_id": "sympy__sympy-18765"
+  },
+  {
+   "id": "wk-swebench-050",
+   "class": "external-issue-multitarget",
+   "query": "Improvement to printing symbolic matrix slices\nPrinting of `MatrixExpr` slices seems sub-optimal, so here are my proposed changes. Let me know if any of this is controversial.\n\nAssuming `A = MatrixSymbol('A', n, n)`\n\n|Slice|v1.5.1 and master|Proposed|\n|---|---|---|\n|`A[:, :]`|A[:n, :n]|A[:, :]\n`A[:5, :5]`|A[:5, :5]|unchanged\n`A[5:, 5:]`|A[5:n, 5:n]|A[5:, 5:]\n`A[::2, ::2]`|A[:n:2, :n:2]|A[::2, ::2]\n`A[1:2, 1:2]`|A[1, 1]|unchanged\n`A[:1, :1]`|A[, ] (???)|A[0, 0]\n`A[:1:2, :1:2]`|A[:2, :2] (???)|A[0, 0]\n\nAll of these would affect the str/pretty/latex printer.  I see no reason to drop the '0' from the start of a slice, but not 'n' at the end, especially since we otherwise never hint at the dimensions of the matrix while printing.\n\nAlso, brackets are missing, making slices of composites display in an unfortunate way:\n\n    >>> (A + B)[:2, :2]\n    A + B[:2, :2]",
+   "relevant": [
+    "sympy/matrices/expressions/slice.py",
+    "sympy/printing/latex.py",
+    "sympy/printing/pretty/pretty.py",
+    "sympy/printing/str.py"
+   ],
+   "instance_id": "sympy__sympy-19201"
+  },
+  {
+   "id": "wk-swebench-051",
+   "class": "external-issue-multitarget",
+   "query": "Dagger() * IdentityOperator() is not simplified\nAs discussed on the mailing list the following does not work.\n```\nfrom sympy.physics.quantum.dagger import Dagger\nfrom sympy.physics.quantum.operator import Operator\nfrom sympy.physics.quantum import IdentityOperator\nA = Operators('A')\nIdentity = IdentityOperator()\nA * Identity #This gives A, correctly\nB = Dagger(A)\nB * Identity #This returns A^\\dagger I \n```",
+   "relevant": [
+    "sympy/physics/quantum/dagger.py",
+    "sympy/physics/quantum/operator.py"
+   ],
+   "instance_id": "sympy__sympy-19783"
+  },
+  {
+   "id": "wk-swebench-052",
+   "class": "external-issue-multitarget",
+   "query": "Use Str instead of Symbol for name of MatrixSymbol\n<!-- Your title above should be a short description of what\nwas changed. Do not include the issue number in the title. -->\n\n#### References to other Issues or PRs\n<!-- If this pull request fixes an issue, write \"Fixes #NNNN\" in that exact\nformat, e.g. \"Fixes #1234\" (see\nhttps://tinyurl.com/auto-closing for more information). Also, please\nwrite a comment on that issue linking back to this pull request once it is\nopen. -->\n\n#### Brief description of what is fixed or changed\n\n#### Other comments\n\n#### Release Notes\n\n<!-- Write the release notes for this release below. See\nhttps://github.com/sympy/sympy/wiki/Writing-Release-Notes for more information\non how to write release notes. The bot will check your release notes\nautomatically to see if they are formatted correctly. -->\n\n<!-- BEGIN RELEASE NOTES -->\n- matrices\n  - `MatrixSymbol` will store Str in its first argument.\n<!-- END RELEASE NOTES -->",
+   "relevant": [
+    "sympy/core/symbol.py",
+    "sympy/matrices/expressions/matexpr.py",
+    "sympy/printing/dot.py"
+   ],
+   "instance_id": "sympy__sympy-20139"
+  },
+  {
+   "id": "wk-swebench-053",
+   "class": "external-issue-multitarget",
+   "query": "`is_subset` gives wrong results\n@sylee957 Current status on `master`,\n```python\n>>> a = FiniteSet(1, 2)\n>>> b = ProductSet(a, a)\n>>> c = FiniteSet((1, 1), (1, 2), (2, 1), (2, 2))\n>>> b.intersection(c) == c.intersection(b)\nTrue\n>>> b.is_subset(c)\n>>> c.is_subset(b)\nTrue\n>>> Eq(b, c).simplify()\nTraceback (most recent call last):\n  File \"/usr/lib/python3.6/code.py\", line 91, in runcode\n    exec(code, self.locals)\n  File \"<console>\", line 1, in <module>\n  File \"/home/czgdp1807ssd/sympy_project/sympy/sympy/core/basic.py\", line 1655, in simplify\n    return simplify(self, **kwargs)\n  File \"/home/czgdp1807ssd/sympy_project/sympy/sympy/simplify/simplify.py\", line 559, in simplify\n    return _eval_simplify(**kwargs)\n  File \"/home/czgdp1807ssd/sympy_project/sympy/sympy/core/relational.py\", line 646, in _eval_simplify\n    e = super(Equality, self)._eval_simplify(**kwargs)\n  File \"/home/czgdp1807ssd/sympy_project/sympy/sympy/core/relational.py\", line 308, in _eval_simplify\n    elif dif.equals(0):  # XXX this is expensive\nAttributeError: 'Complement' object has no attribute 'equals'\n>>> b.rewrite(FiniteSet)\n      2\n{1, 2} \n>>> \n```\n\n_Originally posted by @czgdp1807 in https://github.com/sympy/sympy/pull/16764#issuecomment-592606532_",
+   "relevant": [
+    "sympy/core/relational.py",
+    "sympy/sets/handlers/comparison.py",
+    "sympy/sets/handlers/issubset.py"
+   ],
+   "instance_id": "sympy__sympy-20438"
+  },
+  {
+   "id": "wk-swebench-054",
+   "class": "external-issue-multitarget",
+   "query": "powdenest(sqrt(sin(x)**2), force=True) does not work\nSince `powdenest(sqrt(x**2), force=True)` gives `x`, I would expect `powdenest(sqrt(sin(x)**2), force=True)` to be `sin(x)`.",
+   "relevant": [
+    "sympy/functions/elementary/complexes.py",
+    "sympy/simplify/powsimp.py"
+   ],
+   "instance_id": "sympy__sympy-21432"
+  },
+  {
+   "id": "wk-swebench-055",
+   "class": "external-issue-multitarget",
+   "query": "diffgeom.CoordSystem.transform with indirect relation raises KeyError\nBelow code is a minimal example for an indirect transform via a temporary intermediate coordinate system. `parabolic2D.transform(poloidal)` raises a KeyError.\n\nMWE:\n```\n\"\"\"\n2D manifold coordinate systems\n\"\"\"\nimport sympy\nimport sympy.diffgeom\n\nCARTESIAN2D = \"cartesian2D\"\nPOLOIDAL = \"poloidal\"\nPARABOLIC2D = \"parabolic2D\"\n\nm = sympy.diffgeom.Manifold(\"M\", 2)\np = sympy.diffgeom.Patch(\"P\", m)\nRELATIONS = {}\n\n# #########\n# cartesian\n# #########\nx, y = sympy.symbols(\"x y\")\n\n# #########\n# poloidal\n# #########\nr, theta = sympy.symbols(\"r theta\", nonnegative=True)\nRELATIONS[(CARTESIAN2D, POLOIDAL)] = sympy.Lambda(\n    (x, y),\n    sympy.Matrix(\n        [\n            sympy.sqrt(x ** 2 + y ** 2),\n            sympy.atan2(y, x)\n        ]\n    )\n)\nRELATIONS[(POLOIDAL, CARTESIAN2D)] = sympy.Lambda(\n    (r, theta),\n    sympy.Matrix(\n        [\n            r * sympy.cos(theta),\n            r * sympy.sin(theta)\n        ]\n    )\n)\n\n# #########\n# parabolic\n# #########\nsigma, tau = sympy.symbols(\"sigma tau\")\nRELATIONS[(PARABOLIC2D, CARTESIAN2D)] = sympy.Lambda(\n    (sigma, tau),\n    sympy.Matrix(\n        [\n            sigma * tau,\n            1 / 2 * (tau**2 - sigma**2)\n        ]\n    )\n)\n\ncartesian2D = sympy.diffgeom.CoordSystem(CARTESIAN2D, p, [x, y], RELATIONS)\npoloidal = sympy.diffgeom.CoordSystem(POLOIDAL, p, [r, theta], RELATIONS)\nparabolic2D = sympy.diffgeom.CoordSystem(PARABOLIC2D, p, [sigma, tau], RELATIONS)\n\nif __name__ == \"__main__\":\n    print(parabolic2D.transform(poloidal))  # raises a KeyError\n    print(poloidal.transform(parabolic2D))  # raises a KeyError\n```\n\nThis raises a KeyError.\n\n> Traceback (most recent call last):\n>   File \"/opt/anaconda/envs/py38/lib/python3.8/pdb.py\", line 1703, in main\n>     pdb._runscript(mainpyfile)\n>   File \"/opt/anaconda/envs/py38/lib/python3.8/pdb.py\", line 1572, in _runscript\n>     self.run(statement)\n>   File \"/opt/anaconda/envs/py38/lib/python3.8/bdb.py\", line 580, in run\n>",
+   "relevant": [
+    "sympy/diffgeom/diffgeom.py",
+    "sympy/diffgeom/rn.py"
+   ],
+   "instance_id": "sympy__sympy-21476"
+  },
+  {
+   "id": "wk-swebench-056",
+   "class": "external-issue-multitarget",
+   "query": "linsolve fails simple system of two equations\n```\nimport sympy\nx,y = sympy.symbols('x, y')\n\nsympy.linsolve([sympy.Eq(y, x), sympy.Eq(y, 0.0215 * x)], (x, y))\n>> FiniteSet((0, 0))\n\nsympy.linsolve([sympy.Eq(y, x), sympy.Eq(y, 0.0216 * x)], (x, y))\n>> FiniteSet((-4.07992766242527e+17*y, 1.0*y))\n\nsympy.linsolve([sympy.Eq(y, x), sympy.Eq(y, 0.0217 * x)], (x, y))\n>> FiniteSet((0, 0))\n```\n\nAny thoughts on why these don't all return the same solution? Thanks!",
+   "relevant": [
+    "sympy/polys/constructor.py",
+    "sympy/polys/matrices/ddm.py",
+    "sympy/polys/matrices/dense.py",
+    "sympy/polys/matrices/linsolve.py",
+    "sympy/polys/matrices/sdm.py"
+   ],
+   "instance_id": "sympy__sympy-21527"
+  },
+  {
+   "id": "wk-swebench-057",
+   "class": "external-issue-multitarget",
+   "query": "parse_expr with local_dict\nI have 2 expressions that differ only in `*` after `E**x` and I want to parse it:\n```\n>>> from sympy.abc import x\n>>> transformations = (standard_transformations +\n                   (implicit_multiplication_application,))\n\n>>> expr1 = 'E**x*(1+2*x+(x+1)log(x+1))'\n>>> expr2 = 'E**x(1+2*x+(x+1)log(x+1))'\n\n>>> p1 = parse_expr(expr1, transformations=transformations)\n(2*x + (x + 1)*log(x + 1) + 1)*exp(x)\n>>> p1.subs(x, 1)\nE*(2*log(2) + 3)\n\n>>> p2 = parse_expr(expr2, transformations=transformations)\n(2*x + (x + 1)*log(x + 1) + 1)*exp(x)\n>>> p2.subs(x, 1)\nE*(2*log(2) + 3)\n\n>>> p2.subs(x, 1) - p1.subs(x, 1)\n0\n```\nRight, but if\n```\n>>> x = var('x', real=True)\n\n>>> p1 = parse_expr(expr1, transformations=transformations, local_dict={'x': x})\n(2*x + (x + 1)*log(x + 1) + 1)*exp(x)\n>>> p1.subs(x, 1)\nE*(2*log(2) + 3)\n\n>>> p2 = parse_expr(expr2, transformations=transformations, local_dict={'x': x})\n(2*x + (x + 1)*log(x + 1) + 1)*exp(x)\n>>> p2.subs(x, 1)\n(2*log(2) + 3)*exp(x)          ???\n\n>>> p2.subs(x, 1) - p1.subs(x, 1)\n(2*log(2) + 3)*exp(x) - E*(2*log(2) + 3)\n```\nAnd\n```\n>>> p1.atoms(Symbol)\n{x}\n>>> p2.atoms(Symbol)\n{x, x}\n```\nThank you!",
+   "relevant": [
+    "sympy/abc.py",
+    "sympy/core/assumptions.py",
+    "sympy/core/sympify.py",
+    "sympy/parsing/sympy_parser.py"
+   ],
+   "instance_id": "sympy__sympy-21586"
+  },
+  {
+   "id": "wk-swebench-058",
+   "class": "external-issue-multitarget",
+   "query": "imageset over Range does not work\nSimple example: `imageset(lambda x: x*2, Range(n))`\nIt throws the exception `ValueError: invalid method for symbolic range` while it tries to check `self.size == 1` where `self` is the `Range` object.",
+   "relevant": [
+    "sympy/sets/fancysets.py",
+    "sympy/stats/stochastic_process_types.py"
+   ],
+   "instance_id": "sympy__sympy-21932"
+  },
+  {
+   "id": "wk-swebench-059",
+   "class": "external-issue-multitarget",
+   "query": "If n is even, n**2/2 should also be even\nThe following:\n\n``` python\n>>> n = Symbol('n', integer=True, even=True)\n>>> (n**2/2).is_even\n```\n\nshould return `True`, but it returns `None` (of course, this is also an enhancement).\n\nThat makes me think that perhaps symbolic integers should keep a more complex \"assumptions\" method, which generalizes \"is_even\" and \"is_odd\" to instead contain a dictionary of primes that are known to divide that integer, mapping to minimum and maximum known multiplicity.\n\nI would like to think about it and post a proposition/plan, but I am not sure what is the correct github way of doing this.\n\nUpdated _eval_is_odd to handle more complex inputs\nChanged the function _eval_is_odd to handle integer inputs that have a denominator, such as \n```\nn = Symbol('n',integer=True,even=True)\nm = Symbol('m',integer=true,even=True)\nx = Mul(n,m,S.Half)\n```\nThe example expression x is recognized by SymPy as an integer, but can be decomposed into n,m,and 1/2.  My new function evaluates the oddness of each part and uses this to calculate the oddness of the entire integer.\n\nAddresses issue #8648",
+   "relevant": [
+    "sympy/core/mul.py",
+    "sympy/core/numbers.py"
+   ],
+   "instance_id": "sympy__sympy-21952"
+  },
+  {
+   "id": "wk-swebench-060",
+   "class": "external-issue-multitarget",
+   "query": "Mod function lambdify bug\nDescription:\nWhen lambdifying any function of structure like `expr * Mod(a, b)` sympy moves the multiplier into the first argument of Mod, like `Mod(expr * a, b)`, WHEN we specify `modules=[]`\n\nThis is an example from Sympy online shell\n```\n>>> from sympy import Mod, lambdify, symbols\n>>> x, y = symbols('x y')\n>>> expr = -Mod(x, y)\n>>> f = lambdify([x, y], expr)\n>>> f(3, 7)\n-3\n>>> inspect.getsource(f)\ndef _lambdifygenerated(x, y):\n    return (-mod(x, y))\n\n>>> g = lambdify([x, y], expr, modules=[])\n>>> g(3, 7)\n4\n>>> inspect.getsource(g)\ndef _lambdifygenerated(x, y):\n    return (-x % y)\n```",
+   "relevant": [
+    "sympy/printing/codeprinter.py",
+    "sympy/printing/precedence.py"
+   ],
+   "instance_id": "sympy__sympy-22080"
+  },
+  {
+   "id": "wk-swebench-061",
+   "class": "external-issue-multitarget",
+   "query": "parse_expr partially evaluates under sqrt with evaluate=False\nPython 3.8.5 (default, Jul 28 2020, 12:59:40)\n[GCC 9.3.0] on linux\nwith sympy v1.7\n\n```python\n>>> import sympy\n>>> sympy.parse_expr(\"2+2\", evaluate=True)\n4\n>>> sympy.parse_expr(\"2+2\", evaluate=False)\n2 + 2\n>>> sympy.parse_expr(\"sqrt(2+2)\", evaluate=False)\nsqrt(2 + 2)\n>>> sympy.parse_expr(\"sqrt(2*2)\", evaluate=False)\n2\n>>> sympy.parse_expr(\"sqrt(2/2)\", evaluate=False)\n1\n>>> sympy.parse_expr(\"sin(2/2)\", evaluate=False)\nsin(2/2)\n>>> sympy.parse_expr(\"sin(2*2)\", evaluate=False)\nsin(2*2)\n>>> sympy.parse_expr(\"sin(2+2)\", evaluate=False)\nsin(2 + 2)\n```\n\nI was expecting to get:\n```python\n>>> sympy.parse_expr(\"sqrt(2*2)\", evaluate=False)\nsqrt(2*2)\n>>> sympy.parse_expr(\"sqrt(2/2)\", evaluate=False)\nsqrt(2/2)\n```\n\n`evaluate=False` does not seem to propagate correctly, since the used sympy functions support `evaluate=False` on their own:\n\n```python\n>>> sympy.sqrt(sympy.Mul(2,2, evaluate=False), evaluate=False)\nsqrt(2*2)\n>>> sympy.parse_expr(\"sqrt(2*2, evaluate=False)\", evaluate=False)\nsqrt(2*2)\n```",
+   "relevant": [
+    "sympy/functions/elementary/complexes.py",
+    "sympy/parsing/sympy_parser.py"
+   ],
+   "instance_id": "sympy__sympy-22098"
+  },
+  {
+   "id": "wk-swebench-062",
+   "class": "external-issue-multitarget",
+   "query": "Printing of unevaluated Mul needs brackets\nThe second version here should use brackets or something:\n```python\nIn [16]: Mul(Rational(1, 2), x + y, evaluate=False)\nOut[16]: \nx + y\n─────\n  2  \n\nIn [17]: Mul(x + y, Rational(1, 2), evaluate=False)\nOut[17]: x + y⋅1/2\n```",
+   "relevant": [
+    "sympy/printing/pretty/pretty.py",
+    "sympy/printing/pretty/stringpict.py"
+   ],
+   "instance_id": "sympy__sympy-22236"
+  },
+  {
+   "id": "wk-swebench-063",
+   "class": "external-issue-multitarget",
+   "query": "maint(ci): drop testing for Python 3.6\n<!-- Your title above should be a short description of what\nwas changed. Do not include the issue number in the title. -->\n\n#### References to other Issues or PRs\n<!-- If this pull request fixes an issue, write \"Fixes #NNNN\" in that exact\nformat, e.g. \"Fixes #1234\" (see\nhttps://tinyurl.com/auto-closing for more information). Also, please\nwrite a comment on that issue linking back to this pull request once it is\nopen. -->\n\n#21884 describes adopting NEP 29 which would mean dropping support for Python 3.6 now.\n\n#### Brief description of what is fixed or changed\n\nDrop testing in CI for Python 3.6 and PyPy 3.6\n\n#### Other comments\n\n#### Release Notes\n\n<!-- Write the release notes for this release below between the BEGIN and END\nstatements. The basic format is a bulleted list with the name of the subpackage\nand the release note for this PR. For example:\n\n* solvers\n  * Added a new solver for logarithmic equations.\n\n* functions\n  * Fixed a bug with log of integers.\n\nor if no release note(s) should be included use:\n\nNO ENTRY\n\nSee https://github.com/sympy/sympy/wiki/Writing-Release-Notes for more\ninformation on how to write release notes. The bot will check your release\nnotes automatically to see if they are formatted correctly. -->\n\n<!-- BEGIN RELEASE NOTES -->\nNO ENTRY\n<!-- END RELEASE NOTES -->",
+   "relevant": [
+    "setup.py",
+    "sympy/__init__.py",
+    "sympy/core/numbers.py"
+   ],
+   "instance_id": "sympy__sympy-22383"
+  },
+  {
+   "id": "wk-swebench-064",
+   "class": "external-issue-multitarget",
+   "query": "Incorrect LaTeX display of a determinant\nIt displays like |(A)| instead of |A|. I fixed that issue for myself in LatexPrinter like this:\n```python\n    def _print_Determinant(self, expr, exp=None):\n        mat_delim_backup = self._settings['mat_delim']\n        self._settings['mat_delim'] = ''\n        tex = r\"\\left|{%s}\\right|\" % self._print(expr.args[0])\n        self._settings['mat_delim'] = mat_delim_backup\n        if exp is not None:\n            return r\"%s^{%s}\" % (tex, exp)\n        else:\n            return tex\n```\ninstead of `_print_Determinant = _print_Abs`, but for two reasons I didn't create the pull request: I don't have time to comply with all the requiements and I'm not sure this is the best way to solve this issue",
+   "relevant": [
+    "sympy/printing/latex.py",
+    "sympy/printing/pretty/pretty.py"
+   ],
+   "instance_id": "sympy__sympy-22773"
+  }
+ ]
+}

@@ -1,0 +1,382 @@
+{
+ "repo": "matplotlib/matplotlib",
+ "commit": "swebench-full@mixed-pins",
+ "k": 10,
+ "_class": "external-issue-multitarget",
+ "_protocol": "EXTERNALLY-AUTHORED MULTI-TARGET gold (which-key OOS). Queries are GitHub issue texts from the full princeton-nlp/SWE-bench; relevant = the SET of .py files the developer fix patch modifies (2-5, present in the pinned clone). Nothing authored by us. Frozen + content-hashed; consumed by the UNCHANGED whichkey_corpus.py.",
+ "_source": {
+  "dataset": "princeton-nlp/SWE-bench",
+  "split": "test(full)",
+  "dataset_sha": "e48e2bd1e9fecd5bbd641e9414ac59da9f2e69f6",
+  "parquet_file": "data/test-00000-of-00001.parquet",
+  "min_files": 2,
+  "max_files": 5
+ },
+ "_corpus": {
+  "n_queries": 35
+ },
+ "_content_hash": "sha256:97a470778a21306acb6359aa33fdccfe0df91455c3ba46be07d2b01789dae4a8",
+ "queries": [
+  {
+   "id": "wk-swebench-001",
+   "class": "external-issue-multitarget",
+   "query": "Remove()ing a shared axes prevents the remaining axes from using unit-provided formatters\nConsider\n```\nfrom pylab import *\nfrom datetime import date\n\nfig, axs = plt.subplots(1, 2, sharex=True)\naxs[1].remove()\naxs[0].plot([date(2000, 1, 1), date(2000, 2, 1)], [0, 1])\nplt.show()\n```\n\nOne gets\n![test](https://user-images.githubusercontent.com/1322974/48794454-4c3f5c00-ecfa-11e8-9e1f-83ff6015782c.png)\n\ni.e. the call to `axs[1].remove()` prevented the axs[0] from acquiring the correct tick formatter and locator.\n\nInterestingly, using `fig.delaxes(axs[1])` doesn't exhibit the same bug.\n\nLooks like the problem comes from\n```\n    def _remove_ax(self, ax):\n        def _reset_loc_form(axis):\n            axis.set_major_formatter(axis.get_major_formatter())\n            axis.set_major_locator(axis.get_major_locator())\n            axis.set_minor_formatter(axis.get_minor_formatter())\n            axis.set_minor_locator(axis.get_minor_locator())\n\n        def _break_share_link(ax, grouper):\n            siblings = grouper.get_siblings(ax)\n            if len(siblings) > 1:\n                grouper.remove(ax)\n                for last_ax in siblings:\n                    if ax is not last_ax:\n                        return last_ax\n            return None\n\n        self.delaxes(ax)\n        last_ax = _break_share_link(ax, ax._shared_y_axes)\n        if last_ax is not None:\n            _reset_loc_form(last_ax.yaxis)\n\n        last_ax = _break_share_link(ax, ax._shared_x_axes)\n        if last_ax is not None:\n            _reset_loc_form(last_ax.xaxis)\n```\nwhere the call to `set_major_formatter` (etc.), which basically call `formatter.set_axis(axis)` (to update the axis seen by the formatter) also make Matplotlib believe that we had a user-provided formatter (isDefault_majloc = False, etc.) which should not be overridden by the unit framework.\n\nmpl master (ca. 3.0.2)",
+   "relevant": [
+    "lib/matplotlib/axis.py",
+    "lib/matplotlib/figure.py"
+   ],
+   "instance_id": "matplotlib__matplotlib-13983"
+  },
+  {
+   "id": "wk-swebench-002",
+   "class": "external-issue-multitarget",
+   "query": "Existing FigureCanvasQT objects destroyed by call to plt.figure\n### Bug report\n\n**Bug summary**\n\nFor a number of years, I have been maintaining an interactive application that embeds subclassed FigureCanvasQT objects within a PyQt application. Up until Matplotlib v3.0.3., it was possible to create standard Matplotlib PyQt figures, i.e., using `plt.figure` within an embedded IPython shell, that coexist with the subclassed canvas objects. Now in Matplotlib v3.1.0, a call to `plt.figure()` destroys all the other canvas objects. \n\nUnfortunately, I cannot debug this within Visual Studio since I am currently unable to install Matplotlib from the source. By going through the `new_figure_manager` code line by line, I can confirm that the windows are destroyed when calling `FigureCanvasQT.__init__(figure)`, but not when calling `FigureCanvasBase.__init__(figure)`, but I can't work out what triggers the destruction of the other windows. I presume the subclassed canvasses are not being registered somewhere, and `pyplot` assumes they are no longer active, but I am hoping someone will show me where to look. This may not be a Matplotlib bug, but it's certainly an unwelcome side effect in my application.\n\n**Code for reproduction**\nIf you have `nexpy` installed (`pip install nexpy`) and launch it, you can reproduce this from within the embedded IPython shell with the following, which creates a new subclassed window and then attempts to open a regular `pyplot` window.:\n\n```\nIn [1]: new_window=NXPlotView()\nIn [2]: plt.get_fignums()\nOut[2]: [1, 2]\nIn [3]: plt.figure()\n```\nThere are two figure numbers, because NeXpy automatically creates a window with a figure number of 1 when it is launched.\n\n**Actual outcome**\n\nA new window with an updated figure number is created but all other windows not created by `pyplot`  are destroyed.\n\n```\nIn [4]: plt.get_fignums()\nOut[4]: [3]\n```\n\n**Expected outcome**\n\nIn Matplotlib v3.0.3, a new `pyplot` window is created by the PyQt5 backend without destroy",
+   "relevant": [
+    "lib/matplotlib/__init__.py",
+    "lib/matplotlib/pyplot.py"
+   ],
+   "instance_id": "matplotlib__matplotlib-14471"
+  },
+  {
+   "id": "wk-swebench-003",
+   "class": "external-issue-multitarget",
+   "query": "Inverting an axis using its limits does not work for log scale\n### Bug report\n\n**Bug summary**\nStarting in matplotlib 3.1.0 it is no longer possible to invert a log axis using its limits.\n\n**Code for reproduction**\n```python\nimport numpy as np\nimport matplotlib.pyplot as plt\n\ny = np.linspace(1000e2, 1, 100)\nx = np.exp(-np.linspace(0, 1, y.size))\n\nfor yscale in ('linear', 'log'):\n    fig, ax = plt.subplots()\n    ax.plot(x, y)\n    ax.set_yscale(yscale)\n    ax.set_ylim(y.max(), y.min())\n```\n\n**Actual outcome**\nThe yaxis is only inverted for the ``\"linear\"`` scale.\n\n![linear](https://user-images.githubusercontent.com/9482218/60081191-99245e80-9731-11e9-9e4a-eadb3ef58666.png)\n\n![log](https://user-images.githubusercontent.com/9482218/60081203-9e81a900-9731-11e9-8bae-0be1c9762b16.png)\n\n**Expected outcome**\nI would expect the yaxis to be inverted for both the ``\"linear\"`` and the ``\"log\"`` scale.\n\n**Matplotlib version**\n  * Operating system: Linux and MacOS\n  * Matplotlib version: 3.1.0 \n  * Python version: 3.7.3\n \nPython and matplotlib have been installed using conda.",
+   "relevant": [
+    "lib/matplotlib/axes/_base.py",
+    "lib/matplotlib/ticker.py",
+    "lib/mpl_toolkits/mplot3d/axes3d.py"
+   ],
+   "instance_id": "matplotlib__matplotlib-14623"
+  },
+  {
+   "id": "wk-swebench-004",
+   "class": "external-issue-multitarget",
+   "query": "make `Normalize` objects notifiy scalar-mappables on changes\nCurrently just changing the limit of a normalizer will not invalidate the caches in `AxesImage` so the figure will not update to reflect the changed limits.  The reason you would want to do this is that by sharing a `Normalize` instance between multiple scalar mappable objects you can stay synced similar to `sharex` and `sharey`.\n\nColorbar update error with clim change in multi_image.py example\n<!--To help us understand and resolve your issue, please fill out the form to the best of your ability.-->\n<!--You can feel free to delete the sections that do not apply.-->\n\n### Bug report\n\n**Bug summary**\n\nIn the multi_image example, the colorbar is responding correctly to `set_clim` only when called on the image to which the colorbar is directly attached.   \n\n**Code for reproduction**\nThis is just the example, https://matplotlib.org/gallery/images_contours_and_fields/multi_image.html, with manipulation of the clim at the bottom.\n```python\nfrom matplotlib import colors\nimport matplotlib.pyplot as plt\nimport numpy as np\n\nnp.random.seed(19680801)\nNr = 3\nNc = 2\ncmap = \"cool\"\n\nfig, axs = plt.subplots(Nr, Nc)\nfig.suptitle('Multiple images')\n\nimages = []\nfor i in range(Nr):\n    for j in range(Nc):\n        # Generate data with a range that varies from one plot to the next.\n        data = ((1 + i + j) / 10) * np.random.rand(10, 20) * 1e-6\n        images.append(axs[i, j].imshow(data, cmap=cmap))\n        axs[i, j].label_outer()\n\n# Find the min and max of all colors for use in setting the color scale.\nvmin = min(image.get_array().min() for image in images)\nvmax = max(image.get_array().max() for image in images)\nnorm = colors.Normalize(vmin=vmin, vmax=vmax)\nfor im in images:\n    im.set_norm(norm)\n\nfig.colorbar(images[0], ax=axs, orientation='horizontal', fraction=.1)\n\n# Make images respond to changes in the norm of other images (e.g. via the\n# \"edit axis, curves and images parameters\" GUI on Qt), but be careful not to\n# recur",
+   "relevant": [
+    "lib/matplotlib/cm.py",
+    "lib/matplotlib/colorbar.py",
+    "lib/matplotlib/colors.py",
+    "lib/matplotlib/contour.py",
+    "lib/matplotlib/image.py"
+   ],
+   "instance_id": "matplotlib__matplotlib-19553"
+  },
+  {
+   "id": "wk-swebench-005",
+   "class": "external-issue-multitarget",
+   "query": "Handle and label not created for Text with label\n### Bug report\n\n**Bug summary**\n\nText accepts a `label` keyword argument but neither its handle nor its label is created and added to the legend.\n\n**Code for reproduction**\n\n```python\nimport matplotlib.pyplot as plt\n\nx = [0, 10]\ny = [0, 10]\n\nfig = plt.figure()\nax = fig.add_subplot(1, 1, 1)\n\nax.plot(x, y, label=\"line\")\nax.text(x=2, y=5, s=\"text\", label=\"label\")\n\nax.legend()\n\nplt.show()\n```\n\n**Actual outcome**\n\n![t](https://user-images.githubusercontent.com/9297904/102268707-a4e97f00-3ee9-11eb-9bd9-cca098f69c29.png)\n\n**Expected outcome**\n\nI expect a legend entry for the text.\n\n**Matplotlib version**\n  * Matplotlib version: 3.3.3",
+   "relevant": [
+    "lib/matplotlib/legend.py",
+    "lib/matplotlib/text.py"
+   ],
+   "instance_id": "matplotlib__matplotlib-20470"
+  },
+  {
+   "id": "wk-swebench-006",
+   "class": "external-issue-multitarget",
+   "query": "Sketch params ignored when using PGF backend\n### Bug report\n\n**Bug summary**\nCalls to `set_sketch_params()` are ignored by the PGF backend and do not have any influence in the resulting pgf or pdf file.\n\n**Code for reproduction**\n\n```python\n#!/usr/bin/env python3\nimport matplotlib as mpl\nimport matplotlib.pyplot as plt\nmpl.use(\"pgf\")\n\nmpl.rcParams.update({\n    'font.family': 'serif',\n    'text.usetex': True,\n    'pgf.rcfonts': False,\n    'pgf.preamble': [ \n            # enable this when using PGF backend with pdf output:\n            #r\"\\usepackage{pgf}\",\n            #r\"\\usepgfmodule{decorations}\",\n            #r\"\\usepgflibrary{decorations.pathmorphing}\",\n        ],\n})\n\nfig = plt.figure()\nax = fig.add_subplot(111)\nax.plot(range(10))\n\nax.spines[\"bottom\"].set_sketch_params(scale=5, length=10, randomness=42)\n\nfig.savefig(f\"foo.pgf\")\n#fig.savefig(f\"foo.pdf\")\n```\n\n**Actual outcome**\n![grafik](https://user-images.githubusercontent.com/37397269/123399005-6ae9eb80-d5a4-11eb-9da8-c05b9d0efa96.png)\n\n**Expected outcome**\n![grafik](https://user-images.githubusercontent.com/37397269/123399084-7e955200-d5a4-11eb-976e-03ae3d5b2275.png)\n\n**Matplotlib version**\n<!--Please specify your platform and versions of the relevant libraries you are using:-->\n  * Matplotlib version: '3.0.2'\n\nI am working on a fix for this.",
+   "relevant": [
+    "lib/matplotlib/artist.py",
+    "lib/matplotlib/backends/backend_pgf.py"
+   ],
+   "instance_id": "matplotlib__matplotlib-20518"
+  },
+  {
+   "id": "wk-swebench-007",
+   "class": "external-issue-multitarget",
+   "query": "[MNT]: Require that matplotlibrc/style files use utf-8 (or have an encoding cookie)\n### Summary\n\nCurrently, matplotlibrc and style files are read with the locale encoding, since #3575.  There's even a test for it in test_rcparams.py, which reads\n```python\ndef test_Issue_1713(tmpdir):\n    rcpath = Path(tmpdir) / 'test_rcparams.rc'\n    rcpath.write_text('timezone: UTC', encoding='UTF-32-BE')\n    with mock.patch('locale.getpreferredencoding', return_value='UTF-32-BE'):\n        rc = mpl.rc_params_from_file(rcpath, True, False)\n    assert rc.get('timezone') == 'UTC'\n```\n\nBut actually, we probably never really supported non-ascii encodings (such as utf-32-be), because if you try to import matplotlib in such a context, we will fail much earlier, when trying to read the default matplotlibrc file:\n```python\nfrom unittest import mock\nwith mock.patch(\"locale.getpreferredencoding\", return_value=\"utf-32-be\"):\n    import matplotlib\n```\ngives\n```\nTraceback (most recent call last):\n  File \"/tmp/test.py\", line 3, in <module>\n    import matplotlib\n  File \".../matplotlib/__init__.py\", line 883, in <module>\n    rcParamsDefault = _rc_params_in_file(\n  File \".../matplotlib/__init__.py\", line 785, in _rc_params_in_file\n    for line_no, line in enumerate(fd, 1):\n  File \"/usr/lib/python3.10/codecs.py\", line 322, in decode\n    (result, consumed) = self._buffer_decode(data, self.errors, final)\nUnicodeDecodeError: 'utf-32-be' codec can't decode bytes in position 0-3: code point not in range(0x110000)\n```\n(the test doesn't see that because the default matplotlibrc file has already been imported at this point...).  This behavior also means that style files are actually not shareable between systems that use incompatible encodings.\n\nGiven that #3575 was implemented in response to #1713, which is about the Py2/Py3 unicode transition and not any user actually requesting support for non-standard encodings, I think we should just drop any intent of reading matplotlibrc/style files using the user loca",
+   "relevant": [
+    "lib/matplotlib/__init__.py",
+    "setup.py"
+   ],
+   "instance_id": "matplotlib__matplotlib-23031"
+  },
+  {
+   "id": "wk-swebench-008",
+   "class": "external-issue-multitarget",
+   "query": "Inconsistency in keyword-arguments ncol/ncols, nrow/nrows\nI find it quite inconsistent that one sometimes has to specify `ncols` and sometimes `ncol`. For example:\n\n```python\nplt.subplots(ncols=2)\n```\n\nwhile\n\n```python\naxis.legend(ncol=2)\n```\n\n(Likewise for `nrows`/`nrow`)",
+   "relevant": [
+    "lib/matplotlib/backends/qt_editor/figureoptions.py",
+    "lib/matplotlib/legend.py"
+   ],
+   "instance_id": "matplotlib__matplotlib-23198"
+  },
+  {
+   "id": "wk-swebench-009",
+   "class": "external-issue-multitarget",
+   "query": "Document how to distribute style files in python packages\n<!--To help us understand and resolve your issue, please fill out the form to the best of your ability.-->\n<!--You can feel free to delete the sections that do not apply.-->\n\n### Bug report\n\nStyle files (actually, style *dicts*) can be distributed as python packages, as discussed e.g. in https://github.com/matplotlib/matplotlib/pull/14943#issuecomment-517321236.  This has the advantage of being relatively easy to do and that it works \"as is\" for essentially all versions of matplotlib (if your matplotlib is too old to have `matplotlib.style.use` (pre 1.5...) you can still use `rcParams.update(style_dict)`).\n\nIn today's call we agreed that this approach should be documented and that a template package (similar to https://github.com/matplotlib/matplotlib-cmap-template) could be created.\n\nIt was also pointed out during the call that this approach makes it easy to distribute colormaps together with the style, or add any additional custom logic; this may be worth documenting too.",
+   "relevant": [
+    "lib/matplotlib/style/core.py",
+    "setup.py"
+   ],
+   "instance_id": "matplotlib__matplotlib-24257"
+  },
+  {
+   "id": "wk-swebench-010",
+   "class": "external-issue-multitarget",
+   "query": "eventplot: allow a list of alpha channels as in the case with colors\nI'm not sure if it's a bug or a feature. It's both.\n\n```python\n>>> plt.eventplot([[0, 1, 2], [0.5, 2.3]], color=['r', 'g'])\n```\nworks while\n```python\n>>> plt.eventplot([[0, 1, 2], [0.5, 2.3]], alpha=[0.5, 0.2])\n```\nthrows an error\n```\nTraceback (most recent call last):\n  File \"/home/ulianych/anaconda3/envs/viziphant/lib/python3.7/site-packages/IPython/core/interactiveshell.py\", line 3319, in run_code\n    exec(code_obj, self.user_global_ns, self.user_ns)\n  File \"<ipython-input-2-fab7f3737c6e>\", line 1, in <module>\n    plt.eventplot([[0, 1, 2], [0.5, 2.3]], alpha=[0.5, 0.2])\n  File \"/home/ulianych/anaconda3/envs/viziphant/lib/python3.7/site-packages/matplotlib/pyplot.py\", line 2622, in eventplot\n    **({\"data\": data} if data is not None else {}), **kwargs)\n  File \"/home/ulianych/anaconda3/envs/viziphant/lib/python3.7/site-packages/matplotlib/__init__.py\", line 1447, in inner\n    return func(ax, *map(sanitize_sequence, args), **kwargs)\n  File \"/home/ulianych/anaconda3/envs/viziphant/lib/python3.7/site-packages/matplotlib/axes/_axes.py\", line 1480, in eventplot\n    coll.update(kwargs)\n  File \"/home/ulianych/anaconda3/envs/viziphant/lib/python3.7/site-packages/matplotlib/artist.py\", line 998, in update\n    ret.append(func(v))\n  File \"/home/ulianych/anaconda3/envs/viziphant/lib/python3.7/site-packages/matplotlib/collections.py\", line 834, in set_alpha\n    super().set_alpha(alpha)\n  File \"/home/ulianych/anaconda3/envs/viziphant/lib/python3.7/site-packages/matplotlib/artist.py\", line 930, in set_alpha\n    raise TypeError('alpha must be a float or None')\nTypeError: alpha must be a float or None\n```\n\nmatplotlib v3.3.3\nPython 3.7.6",
+   "relevant": [
+    "lib/matplotlib/axes/_axes.py",
+    "lib/matplotlib/pyplot.py"
+   ],
+   "instance_id": "matplotlib__matplotlib-24431"
+  },
+  {
+   "id": "wk-swebench-011",
+   "class": "external-issue-multitarget",
+   "query": "document Legend.legendHandles\n### Problem\nThe [legendHandles](https://github.com/matplotlib/matplotlib/blob/14b34fd18685d037fc4d67d40df69b602b22ec7f/lib/matplotlib/legend.py#L381) attribute of legend isn't documented, nor does it have a `get_legendHandles()` method.\n\nI would have found either option useful when trying to get handler positions, per the convo on [gitter](https://gitter.im/matplotlib/matplotlib?at=60ecb345951c58084ed601a3). Or if instead there was a pointer to [ax.get_legend_handles()](https://matplotlib.org/devdocs/api/_as_gen/matplotlib.axes.Axes.get_legend_handles_labels.html) in the [legend docs](https://matplotlib.org/devdocs/api/_as_gen/matplotlib.axes.Axes.legend.html?highlight=legend#matplotlib.axes.Axes.legend). And yes, I now know it's in the legend guide, but I didn't look there when trying to find this info (which yes my mistake) and it is an attribute of legend.",
+   "relevant": [
+    "lib/matplotlib/legend.py",
+    "lib/matplotlib/legend_handler.py",
+    "lib/matplotlib/patches.py"
+   ],
+   "instance_id": "matplotlib__matplotlib-24538"
+  },
+  {
+   "id": "wk-swebench-012",
+   "class": "external-issue-multitarget",
+   "query": "[ENH]: gridspec_mosaic\n### Problem\n\nTrying to combine subplot_mosaic with axes using various different projections (e.g. one rectilinear axes and one polar axes and one 3d axes) has been requested a few times (once in the original subplot_mosaic thread IIRC, and in #20392 too), and it's something I would recently have been happy to have, too.\n\nPushing projections directly into subplot_mosaic seems ripe for API bloat, but perhaps another solution would be to add `figure.gridspec_mosaic(...)` which takes the same arguments as subplot_mosaic, but returns a dict of *subplotspecs*, such that one can do something like\n```\nspecs = fig.gridspec_mosaic(...)\nd = {\n    \"foo\": fig.add_subplot(specs[\"foo\"], projection=...),\n    \"bar\": fig.add_subplot(specs[\"bar\"], projection=...),\n    ...\n}\n```\nAs a side point, I do find the repetition of `fig` in each call to add_subplot a bit jarring (as the underlying gridspec is bound to the figure, so that information is actually redundant).  Back in #13280 I had proposed to add SubplotSpec.add_subplot() (adding to the figure to which the gridspec is bound), which would allow one to write, here,\n```\nspecs = fig.gridspec_mosaic(...)\nd = {\n    \"foo\": specs[\"foo\"].add_subplot(projection=...),\n    \"bar\": specs[\"bar\"].add_subplot(projection=...),\n    ...\n}\n```\nbut that idea got shot down back then and even if we decide not to revisit it, even the first form would be nice to have.\n\nThoughts?\n\n### Proposed solution\n\n_No response_",
+   "relevant": [
+    "lib/matplotlib/figure.py",
+    "lib/matplotlib/pyplot.py"
+   ],
+   "instance_id": "matplotlib__matplotlib-24604"
+  },
+  {
+   "id": "wk-swebench-013",
+   "class": "external-issue-multitarget",
+   "query": "[Bug]: integer colours for pcolorfast / quadmesh\n### Bug summary\n\nI get an error \n```\nValueError: RGBA values should be within 0-1 range\n```\nwhen passing a byte/integer array to pcolorfast to code the colors as RGBA.  It also fails when data type is `uint8` \n\n### Code for reproduction\n\n```python\nimport numpy as np\nimport matplotlib.pyplot as plt\nfrom matplotlib.cm import get_cmap\ncmap = get_cmap('bwr_r'')\nfig, ax = plt.subplots()\nx, y = np.mgrid[0:10:100j, 0:10:100j]\nv = np.abs(np.sin(x) * np.cos(y))\nc = (cmap(v[:-1, :-1]) * 255).astype(np.int64)\nax.pcolorfast(x, y, c)\n```\n\n### Actual outcome\n\n```\nValueError: RGBA values should be within 0-1 range\n```\n\n### Expected outcome\n\na plot in in some bluish colour\n\n### Additional information\n\nfixes:\n\n1) in `colors.py`, line 321:\n```\nif (isinstance(c, np.ndarray) and c.dtype.kind in \"if\"\n```\nshould be replaced by\n```\nif (isinstance(c, np.ndarray) and c.dtype.kind in \"ifu\"\n```\nto allow for unsigned int values as well\n\n2) in line 343:\n```\n        if np.any((result < 0) | (result > 1)):\n            raise ValueError(\"RGBA values should be within 0-1 range\")\n```\nshould be replaced by a test including dtype.kind - for 'i' and 'u'. \nIt may be sufficient to comment it out as a quick fix as it is definitively more broken having it in.\n\n ```\n        if c.dtype.kind in \"f\" and np.any((result < 0) | (result > 1)):\n            raise ValueError(\"RGBA float values should be within 0-1 range\")\n        if c.dtype.kind in \"ui\" and np.any((result < 0) | (result > 255)):\n            raise ValueError(\"RGBA fixed values should be within 0-255 range\")\n```\neven with this it does not quite work\n\n### Operating system\n\n 5.15.13-200.fc35.x86_64\n\n### Matplotlib Version\n\n3.5.1\n\n### Matplotlib Backend\n\ngtk3\n\n### Python version\n\n3.10.1\n\n### Jupyter version\n\n8.0.0\n\n### Installation\n\npip",
+   "relevant": [
+    "lib/matplotlib/axes/_axes.py",
+    "lib/matplotlib/collections.py"
+   ],
+   "instance_id": "matplotlib__matplotlib-24619"
+  },
+  {
+   "id": "wk-swebench-014",
+   "class": "external-issue-multitarget",
+   "query": "[ENH]: set facecolor and edgecolor alpha separately\n### Problem\n\nI like making diagrams where my patch edge is solid but the fill is semi-transparent - in my case usually to fade out the color, but it's also useful to emphasize boundaries\n\n![image](https://user-images.githubusercontent.com/1300499/206788819-3670bbc3-3b6d-4974-b6cc-7abb7d4a7f34.png)\n\nSince alpha applies to the whole patch, the way I do this now is by converting my HTML colors into RGBs and appending an A\n\n```python\nedgecolor=x_color, facecolor=(*mcolors.to_rgb(x_color), .10)\n```\n\nETA: apparently I could also just do `facecolor = mcolors.to_rgba(x_color,  .10)`\n\n### Proposed solution\n\nAllow alpha to take a `(facecolor, fillcolor)` tuple for patch methods. As an example of prior art, we allow vectorized/separable alphas in imshow as of #14889",
+   "relevant": [
+    "galleries/examples/color/set_alpha.py",
+    "galleries/users_explain/colors/colors.py",
+    "lib/matplotlib/colors.py"
+   ],
+   "instance_id": "matplotlib__matplotlib-24691"
+  },
+  {
+   "id": "wk-swebench-015",
+   "class": "external-issue-multitarget",
+   "query": "[Bug]: gapcolor not supported for LineCollections\n### Bug summary\n\n[LineCollection](https://github.com/matplotlib/matplotlib/blob/509315008ce383f7fb5b2dbbdc2a5a966dd83aad/lib/matplotlib/collections.py#L1351) doesn't have a `get_gapcolor` or `set_gapcolor`, so gapcolor doesn't work in plotting methods that return LineCollections (like vlines or hlines). \n\n### Code for reproduction\n\n```python\nfig, ax = plt.subplots(figsize=(1,1))\nax.vlines([.25, .75], 0, 1, linestyle=':', gapcolor='orange')\n```\n\n### Actual outcome\n```python-traceback\nFile ~\\miniconda3\\envs\\prop\\lib\\site-packages\\matplotlib\\artist.py:1186, in Artist._internal_update(self, kwargs)\n-> 1186     return self._update_props(\n   1187         kwargs, \"{cls.__name__}.set() got an unexpected keyword argument \"\n   1188         \"{prop_name!r}\")\n\nAttributeError: LineCollection.set() got an unexpected keyword argument 'gapcolor'\n```\n### Expected outcome\n\n![image](https://user-images.githubusercontent.com/1300499/208810250-bb73962c-e988-4079-88cf-f52719aed2e0.png)\n\n### Additional information\n\nI think the easiest fix is probably add `set_color` and `get_color` to LineCollection, modeled on `get_color` and `set_color`\n\nhttps://github.com/matplotlib/matplotlib/blob/509315008ce383f7fb5b2dbbdc2a5a966dd83aad/lib/matplotlib/collections.py#L1463-L1481\n\n### Matplotlib Version\n\n3.7.0.dev1121+g509315008c",
+   "relevant": [
+    "lib/matplotlib/collections.py",
+    "lib/matplotlib/lines.py"
+   ],
+   "instance_id": "matplotlib__matplotlib-24849"
+  },
+  {
+   "id": "wk-swebench-016",
+   "class": "external-issue-multitarget",
+   "query": "[ENH]: Auto-detect bool arrays passed to contour()?\n### Problem\n\nI find myself fairly regularly calling\n```python\nplt.contour(boolean_2d_array, levels=[.5], ...)\n```\nto draw the boundary line between True and False regions on a boolean 2d array.  Without `levels=[.5]`, one gets the default 8 levels which go at 0, 0.15, 0.3, 0.45, 0.6, 0.75, 0.9, 1.05 resulting in all the contour lines being drawn on top of one another; but clearly(?), for boolean inputs, the only choice that makes sense is to have a single level at 0.5 (or rather, anywhere between 0 and 1).\n```python\nfrom pylab import *\nii, jj = np.ogrid[:100, :100]; im = (ii+jj) % 20 < 10; subplot(121).contour(im); subplot(122).contour(im, levels=[.5])\n```\n![test](https://user-images.githubusercontent.com/1322974/199115826-8746ebbc-e469-48fa-a7f0-d302750018b5.png)\n\n### Proposed solution\n\nAutodetect boolean inputs to contour, and default levels to [0.5] in that case.\n\nI guess the closest similar kind of autodetection in the library is for imshow, which auto-switches between 0-1 float RGBA arrays and 0-255 uint8 RGBA arrays (when given a 3D array as input).\n\nThoughts?",
+   "relevant": [
+    "lib/matplotlib/contour.py",
+    "lib/matplotlib/tri/_tricontour.py"
+   ],
+   "instance_id": "matplotlib__matplotlib-24870"
+  },
+  {
+   "id": "wk-swebench-017",
+   "class": "external-issue-multitarget",
+   "query": "[ENH]: support RGB(A) in pcolor\n### Problem\n\nSince #24619 `pcolormesh` can handle RGB(A) arrays.  There is an entirely reasonable request in Cartopy that `pcolormesh` there also supports this (https://github.com/SciTools/cartopy/issues/2156).  However, Cartopy’s wrapping logic for `pcolormesh` actually [uses `pcolor` under the hood](https://github.com/SciTools/cartopy/blob/c8f1b0f2363bcceca75d2afaaee6988b7717cfa7/lib/cartopy/mpl/geoaxes.py#L1954-L1964), so we’d need RGB(A) support in `pcolor` before we could get it working.\n\n### Proposed solution\n\nI think we first need #25027 and then add RGB(A) logic on top of that, but I have not dug too far into the details.\n\ncc @greglucas",
+   "relevant": [
+    "lib/matplotlib/axes/_axes.py",
+    "lib/matplotlib/collections.py"
+   ],
+   "instance_id": "matplotlib__matplotlib-25027"
+  },
+  {
+   "id": "wk-swebench-018",
+   "class": "external-issue-multitarget",
+   "query": "[Bug]: savefig + jpg + metadata fails with inscrutable error message\n### Bug summary\n\nIf we call `savefig` with a `filename` with a `.jpg` extension, with the `metadata` kwarg specified, the error message is inscrutable.\n\n### Code for reproduction\n\n```python\n#!/usr/bin/env python3\nimport matplotlib.pyplot as plt\nimport numpy as np\n\nplt.style.use('_mpl-gallery')\n\n# make data\nx = np.linspace(0, 10, 100)\ny = 4 + 2 * np.sin(2 * x)\n\n# plot\nfig, ax = plt.subplots()\n\nax.plot(x, y, linewidth=2.0)\n\nax.set(xlim=(0, 8), xticks=np.arange(1, 8),\n       ylim=(0, 8), yticks=np.arange(1, 8))\n\nplt.savefig(\"sin.jpg\", metadata={})\n```\n\n### Actual outcome\n\n```\nTraceback (most recent call last):\n  File \"/private/tmp/./reproduce.py\", line 19, in <module>\n    plt.savefig(\"sin.jpg\", metadata={})\n  File \"/private/tmp/lib/python3.11/site-packages/matplotlib/pyplot.py\", line 1023, in savefig\n    res = fig.savefig(*args, **kwargs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/tmp/lib/python3.11/site-packages/matplotlib/figure.py\", line 3343, in savefig\n    self.canvas.print_figure(fname, **kwargs)\n  File \"/private/tmp/lib/python3.11/site-packages/matplotlib/backend_bases.py\", line 2366, in print_figure\n    result = print_method(\n             ^^^^^^^^^^^^^\n  File \"/private/tmp/lib/python3.11/site-packages/matplotlib/backend_bases.py\", line 2232, in <lambda>\n    print_method = functools.wraps(meth)(lambda *args, **kwargs: meth(\n                                                                 ^^^^^\nTypeError: FigureCanvasAgg.print_jpg() got an unexpected keyword argument 'metadata'\n```\n\n### Expected outcome\n\nEither metadata should be added, the argument ignored, or a more informative error message.\n\n### Additional information\n\n_No response_\n\n### Operating system\n\nOS/X\n\n### Matplotlib Version\n\n3.7.1\n\n### Matplotlib Backend\n\nMacOSX\n\n### Python version\n\nPython 3.11.2\n\n### Jupyter version\n\n_No response_\n\n### Installation\n\npip",
+   "relevant": [
+    "lib/matplotlib/backends/backend_agg.py",
+    "lib/matplotlib/figure.py",
+    "lib/matplotlib/image.py"
+   ],
+   "instance_id": "matplotlib__matplotlib-25430"
+  },
+  {
+   "id": "wk-swebench-019",
+   "class": "external-issue-multitarget",
+   "query": "Confusing (broken?) colormap name handling\nConsider the following example in which one creates and registers a new colormap and attempt to use it with the `pyplot` interface.\n\n``` python\nfrom matplotlib import cm\nfrom matplotlib.colors import LinearSegmentedColormap\nimport matplotlib.pyplot as plt\nimport matplotlib\nmatplotlib.__version__\n'1.4.3.'\n\nmy_cmap_data = [[  1.5e-03,   4.7e-04,   1.4e-02],\n                             [  2.3e-03,   1.3e-03,   1.8e-02],\n                             [  3.3e-03,   2.3e-03,   2.4e-02]]\nmy_cmap = LinearSegmentedColormap.from_list('some_cmap_name', my_cmap_data)\ncm.register_cmap(name='my_cmap_name', cmap=my_cmap)\n```\n\nEverything OK so far. Note the difference in the names `some_cmap_name` and `my_cmap_name`. Now when we try to use the new colormap things start to go wrong.\n\n``` python\nplt.set_cmap('my_cmap_name')  # All OK setting the cmap\nplt.imshow([[1, 1], [2, 2]])\n---------------------------------------------------------------------------\nValueError                                Traceback (most recent call last)\n<ipython-input-8-c5616dc333ed> in <module>()\n----> 1 plt.imshow([[1, 1], [2, 2]])\n\n/usr/local/continuum/anaconda/envs/py34/lib/python3.4/site-packages/matplotlib/pyplot.py in imshow(X, cmap, norm, aspect, interpolation, alpha, vmin, vmax, origin, extent, shape, filternorm, filterrad, imlim, resample, url, hold, **kwargs)\n   2959                         vmax=vmax, origin=origin, extent=extent, shape=shape,\n   2960                         filternorm=filternorm, filterrad=filterrad,\n-> 2961                         imlim=imlim, resample=resample, url=url, **kwargs)\n   2962         draw_if_interactive()\n   2963     finally:\n\n/usr/local/continuum/anaconda/envs/py34/lib/python3.4/site-packages/matplotlib/axes/_axes.py in imshow(self, X, cmap, norm, aspect, interpolation, alpha, vmin, vmax, origin, extent, shape, filternorm, filterrad, imlim, resample, url, **kwargs)\n   4640         im = mimage.AxesImage(self, cmap, norm, int",
+   "relevant": [
+    "lib/matplotlib/cm.py",
+    "lib/matplotlib/colors.py"
+   ],
+   "instance_id": "matplotlib__matplotlib-25479"
+  },
+  {
+   "id": "wk-swebench-020",
+   "class": "external-issue-multitarget",
+   "query": "[ENH]: hi-res plot directive...\n### Problem\n\nOur plot directive makes 100-dpi figures for the webpage.  These look pretty fuzzy on hiDPI screens, and we should do what we did for sphinx gallery and allow hi-res figures..\n\n### Proposed solution\n\nNot quite sure how to fix this.  We currently make a `.. figure::` from the plot directive, which is exactly the same as a `.. image::` except it allows a caption.  Internally, we use the caption functionality exactly once.  If we could drop the caption we could just use `.. sg-image::` from sphinx gallery, which allows srcset multiple resolution images.  \n\nJust increasing the dpi doesn't really work because it makes the images twice as big, but still low resolution, unless we have specified the `:width:` manually.",
+   "relevant": [
+    "doc/conf.py",
+    "lib/matplotlib/sphinxext/figmpl_directive.py",
+    "lib/matplotlib/sphinxext/plot_directive.py"
+   ],
+   "instance_id": "matplotlib__matplotlib-25515"
+  },
+  {
+   "id": "wk-swebench-021",
+   "class": "external-issue-multitarget",
+   "query": "UserWarning thrown when all values are \"bad\", but not when only some are\n<!--To help us understand and resolve your issue, please fill out the form to the best of your ability.-->\n<!--You can feel free to delete the sections that do not apply.-->\n\n### Bug report\n\n**Bug summary**\n\nIf all values passed as colors are \"bad\" (`np.nan`), a warning is thrown from numpy about converting masked values to null. If some of the values are \"bad\", this does not happen.\n\n**Code for reproduction**\n\n```python\nimport numpy as np, matplotlib.pyplot as plt\n```\n\nThis does not warn:\n\n```python\nc = np.full(10, np.nan)\nc[0] = 1.\nplt.scatter(np.ones(10), np.ones(10), c=c)\nplt.show()\n```\n\nThis does:\n\n```python\nplt.scatter(np.ones(10), np.ones(10), c=np.full(10, np.nan))\nplt.show()\n```\n\n```pytb\n<__array_function__ internals>:5: UserWarning: Warning: converting a masked element to nan.\n/usr/local/lib/python3.8/site-packages/numpy/core/_asarray.py:85: UserWarning: Warning: converting a masked element to nan.\n  return array(a, dtype, copy=False, order=order)\n```\n\nThis is difficult to hide since since the warning is not thrown when the figure is being constructed, but when it is shown. Here's a full traceback to show this:\n\n<details>\n<summary> Full traceback </summary>\n\n```pytb\n  File \"<stdin>\", line 1, in <module>\n  File \"/usr/local/lib/python3.8/site-packages/matplotlib/pyplot.py\", line 337, in show\n    return _backend_mod.show(*args, **kwargs)\n  File \"/usr/local/lib/python3.8/site-packages/matplotlib/backend_bases.py\", line 3544, in show\n    cls.mainloop()\n  File \"/usr/local/lib/python3.8/site-packages/matplotlib/backends/backend_macosx.py\", line 171, in mainloop\n    _macosx.show()\n  File \"/usr/local/lib/python3.8/site-packages/matplotlib/backends/backend_macosx.py\", line 61, in _draw\n    self.figure.draw(renderer)\n  File \"/usr/local/lib/python3.8/site-packages/matplotlib/artist.py\", line 41, in draw_wrapper\n    return draw(artist, renderer, *args, **kwargs)\n  File \"/usr/local/lib/python3.8/si",
+   "relevant": [
+    "lib/matplotlib/axes/_axes.py",
+    "lib/matplotlib/cbook.py"
+   ],
+   "instance_id": "matplotlib__matplotlib-25547"
+  },
+  {
+   "id": "wk-swebench-022",
+   "class": "external-issue-multitarget",
+   "query": "handling of zeros in log-scale changes irreversibly after user zoom\nmatplotlib 2.0b1 (but also present before that)\nCall e.g.\n\n```\nplt.plot(np.arange(10), np.arange(10)[::-1])\n```\n\nand type \"k\" and \"l\" to switch both axes to log scale.  The points at the two ends, where one of the coordinate is zero, are cropped out.  This has been the behavior for a long time and seems reasonable.\nNow come back to linear scale (\"k\", \"l\") and zoom in with the zoom tool to one of the ends of the segment, e.g. xlims=(-0.1, 0.4), ylims=(8.6, 9.1) or something similar.  Switching again to log scale now leads to a badly scaled plot, because the `x` axis now goes all the way to `10**-301` (float epsilon).\nEven this is not unreasonable: the user effectively set his own axes limits, rather than the autocomputed ones, and these limits are invalid in log scale.\nThe problem comes when you go back to the original limits (either \"back\" or \"h\" (\"home\")): even then, log-scale is broken (both axes to to `10**-301` instead of cropping the extremities); in fact, it seems impossible to restore the original behavior of autocomputed axes limits.",
+   "relevant": [
+    "lib/matplotlib/axes/_base.py",
+    "lib/mpl_toolkits/mplot3d/axes3d.py"
+   ],
+   "instance_id": "matplotlib__matplotlib-25551"
+  },
+  {
+   "id": "wk-swebench-023",
+   "class": "external-issue-multitarget",
+   "query": "Add fontfamily/labelfont to tick_params\n<!--\nWelcome! Thanks for thinking of a way to improve Matplotlib.\n\nBefore creating a new feature request please search the issues for relevant feature requests.\n-->\n\n### Problem\n\nThere is no simple way of assigning a fontfamily to tick labels without needing to either override the default fontfamily or set_x/yticklabels. We currently have access to color and size, kwarg to change the font would fit here nicely.\n<!--\n\nFor example:\n* I'm always frustrated when [...] because [...]\n* I would like it if [...] happened when I [...] because [...]\n* Here is a sample image of what I am asking for [...]\n-->\n\n### Proposed Solution\n\nAdd a fontfamily/labelfont kwarg to tick_params \n\n<!-- Provide a clear and concise description of a way to accomplish what you want. For example:\n\n* Add an option so that when [...]  [...] will happen\n -->\n\n<!-- Add any other context or screenshots about the feature request here. You can also include links to examples of other programs that have something similar to your request. For example:\n\n* Another project [...] solved this by [...]\n-->",
+   "relevant": [
+    "lib/matplotlib/axes/_base.py",
+    "lib/matplotlib/axis.py"
+   ],
+   "instance_id": "matplotlib__matplotlib-25746"
+  },
+  {
+   "id": "wk-swebench-024",
+   "class": "external-issue-multitarget",
+   "query": "[ENH]: Add get/set_antialiased to Text objects\n### Problem\n\nCurrently, Text objects always retrieve their antialiasing state via the global rcParams[\"text.antialias\"], unlike other artists for which this can be configured on a per-artist basis via `set_antialiased` (and read via `set_antialiased`).\n\n### Proposed solution\n\nAdd similar getters/setters on Text objects (also adjusting Annotations accordingly, if needed) and use that info in the drawing stage.\n\nShould be relatively easy to implement, except that the slight fiddling needed with backends requires some understanding of backend code (I think we need to replace the access to `rcParams[\"text.antialiased\"]` by going through the GraphicsContext state).",
+   "relevant": [
+    "lib/matplotlib/backends/backend_agg.py",
+    "lib/matplotlib/backends/backend_cairo.py",
+    "lib/matplotlib/text.py"
+   ],
+   "instance_id": "matplotlib__matplotlib-25775"
+  },
+  {
+   "id": "wk-swebench-025",
+   "class": "external-issue-multitarget",
+   "query": "Plot ellipse with arrow showing rotation\n### Problem\n\nI'm trying to plot an [ellipse](https://matplotlib.org/stable/api/_as_gen/matplotlib.patches.Ellipse.html#matplotlib.patches.Ellipse) together with an arrow showing a rotation clockwise or counterclockwise as it is shown in that image.\n\n![image](https://user-images.githubusercontent.com/17592823/225585208-9a9d31b2-b728-4634-83f2-babfcd15d8cf.png)\n\nThat can ben implement by another optional argument? \n\n### Proposed solution\n\n_No response_\nPlot ellipse with arrow showing rotation\n### Problem\n\nI'm trying to plot an [ellipse](https://matplotlib.org/stable/api/_as_gen/matplotlib.patches.Ellipse.html#matplotlib.patches.Ellipse) together with an arrow showing a rotation clockwise or counterclockwise as it is shown in that image.\n\n![image](https://user-images.githubusercontent.com/17592823/225585208-9a9d31b2-b728-4634-83f2-babfcd15d8cf.png)\n\nThat can ben implement by another optional argument? \n\n### Proposed solution\n\n_No response_",
+   "relevant": [
+    "galleries/examples/shapes_and_collections/ellipse_arrow.py",
+    "lib/matplotlib/patches.py"
+   ],
+   "instance_id": "matplotlib__matplotlib-25779"
+  },
+  {
+   "id": "wk-swebench-026",
+   "class": "external-issue-multitarget",
+   "query": "automatic papersize selection by ps backend is almost certainly broken\nNo minimal example, but the relevant chunk (`backend_ps.py`) is\n```python\npapersize = {'letter': (8.5,11),\n             'legal': (8.5,14),\n             'ledger': (11,17),\n             'a0': (33.11,46.81),\n             'a1': (23.39,33.11),\n             <elided>\n             'a10': (1.02,1.457),\n             'b0': (40.55,57.32),\n             'b1': (28.66,40.55),\n             <elided>\n             'b10': (1.26,1.76)}\n\ndef _get_papertype(w, h):\n    keys = list(six.iterkeys(papersize))\n    keys.sort()\n    keys.reverse()\n    for key in keys:\n        if key.startswith('l'): continue\n        pw, ph = papersize[key]\n        if (w < pw) and (h < ph): return key\n    else:\n        return 'a0'\n```\n\nNote that the sorting is by name, which means that the size is the first one among \"a9, a8, ..., a2, a10, a1, b9, b8, ..., b2, b10, b1\" (in that order) that is larger than the requested size -- which makes no sense.",
+   "relevant": [
+    "lib/matplotlib/backends/backend_ps.py",
+    "lib/matplotlib/rcsetup.py"
+   ],
+   "instance_id": "matplotlib__matplotlib-25785"
+  },
+  {
+   "id": "wk-swebench-027",
+   "class": "external-issue-multitarget",
+   "query": "[MNT]: Do not accept arbitrary positional parameters in Figure.add_axes()\n### Summary\n\n![image](https://user-images.githubusercontent.com/2836374/236839581-2ea9bd5a-0996-4f8d-87c4-775f269fd90f.png)\n\nseen at https://www.modular.com/mojo.\n\n**What are the `False, 1` parameters?** 👀 \n\n- This is not readable\n- I'm surprised this works\n- I suspect extra positional parameters are ignored.\n\nDocumentation: https://matplotlib.org/stable/api/figure_api.html#matplotlib.figure.Figure.add_axes\n\n### Proposed fix\n\nCheck whether the parameters do something.\n\nIf so, document `add_axes` more clearly. if not deprecate extra  positional parameters.",
+   "relevant": [
+    "lib/matplotlib/axes/_axes.py",
+    "lib/matplotlib/figure.py",
+    "lib/matplotlib/pyplot.py"
+   ],
+   "instance_id": "matplotlib__matplotlib-25859"
+  },
+  {
+   "id": "wk-swebench-028",
+   "class": "external-issue-multitarget",
+   "query": "[Bug]: parasite_axes does not properly handle units\n### Bug summary\n\nWhen plotting on a parasite axis using `axes_grid1.parasite_axes`, units are not automatically applied to the parasite axis.\n\n### Code for reproduction\n\n```python\n#!/usr/bin/env python3\n\nfrom mpl_toolkits.axes_grid1 import host_subplot\nfrom mpl_toolkits import axisartist\nimport matplotlib.pyplot as plt\nimport matplotlib.units as units\nimport matplotlib.ticker as ticker\n\nclass Unit:\n    def __init__(self, val):\n        self._val = val\n\nclass Volt(Unit):\n    fmt = \"%0.1f V\"\nclass Amp(Unit):\n    fmt = \"%0.1f A\"\n\nclass UnitConverter(units.ConversionInterface):\n    @staticmethod\n    def convert(value, unit, axis):\n        return [x._val for x in value]\n\n    @staticmethod\n    def axisinfo(unit, axis):\n        return units.AxisInfo(majfmt=ticker.FormatStrFormatter(unit.fmt))\n\n    @staticmethod\n    def default_units(x, axis):\n        return x[0].__class__\n\nunits.registry[Volt] = UnitConverter()\nunits.registry[Amp] = UnitConverter()\n\nhost = host_subplot(111, axes_class=axisartist.Axes)\n\np1, = host.plot([0, 1, 2], [Volt(x) for x in (0, 1, 2)])\n\npar1 = host.twinx()\npar1.axis[\"right\"].major_ticklabels.set_visible(True)\np2, = par1.plot([0, 1, 2], [Amp(x) for x in (0, 3, 2)])\n\nplt.show()\n```\n\n### Actual outcome\n\n<img width=\"708\" alt=\"image\" src=\"https://user-images.githubusercontent.com/115761/160324420-f52b7906-67de-416f-9635-2ca381ffbd37.png\">\n\n### Expected outcome\n\n<img width=\"708\" alt=\"image\" src=\"https://user-images.githubusercontent.com/115761/160324368-43f57af7-4677-4fd8-ad68-3191d32899eb.png\">\n\n### Additional information\n\nAs far as I can tell, this is because `ParasiteAxesBase.cla` contains this line:\n\n```python\nself._get_lines = self._parent_axes._get_lines\n```\n\nSince `_get_lines` contains a reference to its axes instance, this causes `ax2.plot` to attempt to call `update_units` on the host axes instead of the parasite axes. Removing this line appears to fix unit behavior for me, but I don't know why th",
+   "relevant": [
+    "lib/matplotlib/axes/_axes.py",
+    "lib/matplotlib/axes/_base.py",
+    "lib/mpl_toolkits/mplot3d/axes3d.py"
+   ],
+   "instance_id": "matplotlib__matplotlib-26078"
+  },
+  {
+   "id": "wk-swebench-029",
+   "class": "external-issue-multitarget",
+   "query": "imshow() should not modify axes aspect if transform != ax.transData.\nCurrently, imshow() automatically updates the axes aspect via the `aspect` kwarg; its default, None, means `rcParams[\"image.aspect\"]`, which is \"equal\" by default (i.e., square image pixels).\n\nIf the `transform` kwarg is also passed, and set to something else[1] than `ax.transData` (the default), then setting the aspect is clearly not useful (the image is not going to be drawn in data coordinates so it should not affect the relative size of x- and y-data).  In that case, the default of `aspect=None` should just mean \"don't modify the aspect\".\n\n[1] Really, this should be \"something that does not contains transData as a branch\", as in #13642.\n\nThe current behavior is the reason why #14057 and #14117 need to explicitly set the aspect to \"auto\" in or after the last imshow() call (otherwise, some head-scratching occurs).\n\nOn the other hand, making this change would once again lead to some seriously non-obvious interaction between parameters (the meaning of `aspect=None` depends on the value of `transform`), which I'm not sure is great either :/\n\n**Matplotlib version**\n<!--Please specify your platform and versions of the relevant libraries you are using:-->\n  * Operating system: linux\n  * Matplotlib version: master/any\n  * Matplotlib backend (`print(matplotlib.get_backend())`): qt5agg\n  * Python version: 37",
+   "relevant": [
+    "galleries/examples/misc/demo_ribbon_box.py",
+    "lib/matplotlib/axes/_axes.py"
+   ],
+   "instance_id": "matplotlib__matplotlib-26122"
+  },
+  {
+   "id": "wk-swebench-030",
+   "class": "external-issue-multitarget",
+   "query": "[ENH]: Add setters for _AxLine._xy1, ._xy2, ._slope\n### Problem\n\nCurrently the control points / slope of the artist returned by axline() cannot be (publically) modified after being instantiated.  It would be nice if the relevant properties (xy1, xy2, slope) had setters (following normal Artist design).\n\nFor simplicity it is probably enough if we don't let one set xy2 if slope is set and vice-versa (i.e. whether axline is specified by 2 points or by point-and-slope is locked in).  Note that while I do have a use case for changing a previously set xy1/xy2, wanting to switch between the two different representations seems rarer to me(?)\n\nThis would likely also make _AxLine public.\n\n### Proposed solution\n\n_No response_",
+   "relevant": [
+    "lib/matplotlib/axes/_axes.py",
+    "lib/matplotlib/lines.py"
+   ],
+   "instance_id": "matplotlib__matplotlib-26160"
+  },
+  {
+   "id": "wk-swebench-031",
+   "class": "external-issue-multitarget",
+   "query": "[MNT]: Make cyclers indexable and rely on indexing them rather than itertools.cycle\n### Summary\n\nCurrently the prop_cycle code (in _process_plot_var_args) creates an itertools.cycle over the Cycler instance to yield the successive line properties.  itertools.cycle objects are opaque, which creates some difficulties e.g. in _parse_scatter_color_args which needs to use self._get_patches_for_fill.get_next_color to workaround the impossibility to peek at the next color in the cycle without advancing the iterator, and also with pickling (currently we just completely drop the cycler state when pickling/unpickling).\n\nAn alternative would be to drop the use of itertools.cycle and instead simply store in _process_plot_var_args both the Cycler object and an integer index, which simply gets incremented at each use, and add support for indexing Cyclers (perhaps something like `cycler.get_nth(idx)` or forcing the caller to explicitly write `cycler[idx % len(cycler)]`, to avoid confusion with the fact that `len(cycler)` returns the finite, non-cycled length).\nThis would both make peeking at the next color easier, and directly solve the issue of picklability.\n\n### Proposed fix\n\n_No response_",
+   "relevant": [
+    "lib/matplotlib/axes/_base.py",
+    "lib/matplotlib/sankey.py"
+   ],
+   "instance_id": "matplotlib__matplotlib-26341"
+  },
+  {
+   "id": "wk-swebench-032",
+   "class": "external-issue-multitarget",
+   "query": "[Bug]: ContourSet.antialiased attribute not present\n### Bug summary\n\nThe new `ContourSet` does not have an `antialiased` attribute.  This causes failures in [Iris, which checks the attribute](https://github.com/SciTools/iris/blob/5b42f47e71fbeb7861a9df59c8bd8c0be9a340e3/lib/iris/plot.py#L1165).\n\n### Code for reproduction\n\n```python\nimport matplotlib.pyplot as plt\n\ncs = plt.contour([[0, 1], [1, 2]], antialiased=True)\ncs.antialiased\n```\n\n### Actual outcome\n\n```\nTraceback (most recent call last):\n  File \"/contour_antialiased.py\", line 4, in <module>\n    cs.antialiased\nAttributeError: 'QuadContourSet' object has no attribute 'antialiased'. Did you mean: '_antialiaseds'?\n```\n\n### Expected outcome\n\nWith v3.7.1, I can access this attribute.\n\n### Additional information\n\nMarking as release critical, as this is a regression.\n\n### Operating system\n\nRHEL7\n\n### Matplotlib Version\n\nmain\n\n### Matplotlib Backend\n\nQtAgg\n\n### Python version\n\n3.11.4\n\n### Jupyter version\n\nN/A\n\n### Installation\n\ngit checkout",
+   "relevant": [
+    "lib/matplotlib/collections.py",
+    "lib/matplotlib/contour.py"
+   ],
+   "instance_id": "matplotlib__matplotlib-26399"
+  },
+  {
+   "id": "wk-swebench-033",
+   "class": "external-issue-multitarget",
+   "query": "Change PdfPages to default to keep_empty=False and eventually deprecate keep_empty\nPdfPages has an option, `keep_empty`, that sets whether a PdfPages object with *zero* figures is written to the disk at all or not.  This was introduced in #2453; previously PdfPages behaved as if `keep_empty=True` (and this was left the default to maintain backcompat).\n\nIn fact, a pdf file with zero pages is simply not a valid pdf document.  See e.g. the pdf standard (https://www.adobe.com/content/dam/acom/en/devnet/acrobat/pdfs/pdf_reference_1-7.pdf) p. 33: \"A PDF document consists of a collection of objects that together describe the appearance of *one or more pages*...\" (emphasis mine).  Or one can simply check that the empty file created by `PdfPages(\"/tmp/foo.pdf\").close()` is indeed deemed invalid (error-on-open) by at least Acrobat, mupdf, and xpdf.\n\nThus I propose to eventually stop generating such invalid files at all via switching the default value to `keep_empty=False` and eventually killing the kwarg (deprecation strategy TBD, perhaps warn (with a suppress_warning kwarg) if such a file would have been created, yada yada).\n\n(Apparently multipage support in mplcairo is getting used, and cairo cannot generate zero-page pdfs, so that's how I found out about this...)",
+   "relevant": [
+    "lib/matplotlib/backends/backend_pdf.py",
+    "lib/matplotlib/backends/backend_pgf.py"
+   ],
+   "instance_id": "matplotlib__matplotlib-26469"
+  },
+  {
+   "id": "wk-swebench-034",
+   "class": "external-issue-multitarget",
+   "query": "Switching to inline backend closes GUI windows\n<!--To help us understand and resolve your issue, please fill out the form to the best of your ability.-->\n<!--You can feel free to delete the sections that do not apply.-->\n\n### Bug report\n\n**Bug summary**\n\nWhen a plot is made with the `qt5` backend on and then the backend is changed to `inline`, the active plot window(s) are closed. This makes it very difficult to switch cleanly between backends within a notebook. The two mediocre workarounds I can see are:\n - always specify the backend before plotting (since you can't automatically \"switch back\")\n - use `plt.show(block=True)` and switch back to `inline` after the user is done with the GUI figure. This has the downside of locking the Notebook execution while the figure is live.\n\n**Code for reproduction**\n\nThe linked gist shows what I'd like to accomplish which is a context manager that enables matplotlib plotting in a GUI window from within a Notebook that is otherwise using the `inline` backend. Basically I want the notebook to use inline (for a variety of reasons), but I occasionally wish I could interact with the data in a separate figure. \nhttps://gist.github.com/flutefreak7/65d824358122360911e2d4c43085007a\n\nAs a side note, easy switching between `inline` and `notebook`/`widget` backends would also scratch part of this itch, but the interactive notebook backends still don't enable full screen usage or easily throwing a plot on another monitor. `ipyvolume` has full screen figured out, so that seems doable.\n\nHere's the context manager I wish worked:\n```python\n# Paste your code here\n@contextmanager\ndef window(block=False):\n    %matplotlib qt5\n    plt.ioff()\n    yield\n    plt.show()\n    # The switch back to inline closes the qt5 plot\n    plt.ion()\n    %matplotlib inline\n\nwith window():\n    plt.plot([1, 3, 2])\n```\n\n**Actual outcome**\n\nThe outcome of the above code is that a plot window flashes into existence for a split second, then is closed when the `%matplotlib inli",
+   "relevant": [
+    "lib/matplotlib/backend_bases.py",
+    "lib/matplotlib/pyplot.py"
+   ],
+   "instance_id": "matplotlib__matplotlib-26472"
+  },
+  {
+   "id": "wk-swebench-035",
+   "class": "external-issue-multitarget",
+   "query": "Postscript backend gives wrong page sizes\n### Bug report\n\n**Bug summary**\n\nWhen creating a Figure of exactly A4 size, the PS backend chooses \"letter\" as document type, leading to additional borders of the output in x direction and undesired cropping in y direction.\n\n**Code for reproduction**\n\n```python\nimport matplotlib as mpl\nmpl.use(\"PS\")\n\nimport matplotlib.pyplot as plt\n\n# Use \"exact\" A4 paper size in inches as used in PS backend.\n\n# In fact, it is wrong, because it is rounded to only two digits,\n# where actually the ISO standardized values (ISO 216) are given\n# in millimeters.\n\nA4_SIZE_IN = (8.27, 11.69)\n\ndef get_empty_page(figsize):\n    fig, ax = plt.subplots(\n        subplot_kw={\n            \"position\": (0, 0, 1, 1),\n            \"autoscale_on\": False,\n            \"xmargin\": 0,\n            \"ymargin\": 0,\n        },\n        figsize=figsize\n    )\n    fig.dpi = 72\n    ax.tick_params(direction=\"in\")\n    ax.set_axis_off()  # turns off ticks, labels, frame, grid\n    return fig, ax\n\nfig, ax = get_empty_page(figsize=A4_SIZE_IN)\n\n# Put blue circles exactly in the corners of the figure.\n# They shall appear as quarter circles in the output.\nax.plot([0, 1], [1, 0], \"bo\", ms=100)\n\nfig.savefig(\"size_wo_papertype.ps\")\nfig.savefig(\"size_w_papertype.ps\", papertype=\"a4\")\n```\n\n**Actual outcome**\n\nWhen not specifying the papertype explicitly, the PS backend chooses \"letter\" format as can be seen from the resulting postscript output. It should, instead, choose A4 format. When specifying the papertype explicitly, the output looks fine.\n\n**Expected outcome**\n\nThe PS backend should choose A4 format if the Figure is exactly this size. Anyway, nothing should ever be cropped off the Figure. If the Figure does not fit one papertype, the next larger one should be chosen.\nI also do not understand why the output of the PS backend is restricted to a handfull of explicit paper sizes in the first place. Postscript does well support arbitrary page sizes. Can someone explain why matplotlib chose t",
+   "relevant": [
+    "lib/matplotlib/backends/backend_ps.py",
+    "lib/matplotlib/rcsetup.py"
+   ],
+   "instance_id": "matplotlib__matplotlib-26479"
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+mode,policy,budget,n,n_success,success_at_budget,mean_reads_to_success,mean_reads_consumed,parse_failures,model_calls,parse_failure_rate
+monolithic,llm,5,20,12,0.6,2.25,2.25,0,65,0.0
+monolithic,llm,10,20,14,0.7,2.7143,2.7,0,74,0.0
+monolithic,llm,20,20,13,0.65,2.6154,2.55,0,71,0.0
+monolithic,llm,40,20,12,0.6,2.4167,2.35,0,67,0.0
+sharded:directory,llm,5,20,12,0.6,2.0833,2.0,0,89,0.0
+sharded:directory,llm,10,20,14,0.7,2.2143,2.25,0,94,0.0
+sharded:directory,llm,20,20,13,0.65,3.0,2.7,0,104,0.0
+sharded:directory,llm,40,20,13,0.65,2.1538,2.1,0,80,0.0

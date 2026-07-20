@@ -1,0 +1,11 @@
+{
+  "k": 5,
+  "queries": [
+    {"id": "ex1", "class": "exact", "query": "attention mechanism", "relevant": ["attention-mechanism"]},
+    {"id": "ex2", "class": "exact", "query": "sqlite fts5 full text search", "relevant": ["sqlite-fts5"]},
+    {"id": "ex3", "class": "semantic", "query": "shrink the key value cache for long context inference", "relevant": ["kv-cache-compression"]},
+    {"id": "ex4", "class": "semantic", "query": "markdown notes app with wikilinks and graph view", "relevant": ["obsidian"]},
+    {"id": "ex5", "class": "provenance", "query": "bm25 ranking with column weights and tokenizers", "relevant": ["sqlite-fts5"]},
+    {"id": "ex6", "class": "multihop", "query": "local retrieval layer using bm25 and pagerank over wikilinks", "relevant": ["vault-search", "sqlite-fts5"]}
+  ]
+}

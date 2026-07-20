@@ -1,0 +1,132 @@
+{
+  "backend": "standard",
+  "backend_stats": {
+    "api_requests": 455,
+    "empty_contents": 0,
+    "retries": 2,
+    "served_models": [
+      "Qwen/Qwen3.5-27B"
+    ],
+    "worker_count": 8
+  },
+  "containers": [
+    "packages"
+  ],
+  "corpus": "react",
+  "csv": "kb-bench-root/kb_bench/data/agent-trace-capability-curve-Qwen_Qwen3.5-27B-react.csv",
+  "gen_config": {
+    "max_completion_tokens": null,
+    "max_tokens": 1024,
+    "temperature": 0,
+    "workers": 8
+  },
+  "gold": "kb-bench-root/kb_bench/gold/codebase_queries.json",
+  "kind": "parallel-llm",
+  "manifest_style": "descriptive",
+  "model": "Qwen/Qwen3.5-27B",
+  "n_episodes": 56,
+  "n_files": 6582,
+  "n_queries": 28,
+  "repo": "kb-bench-root/kb_bench/.cache/repos/react",
+  "rows": [
+    {
+      "budget": 10,
+      "digest": "7392476240f19303d6a398c323e55981afffbb6f76f905b502dc79c5f99105e5",
+      "mean_reads_consumed": 9.6786,
+      "mean_reads_to_success": 1.0,
+      "mode": "monolithic",
+      "model_calls": 299,
+      "n": 28,
+      "n_success": 1,
+      "parse_failure_rate": 0.0,
+      "parse_failures": 0,
+      "policy": "llm",
+      "run_index": 1,
+      "success_at_budget": 0.0357
+    },
+    {
+      "budget": 10,
+      "digest": "3282d6fe219089b938ebb0e5cd844573cb16ac931a4e9e175501e25d5656534a",
+      "mean_reads_consumed": 4.0,
+      "mean_reads_to_success": 3.8077,
+      "mode": "sharded:directory",
+      "model_calls": 146,
+      "n": 28,
+      "n_success": 26,
+      "parse_failure_rate": 0.0,
+      "parse_failures": 0,
+      "policy": "llm",
+      "run_index": 1,
+      "success_at_budget": 0.9286
+    }
+  ],
+  "run_digests": [
+    {
+      "digest": "1016115680573325a101da7dfc35b124d8fa3cb688599e4e887f683d4d1c84c8",
+      "run_index": 1
+    }
+  ],
+  "skip_dirs": [
+    ".cache",
+    ".git",
+    ".next",
+    ".yarn",
+    "__pycache__",
+    "build",
+    "coverage",
+    "dist",
+    "node_modules",
+    "out"
+  ],
+  "traces": "kb-bench-root/results/agent-trace-capability-curve-Qwen_Qwen3.5-27B-react-traces.jsonl",
+  "worker_stats": [
+    {
+      "api_requests": 61,
+      "empty_contents": 0,
+      "retries": 0,
+      "served_model": "Qwen/Qwen3.5-27B"
+    },
+    {
+      "api_requests": 66,
+      "empty_contents": 0,
+      "retries": 1,
+      "served_model": "Qwen/Qwen3.5-27B"
+    },
+    {
+      "api_requests": 55,
+      "empty_contents": 0,
+      "retries": 0,
+      "served_model": "Qwen/Qwen3.5-27B"
+    },
+    {
+      "api_requests": 54,
+      "empty_contents": 0,
+      "retries": 0,
+      "served_model": "Qwen/Qwen3.5-27B"
+    },
+    {
+      "api_requests": 56,
+      "empty_contents": 0,
+      "retries": 1,
+      "served_model": "Qwen/Qwen3.5-27B"
+    },
+    {
+      "api_requests": 56,
+      "empty_contents": 0,
+      "retries": 0,
+      "served_model": "Qwen/Qwen3.5-27B"
+    },
+    {
+      "api_requests": 59,
+      "empty_contents": 0,
+      "retries": 0,
+      "served_model": "Qwen/Qwen3.5-27B"
+    },
+    {
+      "api_requests": 48,
+      "empty_contents": 0,
+      "retries": 0,
+      "served_model": "Qwen/Qwen3.5-27B"
+    }
+  ]
+}

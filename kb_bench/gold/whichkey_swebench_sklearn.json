@@ -1,0 +1,236 @@
+{
+ "repo": "scikit-learn/scikit-learn",
+ "commit": "swebench-full@mixed-pins",
+ "k": 10,
+ "_class": "external-issue-multitarget",
+ "_protocol": "EXTERNALLY-AUTHORED MULTI-TARGET gold (which-key OOS). Queries are GitHub issue texts from the full princeton-nlp/SWE-bench; relevant = the SET of .py files the developer fix patch modifies (2-5, present in the pinned clone). Nothing authored by us. Frozen + content-hashed; consumed by the UNCHANGED whichkey_corpus.py.",
+ "_source": {
+  "dataset": "princeton-nlp/SWE-bench",
+  "split": "test(full)",
+  "dataset_sha": "e48e2bd1e9fecd5bbd641e9414ac59da9f2e69f6",
+  "parquet_file": "data/test-00000-of-00001.parquet",
+  "min_files": 2,
+  "max_files": 5
+ },
+ "_corpus": {
+  "n_queries": 21
+ },
+ "_content_hash": "sha256:cc6adb551519da6dfbefd8c196f1ed001a0f069f7a038a98a19f7557bbc9ae2b",
+ "queries": [
+  {
+   "id": "wk-swebench-001",
+   "class": "external-issue-multitarget",
+   "query": "TfidfVectorizer dtype argument ignored\n#### Description\nTfidfVectorizer's fit/fit_transform output is always np.float64 instead of the specified dtype\n\n#### Steps/Code to Reproduce\n```py\nfrom sklearn.feature_extraction.text import TfidfVectorizer\ntest = TfidfVectorizer(dtype=np.float32)\nprint(test.fit_transform([\"Help I have a bug\"]).dtype)\n```\n\n#### Expected Results\n```py\ndtype('float32')\n```\n\n#### Actual Results\n```py\ndtype('float64')\n```\n\n#### Versions\n```\nDarwin-17.2.0-x86_64-i386-64bit\nPython 3.6.1 |Anaconda 4.4.0 (x86_64)| (default, May 11 2017, 13:04:09) \n[GCC 4.2.1 Compatible Apple LLVM 6.0 (clang-600.0.57)]\nNumPy 1.13.3\nSciPy 1.0.0\nScikit-Learn 0.19.0\n```\n  \nFitFailedWarning raised by cross validation could do with better message\nCurrent message says \"Classifier fit failed\" but the estimator is not necessarily a classifier. (Perhaps that's too pedantic of me...)\n\n`%r` is not technically the best way to display an error message. We could either use `traceback.format_exc` and include the whole traceback; or we can use `traceback.format_exception_only` to print it properly (though I think this is the same as `\"%s: %s\" % (type(exc), exc)`).\n\nAnother thing we can consider, now that `_fit_and_score` provides structured results to `*SearchCV` and `cross_validate`, is to store the full traceback in some array of `*SearchCV.cv_results_`.",
+   "relevant": [
+    "sklearn/exceptions.py",
+    "sklearn/model_selection/_validation.py"
+   ],
+   "instance_id": "scikit-learn__scikit-learn-10382"
+  },
+  {
+   "id": "wk-swebench-002",
+   "class": "external-issue-multitarget",
+   "query": "Move imputation out of preprocessing\nWhile we're considering additional imputers, I've wondered whether preprocessing is the right place for it. Yes, it is a preprocessing step before other learning, but it often makes use of other supervised and unsupervised learners and hence is a learning task of its own. And preprocessing is getting a bit cramped.\n\nWe could also do as with other models and have imputers appear in modules on the basis of how they work rather than function: `KNNImputer` could appear in neighbors for instance. `MICE` could appear where..? And the basic `Imputer` in dummy? probably not.\n\nIn practice I think it is more useful for users to `import sklearn.impute`, akin to our clusterers and decomposition, and unlike our predictors and outlier detectors that are grouped by algorithm.",
+   "relevant": [
+    "sklearn/__init__.py",
+    "sklearn/utils/estimator_checks.py"
+   ],
+   "instance_id": "scikit-learn__scikit-learn-10483"
+  },
+  {
+   "id": "wk-swebench-003",
+   "class": "external-issue-multitarget",
+   "query": "increment_mean_and_var can now handle NaN values\n<!--\nThanks for contributing a pull request! Please ensure you have taken a look at\nthe contribution guidelines: https://github.com/scikit-learn/scikit-learn/blob/master/CONTRIBUTING.md#pull-request-checklist\n-->\n\n#### Reference Issues/PRs\n<!--\nExample: Fixes #1234. See also #3456.\nPlease use keywords (e.g., Fixes) to create link to the issues or pull requests\nyou resolved, so that they will automatically be closed when your pull request\nis merged. See https://github.com/blog/1506-closing-issues-via-pull-requests\n-->\n#10457 check if incremental_mean_and_var gives a green tick without failing in numerical_stability\n\n#### What does this implement/fix? Explain your changes.\n\n#### Any other comments?\n\n<!--\nPlease be aware that we are a loose team of volunteers so patience is\nnecessary; assistance handling other issues is very welcome. We value\nall user contributions, no matter how minor they are. If we are slow to\nreview, either the pull request needs some benchmarking, tinkering,\nconvincing, etc. or more likely the reviewers are simply busy. In either\ncase, we ask for your understanding during the review process.\nFor more information, see our FAQ on this topic:\nhttp://scikit-learn.org/dev/faq.html#why-is-my-pull-request-not-getting-any-attention.\n\nThanks for contributing!\n-->",
+   "relevant": [
+    "sklearn/utils/estimator_checks.py",
+    "sklearn/utils/extmath.py",
+    "sklearn/utils/sparsefuncs.py"
+   ],
+   "instance_id": "scikit-learn__scikit-learn-11206"
+  },
+  {
+   "id": "wk-swebench-004",
+   "class": "external-issue-multitarget",
+   "query": "_BaseCompostion._set_params broken where there are no estimators\n`_BaseCompostion._set_params` raises an error when the composition has no estimators.\n\nThis is a marginal case, but it might be interesting to support alongside #11315.\n\n```py\n>>> from sklearn.compose import ColumnTransformer\n>>> ColumnTransformer([]).set_params(n_jobs=2)\nTraceback (most recent call last):\n  File \"<stdin>\", line 1, in <module>\n  File \"/Users/joel/repos/scikit-learn/sklearn/compose/_column_transformer.py\", line 181, in set_params\n    self._set_params('_transformers', **kwargs)\n  File \"/Users/joel/repos/scikit-learn/sklearn/utils/metaestimators.py\", line 44, in _set_params\n    names, _ = zip(*getattr(self, attr))\nValueError: not enough values to unpack (expected 2, got 0)\n```",
+   "relevant": [
+    "sklearn/compose/_column_transformer.py",
+    "sklearn/utils/metaestimators.py"
+   ],
+   "instance_id": "scikit-learn__scikit-learn-11315"
+  },
+  {
+   "id": "wk-swebench-005",
+   "class": "external-issue-multitarget",
+   "query": "Add sklearn.show_versions() similar to pandas.show_versions (with numpy blas binding info)\nSome numeric issues are related to the specific blas that numpy is using. I'm wondering if it makes sense to add the relevant ``system_info`` invocations to the template to make it easier for people to report.",
+   "relevant": [
+    "sklearn/__init__.py",
+    "sklearn/utils/_show_versions.py"
+   ],
+   "instance_id": "scikit-learn__scikit-learn-11596"
+  },
+  {
+   "id": "wk-swebench-006",
+   "class": "external-issue-multitarget",
+   "query": "Is there any reason for SelectFromModel.transform to use force_all_finite=True in check_array?\n### Description\nSelectFromModel's transform raises ValueError if any value is infinite or NaN - however the values aren't actually used anywhere, so it seems to me that this check (check_array using default True value for parameter force_all_finite) could be lifted. as some models are capable of working with such values (e.g. tree based models should handle infinities properly). This could also apply to some other feature selection methods.",
+   "relevant": [
+    "sklearn/feature_selection/_base.py",
+    "sklearn/feature_selection/_from_model.py",
+    "sklearn/feature_selection/_rfe.py",
+    "sklearn/feature_selection/_variance_threshold.py"
+   ],
+   "instance_id": "scikit-learn__scikit-learn-11635"
+  },
+  {
+   "id": "wk-swebench-007",
+   "class": "external-issue-multitarget",
+   "query": "SVC.decision_function disagrees with predict\nIn ``SVC`` with ``decision_function_shape=\"ovr\"`` argmax of the decision function is not the same as ``predict``. This is related to the tie-breaking mentioned in #8276.\n\nThe ``decision_function`` now includes tie-breaking, which the ``predict`` doesn't.\nI'm not sure the tie-breaking is good, but we should be consistent either way.",
+   "relevant": [
+    "examples/svm/plot_svm_tie_breaking.py",
+    "sklearn/model_selection/_search.py"
+   ],
+   "instance_id": "scikit-learn__scikit-learn-12557"
+  },
+  {
+   "id": "wk-swebench-008",
+   "class": "external-issue-multitarget",
+   "query": "StandardScaler fit overflows on float16\n#### Description\n\nWhen using StandardScaler on a large float16 numpy array the mean and std calculation overflows. I can convert the array to a larger precision but when working with a larger dataset the memory saved by using float16 on smaller numbers kind of matter. The error is mostly on numpy. Adding the dtype on the mean/std calculation does it but I'm not sure if that how people here would like to do it.\n\n#### Steps/Code to Reproduce\n\n```python\nfrom sklearn.preprocessing import StandardScaler\n\nsample = np.full([10_000_000, 1], 10.0, dtype=np.float16)\nStandardScaler().fit_transform(sample)\n```\n\n#### Expected Results\n\nThe normalized array\n\n#### Actual Results\n\n```\n/opt/conda/lib/python3.6/site-packages/numpy/core/_methods.py:36: RuntimeWarning: overflow encountered in reduce\n  return umr_sum(a, axis, dtype, out, keepdims, initial)\n/opt/conda/lib/python3.6/site-packages/numpy/core/fromnumeric.py:86: RuntimeWarning: overflow encountered in reduce\n  return ufunc.reduce(obj, axis, dtype, out, **passkwargs)\n/opt/conda/lib/python3.6/site-packages/numpy/core/_methods.py:36: RuntimeWarning: overflow encountered in reduce\n  return umr_sum(a, axis, dtype, out, keepdims, initial)\n/opt/conda/lib/python3.6/site-packages/sklearn/preprocessing/data.py:765: RuntimeWarning: invalid value encountered in true_divide\n  X /= self.scale_\n\narray([[nan],\n       [nan],\n       [nan],\n       ...,\n       [nan],\n       [nan],\n       [nan]], dtype=float16)\n```\n\n#### Versions\n\n```\nSystem:\n    python: 3.6.6 |Anaconda, Inc.| (default, Oct  9 2018, 12:34:16)  [GCC 7.3.0]\nexecutable: /opt/conda/bin/python\n   machine: Linux-4.9.0-5-amd64-x86_64-with-debian-9.4\n\nBLAS:\n    macros: SCIPY_MKL_H=None, HAVE_CBLAS=None\n  lib_dirs: /opt/conda/lib\ncblas_libs: mkl_rt, pthread\n\nPython deps:\n       pip: 18.1\nsetuptools: 39.1.0\n   sklearn: 0.20.2\n     numpy: 1.16.0\n     scipy: 1.1.0\n    Cython: 0.29.2\n    pandas: 0.23.4\n```",
+   "relevant": [
+    "sklearn/utils/extmath.py",
+    "sklearn/utils/validation.py"
+   ],
+   "instance_id": "scikit-learn__scikit-learn-13010"
+  },
+  {
+   "id": "wk-swebench-009",
+   "class": "external-issue-multitarget",
+   "query": "Different r2_score multioutput default in r2_score and base.RegressorMixin\nWe've changed multioutput default in r2_score to \"uniform_average\" in 0.19, but in base.RegressorMixin, we still use ``multioutput='variance_weighted'`` (#5143).\nAlso see the strange things below:\nhttps://github.com/scikit-learn/scikit-learn/blob/4603e481e9ac67eaf906ae5936263b675ba9bc9c/sklearn/multioutput.py#L283-L286",
+   "relevant": [
+    "sklearn/base.py",
+    "sklearn/multioutput.py"
+   ],
+   "instance_id": "scikit-learn__scikit-learn-13157"
+  },
+  {
+   "id": "wk-swebench-010",
+   "class": "external-issue-multitarget",
+   "query": "Stratified subsampler utility?\nI have some data `X` and `y` that I want to subsample (i.e. only keep a subset of the samples) in a stratified way.\n\nUsing something like \n\n```py\n_, X_sub, _, y_sub = train_test_split(\n    X, y, stratify=stratify, train_size=None, test_size=n_samples_sub)\n```\n\nis almost what I need. But that will error if:\n\n- I happen to want exactly `X.shape[0]` samples (`ValueError: test_size=60 should be either positive and smaller than the number of samples`)\n- I want something close to `X.shape[0]` which is not enough to have a stratified test or train set (`ValueError: The train_size = 1 should be greater or equal to the number of classes = 2`)\n\n----\n\n~~Would it make sense to add a `subsample()` util?\nAnother option would be to add a `bypass_checks` to `train_test_split`~~\n\nBasically what I need is a `stratify` option to `utils.resample`, that's probably the most appropriate place to introduce this.",
+   "relevant": [
+    "sklearn/model_selection/_split.py",
+    "sklearn/utils/__init__.py"
+   ],
+   "instance_id": "scikit-learn__scikit-learn-13549"
+  },
+  {
+   "id": "wk-swebench-011",
+   "class": "external-issue-multitarget",
+   "query": "GBDTs should bin train and validation data separately? \nIn the new GBDTs we bin the data before calling `train_test_split()` (for early-stopping).\n\nThat means that the validation set is also used to find the bin thresholds (it is of course not used to find the split points!).\n\nI feel like the \"data leak\" is very minimal, but it seems more correct to bin X_train and X_val separately.\n\n@ogrisel WDYT?",
+   "relevant": [
+    "sklearn/ensemble/_hist_gradient_boosting/binning.py",
+    "sklearn/ensemble/_hist_gradient_boosting/gradient_boosting.py"
+   ],
+   "instance_id": "scikit-learn__scikit-learn-13933"
+  },
+  {
+   "id": "wk-swebench-012",
+   "class": "external-issue-multitarget",
+   "query": "Design of add_indicator in SimpleImputer may fail when running cross validation\n<!--\nIf your issue is a usage question, submit it here instead:\n- StackOverflow with the scikit-learn tag: https://stackoverflow.com/questions/tagged/scikit-learn\n- Mailing List: https://mail.python.org/mailman/listinfo/scikit-learn\nFor more information, see User Questions: http://scikit-learn.org/stable/support.html#user-questions\n-->\n\n<!-- Instructions For Filing a Bug: https://github.com/scikit-learn/scikit-learn/blob/master/CONTRIBUTING.md#filing-bugs -->\n\n#### Description\n<!-- Example: Joblib Error thrown when calling fit on LatentDirichletAllocation with evaluate_every > 0-->\nThe design of `add_indicator` depends on missing values exist in the training data. This will break cross validation.\n\n#### Steps/Code to Reproduce\n<!--\nExample:\n```python\nfrom sklearn.feature_extraction.text import CountVectorizer\nfrom sklearn.decomposition import LatentDirichletAllocation\n\ndocs = [\"Help I have a bug\" for i in range(1000)]\n\nvectorizer = CountVectorizer(input=docs, analyzer='word')\nlda_features = vectorizer.fit_transform(docs)\n\nlda_model = LatentDirichletAllocation(\n    n_topics=10,\n    learning_method='online',\n    evaluate_every=10,\n    n_jobs=4,\n)\nmodel = lda_model.fit(lda_features)\n```\nIf the code is too long, feel free to put it in a public gist and link\nit in the issue: https://gist.github.com\n-->\n```py\nimport numpy as np\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.model_selection import PredefinedSplit\nfrom sklearn.model_selection import cross_val_score\nfrom sklearn.pipeline import make_pipeline\n\nX = np.array([[1, 2, 3, np.nan]]).T\ny = np.array([0, 0, 1, 1])\ntest_fold = np.array([0, 1, 0, 1])\n\nps = PredefinedSplit(test_fold)\npipe1 = make_pipeline(SimpleImputer(add_indicator=True), \n                      LogisticRegression(solver='lbfgs'))\n\ncross_val_score(pipe1, X, y, cv=ps)\n```\n\n#### Expected Results\n<!-- Example: No error i",
+   "relevant": [
+    "sklearn/impute/_base.py",
+    "sklearn/impute/_iterative.py"
+   ],
+   "instance_id": "scikit-learn__scikit-learn-13974"
+  },
+  {
+   "id": "wk-swebench-013",
+   "class": "external-issue-multitarget",
+   "query": "Zero division error in HistGradientBoosting\n```python\nfrom sklearn.datasets import fetch_openml\nfrom sklearn.model_selection import cross_val_score\nfrom sklearn.experimental import enable_hist_gradient_boosting\nfrom sklearn.ensemble import HistGradientBoostingClassifier\n\nimport numpy as np\n\n# one hundred plants - margin\nbunch = fetch_openml(data_id=1491)\nX = bunch.data\ny = bunch.target\n\nres = cross_val_score(HistGradientBoostingClassifier(max_iter=100, min_samples_leaf=5), X, y)\nnp.mean(res)\n```\nNaN\n\nThis dataset is a bit weird in that it has 100 classes with 16 samples each. The default parameter don't work very well but we should fail more gacefully.\n\ncc @NicolasHug",
+   "relevant": [
+    "sklearn/ensemble/_hist_gradient_boosting/grower.py",
+    "sklearn/utils/estimator_checks.py"
+   ],
+   "instance_id": "scikit-learn__scikit-learn-14024"
+  },
+  {
+   "id": "wk-swebench-014",
+   "class": "external-issue-multitarget",
+   "query": "Cloning custom transform replaces values in __init__ dictionary\n<!--\nIf your issue is a usage question, submit it here instead:\n- StackOverflow with the scikit-learn tag: https://stackoverflow.com/questions/tagged/scikit-learn\n- Mailing List: https://mail.python.org/mailman/listinfo/scikit-learn\nFor more information, see User Questions: http://scikit-learn.org/stable/support.html#user-questions\n-->\n\n<!-- Instructions For Filing a Bug: https://github.com/scikit-learn/scikit-learn/blob/master/CONTRIBUTING.md#filing-bugs -->\n\n#### Description\n<!-- Example: Joblib Error thrown when calling fit on LatentDirichletAllocation with evaluate_every > 0-->\nLet us say we have a custom transform `A` that has some arguments. When the `A` is instantiated, these arguments are set in the init. \n\nWhen we clone `A` (as happens in `cross_val_score`, for example), the arguments get copied successfully. \n\nHowever, if the arguments are sent to a structure such as a dictionary, the clone replaces them with None.  \n\nIn cases where None does not cause errors, this creates a silent error, as the cloned version of `A` will run, producing different results from its original version (which is how I ran into this problem in the first place). \n\nFully replicable example follows. \n\n#### Steps/Code to Reproduce\n```\nfrom sklearn.base import BaseEstimator, TransformerMixin\nfrom sklearn.base import clone\n\nclass MyTransformA(BaseEstimator, TransformerMixin):\n    \n    def __init__(self, n_cols_to_keep):\n        self.cols_to_keep_dict = {'n_cols': n_cols_to_keep}  \n    \n    def fit(self, X, *_):\n        return self \n        \n    def transform(self, X, *_):\n        return X\n    \n    \nclass MyTransformB(BaseEstimator, TransformerMixin):\n\n    def __init__(self, n_cols_to_keep):\n        self.n_cols_to_keep = n_cols_to_keep  # <--- this time we save the input immediately \n        self.cols_to_keep_dict = {'n_cols': self.n_cols_to_keep}  \n    \n    def fit(self, X, *_):\n        return self \n        \n    def transf",
+   "relevant": [
+    "sklearn/base.py",
+    "sklearn/gaussian_process/kernels.py",
+    "sklearn/pipeline.py"
+   ],
+   "instance_id": "scikit-learn__scikit-learn-14464"
+  },
+  {
+   "id": "wk-swebench-015",
+   "class": "external-issue-multitarget",
+   "query": "GridSearchCV saves all fitted estimator in cv_results['params'] when params are estimators\n#### Description\nI use GridSearchCV to optimize the hyperparameters of a pipeline. I set the param grid by inputing transformers or estimators at different steps of the pipeline, following the Pipeline documentation:\n\n> A step’s estimator may be replaced entirely by setting the parameter with its name to another estimator, or a transformer removed by setting to None.\n\nI couldn't figure why dumping cv_results_ would take so much memory on disk. It happens that cv_results_['params'] and all cv_results_['param_*'] objects contains fitted estimators, as much as there are points on my grid.\n\nThis bug should happen only when n_jobs = 1 (which is my usecase).\n\nI don't think this is intended (else the arguments and attributes _refit_ and _best_\\__estimator_ wouldn't be used).\n\nMy guess is that during the grid search, those estimator's aren't cloned before use (which could be a problem if using the same grid search several times, because estimators passed in the next grid would be fitted...).\n\n#### Version: 0.19.0",
+   "relevant": [
+    "sklearn/model_selection/_search.py",
+    "sklearn/model_selection/_validation.py"
+   ],
+   "instance_id": "scikit-learn__scikit-learn-15096"
+  },
+  {
+   "id": "wk-swebench-016",
+   "class": "external-issue-multitarget",
+   "query": "ENH: add normalize parameter to metrics.classification.confusion_matrix\nAllows to get a normalized confusion matrix directly from the function\ncall. I use `confusion_matrix` frequently and find the need to always\nnormalize the matrix manually maybe unnecessary.\n\nI am aware of the fact that other functions like `accuracy_score` already\nhave this exact functionality implemented, so probably the lack of the\n`normalize` parameter is intentional and I'm missing the why. But in case\nits not intentional you might find this contribution useful :).",
+   "relevant": [
+    "sklearn/metrics/_classification.py",
+    "sklearn/metrics/_plot/confusion_matrix.py"
+   ],
+   "instance_id": "scikit-learn__scikit-learn-15625"
+  },
+  {
+   "id": "wk-swebench-017",
+   "class": "external-issue-multitarget",
+   "query": "Preserving dtypes for DataFrame output by transformers that do not modify the input values\n### Describe the workflow you want to enable\n\nIt would be nice to optionally preserve the dtypes of the input using pandas output for transformers #72.\nDtypes can contain information relevant for later steps of the analyses. \nE.g. if I include pd.categorical columns to represent ordinal data and then select features using a sklearn transformer the columns will loose their categorical dtype. This means I loose important information for later analyses steps. \nThis is not only relevant for the categorical dtypes, but could expand to others dtypes (existing, future and custom). \nFurthermore, this would allow to sequentially use ColumnTransformer  while preserving the dtypes (maybe related to #24182).\n\nCurrently, this behavior is not given as one can see with this code snippet (minimal example for illustration purposes): \n```python \nimport numpy as np\nfrom sklearn.datasets import load_iris\nfrom sklearn.feature_selection import SelectKBest\nfrom sklearn.feature_selection import chi2\n\nX, y = load_iris(return_X_y=True, as_frame=True)\nX = X.astype(\n   {\n       \"petal width (cm)\": np.float16,\n       \"petal length (cm)\": np.float16,\n   }\n)\nX[\"cat\"] = y.astype(\"category\")\n\nselector = SelectKBest(chi2, k=2)\nselector.set_output(transform=\"pandas\")\nX_out = selector.fit_transform(X, y)\nprint(X_out.dtypes)\n\n```\nOutput (using sklearn version '1.2.dev0'):\n```\npetal length (cm)    float64\ncat                  float64\ndtype: object\n```\n\nThe ouput shows that both the `category` and `np.float16` are converted to `np.float64` in the dataframe output.\n\n### Describe your proposed solution\n\nMaybe one could adjust the `set_output` to also allow to preserve the dtypes.\nThis would mean one changes the `_SetOutputMixin` to add: \n* another argument `dtypes` to `_wrap_in_pandas_container`. \n* If not None the outputted dataframe uses `astype` to set the `dtypes`. \n\nThe `dtypes` of the `original_input` could be",
+   "relevant": [
+    "sklearn/base.py",
+    "sklearn/feature_selection/_base.py"
+   ],
+   "instance_id": "scikit-learn__scikit-learn-25102"
+  },
+  {
+   "id": "wk-swebench-018",
+   "class": "external-issue-multitarget",
+   "query": "Make error message uniform when calling `get_feature_names_out` before `fit`\nWhile working #24838, we found out that we are not consistent with the error type and message when calling `get_feature_names_out` before `fit`.\n\nFrom @jpangas:\n> Here is the updated list of the estimators that raise inconsistent errors when `get_feature_names_out` is called before `fit`. Currently, these estimators have been whitelisted. Before we submit any PR for a particular estimator, we can remove the estimator from the list and run the test in #25223 to check if the code we submitted has raised the correct `NotFittedError`.\n\n> Remember to add your estimator and PR in the same change log entry in `v1.3.rst` introduced in #25294.\nPlease link the PRs you'll make with this issue so that I can update this list for all of us to know which estimators have been worked on:\n\n- [x] AdditiveChi2Sampler() #25291 \n- [x] Binarizer()  #25294\n- [x] MaxAbsScaler() #25294\n- [x] MinMaxScaler() #25294\n- [x] Normalizer()  #25294\n- [x] OrdinalEncoder()  #25294\n- [x] PowerTransformer() #25294\n- [x] QuantileTransformer()  #25294\n- [x] RobustScaler() #25294\n- [x] StackingClassifier() #25324\n- [x] StackingRegressor() #25324\n- [x] StandardScaler() #25294\n- [x] TfidfTransformer()  #25294\n- [x] VotingClassifier() #25324 \n- [x] VotingRegressor() #25324\n- [x] GaussianRandomProjection() #25308\n- [x] GenericUnivariateSelect() #25308\n- [x] IterativeImputer() #25367 \n- [x] RFE() #25308\n- [x] RFECV() #25308 \n- [x] SelectFdr() #25308 \n- [x] SelectFpr() #25308\n- [x] SelectFromModel() #25308\n- [x] SelectFwe() #25308\n- [x] SelectKBest() #25308\n- [x] SelectPercentile() #25308 \n- [x] SequentialFeatureSelector() #25308  \n- [x] SparseRandomProjection()  #25308\n- [x] VarianceThreshold() #25308\n- [x] KNNImputer() #25367\n- [x] SimpleImputer() #25367 \n- [x] SplineTransformer() #25402\n- [x] DictVectorizer() #25402\n- [x] KBinsDiscretizer() #25402\n- [x] MissingIndicator() #25402\n- [x] IsotonicRegression()\n\n<details>\n\n```pytb\n> pytest",
+   "relevant": [
+    "sklearn/feature_selection/_base.py",
+    "sklearn/random_projection.py"
+   ],
+   "instance_id": "scikit-learn__scikit-learn-25308"
+  },
+  {
+   "id": "wk-swebench-019",
+   "class": "external-issue-multitarget",
+   "query": "Setting min_samples_split=1 in DecisionTreeClassifier does not raise exception\n### Describe the bug\n\nIf `min_samples_split` is set to 1, an exception should be raised according to the paramter's constraints:\n\nhttps://github.com/scikit-learn/scikit-learn/blob/e2e705021eb6c9f23f0972f119b56e37cd7567ef/sklearn/tree/_classes.py#L100-L103\n\nHowever, `DecisionTreeClassifier` accepts `min_samples_split=1` without complaining.\n\nWith scikit-survival 1.0, this raises an exception as expected:\n```\nValueError: min_samples_split == 1, must be >= 2.\n```\n\nI suspect that this has to do with the Intervals of the constraints overlapping. `min_samples_split=1` satisfies the `Real` constraint, whereas the `Integral` constraint should have precedence.\n\n### Steps/Code to Reproduce\n\n```python\nfrom sklearn.tree import DecisionTreeClassifier\nfrom sklearn.datasets import load_iris\n\nX, y = load_iris(return_X_y=True)\nt = DecisionTreeClassifier(min_samples_split=1)\nt.fit(X, y)\n```\n\n### Expected Results\n\n```\nsklearn.utils._param_validation.InvalidParameterError: The 'min_samples_split' parameter of DecisionTreeClassifier must be an int in the range [2, inf) or a float in the range (0.0, 1.0]. Got 1 instead.\n```\n\n### Actual Results\n\nNo exception is raised.\n\n### Versions\n\n```shell\nSystem:\n    python: 3.10.8 | packaged by conda-forge | (main, Nov 22 2022, 08:26:04) [GCC 10.4.0]\nexecutable: /…/bin/python\n   machine: Linux-6.1.6-100.fc36.x86_64-x86_64-with-glibc2.35\n\nPython dependencies:\n      sklearn: 1.3.dev0\n          pip: 22.2.2\n   setuptools: 63.2.0\n        numpy: 1.24.1\n        scipy: 1.10.0\n       Cython: None\n       pandas: None\n   matplotlib: None\n       joblib: 1.2.0\nthreadpoolctl: 3.1.0\n\nBuilt with OpenMP: True\n\nthreadpoolctl info:\n       user_api: openmp\n   internal_api: openmp\n         prefix: libgomp\n       filepath: /…/lib/libgomp.so.1.0.0\n        version: None\n    num_threads: 16\n\n       user_api: blas\n   internal_api: openblas\n         prefix: libopenblas\n       filepath: /…/lib/python",
+   "relevant": [
+    "sklearn/tree/_classes.py",
+    "sklearn/utils/_param_validation.py"
+   ],
+   "instance_id": "scikit-learn__scikit-learn-25744"
+  },
+  {
+   "id": "wk-swebench-020",
+   "class": "external-issue-multitarget",
+   "query": "KMeans initialization does not use sample weights\n### Describe the bug\n\nClustering by KMeans does not weight the input data.\n\n### Steps/Code to Reproduce\n\n```py\nimport numpy as np\nfrom sklearn.cluster import KMeans\nx = np.array([1, 1, 5, 5, 100, 100])\nw = 10**np.array([8.,8,8,8,-8,-8]) # large weights for 1 and 5, small weights for 100\nx=x.reshape(-1,1)# reshape to a 2-dimensional array requested for KMeans\ncenters_with_weight = KMeans(n_clusters=2, random_state=0,n_init=10).fit(x,sample_weight=w).cluster_centers_\ncenters_no_weight = KMeans(n_clusters=2, random_state=0,n_init=10).fit(x).cluster_centers_\n```\n\n### Expected Results\n\ncenters_with_weight=[[1.],[5.]]\ncenters_no_weight=[[100.],[3.]]\n\n### Actual Results\n\ncenters_with_weight=[[100.],[3.]]\ncenters_no_weight=[[100.],[3.]]\n\n### Versions\n\n```shell\nSystem:\n    python: 3.10.4 (tags/v3.10.4:9d38120, Mar 23 2022, 23:13:41) [MSC v.1929 64 bit (AMD64)]\nexecutable: E:\\WPy64-31040\\python-3.10.4.amd64\\python.exe\n   machine: Windows-10-10.0.19045-SP0\n\nPython dependencies:\n      sklearn: 1.2.1\n          pip: 22.3.1\n   setuptools: 62.1.0\n        numpy: 1.23.3\n        scipy: 1.8.1\n       Cython: 0.29.28\n       pandas: 1.4.2\n   matplotlib: 3.5.1\n       joblib: 1.2.0\nthreadpoolctl: 3.1.0\n\nBuilt with OpenMP: True\n\nthreadpoolctl info:\n       user_api: blas\n   internal_api: openblas\n         prefix: libopenblas\n       filepath: E:\\WPy64-31040\\python-3.10.4.amd64\\Lib\\site-packages\\numpy\\.libs\\libopenblas.FB5AE2TYXYH2IJRDKGDGQ3XBKLKTF43H.gfortran-win_amd64.dll\n        version: 0.3.20\nthreading_layer: pthreads\n   architecture: Haswell\n    num_threads: 12\n\n       user_api: blas\n   internal_api: openblas\n         prefix: libopenblas\n       filepath: E:\\WPy64-31040\\python-3.10.4.amd64\\Lib\\site-packages\\scipy\\.libs\\libopenblas.XWYDX2IKJW2NMTWSFYNGFUWKQU3LYTCZ.gfortran-win_amd64.dll\n        version: 0.3.17\nthreading_layer: pthreads\n   architecture: Haswell\n    num_threads: 12\n\n       user_api: openmp\n   internal_api: openmp\n         pref",
+   "relevant": [
+    "sklearn/cluster/_bicluster.py",
+    "sklearn/cluster/_bisect_k_means.py",
+    "sklearn/cluster/_kmeans.py"
+   ],
+   "instance_id": "scikit-learn__scikit-learn-25752"
+  },
+  {
+   "id": "wk-swebench-021",
+   "class": "external-issue-multitarget",
+   "query": "AdaBoost: deprecation of \"base_estimator\" does not handle \"base_estimator=None\" setting properly\n### Describe the bug\n\nScikit-learn 1.2 deprecated `AdaBoostClassifier` 's `base_estimator` in favour of `estimator` (see #23819). Because there are also validators in place, old code that explicitly defined `base_estimator=None` stopped working.\n\nA solution that fixes the deprecation is to add a possible `None` to a list allowed values in `_parameter_constraints`; I will do that in a PR.\n\n### Steps/Code to Reproduce\n\n```\nfrom sklearn.ensemble import AdaBoostClassifier\nclf = AdaBoostClassifier(base_estimator=None)\nclf.fit([[1]], [0])\n```\n\n### Expected Results\n\nNo error is thrown.\n\n### Actual Results\n\n```\nTraceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"/Users/marko/opt/miniconda3/envs/orange310/lib/python3.10/site-packages/sklearn/ensemble/_weight_boosting.py\", line 124, in fit\n    self._validate_params()\n  File \"/Users/marko/opt/miniconda3/envs/orange310/lib/python3.10/site-packages/sklearn/base.py\", line 600, in _validate_params\n    validate_parameter_constraints(\n  File \"/Users/marko/opt/miniconda3/envs/orange310/lib/python3.10/site-packages/sklearn/utils/_param_validation.py\", line 97, in validate_parameter_constraints\n    raise InvalidParameterError(\nsklearn.utils._param_validation.InvalidParameterError: The 'base_estimator' parameter of AdaBoostClassifier must be an object implementing 'fit' and 'predict' or a str among {'deprecated'}. Got None instead.\n```\n\n### Versions\n\n```shell\nsklearn: 1.2.2; others are not important\n```",
+   "relevant": [
+    "sklearn/ensemble/_base.py",
+    "sklearn/ensemble/_weight_boosting.py"
+   ],
+   "instance_id": "scikit-learn__scikit-learn-26242"
+  }
+ ]
+}

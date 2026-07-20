@@ -1,0 +1,4 @@
+corpus,n,agreement,agreement_lo,agreement_hi,kappa,kappa_lo,kappa_hi,n_agree,n_disagree,n_invalid
+react,28,0.9643,0.8929,1.0000,0.9603,0.8810,1.0000,27,1,0
+django,24,1.0000,1.0000,1.0000,1.0000,1.0000,1.0000,24,0,0
+pooled,52,0.9808,0.9423,1.0000,0.9786,0.9359,1.0000,51,1,0

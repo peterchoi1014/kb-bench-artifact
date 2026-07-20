@@ -1,0 +1,54 @@
+{
+  "backend_stats": {
+    "api_requests": 325,
+    "empty_contents": 0,
+    "retries": 0,
+    "served_models": [
+      "Qwen/Qwen3.5-122B-A10B"
+    ],
+    "worker_count": 1
+  },
+  "csv": "kb_bench/data/agent-trace-capability-curve-Qwen_Qwen3.5-122B-A10B-django.csv",
+  "kind": "llm-summary",
+  "model": "Qwen/Qwen3.5-122B-A10B",
+  "n_episodes": 48,
+  "rows": [
+    {
+      "budget": 10,
+      "digest": "0fac6da9c937d8b3d36401fb76ee8cb57bae0e68b31c9890ce697a11d564ae3b",
+      "mean_reads_consumed": 9.2917,
+      "mean_reads_to_success": 6.6,
+      "mode": "monolithic",
+      "model_calls": 247,
+      "n": 24,
+      "n_success": 5,
+      "parse_failure_rate": 0.0,
+      "parse_failures": 0,
+      "policy": "llm",
+      "run_index": 1,
+      "success_at_budget": 0.2083
+    },
+    {
+      "budget": 10,
+      "digest": "4370ef9ac8f22f9f7ede9c7b9cea90e4a2b294ee9674e6c3fc79c3cea39b4af0",
+      "mean_reads_consumed": 2.1667,
+      "mean_reads_to_success": 2.2174,
+      "mode": "sharded:directory",
+      "model_calls": 77,
+      "n": 24,
+      "n_success": 23,
+      "parse_failure_rate": 0.0,
+      "parse_failures": 0,
+      "policy": "llm",
+      "run_index": 1,
+      "success_at_budget": 0.9583
+    }
+  ],
+  "run_digests": [
+    {
+      "digest": "684d45bb7b3ee14e40474a4fe1904fb2c22aa5ea759bb1356c13859ae1c0488d",
+      "run_index": 1
+    }
+  ],
+  "traces": "results/agent-trace-capability-curve-Qwen_Qwen3.5-122B-A10B-django-traces.jsonl"
+}

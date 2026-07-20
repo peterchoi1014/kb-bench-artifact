@@ -1,0 +1,3 @@
+run_index,mode,policy,budget,n,n_success,success_at_budget,mean_reads_to_success,mean_reads_consumed,parse_failures,model_calls,parse_failure_rate,digest
+1,monolithic,llm,10,24,12,0.5,8.5,9.25,2,252,0.0079,7f62e716633a4163f183a17f14912b4fd2eff54706d92a58811d6a7a84f533db
+1,sharded:directory,llm,10,24,18,0.75,2.0556,1.9583,0,71,0.0,b6781872032669326edf6af6b6261d656d7a01824df48dd66954a32d77c7e8bc

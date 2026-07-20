@@ -1,0 +1,10 @@
+group,n,metric,point,ci_lo,ci_hi,ci_width
+original-all,52,manifest_reduction_pct,63.7821,57.6923,69.2308,11.5385
+original-all,52,total_reduction_pct,58.4864,51.9480,64.5258,12.5778
+original-all,52,recall_at_10,0.7372,0.6330,0.8353,0.2023
+original-exact+prov,16,manifest_reduction_pct,79.1667,75.0000,83.3333,8.3333
+original-exact+prov,16,total_reduction_pct,76.0000,72.0000,80.0000,8.0000
+original-exact+prov,16,recall_at_10,1.0000,1.0000,1.0000,0.0000
+expanded-exact+prov,388,manifest_reduction_pct,80.3587,79.7143,81.0030,1.2887
+expanded-exact+prov,388,total_reduction_pct,76.8828,76.2634,77.5082,1.2449
+expanded-exact+prov,388,recall_at_10,0.9923,0.9820,1.0000,0.0180

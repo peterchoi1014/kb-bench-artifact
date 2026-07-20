@@ -1,0 +1,9 @@
+corpus,repo,commit,tag,n_files,n_shards,n_queries,redde_n,method,route_at_1,route_at_3,source
+facebook/react,facebook/react,ad78e251e2f64638a326c038fe130b5ed00a2726,,6582,46,28,,CORI,0.1071,0.3214,computed
+facebook/react,facebook/react,ad78e251e2f64638a326c038fe130b5ed00a2726,,6582,46,28,100,ReDDE,0.2143,0.5714,computed
+facebook/react,facebook/react,ad78e251e2f64638a326c038fe130b5ed00a2726,,6582,46,28,,BM25-router,0.0714,0.1429,computed
+facebook/react,facebook/react,ad78e251e2f64638a326c038fe130b5ed00a2726,,6582,46,28,,Oracle,1.0000,1.0000,computed
+django/django,django/django,879e5d587b84e6fc961829611999431778eb9f6a,4.2,2877,24,24,,CORI,0.0833,0.6667,computed
+django/django,django/django,879e5d587b84e6fc961829611999431778eb9f6a,4.2,2877,24,24,100,ReDDE,0.0417,0.4583,computed
+django/django,django/django,879e5d587b84e6fc961829611999431778eb9f6a,4.2,2877,24,24,,BM25-router,0.3333,0.6667,computed
+django/django,django/django,879e5d587b84e6fc961829611999431778eb9f6a,4.2,2877,24,24,,Oracle,1.0000,1.0000,computed

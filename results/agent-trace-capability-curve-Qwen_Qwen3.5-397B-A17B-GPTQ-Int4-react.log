@@ -1,0 +1,70 @@
+  Frozen v2 prompt OK: kb-bench-root/results/agent-trace-llm-v2-prompt.txt  sha256=41196e7c48f10ff4…  (reused verbatim; not modified)
+  the internal endpoint backend ready: deployment=Qwen/Qwen3.5-397B-A17B-GPTQ-Int4  served_model=Qwen/Qwen3.5-397B-A17B-GPTQ-Int4 endpoint=<internal-inference-endpoint>  api_version=2025-01-01-preview
+  Probe reply: '\n\nREAD_ROUTER'
+Repo: facebook/react @ ad78e251e2f6
+Model: Qwen/Qwen3.5-397B-A17B-GPTQ-Int4 @ Qwen/Qwen3.5-397B-A17B-GPTQ-Int4  gen={'temperature': 0, 'max_tokens': 1024, 'top_p': None, 'endpoint': '<internal-inference-endpoint>', 'deployment': 'Qwen/Qwen3.5-397B-A17B-GPTQ-Int4', 'api_version': '2025-01-01-preview', 'scope': '<internal-scope>', 'backend': 'internal-endpoint-azure-openai'}
+Manifest style: descriptive  Files indexed: 6582   Queries: 28   Modes: monolithic, sharded:directory   Budget sweep R: [10]
+
+  [  1/56] monolithic         R=10  cb-01  succ=0 reads=10  pf=0 calls=11 ans=∅  (60s)
+  [  2/56] monolithic         R=10  cb-02  succ=0 reads=10  pf=0 calls=11 ans=∅  (123s)
+  [  3/56] monolithic         R=10  cb-03  succ=0 reads=10  pf=0 calls=11 ans=∅  (198s)
+  [  4/56] monolithic         R=10  cb-04  succ=0 reads=10  pf=0 calls=11 ans=∅  (275s)
+  [  5/56] monolithic         R=10  cb-05  succ=0 reads=10  pf=0 calls=11 ans=∅  (338s)
+  [  6/56] monolithic         R=10  cb-06  succ=0 reads=10  pf=0 calls=11 ans=∅  (407s)
+  [  7/56] monolithic         R=10  cb-07  succ=0 reads=10  pf=0 calls=11 ans=∅  (480s)
+  [  8/56] monolithic         R=10  cb-08  succ=0 reads=10  pf=0 calls=11 ans=∅  (549s)
+  [  9/56] monolithic         R=10  cb-09  succ=0 reads=10  pf=0 calls=11 ans=∅  (619s)
+  [ 10/56] monolithic         R=10  cb-10  succ=0 reads=10  pf=0 calls=11 ans=∅  (691s)
+  [ 11/56] monolithic         R=10  cb-11  succ=0 reads=10  pf=0 calls=11 ans=∅  (759s)
+  [ 12/56] monolithic         R=10  cb-12  succ=0 reads=10  pf=0 calls=11 ans=∅  (835s)
+  [ 13/56] monolithic         R=10  cb-13  succ=0 reads=10  pf=0 calls=11 ans=∅  (903s)
+  [ 14/56] monolithic         R=10  cb-14  succ=0 reads=10  pf=0 calls=11 ans=∅  (972s)
+  [ 15/56] monolithic         R=10  cb-15  succ=0 reads=10  pf=0 calls=11 ans=∅  (1046s)
+  [ 16/56] monolithic         R=10  cb-16  succ=0 reads=10  pf=0 calls=11 ans=∅  (1122s)
+  [ 17/56] monolithic         R=10  cb-17  succ=0 reads=10  pf=0 calls=11 ans=∅  (1198s)
+  [ 18/56] monolithic         R=10  cb-18  succ=0 reads=10  pf=0 calls=11 ans=∅  (1262s)
+  [ 19/56] monolithic         R=10  cb-19  succ=0 reads=10  pf=0 calls=11 ans=∅  (1325s)
+  [ 20/56] monolithic         R=10  cb-20  succ=0 reads=10  pf=0 calls=11 ans=∅  (1382s)
+  [ 21/56] monolithic         R=10  cb-21  succ=0 reads=10  pf=0 calls=11 ans=∅  (1446s)
+  [ 22/56] monolithic         R=10  cb-22  succ=0 reads=10  pf=0 calls=11 ans=∅  (1490s)
+  [ 23/56] monolithic         R=10  cb-23  succ=0 reads=10  pf=0 calls=11 ans=∅  (1533s)
+  [ 24/56] monolithic         R=10  cb-24  succ=0 reads=10  pf=0 calls=11 ans=∅  (1577s)
+  [ 25/56] monolithic         R=10  cb-25  succ=0 reads=10  pf=0 calls=11 ans=∅  (1639s)
+  [ 26/56] monolithic         R=10  cb-26  succ=0 reads=10  pf=0 calls=11 ans=∅  (1686s)
+  [ 27/56] monolithic         R=10  cb-27  succ=0 reads=10  pf=0 calls=11 ans=∅  (1741s)
+  [ 28/56] monolithic         R=10  cb-28  succ=1 reads=1   pf=0 calls=2 ans=ReactVersions.js  (1748s)
+  [ 29/56] sharded:directory  R=10  cb-01  succ=1 reads=3   pf=0 calls=4 ans=packages/react-reconciler/src/ReactFiberWorkLoop  (1771s)
+  [ 30/56] sharded:directory  R=10  cb-02  succ=1 reads=2   pf=0 calls=3 ans=packages/react-reconciler/src/ReactFiberHooks.js  (1779s)
+  [ 31/56] sharded:directory  R=10  cb-03  succ=1 reads=2   pf=0 calls=3 ans=packages/react-reconciler/src/ReactFiberLane.js  (1788s)
+  [ 32/56] sharded:directory  R=10  cb-04  succ=1 reads=2   pf=0 calls=3 ans=packages/react-reconciler/src/ReactChildFiber.js  (1799s)
+  [ 33/56] sharded:directory  R=10  cb-05  succ=1 reads=3   pf=0 calls=4 ans=packages/react-reconciler/src/ReactFiber.js  (1816s)
+  [ 34/56] sharded:directory  R=10  cb-06  succ=1 reads=2   pf=0 calls=3 ans=packages/react-reconciler/src/ReactFiberBeginWor  (1826s)
+  [ 35/56] sharded:directory  R=10  cb-07  succ=1 reads=2   pf=0 calls=3 ans=packages/react-reconciler/src/ReactFiberComplete  (1837s)
+  [ 36/56] sharded:directory  R=10  cb-08  succ=1 reads=2   pf=0 calls=3 ans=packages/react-reconciler/src/ReactFiberCommitWo  (1850s)
+  [ 37/56] sharded:directory  R=10  cb-09  succ=0 reads=10  pf=0 calls=11 ans=∅  (1956s)
+  [ 38/56] sharded:directory  R=10  cb-10  succ=1 reads=3   pf=0 calls=4 ans=packages/react-reconciler/src/ReactFiberThrow.js  (1972s)
+  [ 39/56] sharded:directory  R=10  cb-11  succ=1 reads=2   pf=0 calls=3 ans=packages/react-reconciler/src/ReactFiberNewConte  (1985s)
+  [ 40/56] sharded:directory  R=10  cb-12  succ=0 reads=9   pf=0 calls=11 ans=packages/react-dom/src/client/ReactDOMRoot.js  (2099s)
+  [ 41/56] sharded:directory  R=10  cb-13  succ=1 reads=3   pf=0 calls=4 ans=packages/react-reconciler/src/ReactFiberClassCom  (2116s)
+  [ 42/56] sharded:directory  R=10  cb-14  succ=1 reads=2   pf=0 calls=3 ans=packages/react-dom-bindings/src/events/DOMPlugin  (2131s)
+  [ 43/56] sharded:directory  R=10  cb-15  succ=1 reads=3   pf=0 calls=4 ans=packages/react-dom-bindings/src/events/Synthetic  (2146s)
+  [ 44/56] sharded:directory  R=10  cb-16  succ=0 reads=5   pf=0 calls=6 ans=packages/react-dom-bindings/src/events/DOMPlugin  (2186s)
+  [ 45/56] sharded:directory  R=10  cb-17  succ=1 reads=3   pf=0 calls=4 ans=packages/react-dom-bindings/src/events/ReactDOME  (2207s)
+  [ 46/56] sharded:directory  R=10  cb-18  succ=1 reads=3   pf=0 calls=4 ans=packages/react-dom-bindings/src/client/CSSProper  (2223s)
+  [ 47/56] sharded:directory  R=10  cb-19  succ=1 reads=2   pf=0 calls=3 ans=packages/react-dom/src/client/ReactDOMRoot.js  (2232s)
+  [ 48/56] sharded:directory  R=10  cb-20  succ=1 reads=2   pf=0 calls=3 ans=packages/shared/ReactSymbols.js  (2241s)
+  [ 49/56] sharded:directory  R=10  cb-21  succ=1 reads=2   pf=0 calls=3 ans=packages/shared/ReactFeatureFlags.js  (2252s)
+  [ 50/56] sharded:directory  R=10  cb-22  succ=1 reads=2   pf=0 calls=3 ans=packages/scheduler/src/SchedulerMinHeap.js  (2259s)
+  [ 51/56] sharded:directory  R=10  cb-23  succ=1 reads=2   pf=0 calls=3 ans=packages/scheduler/src/SchedulerPriorities.js  (2267s)
+  [ 52/56] sharded:directory  R=10  cb-24  succ=1 reads=3   pf=0 calls=4 ans=packages/scheduler/src/forks/Scheduler.js  (2301s)
+  [ 53/56] sharded:directory  R=10  cb-25  succ=0 reads=5   pf=0 calls=11 ans=∅  (2398s)
+  [ 54/56] sharded:directory  R=10  cb-26  succ=1 reads=2   pf=0 calls=3 ans=packages/react-server/src/ReactFlightServer.js  (2414s)
+  [ 55/56] sharded:directory  R=10  cb-27  succ=1 reads=2   pf=0 calls=3 ans=packages/react-refresh/src/ReactFreshRuntime.js  (2426s)
+  [ 56/56] sharded:directory  R=10  cb-28  succ=1 reads=2   pf=0 calls=3 ans=ReactVersions.js  (2435s)
+
+LLM v2 trace digest (sha256 over all episodes): aad419690b282ec693a211cfea4cf5cf5e700b70bde486b33ba8c2e4fb9b3f86
+Traces frozen: kb-bench-root/results/agent-trace-capability-curve-Qwen_Qwen3.5-397B-A17B-GPTQ-Int4-react-traces.jsonl
+Per-condition CSV: kb-bench-root/kb_bench/data/agent-trace-capability-curve-Qwen_Qwen3.5-397B-A17B-GPTQ-Int4-react.csv
+
+the internal endpoint request stats: total_api_requests=419 retries=0 empty_contents=0 served_model=Qwen/Qwen3.5-397B-A17B-GPTQ-Int4
+Episode model_calls (logical, from runner): 418

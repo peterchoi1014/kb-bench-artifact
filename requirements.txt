@@ -1,0 +1,27 @@
+# Optional dependencies — Tier 3 only.
+#
+# Tiers 1 and 2 (every claim in the papers) reproduce with the Python standard library alone;
+# do NOT install anything to verify results. Install these only to regenerate figures, the
+# semantic shard key, dense/HyDE lanes, or to re-derive corpora/agent runs from scratch.
+#
+# Recommended: an isolated venv.
+#   python3 -m venv .venv && . .venv/bin/activate
+#   pip install -r requirements.txt
+#   # torch: if the default wheel is too heavy, use the CPU index:
+#   #   pip install torch --index-url https://download.pytorch.org/whl/cpu
+
+# figures (plot_figures.py, plot_frontier.py, figures/plot_capability.py)
+matplotlib>=3.7
+
+# semantic shard key + dense/HyDE retrieval lanes (content_bench.py, dense_strong.py)
+torch>=2.1
+sentence-transformers>=2.2
+
+# rebuilding the CodeSearchNet corpora from Hugging Face (external_codesearchnet.py, csn_corpus.py)
+huggingface_hub>=0.23
+pyarrow>=15
+
+# re-running the LLM agents against an OpenAI-compatible endpoint (agent_llm_*.py) — not needed
+# to verify any claim; the paper's traces are frozen under kb_bench/data/ and results/.
+openai>=1.30
+azure-identity>=1.16

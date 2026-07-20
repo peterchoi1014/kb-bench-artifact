@@ -1,0 +1,5 @@
+mode,policy,budget,n,n_success,success_at_budget,mean_reads_to_success,mean_reads_consumed
+monolithic,oracle,10,30,5,0.1667,2.8,8.8
+monolithic,bm25-router,10,30,2,0.0667,10.0,10.0
+sharded:directory,oracle,10,30,28,0.9333,4.6786,5.0333
+sharded:directory,bm25-router,10,30,5,0.1667,9.0,9.8

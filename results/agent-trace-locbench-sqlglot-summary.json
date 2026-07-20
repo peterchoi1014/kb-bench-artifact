@@ -1,0 +1,151 @@
+{
+  "backend_stats": {
+    "api_requests": 320,
+    "empty_contents": 0,
+    "retries": 0,
+    "served_model": "gpt-4.1-2025-04-14"
+  },
+  "containers": [
+    "sqlglot"
+  ],
+  "csv": "kb-bench-root/kb_bench/data/agent-trace-locbench-sqlglot.csv",
+  "digest": "fcb1081eda2eeae5f780fa786272e8cabb21e1fd3cf62ba461ddccba23a14805",
+  "gen_config": {
+    "api_version": "2025-01-01-preview",
+    "backend": "internal-endpoint-azure-openai",
+    "deployment": "gpt-4.1_2025-04-14",
+    "endpoint": "<internal-inference-endpoint>",
+    "max_tokens": 64,
+    "scope": "<internal-scope>",
+    "temperature": 0,
+    "top_p": null
+  },
+  "gold": "kb-bench-root/kb_bench/gold/locbench_sqlglot.json",
+  "kind": "llm",
+  "manifest_style": "descriptive",
+  "model": "gpt-4.1_2025-04-14",
+  "n_episodes": 112,
+  "n_files": 136,
+  "n_queries": 14,
+  "repo": "kb-bench-root/kb_bench/.cache/repos/sqlglot",
+  "revision": "gpt-4.1-2025-04-14",
+  "rows": [
+    {
+      "budget": 5,
+      "mean_reads_consumed": 1.0,
+      "mean_reads_to_success": 1.0,
+      "mode": "monolithic",
+      "model_calls": 28,
+      "n": 14,
+      "n_success": 8,
+      "parse_failure_rate": 0.0,
+      "parse_failures": 0,
+      "policy": "llm",
+      "success_at_budget": 0.5714
+    },
+    {
+      "budget": 10,
+      "mean_reads_consumed": 1.0714,
+      "mean_reads_to_success": 1.1111,
+      "mode": "monolithic",
+      "model_calls": 29,
+      "n": 14,
+      "n_success": 9,
+      "parse_failure_rate": 0.0,
+      "parse_failures": 0,
+      "policy": "llm",
+      "success_at_budget": 0.6429
+    },
+    {
+      "budget": 20,
+      "mean_reads_consumed": 1.0714,
+      "mean_reads_to_success": 1.1111,
+      "mode": "monolithic",
+      "model_calls": 29,
+      "n": 14,
+      "n_success": 9,
+      "parse_failure_rate": 0.0,
+      "parse_failures": 0,
+      "policy": "llm",
+      "success_at_budget": 0.6429
+    },
+    {
+      "budget": 40,
+      "mean_reads_consumed": 1.0,
+      "mean_reads_to_success": 1.0,
+      "mode": "monolithic",
+      "model_calls": 28,
+      "n": 14,
+      "n_success": 8,
+      "parse_failure_rate": 0.0,
+      "parse_failures": 0,
+      "policy": "llm",
+      "success_at_budget": 0.5714
+    },
+    {
+      "budget": 5,
+      "mean_reads_consumed": 2.2857,
+      "mean_reads_to_success": 2.5,
+      "mode": "sharded:directory",
+      "model_calls": 46,
+      "n": 14,
+      "n_success": 6,
+      "parse_failure_rate": 0.0,
+      "parse_failures": 0,
+      "policy": "llm",
+      "success_at_budget": 0.4286
+    },
+    {
+      "budget": 10,
+      "mean_reads_consumed": 3.7143,
+      "mean_reads_to_success": 3.5,
+      "mode": "sharded:directory",
+      "model_calls": 66,
+      "n": 14,
+      "n_success": 8,
+      "parse_failure_rate": 0.0,
+      "parse_failures": 0,
+      "policy": "llm",
+      "success_at_budget": 0.5714
+    },
+    {
+      "budget": 20,
+      "mean_reads_consumed": 2.3571,
+      "mean_reads_to_success": 2.4286,
+      "mode": "sharded:directory",
+      "model_calls": 48,
+      "n": 14,
+      "n_success": 7,
+      "parse_failure_rate": 0.0,
+      "parse_failures": 0,
+      "policy": "llm",
+      "success_at_budget": 0.5
+    },
+    {
+      "budget": 40,
+      "mean_reads_consumed": 2.2143,
+      "mean_reads_to_success": 2.6667,
+      "mode": "sharded:directory",
+      "model_calls": 45,
+      "n": 14,
+      "n_success": 6,
+      "parse_failure_rate": 0.0,
+      "parse_failures": 0,
+      "policy": "llm",
+      "success_at_budget": 0.4286
+    }
+  ],
+  "skip_dirs": [
+    ".cache",
+    ".git",
+    ".next",
+    ".yarn",
+    "__pycache__",
+    "build",
+    "coverage",
+    "dist",
+    "node_modules",
+    "out"
+  ],
+  "traces": "kb-bench-root/results/agent-trace-locbench-sqlglot-traces.jsonl"
+}

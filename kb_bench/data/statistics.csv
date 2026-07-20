@@ -1,0 +1,47 @@
+target,group,metric,n,point,ci_lo,ci_hi,p_value,test,detail
+agent-trace §5.10,react/monolithic,success (R=10),28,0.035714,0.006333,0.177122,,Wilson,k=1
+agent-trace §5.10,react/sharded:directory,success (R=10),28,0.785714,0.604614,0.897875,,Wilson,k=22
+agent-trace §5.10,react/sharded:semantic,success (R=10),28,0.071429,0.019812,0.226454,,Wilson,k=2
+agent-trace §5.10,react/monolithic,success (R=5(noted)),28,0.035714,0.006333,0.177122,,Wilson,k=1
+agent-trace §5.10,react/sharded:directory,success (R=5(noted)),28,0.714286,0.529407,0.847460,,Wilson,k=20
+agent-trace §5.10,react/sharded:semantic,success (R=5(noted)),28,0.107143,0.037118,0.271959,,Wilson,k=3
+agent-trace §5.10,react/overall,success (R=10),84,0.297619,0.210448,0.402491,,Wilson,k=25
+agent-trace §5.10,django/monolithic,success (R=10),24,0.916667,0.741512,0.976841,,Wilson,k=22
+agent-trace §5.10,django/sharded:directory,success (R=10),24,0.958333,0.797582,0.992607,,Wilson,k=23
+agent-trace §5.10,django/sharded:semantic,success (R=10),24,0.166667,0.066787,0.358531,,Wilson,k=4
+agent-trace §5.10,django/monolithic,success (R=5(noted)),24,0.250000,0.119994,0.448994,,Wilson,k=6
+agent-trace §5.10,django/sharded:directory,success (R=5(noted)),24,0.958333,0.797582,0.992607,,Wilson,k=23
+agent-trace §5.10,django/sharded:semantic,success (R=5(noted)),24,0.166667,0.066787,0.358531,,Wilson,k=4
+agent-trace §5.10,django/overall,success (R=10),72,0.680556,0.566077,0.776744,,Wilson,k=49
+agent-trace §5.10,pooled/monolithic,success (R=10),52,0.442308,0.315951,0.576602,,Wilson,k=23
+agent-trace §5.10,pooled/sharded:directory,success (R=10),52,0.865385,0.747267,0.933231,,Wilson,k=45
+agent-trace §5.10,pooled/sharded:semantic,success (R=10),52,0.115385,0.053970,0.229717,,Wilson,k=6
+agent-trace §5.10,agent overall,success (R=10),156,0.474359,0.397562,0.552388,,Wilson,k=74
+agent-trace §5.10,react: directory vs monolithic,paired success,28,,,,0.000001,McNemar-exact,"b(dir+,mono-)=21 c(dir-,mono+)=0"
+agent-trace §5.10,react: directory - monolithic,success-rate diff,28,0.750000,0.571429,0.892857,0.000000,paired-bootstrap,
+agent-trace §5.10,django: directory vs monolithic,paired success,24,,,,1.000000,McNemar-exact,"b(dir+,mono-)=2 c(dir-,mono+)=1"
+agent-trace §5.10,django: directory - monolithic,success-rate diff,24,0.041667,-0.083333,0.166667,0.787000,paired-bootstrap,
+agent-trace §5.10,pooled: directory vs monolithic,paired success,24,,,,0.000003,McNemar-exact,b=23 c=1 (react+django discordants pooled)
+agent-trace §5.10,react: agent-dir vs BM25-router-dir,paired success,28,,,,0.000002,McNemar-exact,"agent=22/28 bm25=2/28 b(agent+,bm25-)=20 c(agent-,bm25+)=0"
+agent-trace §5.10,django: agent-dir vs BM25-router-dir,paired success,24,,,,0.000275,McNemar-exact,"agent=23/24 bm25=8/24 b(agent+,bm25-)=16 c(agent-,bm25+)=1"
+agent-trace §5.10,pooled: agent-dir vs BM25-router-dir,paired success,37,,,,0.000000,McNemar-exact,b=36 c=1 (react+django discordants pooled)
+ordinal predictor §5.9,react,"Spearman(predTax,measTax)",9,0.950000,0.614679,1.000000,0.000400,spearman+boot+perm,cells nested by route_topk (same queries at topk 1/2/3) -> NOT i.i.d.; CI/p DIRECTIONAL
+ordinal predictor §5.9,django,"Spearman(predTax,measTax)",9,0.932773,0.582609,1.000000,0.000900,spearman+boot+perm,cells nested by route_topk (same queries at topk 1/2/3) -> NOT i.i.d.; CI/p DIRECTIONAL
+ordinal predictor §5.9,kubernetes,"Spearman(predTax,measTax)",9,0.835762,0.326951,0.994100,0.008499,spearman+boot+perm,cells nested by route_topk (same queries at topk 1/2/3) -> NOT i.i.d.; CI/p DIRECTIONAL
+ordinal predictor §5.9,pooled-27 (react+django+k8s),"Spearman(predTax,measTax)",27,0.961592,0.890233,0.984716,0.000100,spearman+boot+perm,cells nested by route_topk (same queries at topk 1/2/3) -> NOT i.i.d.; CI/p DIRECTIONAL (+across-corpus pooling)
+ordinal predictor §5.9,pooled-18 (react+django),"Spearman(predTax,measTax)",18,0.930785,0.756329,0.991105,0.000100,spearman+boot+perm,cells nested by route_topk (same queries at topk 1/2/3) -> NOT i.i.d.; CI/p DIRECTIONAL (+across-corpus pooling)
+codebase §5.6,react,oracle read-reduction %,28,89.743590,87.649165,91.744258,,bootstrap,resample over queries
+codebase §5.6,react,BM25-routed read-reduction %,28,45.238095,33.825293,56.973903,,bootstrap,resample over queries
+codebase §5.6,react,Recall@10 (full corpus),28,0.392857,0.214286,0.571429,,bootstrap,resample over queries
+codebase §5.6,react,Recall@10 (BM25-routed),28,0.107143,0.000000,0.250000,,bootstrap,resample over queries
+codebase §5.6,react,reads saved/query (mono-oracle),28,52.500000,52.321429,52.678571,0.000000,paired-bootstrap,
+small-n (DIRECTIONAL),within-wiki,"Pearson r(C, read-reduction%)",5,0.987747,,,,pearson,n=5 class points; UNDERPOWERED; directional only (no CI/p emphasized)
+small-n (DIRECTIONAL),react/directory,oracle-confined demotion rate,39,0.179487,,,,rate,events=7/opps=39; single-digit events; UNDERPOWERED; directional
+small-n (DIRECTIONAL),react/semantic,oracle-confined demotion rate,32,0.156250,,,,rate,events=5/opps=32; single-digit events; UNDERPOWERED; directional
+small-n (DIRECTIONAL),react/lexical,oracle-confined demotion rate,38,0.105263,,,,rate,events=4/opps=38; single-digit events; UNDERPOWERED; directional
+small-n (DIRECTIONAL),django/directory,oracle-confined demotion rate,56,0.089286,,,,rate,events=5/opps=56; single-digit events; UNDERPOWERED; directional
+small-n (DIRECTIONAL),django/semantic,oracle-confined demotion rate,50,0.120000,,,,rate,events=6/opps=50; single-digit events; UNDERPOWERED; directional
+small-n (DIRECTIONAL),django/lexical,oracle-confined demotion rate,59,0.050847,,,,rate,events=3/opps=59; single-digit events; UNDERPOWERED; directional
+small-n (DIRECTIONAL),kubernetes/directory,oracle-confined demotion rate,49,0.122449,,,,rate,events=6/opps=49; single-digit events; UNDERPOWERED; directional
+small-n (DIRECTIONAL),kubernetes/semantic,oracle-confined demotion rate,55,0.090909,,,,rate,events=5/opps=55; single-digit events; UNDERPOWERED; directional
+small-n (DIRECTIONAL),kubernetes/lexical,oracle-confined demotion rate,55,0.054545,,,,rate,events=3/opps=55; single-digit events; UNDERPOWERED; directional

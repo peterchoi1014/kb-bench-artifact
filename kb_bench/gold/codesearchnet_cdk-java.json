@@ -1,0 +1,1025 @@
+{
+  "repo": "cdk/cdk",
+  "commit": "codesearchnet:java/train@7e3332b8032ff895377dba3e57f0152fcb32ff7d",
+  "k": 10,
+  "_class": "external-docstring",
+  "_protocol": "EXTERNALLY-AUTHORED gold (regime widening). Queries are developer-written docstrings from HuggingFace code_search_net (java config, train split); relevant = the file (func_path_in_repository) that contains the documented function. One representative function per file (longest cleaned first-sentence docstring). NOTHING in this gold is authored by us. Frozen + content-hashed; scored by the UNCHANGED agent harness.",
+  "_source": {
+    "dataset": "code_search_net",
+    "config": "java",
+    "split": "train",
+    "parquet_revision": "7e3332b8032ff895377dba3e57f0152fcb32ff7d",
+    "main_revision": "bd0cf261e357a3eb5c8fba490d23ec1a1cd59555",
+    "parquet_file": "java/train/0000.parquet"
+  },
+  "_corpus": {
+    "documented_files": 679,
+    "documented_functions": 2506,
+    "cap_n": 100,
+    "min_doc_chars": 12,
+    "min_doc_tokens": 3
+  },
+  "_content_hash": "e0bb4033684942e59e1e462cce683cc810e12b38d80124475bfd32286da36165",
+  "queries": [
+    {
+      "id": "csn-001",
+      "class": "external-docstring",
+      "query": "Internal - create a query atom container that exactly matches the molecule provided",
+      "relevant": [
+        "app/depict/src/main/java/org/openscience/cdk/depict/Abbreviations.java"
+      ],
+      "func_name": "Abbreviations.matchExact",
+      "keys_on": "developer docstring of Abbreviations.matchExact"
+    },
+    {
+      "id": "csn-002",
+      "class": "external-docstring",
+      "query": "Write the depiction to the provided file path, the format is determined",
+      "relevant": [
+        "app/depict/src/main/java/org/openscience/cdk/depict/Depiction.java"
+      ],
+      "func_name": "Depiction.writeTo",
+      "keys_on": "developer docstring of Depiction.writeTo"
+    },
+    {
+      "id": "csn-003",
+      "class": "external-docstring",
+      "query": "Determine how much space is needed to depiction the bound {@link IRenderingElements} if",
+      "relevant": [
+        "app/depict/src/main/java/org/openscience/cdk/depict/Dimensions.java"
+      ],
+      "func_name": "Dimensions.ofGrid",
+      "keys_on": "developer docstring of Dimensions.ofGrid"
+    },
+    {
+      "id": "csn-004",
+      "class": "external-docstring",
+      "query": "Utility method to dereference an bond pointer",
+      "relevant": [
+        "base/core/src/main/java/org/openscience/cdk/BondRef.java"
+      ],
+      "func_name": "BondRef.deref",
+      "keys_on": "developer docstring of BondRef.deref"
+    },
+    {
+      "id": "csn-005",
+      "class": "external-docstring",
+      "query": "Reads the atom types from the OWL based atom type list",
+      "relevant": [
+        "base/core/src/main/java/org/openscience/cdk/config/OWLBasedAtomTypeConfigurator.java"
+      ],
+      "func_name": "OWLBasedAtomTypeConfigurator.readAtomTypes",
+      "keys_on": "developer docstring of OWLBasedAtomTypeConfigurator.readAtomTypes"
+    },
+    {
+      "id": "csn-006",
+      "class": "external-docstring",
+      "query": "Reads a text based configuration file",
+      "relevant": [
+        "base/core/src/main/java/org/openscience/cdk/config/TXTBasedAtomTypeConfigurator.java"
+      ],
+      "func_name": "TXTBasedAtomTypeConfigurator.readAtomTypes",
+      "keys_on": "developer docstring of TXTBasedAtomTypeConfigurator.readAtomTypes"
+    },
+    {
+      "id": "csn-007",
+      "class": "external-docstring",
+      "query": "Opens the file index file <code>_cdk.index</code> in a temporary folder, as specified by \"java.io.tmpdir\" property",
+      "relevant": [
+        "base/core/src/main/java/org/openscience/cdk/io/random/RandomAccessReader.java"
+      ],
+      "func_name": "RandomAccessReader.getIndexFile",
+      "keys_on": "developer docstring of RandomAccessReader.getIndexFile"
+    },
+    {
+      "id": "csn-008",
+      "class": "external-docstring",
+      "query": "Access an attribute for the Sgroup",
+      "relevant": [
+        "base/core/src/main/java/org/openscience/cdk/sgroup/Sgroup.java"
+      ],
+      "func_name": "Sgroup.getValue",
+      "keys_on": "developer docstring of Sgroup.getValue"
+    },
+    {
+      "id": "csn-009",
+      "class": "external-docstring",
+      "query": "Helper method to locate two terminal atoms in a container for this",
+      "relevant": [
+        "base/core/src/main/java/org/openscience/cdk/stereo/ExtendedCisTrans.java"
+      ],
+      "func_name": "ExtendedCisTrans.findTerminalAtoms",
+      "keys_on": "developer docstring of ExtendedCisTrans.findTerminalAtoms"
+    },
+    {
+      "id": "csn-010",
+      "class": "external-docstring",
+      "query": "Removes a particular monomer, specified by its name",
+      "relevant": [
+        "base/data/src/main/java/org/openscience/cdk/Strand.java"
+      ],
+      "func_name": "Strand.removeMonomer",
+      "keys_on": "developer docstring of Strand.removeMonomer"
+    },
+    {
+      "id": "csn-011",
+      "class": "external-docstring",
+      "query": "Compare to IIsotope",
+      "relevant": [
+        "base/data/src/main/java/org/openscience/cdk/formula/AdductFormula.java"
+      ],
+      "func_name": "AdductFormula.isTheSame",
+      "keys_on": "developer docstring of AdductFormula.isTheSame"
+    },
+    {
+      "id": "csn-012",
+      "class": "external-docstring",
+      "query": "Access the singleton instance of this DebugChemObjectBuilder",
+      "relevant": [
+        "base/datadebug/src/main/java/org/openscience/cdk/debug/DebugChemObjectBuilder.java"
+      ],
+      "func_name": "DebugChemObjectBuilder.getInstance",
+      "keys_on": "developer docstring of DebugChemObjectBuilder.getInstance"
+    },
+    {
+      "id": "csn-013",
+      "class": "external-docstring",
+      "query": "Given the current target candidate (m), find the next candidate",
+      "relevant": [
+        "base/isomorphism/src/main/java/org/openscience/cdk/isomorphism/AbstractVFState.java"
+      ],
+      "func_name": "AbstractVFState.nextM",
+      "keys_on": "developer docstring of AbstractVFState.nextM"
+    },
+    {
+      "id": "csn-014",
+      "class": "external-docstring",
+      "query": "Set the active center for this molecule",
+      "relevant": [
+        "base/reaction/src/main/java/org/openscience/cdk/reaction/type/ElectronImpactSDBReaction.java"
+      ],
+      "func_name": "ElectronImpactSDBReaction.setActiveCenters",
+      "keys_on": "developer docstring of ElectronImpactSDBReaction.setActiveCenters"
+    },
+    {
+      "id": "csn-015",
+      "class": "external-docstring",
+      "query": "set the active center for this molecule",
+      "relevant": [
+        "base/reaction/src/main/java/org/openscience/cdk/reaction/type/RadicalSiteHrDeltaReaction.java"
+      ],
+      "func_name": "RadicalSiteHrDeltaReaction.setActiveCenters",
+      "keys_on": "developer docstring of RadicalSiteHrDeltaReaction.setActiveCenters"
+    },
+    {
+      "id": "csn-016",
+      "class": "external-docstring",
+      "query": "Compares a atom type with this atom type",
+      "relevant": [
+        "base/silent/src/main/java/org/openscience/cdk/silent/AtomType.java"
+      ],
+      "func_name": "AtomType.compare",
+      "keys_on": "developer docstring of AtomType.compare"
+    },
+    {
+      "id": "csn-017",
+      "class": "external-docstring",
+      "query": "Removes a ChemSequence from this container",
+      "relevant": [
+        "base/silent/src/main/java/org/openscience/cdk/silent/ChemFile.java"
+      ],
+      "func_name": "ChemFile.removeChemSequence",
+      "keys_on": "developer docstring of ChemFile.removeChemSequence"
+    },
+    {
+      "id": "csn-018",
+      "class": "external-docstring",
+      "query": "The exact mass of an FragmentAtom is defined as the sum of exact masses",
+      "relevant": [
+        "base/silent/src/main/java/org/openscience/cdk/silent/FragmentAtom.java"
+      ],
+      "func_name": "FragmentAtom.getExactMass",
+      "keys_on": "developer docstring of FragmentAtom.getExactMass"
+    },
+    {
+      "id": "csn-019",
+      "class": "external-docstring",
+      "query": "Removes all Reactions from this container",
+      "relevant": [
+        "base/silent/src/main/java/org/openscience/cdk/silent/ReactionSet.java"
+      ],
+      "func_name": "ReactionSet.removeAllReactions",
+      "keys_on": "developer docstring of ReactionSet.removeAllReactions"
+    },
+    {
+      "id": "csn-020",
+      "class": "external-docstring",
+      "query": "Says if an atom is on the left side of a another atom seen from a certain",
+      "relevant": [
+        "base/standard/src/main/java/org/openscience/cdk/geometry/BondTools.java"
+      ],
+      "func_name": "BondTools.isLeft",
+      "keys_on": "developer docstring of BondTools.isLeft"
+    },
+    {
+      "id": "csn-021",
+      "class": "external-docstring",
+      "query": "Calculates Cartesian vectors for unit cell axes from axes lengths and angles",
+      "relevant": [
+        "base/standard/src/main/java/org/openscience/cdk/geometry/CrystalGeometryTools.java"
+      ],
+      "func_name": "CrystalGeometryTools.notionalToCartesian",
+      "keys_on": "developer docstring of CrystalGeometryTools.notionalToCartesian"
+    },
+    {
+      "id": "csn-022",
+      "class": "external-docstring",
+      "query": "Generate the atom container with this permutation of the atoms",
+      "relevant": [
+        "base/standard/src/main/java/org/openscience/cdk/graph/AtomContainerAtomPermutor.java"
+      ],
+      "func_name": "AtomContainerAtomPermutor.containerFromPermutation",
+      "keys_on": "developer docstring of AtomContainerAtomPermutor.containerFromPermutation"
+    },
+    {
+      "id": "csn-023",
+      "class": "external-docstring",
+      "query": "Partitions the atoms in an AtomContainer into covalently connected components",
+      "relevant": [
+        "base/standard/src/main/java/org/openscience/cdk/graph/ConnectivityChecker.java"
+      ],
+      "func_name": "ConnectivityChecker.partitionIntoMolecules",
+      "keys_on": "developer docstring of ConnectivityChecker.partitionIntoMolecules"
+    },
+    {
+      "id": "csn-024",
+      "class": "external-docstring",
+      "query": "Determine if there are potential solution remaining",
+      "relevant": [
+        "base/standard/src/main/java/org/openscience/cdk/isomorphism/mcss/RGraph.java"
+      ],
+      "func_name": "RGraph.mustContinue",
+      "keys_on": "developer docstring of RGraph.mustContinue"
+    },
+    {
+      "id": "csn-025",
+      "class": "external-docstring",
+      "query": "Returns the i-th prime number in the sequence of",
+      "relevant": [
+        "base/standard/src/main/java/org/openscience/cdk/math/Primes.java"
+      ],
+      "func_name": "Primes.getPrimeAt",
+      "keys_on": "developer docstring of Primes.getPrimeAt"
+    },
+    {
+      "id": "csn-026",
+      "class": "external-docstring",
+      "query": "<p>Given three points (A, B, C), makes the vectors A-B and A-C, and makes",
+      "relevant": [
+        "base/standard/src/main/java/org/openscience/cdk/stereo/StereoTool.java"
+      ],
+      "func_name": "StereoTool.getNormal",
+      "keys_on": "developer docstring of StereoTool.getNormal"
+    },
+    {
+      "id": "csn-027",
+      "class": "external-docstring",
+      "query": "Returns a negative if o1 comes before o2 in a molecular formula,",
+      "relevant": [
+        "base/standard/src/main/java/org/openscience/cdk/tools/ElementComparator.java"
+      ],
+      "func_name": "ElementComparator.compare",
+      "keys_on": "developer docstring of ElementComparator.compare"
+    },
+    {
+      "id": "csn-028",
+      "class": "external-docstring",
+      "query": "Remove an Atom and the connected ElectronContainers from all AtomContainers",
+      "relevant": [
+        "base/standard/src/main/java/org/openscience/cdk/tools/manipulator/ChemModelManipulator.java"
+      ],
+      "func_name": "ChemModelManipulator.removeAtomAndConnectedElectronContainers",
+      "keys_on": "developer docstring of ChemModelManipulator.removeAtomAndConnectedElectronContainers"
+    },
+    {
+      "id": "csn-029",
+      "class": "external-docstring",
+      "query": "<p>Converts an 'inlined' reaction stored in a molecule back to a reaction.</p>",
+      "relevant": [
+        "base/standard/src/main/java/org/openscience/cdk/tools/manipulator/ReactionManipulator.java"
+      ],
+      "func_name": "ReactionManipulator.toReaction",
+      "keys_on": "developer docstring of ReactionManipulator.toReaction"
+    },
+    {
+      "id": "csn-030",
+      "class": "external-docstring",
+      "query": "Creates the fingerprint name which is used as a key in our hashes",
+      "relevant": [
+        "descriptor/fingerprint/src/main/java/org/openscience/cdk/fingerprint/AtomPairs2DFingerprinter.java"
+      ],
+      "func_name": "AtomPairs2DFingerprinter.encodePath",
+      "keys_on": "developer docstring of AtomPairs2DFingerprinter.encodePath"
+    },
+    {
+      "id": "csn-031",
+      "class": "external-docstring",
+      "query": "Evaluate the LINGO similarity between two key,value sty;e fingerprints",
+      "relevant": [
+        "descriptor/fingerprint/src/main/java/org/openscience/cdk/similarity/LingoSimilarity.java"
+      ],
+      "func_name": "LingoSimilarity.calculate",
+      "keys_on": "developer docstring of LingoSimilarity.calculate"
+    },
+    {
+      "id": "csn-032",
+      "class": "external-docstring",
+      "query": "This method calculates the number of not-H substituents of an atom",
+      "relevant": [
+        "descriptor/qsaratomic/src/main/java/org/openscience/cdk/qsar/descriptors/atomic/AtomDegreeDescriptor.java"
+      ],
+      "func_name": "AtomDegreeDescriptor.calculate",
+      "keys_on": "developer docstring of AtomDegreeDescriptor.calculate"
+    },
+    {
+      "id": "csn-033",
+      "class": "external-docstring",
+      "query": "The method calculates the Effective Atom Polarizability of a given atom",
+      "relevant": [
+        "descriptor/qsaratomic/src/main/java/org/openscience/cdk/qsar/descriptors/atomic/EffectiveAtomPolarizabilityDescriptor.java"
+      ],
+      "func_name": "EffectiveAtomPolarizabilityDescriptor.calculate",
+      "keys_on": "developer docstring of EffectiveAtomPolarizabilityDescriptor.calculate"
+    },
+    {
+      "id": "csn-034",
+      "class": "external-docstring",
+      "query": "The method is a proton descriptor that evaluates if a proton is joined to a conjugated system",
+      "relevant": [
+        "descriptor/qsaratomic/src/main/java/org/openscience/cdk/qsar/descriptors/atomic/IsProtonInConjugatedPiSystemDescriptor.java"
+      ],
+      "func_name": "IsProtonInConjugatedPiSystemDescriptor.calculate",
+      "keys_on": "developer docstring of IsProtonInConjugatedPiSystemDescriptor.calculate"
+    },
+    {
+      "id": "csn-035",
+      "class": "external-docstring",
+      "query": "The method returns partial charges assigned to an heavy atom and its protons through Gasteiger Marsili",
+      "relevant": [
+        "descriptor/qsaratomic/src/main/java/org/openscience/cdk/qsar/descriptors/atomic/ProtonTotalPartialChargeDescriptor.java"
+      ],
+      "func_name": "ProtonTotalPartialChargeDescriptor.calculate",
+      "keys_on": "developer docstring of ProtonTotalPartialChargeDescriptor.calculate"
+    },
+    {
+      "id": "csn-036",
+      "class": "external-docstring",
+      "query": "Sets the parameters attribute of the SigmaElectronegativityDescriptor",
+      "relevant": [
+        "descriptor/qsaratomic/src/main/java/org/openscience/cdk/qsar/descriptors/atomic/SigmaElectronegativityDescriptor.java"
+      ],
+      "func_name": "SigmaElectronegativityDescriptor.setParameters",
+      "keys_on": "developer docstring of SigmaElectronegativityDescriptor.setParameters"
+    },
+    {
+      "id": "csn-037",
+      "class": "external-docstring",
+      "query": "Calculate the sum of atomic polarizabilities in an {@link IAtomContainer}",
+      "relevant": [
+        "descriptor/qsarmolecular/src/main/java/org/openscience/cdk/qsar/descriptors/molecular/APolDescriptor.java"
+      ],
+      "func_name": "APolDescriptor.calculate",
+      "keys_on": "developer docstring of APolDescriptor.calculate"
+    },
+    {
+      "id": "csn-038",
+      "class": "external-docstring",
+      "query": "This method calculate the ATS Autocorrelation descriptor",
+      "relevant": [
+        "descriptor/qsarmolecular/src/main/java/org/openscience/cdk/qsar/descriptors/molecular/AutocorrelationDescriptorMass.java"
+      ],
+      "func_name": "AutocorrelationDescriptorMass.calculate",
+      "keys_on": "developer docstring of AutocorrelationDescriptorMass.calculate"
+    },
+    {
+      "id": "csn-039",
+      "class": "external-docstring",
+      "query": "This method calculate the sum of the absolute value of",
+      "relevant": [
+        "descriptor/qsarmolecular/src/main/java/org/openscience/cdk/qsar/descriptors/molecular/BPolDescriptor.java"
+      ],
+      "func_name": "BPolDescriptor.calculate",
+      "keys_on": "developer docstring of BPolDescriptor.calculate"
+    },
+    {
+      "id": "csn-040",
+      "class": "external-docstring",
+      "query": "This method calculate the number of bonds of a given type in an atomContainer",
+      "relevant": [
+        "descriptor/qsarmolecular/src/main/java/org/openscience/cdk/qsar/descriptors/molecular/BondCountDescriptor.java"
+      ],
+      "func_name": "BondCountDescriptor.calculate",
+      "keys_on": "developer docstring of BondCountDescriptor.calculate"
+    },
+    {
+      "id": "csn-041",
+      "class": "external-docstring",
+      "query": "Calculate the complexity in the supplied {@link IAtomContainer}",
+      "relevant": [
+        "descriptor/qsarmolecular/src/main/java/org/openscience/cdk/qsar/descriptors/molecular/FragmentComplexityDescriptor.java"
+      ],
+      "func_name": "FragmentComplexityDescriptor.calculate",
+      "keys_on": "developer docstring of FragmentComplexityDescriptor.calculate"
+    },
+    {
+      "id": "csn-042",
+      "class": "external-docstring",
+      "query": "Calculate the weight of specified element type in the supplied {@link org.openscience.cdk.interfaces.IAtomContainer}",
+      "relevant": [
+        "descriptor/qsarmolecular/src/main/java/org/openscience/cdk/qsar/descriptors/molecular/MDEDescriptor.java"
+      ],
+      "func_name": "MDEDescriptor.calculate",
+      "keys_on": "developer docstring of MDEDescriptor.calculate"
+    },
+    {
+      "id": "csn-043",
+      "class": "external-docstring",
+      "query": "This {@link IDescriptor} does not have any parameters",
+      "relevant": [
+        "descriptor/qsarmolecular/src/main/java/org/openscience/cdk/qsar/descriptors/molecular/MannholdLogPDescriptor.java"
+      ],
+      "func_name": "MannholdLogPDescriptor.setParameters",
+      "keys_on": "developer docstring of MannholdLogPDescriptor.setParameters"
+    },
+    {
+      "id": "csn-044",
+      "class": "external-docstring",
+      "query": "Calculate the natural weight of specified elements type in the supplied {@link IAtomContainer}",
+      "relevant": [
+        "descriptor/qsarmolecular/src/main/java/org/openscience/cdk/qsar/descriptors/molecular/WeightDescriptor.java"
+      ],
+      "func_name": "WeightDescriptor.calculate",
+      "keys_on": "developer docstring of WeightDescriptor.calculate"
+    },
+    {
+      "id": "csn-045",
+      "class": "external-docstring",
+      "query": "Calculates the weighted path descriptors",
+      "relevant": [
+        "descriptor/qsarmolecular/src/main/java/org/openscience/cdk/qsar/descriptors/molecular/WeightedPathDescriptor.java"
+      ],
+      "func_name": "WeightedPathDescriptor.calculate",
+      "keys_on": "developer docstring of WeightedPathDescriptor.calculate"
+    },
+    {
+      "id": "csn-046",
+      "class": "external-docstring",
+      "query": "Evaluate the Zagreb Index for a molecule",
+      "relevant": [
+        "descriptor/qsarmolecular/src/main/java/org/openscience/cdk/qsar/descriptors/molecular/ZagrebIndexDescriptor.java"
+      ],
+      "func_name": "ZagrebIndexDescriptor.calculate",
+      "keys_on": "developer docstring of ZagrebIndexDescriptor.calculate"
+    },
+    {
+      "id": "csn-047",
+      "class": "external-docstring",
+      "query": "Add a child text element",
+      "relevant": [
+        "display/renderbasic/src/main/java/org/openscience/cdk/renderer/elements/TextGroupElement.java"
+      ],
+      "func_name": "TextGroupElement.addChild",
+      "keys_on": "developer docstring of TextGroupElement.addChild"
+    },
+    {
+      "id": "csn-048",
+      "class": "external-docstring",
+      "query": "Make a quadratic curve in the path, with one control point",
+      "relevant": [
+        "display/renderbasic/src/main/java/org/openscience/cdk/renderer/elements/path/PathBuilder.java"
+      ],
+      "func_name": "PathBuilder.quadTo",
+      "keys_on": "developer docstring of PathBuilder.quadTo"
+    },
+    {
+      "id": "csn-049",
+      "class": "external-docstring",
+      "query": "Determine the minimum intersection of a line and the outline of a shape (specified as a list",
+      "relevant": [
+        "display/renderbasic/src/main/java/org/openscience/cdk/renderer/generators/standard/ConvexHull.java"
+      ],
+      "func_name": "ConvexHull.intersect",
+      "keys_on": "developer docstring of ConvexHull.intersect"
+    },
+    {
+      "id": "csn-050",
+      "class": "external-docstring",
+      "query": "Setup the transformations necessary to draw this {@link IAtomContainerSet}",
+      "relevant": [
+        "display/renderextra/src/main/java/org/openscience/cdk/renderer/MoleculeSetRenderer.java"
+      ],
+      "func_name": "MoleculeSetRenderer.setup",
+      "keys_on": "developer docstring of MoleculeSetRenderer.setup"
+    },
+    {
+      "id": "csn-051",
+      "class": "external-docstring",
+      "query": "Returns true if the mass number of this element is set and not",
+      "relevant": [
+        "display/renderextra/src/main/java/org/openscience/cdk/renderer/generators/AtomMassGenerator.java"
+      ],
+      "func_name": "AtomMassGenerator.showCarbon",
+      "keys_on": "developer docstring of AtomMassGenerator.showCarbon"
+    },
+    {
+      "id": "csn-052",
+      "class": "external-docstring",
+      "query": "Return all molecular formulas but ordered according the tolerance difference between masses",
+      "relevant": [
+        "legacy/src/main/java/org/openscience/cdk/formula/MassToFormulaTool.java"
+      ],
+      "func_name": "MassToFormulaTool.returnOrdered",
+      "keys_on": "developer docstring of MassToFormulaTool.returnOrdered"
+    },
+    {
+      "id": "csn-053",
+      "class": "external-docstring",
+      "query": "Access the atom invariants for this atom",
+      "relevant": [
+        "legacy/src/main/java/org/openscience/cdk/isomorphism/matchers/smarts/SMARTSAtom.java"
+      ],
+      "func_name": "SMARTSAtom.invariants",
+      "keys_on": "developer docstring of SMARTSAtom.invariants"
+    },
+    {
+      "id": "csn-054",
+      "class": "external-docstring",
+      "query": "Calculates a spin vector by a direction specified by theta and phi",
+      "relevant": [
+        "legacy/src/main/java/org/openscience/cdk/math/qm/AngularMomentum.java"
+      ],
+      "func_name": "AngularMomentum.getSpinVector",
+      "keys_on": "developer docstring of AngularMomentum.getSpinVector"
+    },
+    {
+      "id": "csn-055",
+      "class": "external-docstring",
+      "query": "Get the function value of a orbital at the position (x,y,z)",
+      "relevant": [
+        "legacy/src/main/java/org/openscience/cdk/math/qm/Orbitals.java"
+      ],
+      "func_name": "Orbitals.getValue",
+      "keys_on": "developer docstring of Orbitals.getValue"
+    },
+    {
+      "id": "csn-056",
+      "class": "external-docstring",
+      "query": "Returns the connected components of this cycle basis, in regard to matroid theory",
+      "relevant": [
+        "legacy/src/main/java/org/openscience/cdk/ringsearch/cyclebasis/CycleBasis.java"
+      ],
+      "func_name": "CycleBasis.equivalenceClasses",
+      "keys_on": "developer docstring of CycleBasis.equivalenceClasses"
+    },
+    {
+      "id": "csn-057",
+      "class": "external-docstring",
+      "query": "Determines if, according to the algorithms implemented in this class, the given",
+      "relevant": [
+        "legacy/src/main/java/org/openscience/cdk/smiles/DeduceBondSystemTool.java"
+      ],
+      "func_name": "DeduceBondSystemTool.isOK",
+      "keys_on": "developer docstring of DeduceBondSystemTool.isOK"
+    },
+    {
+      "id": "csn-058",
+      "class": "external-docstring",
+      "query": "Start McGregor search and extend the mappings if possible",
+      "relevant": [
+        "legacy/src/main/java/org/openscience/cdk/smsd/algorithm/mcgregor/McGregor.java"
+      ],
+      "func_name": "McGregor.startMcGregorIteration",
+      "keys_on": "developer docstring of McGregor.startMcGregorIteration"
+    },
+    {
+      "id": "csn-059",
+      "class": "external-docstring",
+      "query": "Compare two {@link IChemObject} classes and return the difference as an {@link IDifference}",
+      "relevant": [
+        "misc/diff/src/main/java/org/openscience/cdk/tools/diff/ElectronContainerDiff.java"
+      ],
+      "func_name": "ElectronContainerDiff.difference",
+      "keys_on": "developer docstring of ElectronContainerDiff.difference"
+    },
+    {
+      "id": "csn-060",
+      "class": "external-docstring",
+      "query": "Compare two {@link IChemObject} classes and return the difference as an {@link IDifference}",
+      "relevant": [
+        "misc/diff/src/main/java/org/openscience/cdk/tools/diff/SingleElectronDiff.java"
+      ],
+      "func_name": "SingleElectronDiff.difference",
+      "keys_on": "developer docstring of SingleElectronDiff.difference"
+    },
+    {
+      "id": "csn-061",
+      "class": "external-docstring",
+      "query": "Constructs a new {@link IDifference} object",
+      "relevant": [
+        "misc/diff/src/main/java/org/openscience/cdk/tools/diff/tree/AtomTypeHybridizationDifference.java"
+      ],
+      "func_name": "AtomTypeHybridizationDifference.construct",
+      "keys_on": "developer docstring of AtomTypeHybridizationDifference.construct"
+    },
+    {
+      "id": "csn-062",
+      "class": "external-docstring",
+      "query": "Constructs a new {@link IDifference} object",
+      "relevant": [
+        "misc/diff/src/main/java/org/openscience/cdk/tools/diff/tree/BondOrderDifference.java"
+      ],
+      "func_name": "BondOrderDifference.construct",
+      "keys_on": "developer docstring of BondOrderDifference.construct"
+    },
+    {
+      "id": "csn-063",
+      "class": "external-docstring",
+      "query": "Constructs a new {@link IDifference} object",
+      "relevant": [
+        "misc/diff/src/main/java/org/openscience/cdk/tools/diff/tree/DoubleDifference.java"
+      ],
+      "func_name": "DoubleDifference.construct",
+      "keys_on": "developer docstring of DoubleDifference.construct"
+    },
+    {
+      "id": "csn-064",
+      "class": "external-docstring",
+      "query": "Constructs a new {@link IDifference} object",
+      "relevant": [
+        "misc/diff/src/main/java/org/openscience/cdk/tools/diff/tree/Point3dDifference.java"
+      ],
+      "func_name": "Point3dDifference.construct",
+      "keys_on": "developer docstring of Point3dDifference.construct"
+    },
+    {
+      "id": "csn-065",
+      "class": "external-docstring",
+      "query": "Returns true if the given atom participates in this Association",
+      "relevant": [
+        "misc/extra/src/main/java/org/openscience/cdk/Association.java"
+      ],
+      "func_name": "Association.contains",
+      "keys_on": "developer docstring of Association.contains"
+    },
+    {
+      "id": "csn-066",
+      "class": "external-docstring",
+      "query": "Triggers the XML parsing of the data file and returns the read Isotopes",
+      "relevant": [
+        "misc/extra/src/main/java/org/openscience/cdk/config/isotopes/IsotopeReader.java"
+      ],
+      "func_name": "IsotopeReader.readIsotopes",
+      "keys_on": "developer docstring of IsotopeReader.readIsotopes"
+    },
+    {
+      "id": "csn-067",
+      "class": "external-docstring",
+      "query": "Serializes the IChemObject to CrystClust format and redirects it to the output Writer",
+      "relevant": [
+        "misc/extra/src/main/java/org/openscience/cdk/io/CrystClustWriter.java"
+      ],
+      "func_name": "CrystClustWriter.write",
+      "keys_on": "developer docstring of CrystClustWriter.write"
+    },
+    {
+      "id": "csn-068",
+      "class": "external-docstring",
+      "query": "TODO Answer the question : Is this method's name appropriate (given the fact that it do not read a ChemFile object, but return it)?",
+      "relevant": [
+        "misc/extra/src/main/java/org/openscience/cdk/io/GamessReader.java"
+      ],
+      "func_name": "GamessReader.readChemFile",
+      "keys_on": "developer docstring of GamessReader.readChemFile"
+    },
+    {
+      "id": "csn-069",
+      "class": "external-docstring",
+      "query": "Private method that actually parses the input to read a ChemFile",
+      "relevant": [
+        "misc/extra/src/main/java/org/openscience/cdk/io/ZMatrixReader.java"
+      ],
+      "func_name": "ZMatrixReader.readChemFile",
+      "keys_on": "developer docstring of ZMatrixReader.readChemFile"
+    },
+    {
+      "id": "csn-070",
+      "class": "external-docstring",
+      "query": "assumes 1 unit in the coordinate system is one angstrom",
+      "relevant": [
+        "misc/extra/src/main/java/org/openscience/cdk/validate/Geometry3DValidator.java"
+      ],
+      "func_name": "Geometry3DValidator.validateBond",
+      "keys_on": "developer docstring of Geometry3DValidator.validateBond"
+    },
+    {
+      "id": "csn-071",
+      "class": "external-docstring",
+      "query": "Forces the <code>LoggingTool</code> to configure the Log4J toolkit",
+      "relevant": [
+        "misc/log4j/src/main/java/org/openscience/cdk/tools/LoggingTool.java"
+      ],
+      "func_name": "LoggingTool.configureLog4j",
+      "keys_on": "developer docstring of LoggingTool.configureLog4j"
+    },
+    {
+      "id": "csn-072",
+      "class": "external-docstring",
+      "query": "Formats an integer to fit into the connection table and changes it",
+      "relevant": [
+        "storage/ctab/src/main/java/org/openscience/cdk/io/MDLV2000Writer.java"
+      ],
+      "func_name": "MDLV2000Writer.formatMDLInt",
+      "keys_on": "developer docstring of MDLV2000Writer.formatMDLInt"
+    },
+    {
+      "id": "csn-073",
+      "class": "external-docstring",
+      "query": "<p>Gets structure generator for an InChI string",
+      "relevant": [
+        "storage/inchi/src/main/java/org/openscience/cdk/inchi/InChIGeneratorFactory.java"
+      ],
+      "func_name": "InChIGeneratorFactory.getInChIToStructure",
+      "keys_on": "developer docstring of InChIGeneratorFactory.getInChIToStructure"
+    },
+    {
+      "id": "csn-074",
+      "class": "external-docstring",
+      "query": "Process double in the format: '.071(1)'",
+      "relevant": [
+        "storage/io/src/main/java/org/openscience/cdk/io/CIFReader.java"
+      ],
+      "func_name": "CIFReader.parseIntoDouble",
+      "keys_on": "developer docstring of CIFReader.parseIntoDouble"
+    },
+    {
+      "id": "csn-075",
+      "class": "external-docstring",
+      "query": "writes all the molecules supplied in a MoleculeSet class to",
+      "relevant": [
+        "storage/io/src/main/java/org/openscience/cdk/io/HINWriter.java"
+      ],
+      "func_name": "HINWriter.writeAtomContainer",
+      "keys_on": "developer docstring of HINWriter.writeAtomContainer"
+    },
+    {
+      "id": "csn-076",
+      "class": "external-docstring",
+      "query": "Detects the format of the Reader input, and if known, it will return",
+      "relevant": [
+        "storage/io/src/main/java/org/openscience/cdk/io/ReaderFactory.java"
+      ],
+      "func_name": "ReaderFactory.createReader",
+      "keys_on": "developer docstring of ReaderFactory.createReader"
+    },
+    {
+      "id": "csn-077",
+      "class": "external-docstring",
+      "query": "Read a ChemFile from input",
+      "relevant": [
+        "storage/io/src/main/java/org/openscience/cdk/io/ShelXReader.java"
+      ],
+      "func_name": "ShelXReader.read",
+      "keys_on": "developer docstring of ShelXReader.read"
+    },
+    {
+      "id": "csn-078",
+      "class": "external-docstring",
+      "query": "Convenience method to check the last two added elements",
+      "relevant": [
+        "storage/io/src/main/java/org/openscience/cdk/io/cml/CMLModuleStack.java"
+      ],
+      "func_name": "CMLModuleStack.endsWith",
+      "keys_on": "developer docstring of CMLModuleStack.endsWith"
+    },
+    {
+      "id": "csn-079",
+      "class": "external-docstring",
+      "query": "Procedure required by the CDOInterface",
+      "relevant": [
+        "storage/io/src/main/java/org/openscience/cdk/io/iterator/event/EventCMLHandler.java"
+      ],
+      "func_name": "EventCMLHandler.endObject",
+      "keys_on": "developer docstring of EventCMLHandler.endObject"
+    },
+    {
+      "id": "csn-080",
+      "class": "external-docstring",
+      "query": "Processes the IOSettings by listing the question, giving the options",
+      "relevant": [
+        "storage/io/src/main/java/org/openscience/cdk/io/listener/TextGUIListener.java"
+      ],
+      "func_name": "TextGUIListener.processIOSettingQuestion",
+      "keys_on": "developer docstring of TextGUIListener.processIOSettingQuestion"
+    },
+    {
+      "id": "csn-081",
+      "class": "external-docstring",
+      "query": "Creates a String of the Class name of the <code>IChemObject</code> reader",
+      "relevant": [
+        "storage/ioformats/src/main/java/org/openscience/cdk/io/FormatFactory.java"
+      ],
+      "func_name": "FormatFactory.guessFormat",
+      "keys_on": "developer docstring of FormatFactory.guessFormat"
+    },
+    {
+      "id": "csn-082",
+      "class": "external-docstring",
+      "query": "Simple implementation, runs the lines one-by-one through {@link",
+      "relevant": [
+        "storage/ioformats/src/main/java/org/openscience/cdk/io/formats/SimpleChemFormatMatcher.java"
+      ],
+      "func_name": "SimpleChemFormatMatcher.matches",
+      "keys_on": "developer docstring of SimpleChemFormatMatcher.matches"
+    },
+    {
+      "id": "csn-083",
+      "class": "external-docstring",
+      "query": "Finish up parsing of elements in mdmolecule",
+      "relevant": [
+        "storage/libiomd/src/main/java/org/openscience/cdk/io/cml/MDMoleculeConvention.java"
+      ],
+      "func_name": "MDMoleculeConvention.endElement",
+      "keys_on": "developer docstring of MDMoleculeConvention.endElement"
+    },
+    {
+      "id": "csn-084",
+      "class": "external-docstring",
+      "query": "Creates an <code>Atom</code> and sets properties to their values from",
+      "relevant": [
+        "storage/pdb/src/main/java/org/openscience/cdk/io/PDBReader.java"
+      ],
+      "func_name": "PDBReader.readAtom",
+      "keys_on": "developer docstring of PDBReader.readAtom"
+    },
+    {
+      "id": "csn-085",
+      "class": "external-docstring",
+      "query": "Private method that actually parses the input to read a ChemFile",
+      "relevant": [
+        "storage/smiles/src/main/java/org/openscience/cdk/io/SMILESReader.java"
+      ],
+      "func_name": "SMILESReader.readAtomContainerSet",
+      "keys_on": "developer docstring of SMILESReader.readAtomContainerSet"
+    },
+    {
+      "id": "csn-086",
+      "class": "external-docstring",
+      "query": "Read the SMILES given in the input line - or return an empty container",
+      "relevant": [
+        "storage/smiles/src/main/java/org/openscience/cdk/io/iterator/IteratingSMILESReader.java"
+      ],
+      "func_name": "IteratingSMILESReader.readSmiles",
+      "keys_on": "developer docstring of IteratingSMILESReader.readSmiles"
+    },
+    {
+      "id": "csn-087",
+      "class": "external-docstring",
+      "query": "Layout the molecule, starts with ring systems and than aliphatic chains",
+      "relevant": [
+        "tool/builder3d/src/main/java/org/openscience/cdk/modeling/builder3d/ModelBuilder3D.java"
+      ],
+      "func_name": "ModelBuilder3D.layoutMolecule",
+      "keys_on": "developer docstring of ModelBuilder3D.layoutMolecule"
+    },
+    {
+      "id": "csn-088",
+      "class": "external-docstring",
+      "query": "Main method which assigns Gasteiger Marisili partial sigma charges",
+      "relevant": [
+        "tool/charges/src/main/java/org/openscience/cdk/charges/GasteigerMarsiliPartialCharges.java"
+      ],
+      "func_name": "GasteigerMarsiliPartialCharges.assignGasteigerMarsiliSigmaPartialCharges",
+      "keys_on": "developer docstring of GasteigerMarsiliPartialCharges.assignGasteigerMarsiliSigmaPartialCharges"
+    },
+    {
+      "id": "csn-089",
+      "class": "external-docstring",
+      "query": "get the possible structures after hyperconjugation interactions for bonds which",
+      "relevant": [
+        "tool/charges/src/main/java/org/openscience/cdk/charges/GasteigerPEPEPartialCharges.java"
+      ],
+      "func_name": "GasteigerPEPEPartialCharges.getHyperconjugationInteractions",
+      "keys_on": "developer docstring of GasteigerPEPEPartialCharges.getHyperconjugationInteractions"
+    },
+    {
+      "id": "csn-090",
+      "class": "external-docstring",
+      "query": "Convenience method to obtain the aromatic type of a symbolic (SYMB) type in the beta position",
+      "relevant": [
+        "tool/forcefield/src/main/java/org/openscience/cdk/forcefield/mmff/MmffAromaticTypeMapping.java"
+      ],
+      "func_name": "MmffAromaticTypeMapping.getBetaAromaticType",
+      "keys_on": "developer docstring of MmffAromaticTypeMapping.getBetaAromaticType"
+    },
+    {
+      "id": "csn-091",
+      "class": "external-docstring",
+      "query": "Special case, 'NCN+' matches entries that the validation suite say should actually be 'NC=N'",
+      "relevant": [
+        "tool/forcefield/src/main/java/org/openscience/cdk/forcefield/mmff/MmffAtomTypeMatcher.java"
+      ],
+      "func_name": "MmffAtomTypeMatcher.fixNCNTypes",
+      "keys_on": "developer docstring of MmffAtomTypeMatcher.fixNCNTypes"
+    },
+    {
+      "id": "csn-092",
+      "class": "external-docstring",
+      "query": "Get the number of other elements which affect to the calculation of the nominal mass",
+      "relevant": [
+        "tool/formula/src/main/java/org/openscience/cdk/formula/rules/NitrogenRule.java"
+      ],
+      "func_name": "NitrogenRule.getOthers",
+      "keys_on": "developer docstring of NitrogenRule.getOthers"
+    },
+    {
+      "id": "csn-093",
+      "class": "external-docstring",
+      "query": "Gets the parameters attribute of the ToleranceRangeRule object",
+      "relevant": [
+        "tool/formula/src/main/java/org/openscience/cdk/formula/rules/ToleranceRangeRule.java"
+      ],
+      "func_name": "ToleranceRangeRule.getParameters",
+      "keys_on": "developer docstring of ToleranceRangeRule.getParameters"
+    },
+    {
+      "id": "csn-094",
+      "class": "external-docstring",
+      "query": "Get the automorphism group of the molecule given an initial partition",
+      "relevant": [
+        "tool/group/src/main/java/org/openscience/cdk/group/AtomContainerDiscretePartitionRefinerImpl.java"
+      ],
+      "func_name": "AtomContainerDiscretePartitionRefinerImpl.getAutomorphismGroup",
+      "keys_on": "developer docstring of AtomContainerDiscretePartitionRefinerImpl.getAutomorphismGroup"
+    },
+    {
+      "id": "csn-095",
+      "class": "external-docstring",
+      "query": "Split the current block using the invariants calculated in getInvariants",
+      "relevant": [
+        "tool/group/src/main/java/org/openscience/cdk/group/EquitablePartitionRefiner.java"
+      ],
+      "func_name": "EquitablePartitionRefiner.split",
+      "keys_on": "developer docstring of EquitablePartitionRefiner.split"
+    },
+    {
+      "id": "csn-096",
+      "class": "external-docstring",
+      "query": "Calculate the configuration of the double bond as a parity",
+      "relevant": [
+        "tool/hash/src/main/java/org/openscience/cdk/hash/stereo/DoubleBond2DParity.java"
+      ],
+      "func_name": "DoubleBond2DParity.parity",
+      "keys_on": "developer docstring of DoubleBond2DParity.parity"
+    },
+    {
+      "id": "csn-097",
+      "class": "external-docstring",
+      "query": "Set the atoms of a target molecule that correspond to this group",
+      "relevant": [
+        "tool/pcore/src/main/java/org/openscience/cdk/pharmacophore/PharmacophoreAtom.java"
+      ],
+      "func_name": "PharmacophoreAtom.setMatchingAtoms",
+      "keys_on": "developer docstring of PharmacophoreAtom.setMatchingAtoms"
+    },
+    {
+      "id": "csn-098",
+      "class": "external-docstring",
+      "query": "Read in a set of pharmacophore definitions to create pharmacophore queries",
+      "relevant": [
+        "tool/pcore/src/main/java/org/openscience/cdk/pharmacophore/PharmacophoreUtils.java"
+      ],
+      "func_name": "PharmacophoreUtils.readPharmacophoreDefinitions",
+      "keys_on": "developer docstring of PharmacophoreUtils.readPharmacophoreDefinitions"
+    },
+    {
+      "id": "csn-099",
+      "class": "external-docstring",
+      "query": "Is index {@code i}, to the left of index {@code j} when sorting clockwise around the {@code",
+      "relevant": [
+        "tool/sdg/src/main/java/org/openscience/cdk/layout/NonplanarBonds.java"
+      ],
+      "func_name": "NonplanarBonds.less",
+      "keys_on": "developer docstring of NonplanarBonds.less"
+    },
+    {
+      "id": "csn-100",
+      "class": "external-docstring",
+      "query": "Generated coordinates for a given ring, which is connected to another ring a bridged ring,",
+      "relevant": [
+        "tool/sdg/src/main/java/org/openscience/cdk/layout/RingPlacer.java"
+      ],
+      "func_name": "RingPlacer.placeBridgedRing",
+      "keys_on": "developer docstring of RingPlacer.placeBridgedRing"
+    }
+  ]
+}

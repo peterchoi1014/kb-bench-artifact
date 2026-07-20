@@ -1,0 +1,77 @@
+{
+  "api_requests": 97,
+  "api_version": "2025-01-01-preview",
+  "budgets": [
+    2,
+    3,
+    5,
+    10
+  ],
+  "corpus": "django",
+  "csv_path": "kb-bench-root/kb_bench/data/agent-trace-dense-rag-django.csv",
+  "deployment": "gpt-4.1_2025-04-14",
+  "digest": "7a48b36bf06eba886f7eeade58a0ce0a4d5d9421432a8d710abeed733cd3724a",
+  "empty_contents": 0,
+  "endpoint": "<internal-inference-endpoint>",
+  "kind": "dense-rag-agent-summary",
+  "n_queries": 24,
+  "prompt_sha256": "41196e7c48f10ff4d855d86c84ad646a25c97c9c44d30632867fa95f717b5a0b",
+  "ranking_artifact": "kb-bench-root/results/dense-rag-django-rankings.json",
+  "retries": 0,
+  "rows": [
+    {
+      "budget": 2,
+      "mean_reads_consumed": 2.0,
+      "mean_reads_to_success": 2.0,
+      "mode": "dense-rag",
+      "model_calls": 24,
+      "n": 24,
+      "n_success": 9,
+      "parse_failure_rate": 0.0,
+      "parse_failures": 0,
+      "policy": "llm",
+      "success_at_budget": 0.375
+    },
+    {
+      "budget": 3,
+      "mean_reads_consumed": 3.0,
+      "mean_reads_to_success": 3.0,
+      "mode": "dense-rag",
+      "model_calls": 24,
+      "n": 24,
+      "n_success": 10,
+      "parse_failure_rate": 0.0,
+      "parse_failures": 0,
+      "policy": "llm",
+      "success_at_budget": 0.4167
+    },
+    {
+      "budget": 5,
+      "mean_reads_consumed": 5.0,
+      "mean_reads_to_success": 5.0,
+      "mode": "dense-rag",
+      "model_calls": 24,
+      "n": 24,
+      "n_success": 11,
+      "parse_failure_rate": 0.0,
+      "parse_failures": 0,
+      "policy": "llm",
+      "success_at_budget": 0.4583
+    },
+    {
+      "budget": 10,
+      "mean_reads_consumed": 10.0,
+      "mean_reads_to_success": 10.0,
+      "mode": "dense-rag",
+      "model_calls": 24,
+      "n": 24,
+      "n_success": 15,
+      "parse_failure_rate": 0.0,
+      "parse_failures": 0,
+      "policy": "llm",
+      "success_at_budget": 0.625
+    }
+  ],
+  "served_model": "gpt-4.1-2025-04-14",
+  "trace_path": "kb-bench-root/results/agent-trace-dense-rag-django-traces.jsonl"
+}

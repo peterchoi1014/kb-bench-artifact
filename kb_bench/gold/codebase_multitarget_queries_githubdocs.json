@@ -1,0 +1,320 @@
+{
+  "repo": "github/docs",
+  "commit": "6bbac12f692331057f64881bba6232c15e1e1fe8",
+  "k": 10,
+  "_protocol": "BLIND GitHub Docs fifth-corpus eval queries: authored by reading only the pinned github/docs corpus tree and Markdown content (no router, BM25, shard assignment, recall, routing-tax, predictor, or score output was run or inspected before these gold files were written and committed). The primary fifth-corpus scoring set is the union of this file and codebase_multitarget_queries_githubdocs.json (N=48 mixed queries). Directory sharding is pre-declared as codebase_bench.shard_key(containers={'content'}), so docs under content/<section>/... shard by the natural GitHub Docs product section; the driver excludes non-content app/source/support directories via unchanged codebase_bench.load_repo(skip_dirs=...). H5-1 PASS iff oracle-routing mean read-reduction is >= 50% at SOME budget on the frozen frontier {4096,8192,16384,20480,32768,65536} bytes/read. H5-2 PASS iff the predictor's predicted shard-key routing-tax ordering exactly matches the measured ordering at route_topk=3 (Kendall tau = 1.0). The 9-cell Spearman over keys x route_topk={1,2,3} is used for the corpus-level Fisher-z meta-analysis over react, django, kubernetes, and this corpus; HugoDocs rho=1.0 is excluded as degenerate. No query may be edited after any score is observed; git history is the blindness proof. This file contains MULTI-target docs queries: relevant=[two or more co-relevant doc paths].",
+  "_corpus": "Public non-code Markdown documentation corpus for GitHub Docs; natural product sections under content/.",
+  "_shard_scheme": "containers={'content'}; unchanged codebase_bench.load_repo with extra skip_dirs for app/source/support directories; content keys use K equal to directory shard count.",
+  "queries": [
+    {
+      "id": "gdm-01",
+      "class": "multi-howto",
+      "query": "which docs together define an Actions workflow using workflow syntax contexts variables secrets and the GITHUB_TOKEN",
+      "relevant": [
+        "content/actions/reference/workflows-and-actions/workflow-syntax.md",
+        "content/actions/concepts/workflows-and-actions/contexts.md",
+        "content/actions/concepts/workflows-and-actions/variables.md",
+        "content/actions/concepts/security/secrets.md",
+        "content/actions/tutorials/authenticate-with-github_token.md"
+      ],
+      "keys_on": "Workflow authoring spans syntax, contexts, variables, secrets, and GITHUB_TOKEN authentication."
+    },
+    {
+      "id": "gdm-02",
+      "class": "multi-howto",
+      "query": "which docs explain runner choices and adding a self-hosted runner to a workflow",
+      "relevant": [
+        "content/actions/concepts/runners/github-hosted-runners.md",
+        "content/actions/concepts/runners/self-hosted-runners.md",
+        "content/actions/how-tos/manage-runners/self-hosted-runners/add-runners.md",
+        "content/actions/how-tos/manage-runners/self-hosted-runners/use-in-a-workflow.md"
+      ],
+      "keys_on": "Runner setup spans GitHub-hosted runners, self-hosted runner concepts, adding runners, and using labels in workflows."
+    },
+    {
+      "id": "gdm-03",
+      "class": "multi-howto",
+      "query": "which docs set up repository security with code scanning secret scanning and Dependabot alerts",
+      "relevant": [
+        "content/code-security/getting-started/quickstart-for-securing-your-repository.md",
+        "content/code-security/how-tos/find-and-fix-code-vulnerabilities/configure-code-scanning/configure-code-scanning.md",
+        "content/code-security/how-tos/secure-your-secrets/detect-secret-leaks/enable-secret-scanning.md",
+        "content/code-security/how-tos/secure-your-supply-chain/secure-your-dependencies/configure-dependabot-alerts.md"
+      ],
+      "keys_on": "Repository security setup spans the quickstart plus configuration docs for code scanning, secret scanning, and Dependabot alerts."
+    },
+    {
+      "id": "gdm-04",
+      "class": "multi-howto",
+      "query": "which docs explain Dependabot version updates security updates dependabot.yml and private registries",
+      "relevant": [
+        "content/code-security/concepts/supply-chain-security/dependabot-version-updates.md",
+        "content/code-security/concepts/supply-chain-security/dependabot-security-updates.md",
+        "content/code-security/concepts/supply-chain-security/about-the-dependabot-yml-file.md",
+        "content/code-security/how-tos/secure-your-supply-chain/manage-your-dependency-security/configure-private-registries.md"
+      ],
+      "keys_on": "Dependabot maintenance spans version updates, security updates, dependabot.yml, and private registry configuration."
+    },
+    {
+      "id": "gdm-05",
+      "class": "multi-howto",
+      "query": "which CodeQL docs cover the CLI custom queries query packs setup and running queries in VS Code",
+      "relevant": [
+        "content/code-security/concepts/code-scanning/codeql/codeql-cli.md",
+        "content/code-security/concepts/code-scanning/codeql/custom-queries.md",
+        "content/code-security/concepts/code-scanning/codeql/query-packs.md",
+        "content/code-security/how-tos/find-and-fix-code-vulnerabilities/scan-from-the-command-line/set-up-codeql-cli.md",
+        "content/code-security/how-tos/find-and-fix-code-vulnerabilities/scan-from-vs-code/running-codeql-queries.md"
+      ],
+      "keys_on": "CodeQL work spans CLI, custom queries, packs, CLI setup, and running queries."
+    },
+    {
+      "id": "gdm-06",
+      "class": "multi-howto",
+      "query": "which Copilot CLI docs explain what the CLI is how to install authenticate get started and steer agents",
+      "relevant": [
+        "content/copilot/concepts/agents/copilot-cli/about-copilot-cli.md",
+        "content/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli.md",
+        "content/copilot/how-tos/copilot-cli/set-up-copilot-cli/authenticate-copilot-cli.md",
+        "content/copilot/how-tos/copilot-cli/cli-getting-started.md",
+        "content/copilot/how-tos/copilot-cli/use-copilot-cli/steer-agents.md"
+      ],
+      "keys_on": "Copilot CLI onboarding spans overview, installation, authentication, getting started, and steering agents."
+    },
+    {
+      "id": "gdm-07",
+      "class": "multi-howto",
+      "query": "which docs describe enabling Copilot cloud agent configuring runner support kicking off tasks and reviewing output",
+      "relevant": [
+        "content/copilot/concepts/agents/cloud-agent/about-cloud-agent.md",
+        "content/copilot/how-tos/administer-copilot/manage-for-enterprise/manage-agents/enable-copilot-cloud-agent.md",
+        "content/copilot/how-tos/administer-copilot/manage-for-organization/configure-runner-for-coding-agent.md",
+        "content/copilot/how-tos/copilot-on-github/use-copilot-agents/kick-off-a-task.md",
+        "content/copilot/how-tos/copilot-on-github/use-copilot-agents/review-copilot-output.md"
+      ],
+      "keys_on": "Copilot coding-agent operation spans concepts, enablement, runner configuration, task kickoff, and review."
+    },
+    {
+      "id": "gdm-08",
+      "class": "multi-howto",
+      "query": "which GitHub App docs cover registration permissions private keys JWTs and installation access tokens",
+      "relevant": [
+        "content/apps/creating-github-apps/registering-a-github-app/registering-a-github-app.md",
+        "content/apps/creating-github-apps/registering-a-github-app/choosing-permissions-for-a-github-app.md",
+        "content/apps/creating-github-apps/authenticating-with-a-github-app/managing-private-keys-for-github-apps.md",
+        "content/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-json-web-token-jwt-for-a-github-app.md",
+        "content/apps/creating-github-apps/authenticating-with-a-github-app/generating-an-installation-access-token-for-a-github-app.md"
+      ],
+      "keys_on": "GitHub App setup spans registration, permissions, private keys, JWTs, and installation tokens."
+    },
+    {
+      "id": "gdm-09",
+      "class": "multi-howto",
+      "query": "which webhook docs cover creating webhooks validating signatures viewing deliveries redelivering failures and best practices",
+      "relevant": [
+        "content/webhooks/using-webhooks/creating-webhooks.md",
+        "content/webhooks/using-webhooks/validating-webhook-deliveries.md",
+        "content/webhooks/testing-and-troubleshooting-webhooks/viewing-webhook-deliveries.md",
+        "content/webhooks/testing-and-troubleshooting-webhooks/redelivering-webhooks.md",
+        "content/webhooks/using-webhooks/best-practices-for-using-webhooks.md"
+      ],
+      "keys_on": "Webhook lifecycle spans creation, validation, delivery inspection, redelivery, and best practices."
+    },
+    {
+      "id": "gdm-10",
+      "class": "multi-howto",
+      "query": "which REST API docs explain getting started authentication rate limits pagination and troubleshooting",
+      "relevant": [
+        "content/rest/using-the-rest-api/getting-started-with-the-rest-api.md",
+        "content/rest/authentication/authenticating-to-the-rest-api.md",
+        "content/rest/using-the-rest-api/rate-limits-for-the-rest-api.md",
+        "content/rest/using-the-rest-api/using-pagination-in-the-rest-api.md",
+        "content/rest/using-the-rest-api/troubleshooting-the-rest-api.md"
+      ],
+      "keys_on": "REST API use spans getting started, auth, rate limits, pagination, and troubleshooting."
+    },
+    {
+      "id": "gdm-11",
+      "class": "multi-howto",
+      "query": "which GraphQL docs introduce GraphQL calls pagination global node IDs and API rate limits",
+      "relevant": [
+        "content/graphql/guides/introduction-to-graphql.md",
+        "content/graphql/guides/forming-calls-with-graphql.md",
+        "content/graphql/guides/using-pagination-in-the-graphql-api.md",
+        "content/graphql/guides/using-global-node-ids.md",
+        "content/graphql/overview/rate-limits-and-query-limits-for-the-graphql-api.md"
+      ],
+      "keys_on": "GraphQL API use spans introduction, forming calls, pagination, node IDs, and rate limits."
+    },
+    {
+      "id": "gdm-12",
+      "class": "multi-howto",
+      "query": "which authentication docs cover SSH keys testing SSH 2FA recovery methods and personal access tokens",
+      "relevant": [
+        "content/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account.md",
+        "content/authentication/connecting-to-github-with-ssh/testing-your-ssh-connection.md",
+        "content/authentication/securing-your-account-with-two-factor-authentication-2fa/configuring-two-factor-authentication.md",
+        "content/authentication/securing-your-account-with-two-factor-authentication-2fa/configuring-two-factor-authentication-recovery-methods.md",
+        "content/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens.md"
+      ],
+      "keys_on": "Account authentication spans SSH keys, SSH testing, 2FA setup/recovery, and PATs."
+    },
+    {
+      "id": "gdm-13",
+      "class": "multi-howto",
+      "query": "which organization identity docs cover SAML SSO enforcement SCIM Okta setup and member SAML access",
+      "relevant": [
+        "content/organizations/managing-saml-single-sign-on-for-your-organization/enabling-and-testing-saml-single-sign-on-for-your-organization.md",
+        "content/organizations/managing-saml-single-sign-on-for-your-organization/enforcing-saml-single-sign-on-for-your-organization.md",
+        "content/organizations/managing-saml-single-sign-on-for-your-organization/about-scim-for-organizations.md",
+        "content/organizations/managing-saml-single-sign-on-for-your-organization/configuring-saml-single-sign-on-and-scim-using-okta.md",
+        "content/organizations/granting-access-to-your-organization-with-saml-single-sign-on/viewing-and-managing-a-members-saml-access-to-your-organization.md"
+      ],
+      "keys_on": "Organization identity management spans SAML enablement/enforcement, SCIM, Okta, and member SAML access."
+    },
+    {
+      "id": "gdm-14",
+      "class": "multi-howto",
+      "query": "which organization access docs cover creating teams adding members team repository access repository roles and base permissions",
+      "relevant": [
+        "content/organizations/organizing-members-into-teams/creating-a-team.md",
+        "content/organizations/organizing-members-into-teams/adding-organization-members-to-a-team.md",
+        "content/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/managing-team-access-to-an-organization-repository.md",
+        "content/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/repository-roles-for-an-organization.md",
+        "content/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/setting-base-permissions-for-an-organization.md"
+      ],
+      "keys_on": "Organization access spans teams, team membership, repo access, repository roles, and base permissions."
+    },
+    {
+      "id": "gdm-15",
+      "class": "multi-howto",
+      "query": "which repository governance docs cover protected branches branch protection rules repository rulesets and merge queue",
+      "relevant": [
+        "content/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches.md",
+        "content/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/managing-a-branch-protection-rule.md",
+        "content/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets.md",
+        "content/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/creating-rulesets-for-a-repository.md",
+        "content/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue.md"
+      ],
+      "keys_on": "Repository governance spans protected branches, branch protection, rulesets, and merge queues."
+    },
+    {
+      "id": "gdm-16",
+      "class": "multi-howto",
+      "query": "which pull request docs cover forks allowing maintainer changes requesting review required reviews and status checks",
+      "relevant": [
+        "content/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request-from-a-fork.md",
+        "content/pull-requests/collaborating-with-pull-requests/working-with-forks/allowing-changes-to-a-pull-request-branch-created-from-a-fork.md",
+        "content/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/requesting-a-pull-request-review.md",
+        "content/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/approving-a-pull-request-with-required-reviews.md",
+        "content/pull-requests/collaborating-with-pull-requests/collaborating-on-repositories-with-code-quality-features/troubleshooting-required-status-checks.md"
+      ],
+      "keys_on": "Pull request collaboration spans fork PRs, maintainer edits, review requests, required reviews, and required status checks."
+    },
+    {
+      "id": "gdm-17",
+      "class": "multi-howto",
+      "query": "which issue and project docs cover labels milestones creating projects auto-adding items and using the projects API",
+      "relevant": [
+        "content/issues/using-labels-and-milestones-to-track-work/managing-labels.md",
+        "content/issues/using-labels-and-milestones-to-track-work/about-milestones.md",
+        "content/issues/planning-and-tracking-with-projects/creating-projects/creating-a-project.md",
+        "content/issues/planning-and-tracking-with-projects/automating-your-project/adding-items-automatically.md",
+        "content/issues/planning-and-tracking-with-projects/automating-your-project/using-the-api-to-manage-projects.md"
+      ],
+      "keys_on": "Issue/project planning spans labels, milestones, project creation, automations, and API usage."
+    },
+    {
+      "id": "gdm-18",
+      "class": "multi-howto",
+      "query": "which Discussions docs cover about discussions categories category forms form syntax and moderation",
+      "relevant": [
+        "content/discussions/collaborating-with-your-community-using-discussions/about-discussions.md",
+        "content/discussions/managing-discussions-for-your-community/managing-categories-for-discussions.md",
+        "content/discussions/managing-discussions-for-your-community/creating-discussion-category-forms.md",
+        "content/discussions/managing-discussions-for-your-community/syntax-for-discussion-category-forms.md",
+        "content/discussions/managing-discussions-for-your-community/moderating-discussions.md"
+      ],
+      "keys_on": "Discussions management spans concepts, categories, category forms, form syntax, and moderation."
+    },
+    {
+      "id": "gdm-19",
+      "class": "multi-howto",
+      "query": "which GitHub Pages docs cover creating a site publishing source custom domains HTTPS and 404 troubleshooting",
+      "relevant": [
+        "content/pages/getting-started-with-github-pages/creating-a-github-pages-site.md",
+        "content/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site.md",
+        "content/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site.md",
+        "content/pages/getting-started-with-github-pages/securing-your-github-pages-site-with-https.md",
+        "content/pages/getting-started-with-github-pages/troubleshooting-404-errors-for-github-pages-sites.md"
+      ],
+      "keys_on": "GitHub Pages setup spans site creation, publishing sources, custom domains, HTTPS, and troubleshooting."
+    },
+    {
+      "id": "gdm-20",
+      "class": "multi-howto",
+      "query": "which GitHub Packages docs cover package concepts permissions publishing container registry and npm registry",
+      "relevant": [
+        "content/packages/learn-github-packages/introduction-to-github-packages.md",
+        "content/packages/learn-github-packages/about-permissions-for-github-packages.md",
+        "content/packages/learn-github-packages/publishing-a-package.md",
+        "content/packages/working-with-a-github-packages-registry/working-with-the-container-registry.md",
+        "content/packages/working-with-a-github-packages-registry/working-with-the-npm-registry.md"
+      ],
+      "keys_on": "Packages setup spans concepts, permissions, publishing, container registry, and npm registry."
+    },
+    {
+      "id": "gdm-21",
+      "class": "multi-howto",
+      "query": "which Codespaces docs cover quickstart dev containers configuring dev containers secrets forwarded ports and prebuilds",
+      "relevant": [
+        "content/codespaces/quickstart.md",
+        "content/codespaces/setting-up-your-project-for-codespaces/adding-a-dev-container-configuration/introduction-to-dev-containers.md",
+        "content/codespaces/setting-up-your-project-for-codespaces/configuring-dev-containers/index.md",
+        "content/codespaces/managing-your-codespaces/managing-your-account-specific-secrets-for-github-codespaces.md",
+        "content/codespaces/developing-in-a-codespace/forwarding-ports-in-your-codespace.md",
+        "content/codespaces/prebuilding-your-codespaces/configuring-prebuilds.md"
+      ],
+      "keys_on": "Codespaces setup spans quickstart, dev containers, secrets, port forwarding, and prebuilds."
+    },
+    {
+      "id": "gdm-22",
+      "class": "multi-howto",
+      "query": "which enterprise audit log docs cover audit log concepts accessing exporting streaming and API use",
+      "relevant": [
+        "content/admin/concepts/security-and-compliance/audit-log-for-an-enterprise.md",
+        "content/admin/monitoring-activity-in-your-enterprise/reviewing-audit-logs-for-your-enterprise/accessing-the-audit-log-for-your-enterprise.md",
+        "content/admin/monitoring-activity-in-your-enterprise/reviewing-audit-logs-for-your-enterprise/exporting-audit-log-activity-for-your-enterprise.md",
+        "content/admin/monitoring-activity-in-your-enterprise/reviewing-audit-logs-for-your-enterprise/streaming-the-audit-log-for-your-enterprise.md",
+        "content/admin/monitoring-activity-in-your-enterprise/reviewing-audit-logs-for-your-enterprise/using-the-audit-log-api-for-your-enterprise.md"
+      ],
+      "keys_on": "Enterprise audit logging spans concept, access, export, streaming, and API use."
+    },
+    {
+      "id": "gdm-23",
+      "class": "multi-howto",
+      "query": "which search docs cover general search syntax code search code search syntax issue pull request search and wiki search",
+      "relevant": [
+        "content/search-github/getting-started-with-searching-on-github/understanding-the-search-syntax.md",
+        "content/search-github/github-code-search/using-github-code-search.md",
+        "content/search-github/github-code-search/understanding-github-code-search-syntax.md",
+        "content/search-github/searching-on-github/searching-issues-and-pull-requests.md",
+        "content/search-github/searching-on-github/searching-wikis.md"
+      ],
+      "keys_on": "Search use spans generic syntax, code search, code-search syntax, issues/PRs, and wikis."
+    },
+    {
+      "id": "gdm-24",
+      "class": "multi-howto",
+      "query": "which billing docs cover budgets estimating spending setting budgets reports and automated usage reporting",
+      "relevant": [
+        "content/billing/concepts/budgets-and-alerts.md",
+        "content/billing/how-tos/products/estimate-spending.md",
+        "content/billing/how-tos/set-up-budgets.md",
+        "content/billing/reference/billing-reports.md",
+        "content/billing/tutorials/automate-usage-reporting.md"
+      ],
+      "keys_on": "Billing management spans budgets, spending estimates, budget setup, reports, and automated usage reporting."
+    }
+  ]
+}

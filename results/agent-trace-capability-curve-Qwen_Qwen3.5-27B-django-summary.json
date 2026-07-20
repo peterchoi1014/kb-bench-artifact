@@ -1,0 +1,132 @@
+{
+  "backend": "standard",
+  "backend_stats": {
+    "api_requests": 335,
+    "empty_contents": 0,
+    "retries": 0,
+    "served_models": [
+      "Qwen/Qwen3.5-27B"
+    ],
+    "worker_count": 8
+  },
+  "containers": [
+    "django"
+  ],
+  "corpus": "django",
+  "csv": "kb-bench-root/kb_bench/data/agent-trace-capability-curve-Qwen_Qwen3.5-27B-django.csv",
+  "gen_config": {
+    "max_completion_tokens": null,
+    "max_tokens": 1024,
+    "temperature": 0,
+    "workers": 8
+  },
+  "gold": "kb-bench-root/kb_bench/gold/codebase_queries_django.json",
+  "kind": "parallel-llm",
+  "manifest_style": "descriptive",
+  "model": "Qwen/Qwen3.5-27B",
+  "n_episodes": 48,
+  "n_files": 2877,
+  "n_queries": 24,
+  "repo": "kb-bench-root/kb_bench/.cache/repos/django",
+  "rows": [
+    {
+      "budget": 10,
+      "digest": "10edf93298bab58922f32f5f8586621348d25d8f967ddd0901e8cb6290a47618",
+      "mean_reads_consumed": 9.2917,
+      "mean_reads_to_success": 5.75,
+      "mode": "monolithic",
+      "model_calls": 247,
+      "n": 24,
+      "n_success": 4,
+      "parse_failure_rate": 0.0,
+      "parse_failures": 0,
+      "policy": "llm",
+      "run_index": 1,
+      "success_at_budget": 0.1667
+    },
+    {
+      "budget": 10,
+      "digest": "78667e573dc1499fe8c8cfeeb44d474a4f4a5846a995cbfbf11fc514d2760370",
+      "mean_reads_consumed": 2.3333,
+      "mean_reads_to_success": 2.3333,
+      "mode": "sharded:directory",
+      "model_calls": 80,
+      "n": 24,
+      "n_success": 24,
+      "parse_failure_rate": 0.0,
+      "parse_failures": 0,
+      "policy": "llm",
+      "run_index": 1,
+      "success_at_budget": 1.0
+    }
+  ],
+  "run_digests": [
+    {
+      "digest": "c3625fb222ebc0a490e82fdf0f338e25a87dc4d651cfc9821c7515dafc4bac56",
+      "run_index": 1
+    }
+  ],
+  "skip_dirs": [
+    ".cache",
+    ".git",
+    ".next",
+    ".yarn",
+    "__pycache__",
+    "build",
+    "coverage",
+    "dist",
+    "node_modules",
+    "out"
+  ],
+  "traces": "kb-bench-root/results/agent-trace-capability-curve-Qwen_Qwen3.5-27B-django-traces.jsonl",
+  "worker_stats": [
+    {
+      "api_requests": 37,
+      "empty_contents": 0,
+      "retries": 0,
+      "served_model": "Qwen/Qwen3.5-27B"
+    },
+    {
+      "api_requests": 40,
+      "empty_contents": 0,
+      "retries": 0,
+      "served_model": "Qwen/Qwen3.5-27B"
+    },
+    {
+      "api_requests": 40,
+      "empty_contents": 0,
+      "retries": 0,
+      "served_model": "Qwen/Qwen3.5-27B"
+    },
+    {
+      "api_requests": 43,
+      "empty_contents": 0,
+      "retries": 0,
+      "served_model": "Qwen/Qwen3.5-27B"
+    },
+    {
+      "api_requests": 43,
+      "empty_contents": 0,
+      "retries": 0,
+      "served_model": "Qwen/Qwen3.5-27B"
+    },
+    {
+      "api_requests": 43,
+      "empty_contents": 0,
+      "retries": 0,
+      "served_model": "Qwen/Qwen3.5-27B"
+    },
+    {
+      "api_requests": 41,
+      "empty_contents": 0,
+      "retries": 0,
+      "served_model": "Qwen/Qwen3.5-27B"
+    },
+    {
+      "api_requests": 48,
+      "empty_contents": 0,
+      "retries": 0,
+      "served_model": "Qwen/Qwen3.5-27B"
+    }
+  ]
+}
