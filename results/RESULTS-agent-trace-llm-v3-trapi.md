@@ -1,15 +1,15 @@
-# Experiment 5 (v3) — Agent-trace eval with a FRONTIER agent (gpt-4.1 via the internal endpoint), FROZEN v2 harness
+# Experiment 5 (v3) — Agent-trace eval with a FRONTIER agent (gpt-4.1 via TRAPI), FROZEN v2 harness
 
 **Status: numbers + mechanical per-claim PASS/FAIL only. NO final research verdict — STOPPED for operator (persona) review.**
 
 This is the **v3** run of Experiment 5. It is a **PURE MODEL SWAP** on the already-audited **v2**
 harness: the agent backend is changed from the local greedy **Llama-3.1-8B-Instruct** to a **frontier
-model, `gpt-4.1` (2025-04-14), served through the internal endpoint** (MSR's sanctioned Azure-OpenAI research gateway).
+model, `gpt-4.1` (2025-04-14), served through TRAPI** (MSR's sanctioned Azure-OpenAI research gateway).
 **Nothing else changed.** The system prompt, the descriptive NL manifest, the env/scorer/digest, the
 conditions, the metrics, and the three pre-registered hypotheses are the **frozen v2 artifacts**,
 reused verbatim. The runner (`kb_bench/agent_llm_v3.py`) imports the v2 mechanics
 (`build_prompt_v2`, `run_llm_episode_v2`, `run_llm_driver_v2`, `MANIFEST_STYLE="descriptive"`) and the
-harness core (`Environment`, `_digest`, `build_world`) **unchanged**; it adds only the the internal endpoint
+harness core (`Environment`, `_digest`, `build_world`) **unchanged**; it adds only the TRAPI
 `complete(prompt)->text` backend. No torch/transformers is imported (API backend); `agent_bench.py`
 is untouched and stays torch-free.
 
@@ -31,7 +31,7 @@ toward Oracle (1.00), sharded vs monolithic?
 | Terse baseline (regression guard) | digest **`2273b4c1403d79f24d5082e1c3635f38e94a9e280e0e6a8ae2c5946c8c714aec`** | v1; reproduces ✓ |
 | Harness self-test | `python3 kb_bench/agent_bench.py --self-test` → **PASS, torch-free** (`[ok] no torch imported`) — after adding the v3 file | unchanged |
 
-The prompt and manifest text were **NOT authored or tweaked** for v3. The only new code is the the internal endpoint
+The prompt and manifest text were **NOT authored or tweaked** for v3. The only new code is the TRAPI
 backend wiring.
 
 ---
@@ -40,7 +40,7 @@ backend wiring.
 
 | | |
 |---|---|
-| Backend | **Azure-OpenAI via the internal endpoint** (`internal-endpoint-azure-openai`) |
+| Backend | **Azure-OpenAI via TRAPI** (`trapi-azure-openai`) |
 | Endpoint | `<internal-inference-endpoint>` |
 | Deployment (model) | **`gpt-4.1_2025-04-14`** |
 | Served model (reported by API) | `gpt-4.1-2025-04-14` |
@@ -52,11 +52,11 @@ backend wiring.
 | Corpus | facebook/react @ pinned commit `ad78e251e2f64638a326c038fe130b5ed00a2726` (6582 files indexed) |
 | Gold | `kb_bench/gold/codebase_queries.json` — 28 single-target blind queries |
 | **LLM v3 trace digest (this run)** | **`328a35f5153ec5fad029c043f88f3a2a4053a91aa2fa2517bca6a5388f094f07`** (recomputes byte-identically from the frozen JSONL) |
-| Total the internal endpoint calls (this run) | **2064** = 2063 episode chat-completions + 1 connectivity probe; **0 retries**, 0 empty contents |
+| Total TRAPI calls (this run) | **2064** = 2063 episode chat-completions + 1 connectivity probe; **0 retries**, 0 empty contents |
 
 > **gpt-4.1 is a non-reasoning model**, so `temperature=0` (deterministic best-effort) and `max_tokens`
 > (not `max_completion_tokens`) are the correct knobs, and ~64 tokens is enough for one action — exactly
-> per the verified the internal endpoint config. No prompt change was made to accommodate the backend.
+> per the verified TRAPI config. No prompt change was made to accommodate the backend.
 
 ---
 
@@ -187,7 +187,7 @@ mostly real navigation error, not the grounding rule penalising near-misses.
 
 **0.000** — **0 parse failures across all 2063 episode model calls** (336 episodes). gpt-4.1 reliably
 emits one well-formed action line that `parse_action` accepts; the single retry path (`RETRY_SUFFIX`)
-was never needed for parsing. **0 the internal endpoint transient errors** (0 retries, 0 empty contents).
+was never needed for parsing. **0 TRAPI transient errors** (0 retries, 0 empty contents).
 
 ---
 
@@ -197,7 +197,7 @@ The greedy-style single run is the official result; its harness `_digest` over a
 `EpisodeResult`s is **`328a35f5153ec5fad029c043f88f3a2a4053a91aa2fa2517bca6a5388f094f07`** and
 **recomputes byte-identically from the frozen JSONL** (`results/agent-trace-llm-v3-traces.jsonl`).
 
-A 2× re-run of three episodes (separate from the official run; +36 the internal endpoint calls) shows **best-effort,
+A 2× re-run of three episodes (separate from the official run; +36 TRAPI calls) shows **best-effort,
 not perfect, determinism**:
 
 | episode | identical across 2 reps? | notes |
@@ -298,14 +298,14 @@ fast, confident, wrong.
 - **Separate v3 runner (`kb_bench/agent_llm_v3.py`).** v1/v2 code and all their artifacts are left
   untouched. v3 imports the v2 mechanics (`SYSTEM_PROMPT_V2`, `build_prompt_v2`, `run_llm_episode_v2`,
   `run_llm_driver_v2`, `MANIFEST_STYLE`) and the harness core (`Environment`, `_digest`, `build_world`)
-  **unchanged**, and adds only the the internal endpoint backend. No torch import was added to `agent_bench.py`
+  **unchanged**, and adds only the TRAPI backend. No torch import was added to `agent_bench.py`
   (verified: `--self-test` passes torch-free after the change).
 - **Frozen prompt loaded from disk and asserted.** The runner reads `results/agent-trace-llm-v2-prompt.txt`,
   asserts its sha256 begins `41196e7c…` (and equals the in-code `SYSTEM_PROMPT_V2`), and **STOPS** on
   any mismatch. The chat messages are built the **same** way as v2 (`system` = frozen prompt, `user` =
   `build_prompt_v2(obs)`).
 - **One connectivity probe before the sweep.** A single throwaway `complete()` call confirms the
-  deployment/auth up front (fails fast on 404/auth). It is counted in `total the internal endpoint calls` (2064) but is
+  deployment/auth up front (fails fast on 404/auth). It is counted in `total TRAPI calls` (2064) but is
   not part of any episode's `model_calls` (2063).
 - **Transient-error retries.** Bounded exponential backoff on 429/5xx (≤8 retries); 404/auth → hard
   STOP. This run needed **0 retries**. No prompt/manifest text was changed for robustness.
@@ -314,7 +314,7 @@ fast, confident, wrong.
 
 ## Artifacts
 
-- `kb_bench/agent_llm_v3.py` — the internal endpoint (Azure-OpenAI) backend + v3 runner; imports v2 mechanics unchanged;
+- `kb_bench/agent_llm_v3.py` — TRAPI (Azure-OpenAI) backend + v3 runner; imports v2 mechanics unchanged;
   **no torch** added to `agent_bench.py`.
 - `results/agent-trace-llm-v3-traces.jsonl` — all 336 v3 episode traces (frozen; digest `328a35f5…`).
 - `kb_bench/data/agent-trace-llm-v3.csv` — per-(condition × R) gpt-4.1 aggregates incl. `parse_failure_rate`.
@@ -330,9 +330,9 @@ fast, confident, wrong.
 ```bash
 # Env: install the API backend deps into the stdlib kb-bench venv (uv-managed)
 VIRTUAL_ENV=~/.venvs/kb-bench uv pip install openai azure-identity
-az account get-access-token --scope <internal-scope>      # must succeed (the internal endpoint auth)
+az account get-access-token --scope <internal-scope>      # must succeed (TRAPI auth)
 
-# v3 frontier run via the internal endpoint (best-effort deterministic; ~45 min; ~2064 API calls)
+# v3 frontier run via TRAPI (best-effort deterministic; ~45 min; ~2064 API calls)
 ~/.venvs/kb-bench/bin/python kb_bench/agent_llm_v3.py
 #  -> results/agent-trace-llm-v3-traces.jsonl + kb_bench/data/agent-trace-llm-v3.csv
 #     prints LLM v3 trace digest 328a35f5...

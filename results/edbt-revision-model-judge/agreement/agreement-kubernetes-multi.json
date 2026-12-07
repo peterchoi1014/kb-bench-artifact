@@ -1,0 +1,466 @@
+{
+  "corpus": "kubernetes",
+  "query_set": "multi",
+  "source_commit": "3f7a50f38688eb332e2a1b013678c6435d539ae6",
+  "annotator_kind": "model-judge",
+  "model_judge_a_vs_author": {
+    "n_queries": 24,
+    "exact_matches": 3,
+    "exact_set_agreement": 0.125,
+    "exact_set_ci95": [
+      0.04344334080123444,
+      0.31003881270500067
+    ],
+    "mean_jaccard": 0.42624007936507935,
+    "left_path_count": 85,
+    "right_path_count": 70,
+    "intersection_count": 41,
+    "queries": [
+      {
+        "id": "mt-k8s-01",
+        "left_paths": [
+          "pkg/kubelet/cri/remote/remote_runtime.go",
+          "pkg/kubelet/kuberuntime/kuberuntime_container.go",
+          "pkg/kubelet/kuberuntime/kuberuntime_manager.go"
+        ],
+        "right_paths": [
+          "pkg/kubelet/kuberuntime/kuberuntime_manager.go",
+          "staging/src/k8s.io/cri-api/pkg/apis/runtime/v1/api.pb.go",
+          "staging/src/k8s.io/cri-api/pkg/apis/services.go"
+        ],
+        "intersection_count": 1,
+        "union_count": 5,
+        "exact": false,
+        "jaccard": 0.2
+      },
+      {
+        "id": "mt-k8s-02",
+        "left_paths": [
+          "cmd/kubelet/app/server.go",
+          "cmd/kubelet/kubelet.go",
+          "pkg/kubelet/kubelet.go"
+        ],
+        "right_paths": [
+          "cmd/kubelet/app/server.go",
+          "cmd/kubelet/kubelet.go",
+          "pkg/kubelet/kubelet.go"
+        ],
+        "intersection_count": 3,
+        "union_count": 3,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "mt-k8s-03",
+        "left_paths": [
+          "pkg/kubelet/apis/config/scheme/scheme.go",
+          "pkg/kubelet/apis/config/v1beta1/defaults.go",
+          "pkg/kubelet/apis/config/v1beta1/zz_generated.conversion.go",
+          "pkg/kubelet/kubeletconfig/configfiles/configfiles.go",
+          "pkg/kubelet/kubeletconfig/util/codec/codec.go"
+        ],
+        "right_paths": [
+          "pkg/kubelet/apis/config/types.go",
+          "pkg/kubelet/apis/config/v1beta1/defaults.go",
+          "staging/src/k8s.io/kubelet/config/v1beta1/types.go"
+        ],
+        "intersection_count": 1,
+        "union_count": 7,
+        "exact": false,
+        "jaccard": 0.14285714285714285
+      },
+      {
+        "id": "mt-k8s-04",
+        "left_paths": [
+          "pkg/kubelet/cm/devicemanager/endpoint.go",
+          "pkg/kubelet/cm/devicemanager/manager.go",
+          "pkg/kubelet/cm/devicemanager/plugin/v1beta1/client.go",
+          "pkg/kubelet/cm/devicemanager/plugin/v1beta1/handler.go",
+          "pkg/kubelet/cm/devicemanager/plugin/v1beta1/server.go"
+        ],
+        "right_paths": [
+          "pkg/kubelet/cm/devicemanager/manager.go",
+          "staging/src/k8s.io/kubelet/pkg/apis/deviceplugin/v1beta1/api.pb.go"
+        ],
+        "intersection_count": 1,
+        "union_count": 6,
+        "exact": false,
+        "jaccard": 0.16666666666666666
+      },
+      {
+        "id": "mt-k8s-05",
+        "left_paths": [
+          "cmd/kube-scheduler/app/options/configfile.go",
+          "cmd/kube-scheduler/app/options/options.go",
+          "cmd/kube-scheduler/app/server.go",
+          "pkg/scheduler/profile/profile.go",
+          "pkg/scheduler/scheduler.go"
+        ],
+        "right_paths": [
+          "cmd/kube-scheduler/app/server.go",
+          "pkg/scheduler/apis/config/types.go",
+          "staging/src/k8s.io/kube-scheduler/config/v1/types.go"
+        ],
+        "intersection_count": 1,
+        "union_count": 7,
+        "exact": false,
+        "jaccard": 0.14285714285714285
+      },
+      {
+        "id": "mt-k8s-06",
+        "left_paths": [
+          "cmd/kube-scheduler/app/server.go",
+          "cmd/kube-scheduler/scheduler.go",
+          "pkg/scheduler/scheduler.go"
+        ],
+        "right_paths": [
+          "cmd/kube-scheduler/app/server.go",
+          "cmd/kube-scheduler/scheduler.go",
+          "pkg/scheduler/scheduler.go"
+        ],
+        "intersection_count": 3,
+        "union_count": 3,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "mt-k8s-07",
+        "left_paths": [
+          "pkg/scheduler/extender.go",
+          "pkg/scheduler/schedule_one.go"
+        ],
+        "right_paths": [
+          "pkg/scheduler/extender.go",
+          "staging/src/k8s.io/kube-scheduler/extender/v1/types.go"
+        ],
+        "intersection_count": 1,
+        "union_count": 3,
+        "exact": false,
+        "jaccard": 0.3333333333333333
+      },
+      {
+        "id": "mt-k8s-08",
+        "left_paths": [
+          "pkg/controller/deployment/deployment_controller.go"
+        ],
+        "right_paths": [
+          "pkg/controller/deployment/deployment_controller.go",
+          "staging/src/k8s.io/client-go/tools/cache/shared_informer.go",
+          "staging/src/k8s.io/client-go/util/workqueue/rate_limiting_queue.go"
+        ],
+        "intersection_count": 1,
+        "union_count": 3,
+        "exact": false,
+        "jaccard": 0.3333333333333333
+      },
+      {
+        "id": "mt-k8s-09",
+        "left_paths": [
+          "pkg/controller/garbagecollector/garbagecollector.go",
+          "pkg/controller/garbagecollector/graph_builder.go"
+        ],
+        "right_paths": [
+          "pkg/controller/garbagecollector/garbagecollector.go",
+          "pkg/controller/garbagecollector/graph_builder.go",
+          "staging/src/k8s.io/client-go/discovery/discovery_client.go"
+        ],
+        "intersection_count": 2,
+        "union_count": 3,
+        "exact": false,
+        "jaccard": 0.6666666666666666
+      },
+      {
+        "id": "mt-k8s-10",
+        "left_paths": [
+          "pkg/controller/endpointslice/endpointslice_controller.go",
+          "staging/src/k8s.io/endpointslice/reconciler.go",
+          "staging/src/k8s.io/endpointslice/utils.go"
+        ],
+        "right_paths": [
+          "pkg/controller/endpointslice/endpointslice_controller.go",
+          "staging/src/k8s.io/endpointslice/utils.go"
+        ],
+        "intersection_count": 2,
+        "union_count": 3,
+        "exact": false,
+        "jaccard": 0.6666666666666666
+      },
+      {
+        "id": "mt-k8s-11",
+        "left_paths": [
+          "cmd/kube-controller-manager/app/controllermanager.go"
+        ],
+        "right_paths": [
+          "cmd/kube-controller-manager/app/controllermanager.go",
+          "cmd/kube-controller-manager/controller-manager.go",
+          "pkg/controller/deployment/deployment_controller.go"
+        ],
+        "intersection_count": 1,
+        "union_count": 3,
+        "exact": false,
+        "jaccard": 0.3333333333333333
+      },
+      {
+        "id": "mt-k8s-12",
+        "left_paths": [
+          "pkg/controller/serviceaccount/serviceaccounts_controller.go",
+          "pkg/controller/serviceaccount/tokens_controller.go"
+        ],
+        "right_paths": [
+          "pkg/controller/serviceaccount/serviceaccounts_controller.go",
+          "pkg/controller/serviceaccount/tokens_controller.go",
+          "staging/src/k8s.io/client-go/tools/cache/shared_informer.go"
+        ],
+        "intersection_count": 2,
+        "union_count": 3,
+        "exact": false,
+        "jaccard": 0.6666666666666666
+      },
+      {
+        "id": "mt-k8s-13",
+        "left_paths": [
+          "pkg/controller/podautoscaler/horizontal.go",
+          "pkg/controller/podautoscaler/metrics/client.go",
+          "pkg/controller/podautoscaler/metrics/utilization.go",
+          "pkg/controller/podautoscaler/replica_calculator.go"
+        ],
+        "right_paths": [
+          "pkg/controller/podautoscaler/horizontal.go",
+          "pkg/controller/podautoscaler/metrics/client.go",
+          "staging/src/k8s.io/metrics/pkg/client/custom_metrics/versioned_client.go"
+        ],
+        "intersection_count": 2,
+        "union_count": 5,
+        "exact": false,
+        "jaccard": 0.4
+      },
+      {
+        "id": "mt-k8s-14",
+        "left_paths": [
+          "pkg/controller/volume/attachdetach/attach_detach_controller.go",
+          "pkg/controller/volume/attachdetach/reconciler/reconciler.go",
+          "pkg/volume/util/operationexecutor/operation_generator.go"
+        ],
+        "right_paths": [
+          "pkg/controller/volume/attachdetach/attach_detach_controller.go",
+          "pkg/controller/volume/attachdetach/reconciler/reconciler.go",
+          "staging/src/k8s.io/client-go/tools/cache/shared_informer.go"
+        ],
+        "intersection_count": 2,
+        "union_count": 4,
+        "exact": false,
+        "jaccard": 0.5
+      },
+      {
+        "id": "mt-k8s-15",
+        "left_paths": [
+          "staging/src/k8s.io/apimachinery/pkg/watch/watch.go",
+          "staging/src/k8s.io/apiserver/pkg/endpoints/handlers/response.go",
+          "staging/src/k8s.io/apiserver/pkg/endpoints/handlers/watch.go"
+        ],
+        "right_paths": [
+          "staging/src/k8s.io/apimachinery/pkg/runtime/serializer/streaming/streaming.go",
+          "staging/src/k8s.io/apimachinery/pkg/watch/watch.go",
+          "staging/src/k8s.io/apiserver/pkg/endpoints/handlers/watch.go"
+        ],
+        "intersection_count": 2,
+        "union_count": 4,
+        "exact": false,
+        "jaccard": 0.5
+      },
+      {
+        "id": "mt-k8s-16",
+        "left_paths": [
+          "staging/src/k8s.io/apiextensions-apiserver/pkg/apiserver/apiserver.go",
+          "staging/src/k8s.io/apiextensions-apiserver/pkg/apiserver/customresource_handler.go",
+          "staging/src/k8s.io/apiextensions-apiserver/pkg/registry/customresource/etcd.go"
+        ],
+        "right_paths": [
+          "staging/src/k8s.io/apiextensions-apiserver/pkg/apiserver/customresource_handler.go",
+          "staging/src/k8s.io/apiserver/pkg/registry/rest/rest.go",
+          "staging/src/k8s.io/apiserver/pkg/storage/interfaces.go"
+        ],
+        "intersection_count": 1,
+        "union_count": 5,
+        "exact": false,
+        "jaccard": 0.2
+      },
+      {
+        "id": "mt-k8s-17",
+        "left_paths": [
+          "cmd/kube-apiserver/app/server.go",
+          "pkg/controlplane/instance.go",
+          "pkg/registry/core/rest/storage_core.go",
+          "pkg/registry/core/rest/storage_core_generic.go",
+          "staging/src/k8s.io/apiserver/pkg/server/genericapiserver.go"
+        ],
+        "right_paths": [
+          "cmd/kube-apiserver/app/server.go",
+          "pkg/controlplane/instance.go",
+          "pkg/registry/core/pod/storage/storage.go"
+        ],
+        "intersection_count": 2,
+        "union_count": 6,
+        "exact": false,
+        "jaccard": 0.3333333333333333
+      },
+      {
+        "id": "mt-k8s-18",
+        "left_paths": [
+          "staging/src/k8s.io/apiserver/pkg/admission/chain.go",
+          "staging/src/k8s.io/apiserver/pkg/admission/plugins.go",
+          "staging/src/k8s.io/apiserver/pkg/admission/reinvocation.go",
+          "staging/src/k8s.io/apiserver/pkg/endpoints/handlers/create.go",
+          "staging/src/k8s.io/apiserver/pkg/registry/rest/create.go",
+          "staging/src/k8s.io/apiserver/pkg/server/options/admission.go"
+        ],
+        "right_paths": [
+          "plugin/pkg/admission/limitranger/admission.go",
+          "plugin/pkg/admission/serviceaccount/admission.go",
+          "staging/src/k8s.io/apiserver/pkg/admission/chain.go"
+        ],
+        "intersection_count": 1,
+        "union_count": 8,
+        "exact": false,
+        "jaccard": 0.125
+      },
+      {
+        "id": "mt-k8s-19",
+        "left_paths": [
+          "pkg/apis/core/v1/conversion.go",
+          "pkg/apis/core/v1/zz_generated.conversion.go",
+          "pkg/apis/core/validation/validation.go",
+          "pkg/registry/core/pod/strategy.go",
+          "staging/src/k8s.io/apimachinery/pkg/runtime/serializer/versioning/versioning.go",
+          "staging/src/k8s.io/apiserver/pkg/endpoints/handlers/create.go",
+          "staging/src/k8s.io/apiserver/pkg/registry/rest/create.go"
+        ],
+        "right_paths": [
+          "pkg/apis/core/v1/conversion.go",
+          "pkg/apis/core/validation/validation.go",
+          "staging/src/k8s.io/api/core/v1/types.go"
+        ],
+        "intersection_count": 2,
+        "union_count": 8,
+        "exact": false,
+        "jaccard": 0.25
+      },
+      {
+        "id": "mt-k8s-20",
+        "left_paths": [
+          "pkg/kubeapiserver/authorizer/config.go",
+          "staging/src/k8s.io/apiserver/pkg/authorization/union/union.go"
+        ],
+        "right_paths": [
+          "pkg/kubeapiserver/authorizer/config.go",
+          "plugin/pkg/auth/authorizer/node/node_authorizer.go",
+          "plugin/pkg/auth/authorizer/rbac/rbac.go"
+        ],
+        "intersection_count": 1,
+        "union_count": 4,
+        "exact": false,
+        "jaccard": 0.25
+      },
+      {
+        "id": "mt-k8s-21",
+        "left_paths": [
+          "cmd/kubectl/kubectl.go",
+          "staging/src/k8s.io/kubectl/pkg/cmd/apply/apply.go",
+          "staging/src/k8s.io/kubectl/pkg/cmd/cmd.go"
+        ],
+        "right_paths": [
+          "cmd/kubectl/kubectl.go",
+          "staging/src/k8s.io/kubectl/pkg/cmd/apply/apply.go",
+          "staging/src/k8s.io/kubectl/pkg/cmd/cmd.go"
+        ],
+        "intersection_count": 3,
+        "union_count": 3,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "mt-k8s-22",
+        "left_paths": [
+          "staging/src/k8s.io/cli-runtime/pkg/resource/builder.go",
+          "staging/src/k8s.io/cli-runtime/pkg/resource/result.go",
+          "staging/src/k8s.io/cli-runtime/pkg/resource/selector.go",
+          "staging/src/k8s.io/cli-runtime/pkg/resource/visitor.go",
+          "staging/src/k8s.io/kubectl/pkg/cmd/get/get.go"
+        ],
+        "right_paths": [
+          "staging/src/k8s.io/cli-runtime/pkg/genericclioptions/config_flags.go",
+          "staging/src/k8s.io/cli-runtime/pkg/resource/builder.go",
+          "staging/src/k8s.io/kubectl/pkg/cmd/get/get.go"
+        ],
+        "intersection_count": 2,
+        "union_count": 6,
+        "exact": false,
+        "jaccard": 0.3333333333333333
+      },
+      {
+        "id": "mt-k8s-23",
+        "left_paths": [
+          "cmd/kube-proxy/app/server.go",
+          "pkg/proxy/config/config.go",
+          "pkg/proxy/iptables/proxier.go"
+        ],
+        "right_paths": [
+          "cmd/kube-proxy/app/server.go",
+          "pkg/proxy/endpoints.go",
+          "pkg/proxy/iptables/proxier.go",
+          "pkg/proxy/service.go"
+        ],
+        "intersection_count": 2,
+        "union_count": 5,
+        "exact": false,
+        "jaccard": 0.4
+      },
+      {
+        "id": "mt-k8s-24",
+        "left_paths": [
+          "pkg/api/legacyscheme/scheme.go",
+          "pkg/apis/core/install/install.go",
+          "pkg/apis/core/register.go",
+          "pkg/apis/core/v1/register.go",
+          "pkg/apis/core/v1/zz_generated.conversion.go",
+          "staging/src/k8s.io/api/core/v1/register.go"
+        ],
+        "right_paths": [
+          "pkg/api/legacyscheme/scheme.go",
+          "pkg/apis/core/register.go",
+          "staging/src/k8s.io/apimachinery/pkg/runtime/scheme.go"
+        ],
+        "intersection_count": 2,
+        "union_count": 7,
+        "exact": false,
+        "jaccard": 0.2857142857142857
+      }
+    ],
+    "disagreement_ids": [
+      "mt-k8s-01",
+      "mt-k8s-03",
+      "mt-k8s-04",
+      "mt-k8s-05",
+      "mt-k8s-07",
+      "mt-k8s-08",
+      "mt-k8s-09",
+      "mt-k8s-10",
+      "mt-k8s-11",
+      "mt-k8s-12",
+      "mt-k8s-13",
+      "mt-k8s-14",
+      "mt-k8s-15",
+      "mt-k8s-16",
+      "mt-k8s-17",
+      "mt-k8s-18",
+      "mt-k8s-19",
+      "mt-k8s-20",
+      "mt-k8s-22",
+      "mt-k8s-23",
+      "mt-k8s-24"
+    ],
+    "micro_precision": 0.4823529411764706,
+    "micro_recall": 0.5857142857142857
+  },
+  "model_judge_pair_agreement": null
+}

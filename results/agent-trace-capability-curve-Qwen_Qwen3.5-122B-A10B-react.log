@@ -8,21 +8,21 @@ Parallel run: backend=standard deployment=Qwen/Qwen3.5-122B-A10B workers=8 corpu
   Frozen v2 prompt OK: kb-bench-root/results/agent-trace-llm-v2-prompt.txt  sha256=41196e7c48f10ff4…  (reused verbatim; not modified)
   Frozen v2 prompt OK: kb-bench-root/results/agent-trace-llm-v2-prompt.txt  sha256=41196e7c48f10ff4…  (reused verbatim; not modified)
   Frozen v2 prompt OK: kb-bench-root/results/agent-trace-llm-v2-prompt.txt  sha256=41196e7c48f10ff4…  (reused verbatim; not modified)
-  the internal endpoint backend ready: deployment=Qwen/Qwen3.5-122B-A10B  served_model=Qwen/Qwen3.5-122B-A10B endpoint=<internal-inference-endpoint>  api_version=2025-01-01-preview
+  TRAPI backend ready: deployment=Qwen/Qwen3.5-122B-A10B  served_model=Qwen/Qwen3.5-122B-A10B endpoint=<internal-inference-endpoint>  api_version=2025-01-01-preview
   Probe reply: '\n\nREAD_ROUTER'
-  the internal endpoint backend ready: deployment=Qwen/Qwen3.5-122B-A10B  served_model=Qwen/Qwen3.5-122B-A10B endpoint=<internal-inference-endpoint>  api_version=2025-01-01-preview
+  TRAPI backend ready: deployment=Qwen/Qwen3.5-122B-A10B  served_model=Qwen/Qwen3.5-122B-A10B endpoint=<internal-inference-endpoint>  api_version=2025-01-01-preview
   Probe reply: '\n\nREAD_ROUTER'
-  the internal endpoint backend ready: deployment=Qwen/Qwen3.5-122B-A10B  served_model=Qwen/Qwen3.5-122B-A10B endpoint=<internal-inference-endpoint>  api_version=2025-01-01-preview
+  TRAPI backend ready: deployment=Qwen/Qwen3.5-122B-A10B  served_model=Qwen/Qwen3.5-122B-A10B endpoint=<internal-inference-endpoint>  api_version=2025-01-01-preview
   Probe reply: '\n\nREAD_ROUTER'
-  the internal endpoint backend ready: deployment=Qwen/Qwen3.5-122B-A10B  served_model=Qwen/Qwen3.5-122B-A10B endpoint=<internal-inference-endpoint>  api_version=2025-01-01-preview
+  TRAPI backend ready: deployment=Qwen/Qwen3.5-122B-A10B  served_model=Qwen/Qwen3.5-122B-A10B endpoint=<internal-inference-endpoint>  api_version=2025-01-01-preview
   Probe reply: '\n\nREAD_ROUTER'
-  the internal endpoint backend ready: deployment=Qwen/Qwen3.5-122B-A10B  served_model=Qwen/Qwen3.5-122B-A10B endpoint=<internal-inference-endpoint>  api_version=2025-01-01-preview
+  TRAPI backend ready: deployment=Qwen/Qwen3.5-122B-A10B  served_model=Qwen/Qwen3.5-122B-A10B endpoint=<internal-inference-endpoint>  api_version=2025-01-01-preview
   Probe reply: '\n\nREAD_ROUTER'
-  the internal endpoint backend ready: deployment=Qwen/Qwen3.5-122B-A10B  served_model=Qwen/Qwen3.5-122B-A10B endpoint=<internal-inference-endpoint>  api_version=2025-01-01-preview
+  TRAPI backend ready: deployment=Qwen/Qwen3.5-122B-A10B  served_model=Qwen/Qwen3.5-122B-A10B endpoint=<internal-inference-endpoint>  api_version=2025-01-01-preview
   Probe reply: '\n\nREAD_ROUTER'
-  the internal endpoint backend ready: deployment=Qwen/Qwen3.5-122B-A10B  served_model=Qwen/Qwen3.5-122B-A10B endpoint=<internal-inference-endpoint>  api_version=2025-01-01-preview
+  TRAPI backend ready: deployment=Qwen/Qwen3.5-122B-A10B  served_model=Qwen/Qwen3.5-122B-A10B endpoint=<internal-inference-endpoint>  api_version=2025-01-01-preview
   Probe reply: '\n\nREAD_ROUTER'
-  the internal endpoint backend ready: deployment=Qwen/Qwen3.5-122B-A10B  served_model=Qwen/Qwen3.5-122B-A10B endpoint=<internal-inference-endpoint>  api_version=2025-01-01-preview
+  TRAPI backend ready: deployment=Qwen/Qwen3.5-122B-A10B  served_model=Qwen/Qwen3.5-122B-A10B endpoint=<internal-inference-endpoint>  api_version=2025-01-01-preview
   Probe reply: '\n\nREAD_ROUTER'
   [  1/56] run=1 monolithic         R=10  cb-05   succ=0 reads=10  pf=0 calls=11 ans=∅ (569s)
   [  2/56] run=1 monolithic         R=10  cb-01   succ=0 reads=10  pf=0 calls=11 ans=∅ (638s)
@@ -84,4 +84,4 @@ Parallel run: backend=standard deployment=Qwen/Qwen3.5-122B-A10B workers=8 corpu
 Run digests: [{'run_index': 1, 'digest': '40a54a7c33e35a51a1c7b08ed09dbe0d9f84cedc026fdf145a92b8c82be6d1d2'}]
 Traces frozen: kb-bench-root/results/agent-trace-capability-curve-Qwen_Qwen3.5-122B-A10B-react-traces.jsonl
 Summary: kb-bench-root/results/agent-trace-capability-curve-Qwen_Qwen3.5-122B-A10B-react-summary.json
-the internal endpoint stats: {'api_requests': 404, 'retries': 0, 'empty_contents': 0, 'served_models': ['Qwen/Qwen3.5-122B-A10B'], 'worker_count': 8}
+TRAPI stats: {'api_requests': 404, 'retries': 0, 'empty_contents': 0, 'served_models': ['Qwen/Qwen3.5-122B-A10B'], 'worker_count': 8}

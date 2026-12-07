@@ -1,0 +1,300 @@
+{
+  "analysis": "bounded single-answer localization sensitivity",
+  "corpus": "django",
+  "labels_kind": "model-judge",
+  "labels_source_repo": "django/django",
+  "fixture_only": false,
+  "labels_source_commit": "879e5d587b84e6fc961829611999431778eb9f6a",
+  "labels_sha256": "ce5f86b7d15f42920ec56ffa40d3d514bd6289aba26fa5c5d67390f6d45da271",
+  "trace_sha256": "8f817bbc5c7445298320615f91dcc2bcd6af4309f15380c6d93cb9b82a3aec42",
+  "trace_receipt_sha256": "fb9291aaa84d8fe67cfd40f790e98325b6ce0058dba6f3a303f6ccd720385e18",
+  "original_gold_projection_sha256": "6aecf1c5e0543f508eda65c9602417b2b210bfc759a1bedcd1e2a376fc21c1c9",
+  "trace_source_identity": {
+    "repo": "django/django",
+    "commit": "879e5d587b84e6fc961829611999431778eb9f6a",
+    "status": "operator-attested; checkout not independently verified",
+    "evidence": "results/RESULTS-agent-trace-llm-v4-django.md:30-33; results/RESULTS-agent-trace-llm-v4-django.md:48-57; results/RESULTS-agent-trace-llm-v4-django.md:64-67; results/RESULTS-agent-trace-llm-v4-django.md:204-206; results/RESULTS-agent-trace-llm-v4-django.md:367-368"
+  },
+  "candidate_index_sha256": null,
+  "labels_outside_candidate_index": null,
+  "candidate_coverage": "unknown",
+  "empty_label_qids": [],
+  "groups": [
+    {
+      "group": {
+        "model": "gpt-4.1_2025-04-14",
+        "revision": "gpt-4.1-2025-04-14",
+        "manifest_style": "descriptive",
+        "mode": "monolithic",
+        "budget": 5,
+        "run_index": null
+      },
+      "n_queries": 24,
+      "original_successes": 6,
+      "alternate_successes": 6,
+      "original_success_rate": 0.25,
+      "alternate_success_rate": 0.25,
+      "wrong_to_correct": [],
+      "correct_to_wrong": [],
+      "delta": 0.0,
+      "delta_ci95": [
+        0.0,
+        0.0
+      ],
+      "bootstrap_samples": 10000
+    },
+    {
+      "group": {
+        "model": "gpt-4.1_2025-04-14",
+        "revision": "gpt-4.1-2025-04-14",
+        "manifest_style": "descriptive",
+        "mode": "monolithic",
+        "budget": 10,
+        "run_index": null
+      },
+      "n_queries": 24,
+      "original_successes": 22,
+      "alternate_successes": 22,
+      "original_success_rate": 0.9166666666666666,
+      "alternate_success_rate": 0.9166666666666666,
+      "wrong_to_correct": [],
+      "correct_to_wrong": [],
+      "delta": 0.0,
+      "delta_ci95": [
+        0.0,
+        0.0
+      ],
+      "bootstrap_samples": 10000
+    },
+    {
+      "group": {
+        "model": "gpt-4.1_2025-04-14",
+        "revision": "gpt-4.1-2025-04-14",
+        "manifest_style": "descriptive",
+        "mode": "monolithic",
+        "budget": 20,
+        "run_index": null
+      },
+      "n_queries": 24,
+      "original_successes": 23,
+      "alternate_successes": 23,
+      "original_success_rate": 0.9583333333333334,
+      "alternate_success_rate": 0.9583333333333334,
+      "wrong_to_correct": [],
+      "correct_to_wrong": [],
+      "delta": 0.0,
+      "delta_ci95": [
+        0.0,
+        0.0
+      ],
+      "bootstrap_samples": 10000
+    },
+    {
+      "group": {
+        "model": "gpt-4.1_2025-04-14",
+        "revision": "gpt-4.1-2025-04-14",
+        "manifest_style": "descriptive",
+        "mode": "monolithic",
+        "budget": 40,
+        "run_index": null
+      },
+      "n_queries": 24,
+      "original_successes": 23,
+      "alternate_successes": 23,
+      "original_success_rate": 0.9583333333333334,
+      "alternate_success_rate": 0.9583333333333334,
+      "wrong_to_correct": [],
+      "correct_to_wrong": [],
+      "delta": 0.0,
+      "delta_ci95": [
+        0.0,
+        0.0
+      ],
+      "bootstrap_samples": 10000
+    },
+    {
+      "group": {
+        "model": "gpt-4.1_2025-04-14",
+        "revision": "gpt-4.1-2025-04-14",
+        "manifest_style": "descriptive",
+        "mode": "sharded:directory",
+        "budget": 5,
+        "run_index": null
+      },
+      "n_queries": 24,
+      "original_successes": 23,
+      "alternate_successes": 23,
+      "original_success_rate": 0.9583333333333334,
+      "alternate_success_rate": 0.9583333333333334,
+      "wrong_to_correct": [],
+      "correct_to_wrong": [],
+      "delta": 0.0,
+      "delta_ci95": [
+        0.0,
+        0.0
+      ],
+      "bootstrap_samples": 10000
+    },
+    {
+      "group": {
+        "model": "gpt-4.1_2025-04-14",
+        "revision": "gpt-4.1-2025-04-14",
+        "manifest_style": "descriptive",
+        "mode": "sharded:directory",
+        "budget": 10,
+        "run_index": null
+      },
+      "n_queries": 24,
+      "original_successes": 23,
+      "alternate_successes": 23,
+      "original_success_rate": 0.9583333333333334,
+      "alternate_success_rate": 0.9583333333333334,
+      "wrong_to_correct": [],
+      "correct_to_wrong": [],
+      "delta": 0.0,
+      "delta_ci95": [
+        0.0,
+        0.0
+      ],
+      "bootstrap_samples": 10000
+    },
+    {
+      "group": {
+        "model": "gpt-4.1_2025-04-14",
+        "revision": "gpt-4.1-2025-04-14",
+        "manifest_style": "descriptive",
+        "mode": "sharded:directory",
+        "budget": 20,
+        "run_index": null
+      },
+      "n_queries": 24,
+      "original_successes": 23,
+      "alternate_successes": 23,
+      "original_success_rate": 0.9583333333333334,
+      "alternate_success_rate": 0.9583333333333334,
+      "wrong_to_correct": [],
+      "correct_to_wrong": [],
+      "delta": 0.0,
+      "delta_ci95": [
+        0.0,
+        0.0
+      ],
+      "bootstrap_samples": 10000
+    },
+    {
+      "group": {
+        "model": "gpt-4.1_2025-04-14",
+        "revision": "gpt-4.1-2025-04-14",
+        "manifest_style": "descriptive",
+        "mode": "sharded:directory",
+        "budget": 40,
+        "run_index": null
+      },
+      "n_queries": 24,
+      "original_successes": 23,
+      "alternate_successes": 23,
+      "original_success_rate": 0.9583333333333334,
+      "alternate_success_rate": 0.9583333333333334,
+      "wrong_to_correct": [],
+      "correct_to_wrong": [],
+      "delta": 0.0,
+      "delta_ci95": [
+        0.0,
+        0.0
+      ],
+      "bootstrap_samples": 10000
+    },
+    {
+      "group": {
+        "model": "gpt-4.1_2025-04-14",
+        "revision": "gpt-4.1-2025-04-14",
+        "manifest_style": "descriptive",
+        "mode": "sharded:semantic",
+        "budget": 5,
+        "run_index": null
+      },
+      "n_queries": 24,
+      "original_successes": 4,
+      "alternate_successes": 4,
+      "original_success_rate": 0.16666666666666666,
+      "alternate_success_rate": 0.16666666666666666,
+      "wrong_to_correct": [],
+      "correct_to_wrong": [],
+      "delta": 0.0,
+      "delta_ci95": [
+        0.0,
+        0.0
+      ],
+      "bootstrap_samples": 10000
+    },
+    {
+      "group": {
+        "model": "gpt-4.1_2025-04-14",
+        "revision": "gpt-4.1-2025-04-14",
+        "manifest_style": "descriptive",
+        "mode": "sharded:semantic",
+        "budget": 10,
+        "run_index": null
+      },
+      "n_queries": 24,
+      "original_successes": 4,
+      "alternate_successes": 4,
+      "original_success_rate": 0.16666666666666666,
+      "alternate_success_rate": 0.16666666666666666,
+      "wrong_to_correct": [],
+      "correct_to_wrong": [],
+      "delta": 0.0,
+      "delta_ci95": [
+        0.0,
+        0.0
+      ],
+      "bootstrap_samples": 10000
+    },
+    {
+      "group": {
+        "model": "gpt-4.1_2025-04-14",
+        "revision": "gpt-4.1-2025-04-14",
+        "manifest_style": "descriptive",
+        "mode": "sharded:semantic",
+        "budget": 20,
+        "run_index": null
+      },
+      "n_queries": 24,
+      "original_successes": 4,
+      "alternate_successes": 4,
+      "original_success_rate": 0.16666666666666666,
+      "alternate_success_rate": 0.16666666666666666,
+      "wrong_to_correct": [],
+      "correct_to_wrong": [],
+      "delta": 0.0,
+      "delta_ci95": [
+        0.0,
+        0.0
+      ],
+      "bootstrap_samples": 10000
+    },
+    {
+      "group": {
+        "model": "gpt-4.1_2025-04-14",
+        "revision": "gpt-4.1-2025-04-14",
+        "manifest_style": "descriptive",
+        "mode": "sharded:semantic",
+        "budget": 40,
+        "run_index": null
+      },
+      "n_queries": 24,
+      "original_successes": 4,
+      "alternate_successes": 4,
+      "original_success_rate": 0.16666666666666666,
+      "alternate_success_rate": 0.16666666666666666,
+      "wrong_to_correct": [],
+      "correct_to_wrong": [],
+      "delta": 0.0,
+      "delta_ci95": [
+        0.0,
+        0.0
+      ],
+      "bootstrap_samples": 10000
+    }
+  ]
+}

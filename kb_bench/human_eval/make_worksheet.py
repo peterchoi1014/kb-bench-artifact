@@ -1,64 +1,94 @@
 #!/usr/bin/env python3
-"""make_worksheet.py — generate BLIND human-labeler worksheets from the committed gold.
-
-Emits one CSV per corpus with (id, class, query) and empty answer columns, so a human can
-independently label the answer file for each query WITHOUT seeing the gold. Deterministic,
-pure stdlib. The gold itself stays in kb_bench/gold/ and is read by agreement.py at scoring
-time (no separate answer-key file -> no drift).
-
-Usage:
-    python3 kb_bench/human_eval/make_worksheet.py            # (re)write both worksheets
-    python3 kb_bench/human_eval/make_worksheet.py --self-test
-"""
+"""Export blind worksheets; use --handoff-dir to include instructions and pinned trees."""
 from __future__ import annotations
 
+import argparse
 import csv
-import json
 import sys
 from pathlib import Path
+from tempfile import TemporaryDirectory
+from typing import Final
 
-HERE = Path(__file__).resolve().parent
-GOLD = HERE.parent / "gold"
-OUT = HERE / "worksheets"
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-CORPORA = {
-    "react": GOLD / "codebase_queries.json",
-    "django": GOLD / "codebase_queries_django.json",
-}
-COLS = ["id", "class", "query", "answer_file_path", "notes"]
+from kb_bench.human_eval.study import CORPORA, HERE, Gold, Query, StudyInputError, load_gold
 
-
-def _rows(gold_path: Path) -> list[dict]:
-    d = json.loads(gold_path.read_text())
-    out = []
-    for q in d["queries"]:
-        out.append({"id": q["id"], "class": q.get("class", ""),
-                    "query": q["query"], "answer_file_path": "", "notes": ""})
-    return out
+OUT: Final = HERE / "worksheets"
+COLS: Final = ("id", "query", "answer_file_path", "notes")
 
 
-def write_all() -> int:
-    OUT.mkdir(exist_ok=True)
-    for name, gp in CORPORA.items():
-        rows = _rows(gp)
-        p = OUT / f"{name}-queries.csv"
-        with p.open("w", newline="") as f:
-            w = csv.DictWriter(f, fieldnames=COLS, lineterminator="\n")
-            w.writeheader()
-            w.writerows(rows)
-        print(f"wrote {p}  ({len(rows)} queries, blind)")
-    return 0
+class Arguments(argparse.Namespace):
+    handoff_dir: Path | None = None
+    self_test: bool = False
+
+
+def write_worksheet(path: Path, gold: Gold) -> None:
+    """Write only prompt metadata and blank response fields."""
+    with path.open("w", encoding="utf-8", newline="") as file:
+        writer = csv.writer(file, lineterminator="\n")
+        writer.writerow(COLS)
+        writer.writerows((q.id, q.prompt, "", "") for q in gold.queries)
+    print(f"wrote {path}  ({len(gold.queries)} queries, blind)")
+
+
+def write_all(handoff_dir: Path | None = None) -> None:
+    """Regenerate tracked CSVs, or put only labeler-facing files in a new directory."""
+    worksheets: dict[str, Gold] = {}
+    sources = ["# Source snapshots", "", "Browse the repository trees at these commits.", ""]
+    for corpus in CORPORA:
+        single = load_gold(corpus, multi=False)
+        multi = load_gold(corpus, multi=True)
+        if (single.repo, single.commit) != (multi.repo, multi.commit):
+            raise StudyInputError(f"{corpus}: single and multi worksheets have different source pins")
+        if {q.id for q in single.queries} & {q.id for q in multi.queries}:
+            raise StudyInputError(f"{corpus}: duplicate query IDs across worksheets")
+        worksheets[f"{corpus}-queries.csv"] = single
+        worksheets[f"{corpus}-multitarget-queries.csv"] = multi
+        tree_url = f"https://github.com/{single.repo}/tree/{single.commit}"
+        sources.append(f"- **{corpus}** — `{single.repo}` at `{single.commit}`: {tree_url}")
+
+    dest = OUT if handoff_dir is None else handoff_dir
+    dest.mkdir(exist_ok=handoff_dir is None)
+    for name, gold in worksheets.items():
+        write_worksheet(dest / name, gold)
+    if handoff_dir is not None:
+        instructions = "LABELER-INSTRUCTIONS.md"
+        _ = (dest / instructions).write_text((HERE / instructions).read_text(encoding="utf-8"), encoding="utf-8")
+        _ = (dest / "SOURCES.md").write_text("\n".join(sources) + "\n", encoding="utf-8")
 
 
 def self_test() -> int:
-    for name, gp in CORPORA.items():
-        rows = _rows(gp)
-        assert rows, f"{name}: no queries"
-        assert all(r["answer_file_path"] == "" for r in rows), "worksheet must be blind"
-        assert all(r["id"] and r["query"] for r in rows), "id/query required"
+    for corpus in CORPORA:
+        for multi in (False, True):
+            assert load_gold(corpus, multi=multi).queries
+    gold = Gold("fixture/source", "fixture-commit",
+                (Query("fixture-01", 'Explain "this", please.', frozenset({"private/fixture.ext"})),))
+    with TemporaryDirectory() as tmp:
+        path = Path(tmp) / "blind.csv"
+        write_worksheet(path, gold)
+        with path.open(encoding="utf-8", newline="") as file:
+            assert list(csv.reader(file)) == [
+                ["id", "query", "answer_file_path", "notes"],
+                ["fixture-01", 'Explain "this", please.', "", ""],
+            ], "worksheet CSV exposes fields outside the blind format"
     print("[ok] make_worksheet self-test PASS")
     return 0
 
 
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    _ = parser.add_argument("--handoff-dir", type=Path, help="new directory for the standalone blind kit")
+    _ = parser.add_argument("--self-test", action="store_true")
+    args = parser.parse_args(namespace=Arguments())
+    if args.self_test:
+        return self_test()
+    try:
+        write_all(args.handoff_dir)
+    except (OSError, StudyInputError) as error:
+        parser.error(str(error))
+    return 0
+
+
 if __name__ == "__main__":
-    raise SystemExit(self_test() if "--self-test" in sys.argv else write_all())
+    raise SystemExit(main())

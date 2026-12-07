@@ -1,8 +1,8 @@
   Frozen v2 prompt OK: kb-bench-root/results/agent-trace-llm-v2-prompt.txt  sha256=41196e7c48f10ff4…  (reused verbatim; not modified)
-  the internal endpoint backend ready: deployment=Qwen/Qwen3.5-397B-A17B-GPTQ-Int4  served_model=Qwen/Qwen3.5-397B-A17B-GPTQ-Int4 endpoint=<internal-inference-endpoint>  api_version=2025-01-01-preview
+  TRAPI backend ready: deployment=Qwen/Qwen3.5-397B-A17B-GPTQ-Int4  served_model=Qwen/Qwen3.5-397B-A17B-GPTQ-Int4 endpoint=<internal-inference-endpoint>  api_version=2025-01-01-preview
   Probe reply: '\n\nREAD_ROUTER'
 Repo: facebook/react @ ad78e251e2f6
-Model: Qwen/Qwen3.5-397B-A17B-GPTQ-Int4 @ Qwen/Qwen3.5-397B-A17B-GPTQ-Int4  gen={'temperature': 0, 'max_tokens': 1024, 'top_p': None, 'endpoint': '<internal-inference-endpoint>', 'deployment': 'Qwen/Qwen3.5-397B-A17B-GPTQ-Int4', 'api_version': '2025-01-01-preview', 'scope': '<internal-scope>', 'backend': 'internal-endpoint-azure-openai'}
+Model: Qwen/Qwen3.5-397B-A17B-GPTQ-Int4 @ Qwen/Qwen3.5-397B-A17B-GPTQ-Int4  gen={'temperature': 0, 'max_tokens': 1024, 'top_p': None, 'endpoint': '<internal-inference-endpoint>', 'deployment': 'Qwen/Qwen3.5-397B-A17B-GPTQ-Int4', 'api_version': '2025-01-01-preview', 'scope': '<internal-scope>', 'backend': 'trapi-azure-openai'}
 Manifest style: descriptive  Files indexed: 6582   Queries: 28   Modes: monolithic, sharded:directory   Budget sweep R: [10]
 
   [  1/56] monolithic         R=10  cb-01  succ=0 reads=10  pf=0 calls=11 ans=∅  (60s)
@@ -66,5 +66,5 @@ LLM v2 trace digest (sha256 over all episodes): aad419690b282ec693a211cfea4cf5cf
 Traces frozen: kb-bench-root/results/agent-trace-capability-curve-Qwen_Qwen3.5-397B-A17B-GPTQ-Int4-react-traces.jsonl
 Per-condition CSV: kb-bench-root/kb_bench/data/agent-trace-capability-curve-Qwen_Qwen3.5-397B-A17B-GPTQ-Int4-react.csv
 
-the internal endpoint request stats: total_api_requests=419 retries=0 empty_contents=0 served_model=Qwen/Qwen3.5-397B-A17B-GPTQ-Int4
+TRAPI request stats: total_api_requests=419 retries=0 empty_contents=0 served_model=Qwen/Qwen3.5-397B-A17B-GPTQ-Int4
 Episode model_calls (logical, from runner): 418

@@ -1,7 +1,7 @@
 # RESULTS — external / second-labeler gold + local gold expansion (roadmap #4a + #4c)
 
 > Generated 2026-06-19. Defends two reviewer threats to the gold sets used in this benchmark:
-> **(4a) "single-author gold"** — an INDEPENDENT frontier judge (gpt-4.1 via the internal endpoint) BLIND-re-labels
+> **(4a) "single-author gold"** — an INDEPENDENT frontier judge (gpt-4.1 via TRAPI) BLIND-re-labels
 > relevance on the PUBLIC code gold and we measure agreement + Cohen's κ; and **(4c) "small-n"** —
 > the vault EXACT/PROVENANCE gold is enlarged from n=52 (16 in-class) to n≈388 entirely LOCALLY, and
 > the read-cost / Recall@10 bootstrap CIs are recomputed and compared. **This memo reports numbers
@@ -18,7 +18,7 @@
 ## 🔒 PRIVACY (load-bearing constraint — honored)
 
 The vault (`~/obsidian/the vault`) holds third-party / personal information. **No vault page
-content — no page body, note text, or any body bytes — was sent to the internal endpoint or any external API.**
+content — no page body, note text, or any body bytes — was sent to TRAPI or any external API.**
 
 * **Part 4a** sends ONLY the PUBLIC code corpora (facebook/react @ `ad78e251…`, django/django @ 4.2):
   file **paths** + one-line **summaries** computed from public source by `codebase_bench.summarize`.
@@ -26,7 +26,7 @@ content — no page body, note text, or any body bytes — was sent to the inter
   (title / aliases / slug / type), never the body, and makes **zero** external calls. `bench.py
   --read-cost` likewise reads only manifest byte-sizes + recall counts locally.
 
-The only network traffic in this work is the 53 the internal endpoint requests in Part 4a, all on public code.
+The only network traffic in this work is the 53 TRAPI requests in Part 4a, all on public code.
 
 ---
 
@@ -53,7 +53,7 @@ For each gold query (single-target: gold = exactly one file):
 4. Parse the judge's pick (a candidate number). `agree = (judge pick == gold)`.
 
 Temperature = 0 (deterministic best-effort); all 52 picks parsed to a valid candidate (0 invalid,
-0 retries). the internal endpoint served model: `gpt-4.1-2025-04-14`.
+0 retries). TRAPI served model: `gpt-4.1-2025-04-14`.
 
 ### The judge prompt (verbatim — sha256 `80cdfb70cfe09a795efdbceb051a51e8165c8a5e34b684c9613122789b38f599`)
 
@@ -122,7 +122,7 @@ review rather than auto-resolve.
 
 ### Part 4a operational summary
 
-* **Total the internal endpoint calls: 53** = 52 blind judgments + 1 connectivity probe; 0 retries; 0 invalid picks.
+* **Total TRAPI calls: 53** = 52 blind judgments + 1 connectivity probe; 0 retries; 0 invalid picks.
 * Deterministic candidate order (seeded); temperature 0; served model `gpt-4.1-2025-04-14`.
 * Frozen judge outputs: `results/llm-labeler-judgments.jsonl` (52 records: query, gold, candidates in
   presented order, gold position, raw response, parsed pick, agree). Summary CSV:
@@ -253,10 +253,10 @@ CI-compare digest (deterministic): `REPORT-DIGEST sha256=891b07771d92d6dc8c6368a
 ## Reproduce
 
 ```bash
-# --- 4a: independent LLM second labeler (needs the internal endpoint; public code only) ---
+# --- 4a: independent LLM second labeler (needs TRAPI; public code only) ---
 az account get-access-token --scope <internal-scope> >/dev/null   # must succeed first
 ~/.venvs/kb-bench/bin/python kb_bench/llm_labeler.py --self-test        # offline κ/candidate checks; PASS
-~/.venvs/kb-bench/bin/python kb_bench/llm_labeler.py                    # 53 the internal endpoint calls; writes judgments + CSV
+~/.venvs/kb-bench/bin/python kb_bench/llm_labeler.py                    # 53 TRAPI calls; writes judgments + CSV
 
 # --- 4c: local vault gold expansion + CIs (stdlib, local, no network) ---
 python3 kb_bench/expand_vault_gold.py --self-test                       # PASS
@@ -280,7 +280,7 @@ python3 kb_bench/agent_bench.py --self-test      # PASS
 
 | file | what |
 |---|---|
-| `kb_bench/llm_labeler.py` | 4a runner (the internal endpoint gpt-4.1 blind labeler; torch-free; `--self-test`) |
+| `kb_bench/llm_labeler.py` | 4a runner (TRAPI gpt-4.1 blind labeler; torch-free; `--self-test`) |
 | `results/llm-labeler-judgments.jsonl` | 4a frozen per-query judge outputs (52 records) |
 | `kb_bench/data/llm-labeler.csv` | 4a per-corpus agreement/κ + bootstrap CIs |
 | `kb_bench/expand_vault_gold.py` | 4c deterministic, local, metadata-only gold generator (`--self-test`) |

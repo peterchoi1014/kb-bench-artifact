@@ -52,6 +52,9 @@ from typing import Callable, Optional
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(HERE.parent))
+
+from kb_bench.agent_prompt import build_prompt_v2
 
 # Import the UNCHANGED harness core (torch-free) + the v1 mechanical infra we reuse verbatim
 # (parse-failure detector, no-progress nudge, retry suffix, prompt-size bounds). agent_llm imports
@@ -64,7 +67,7 @@ from agent_bench import (  # noqa: E402
 )
 from agent_llm import (  # noqa: E402
     reply_is_parseable, NUDGE_TEXT, RETRY_SUFFIX,
-    LIST_CAP, LIST_CHAR_BUDGET, SUMMARY_CHARS, NO_PROGRESS_LIMIT,
+    NO_PROGRESS_LIMIT,
     MAX_NEW_TOKENS, SEED, _resolve_revision, Backend,
 )
 from bench import DEFAULT_READ_BUDGET  # noqa: E402
@@ -132,57 +135,6 @@ SYSTEM_PROMPT_V2 = (
 # ======================================================================================
 # v2 prompt building — descriptive shard lines (FIX 1) + the discovered-file listing
 # ======================================================================================
-
-def build_prompt_v2(obs) -> str:
-    """User-content prompt for the v2 run. Unlike v1 (which appended file entries to the harness's
-    count-only render_prompt), v2 renders the observation from scratch so it can surface, for every
-    REVEALED shard, the NL description the descriptive router carries (FIX 1) — exactly the routing
-    signal the manifest-matched BM25 baseline also sees. Discovered file entries are listed (bounded
-    by LIST_CAP / LIST_CHAR_BUDGET, reused from v1) so the agent can name an exact OPEN_FILE/ANSWER
-    path. No gold, query-expansion, or answer hint is injected — only what the env exposes."""
-    lines = [
-        f"Question: {obs.query}",
-        f"Manifest mode: {obs.mode}",
-        f"Read budget left: {obs.budget_left} of {obs.budget} (each READ costs 1; ANSWER is free).",
-        f"Last result: {obs.text}",
-    ]
-    # Shards revealed by the router, with their descriptions (descriptive manifest).
-    if obs.shards_seen:
-        lines.append("")
-        lines.append("Shards visible from the router (name | #files | description):")
-        for name, count in obs.shards_seen[:80]:
-            desc = obs.shard_descriptors.get(name, "")
-            if desc:
-                lines.append(f"- {name} ({count} files): {desc}")
-            else:
-                lines.append(f"- {name} ({count} files)")
-    # Files discovered so far (paths the agent may OPEN_FILE / ANSWER).
-    if obs.discovered:
-        lines.append("")
-        lines.append("Discovered file entries (you may OPEN_FILE or ANSWER any EXACT path below):")
-        used = 0
-        shown = 0
-        for path, summary, _shard in obs.discovered:
-            if shown >= LIST_CAP:
-                break
-            s = (summary or "").replace("\n", " ").strip()
-            if len(s) > SUMMARY_CHARS:
-                s = s[:SUMMARY_CHARS] + "…"
-            entry = f"- {path} — {s}"
-            if used + len(entry) > LIST_CHAR_BUDGET:
-                break
-            lines.append(entry)
-            used += len(entry)
-            shown += 1
-        remaining = len(obs.discovered) - shown
-        if remaining > 0:
-            lines.append(f"… and {remaining} more discovered file(s) not shown "
-                         "(read more pages to reveal).")
-    lines.append("")
-    lines.append("Legal actions: " + "; ".join(obs.available))
-    lines.append("Reply with exactly one action.")
-    return "\n".join(lines)
-
 
 # ======================================================================================
 # Backend: a complete(prompt) -> text callable wrapping a local instruct model (v2 system prompt)
@@ -275,9 +227,9 @@ class LLMEpisode:
     decisions: list = field(default_factory=list)
 
 
-def run_llm_episode_v2(world: ManifestWorld, complete: Callable[[str], str], query: str, gold: set,
+def run_llm_episode_v2(world: ManifestWorld, complete: Callable[[str], str], query: str, gold: set[str],
                        R: int, qid: str, max_steps: Optional[int] = None,
-                       keep_raw: bool = True) -> LLMEpisode:
+                       keep_raw: bool = True, show_all: bool = False) -> LLMEpisode:
     monolithic = (world.mode == "monolithic")
     env = Environment(world, query, gold, R, monolithic)
     obs = env.reset()
@@ -292,7 +244,7 @@ def run_llm_episode_v2(world: ManifestWorld, complete: Callable[[str], str], que
     nudge = ""
 
     while not env.done and steps < max_steps:
-        prompt = build_prompt_v2(obs)
+        prompt = build_prompt_v2(obs, show_all=show_all)
         if nudge:
             prompt = prompt + nudge
         reply = complete(prompt)

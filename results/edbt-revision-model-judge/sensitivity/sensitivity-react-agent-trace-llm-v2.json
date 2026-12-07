@@ -1,0 +1,300 @@
+{
+  "analysis": "bounded single-answer localization sensitivity",
+  "corpus": "react",
+  "labels_kind": "model-judge",
+  "labels_source_repo": "facebook/react",
+  "fixture_only": false,
+  "labels_source_commit": "ad78e251e2f64638a326c038fe130b5ed00a2726",
+  "labels_sha256": "ed0589c5424779bb699c90233e357ce5a1d24967299949ac11e7a5d73d835107",
+  "trace_sha256": "e4337d89cadbad1ba36c7e6be96f2aeda9eac828c928ec5b124c952eb27113c1",
+  "trace_receipt_sha256": "4dbb1ff07f0b9075a7a1dc71bab237d8a54d2d1996436117035dd7ba6396dd2b",
+  "original_gold_projection_sha256": "694cddf1cb51d2f8d0aa9192888a30251c7ee32e7226e03b2445ad860ea9b95e",
+  "trace_source_identity": {
+    "repo": "facebook/react",
+    "commit": "ad78e251e2f64638a326c038fe130b5ed00a2726",
+    "status": "operator-attested; checkout not independently verified",
+    "evidence": "results/RESULTS-agent-trace-llm-v2.md:41-51; results/RESULTS-agent-trace-llm-v2.md:135-143; results/RESULTS-agent-trace-llm-v2.md:378"
+  },
+  "candidate_index_sha256": null,
+  "labels_outside_candidate_index": null,
+  "candidate_coverage": "unknown",
+  "empty_label_qids": [],
+  "groups": [
+    {
+      "group": {
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+        "manifest_style": "descriptive",
+        "mode": "monolithic",
+        "budget": 5,
+        "run_index": null
+      },
+      "n_queries": 28,
+      "original_successes": 0,
+      "alternate_successes": 0,
+      "original_success_rate": 0.0,
+      "alternate_success_rate": 0.0,
+      "wrong_to_correct": [],
+      "correct_to_wrong": [],
+      "delta": 0.0,
+      "delta_ci95": [
+        0.0,
+        0.0
+      ],
+      "bootstrap_samples": 10000
+    },
+    {
+      "group": {
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+        "manifest_style": "descriptive",
+        "mode": "monolithic",
+        "budget": 10,
+        "run_index": null
+      },
+      "n_queries": 28,
+      "original_successes": 0,
+      "alternate_successes": 0,
+      "original_success_rate": 0.0,
+      "alternate_success_rate": 0.0,
+      "wrong_to_correct": [],
+      "correct_to_wrong": [],
+      "delta": 0.0,
+      "delta_ci95": [
+        0.0,
+        0.0
+      ],
+      "bootstrap_samples": 10000
+    },
+    {
+      "group": {
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+        "manifest_style": "descriptive",
+        "mode": "monolithic",
+        "budget": 20,
+        "run_index": null
+      },
+      "n_queries": 28,
+      "original_successes": 0,
+      "alternate_successes": 0,
+      "original_success_rate": 0.0,
+      "alternate_success_rate": 0.0,
+      "wrong_to_correct": [],
+      "correct_to_wrong": [],
+      "delta": 0.0,
+      "delta_ci95": [
+        0.0,
+        0.0
+      ],
+      "bootstrap_samples": 10000
+    },
+    {
+      "group": {
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+        "manifest_style": "descriptive",
+        "mode": "monolithic",
+        "budget": 40,
+        "run_index": null
+      },
+      "n_queries": 28,
+      "original_successes": 0,
+      "alternate_successes": 0,
+      "original_success_rate": 0.0,
+      "alternate_success_rate": 0.0,
+      "wrong_to_correct": [],
+      "correct_to_wrong": [],
+      "delta": 0.0,
+      "delta_ci95": [
+        0.0,
+        0.0
+      ],
+      "bootstrap_samples": 10000
+    },
+    {
+      "group": {
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+        "manifest_style": "descriptive",
+        "mode": "sharded:directory",
+        "budget": 5,
+        "run_index": null
+      },
+      "n_queries": 28,
+      "original_successes": 0,
+      "alternate_successes": 0,
+      "original_success_rate": 0.0,
+      "alternate_success_rate": 0.0,
+      "wrong_to_correct": [],
+      "correct_to_wrong": [],
+      "delta": 0.0,
+      "delta_ci95": [
+        0.0,
+        0.0
+      ],
+      "bootstrap_samples": 10000
+    },
+    {
+      "group": {
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+        "manifest_style": "descriptive",
+        "mode": "sharded:directory",
+        "budget": 10,
+        "run_index": null
+      },
+      "n_queries": 28,
+      "original_successes": 0,
+      "alternate_successes": 0,
+      "original_success_rate": 0.0,
+      "alternate_success_rate": 0.0,
+      "wrong_to_correct": [],
+      "correct_to_wrong": [],
+      "delta": 0.0,
+      "delta_ci95": [
+        0.0,
+        0.0
+      ],
+      "bootstrap_samples": 10000
+    },
+    {
+      "group": {
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+        "manifest_style": "descriptive",
+        "mode": "sharded:directory",
+        "budget": 20,
+        "run_index": null
+      },
+      "n_queries": 28,
+      "original_successes": 0,
+      "alternate_successes": 0,
+      "original_success_rate": 0.0,
+      "alternate_success_rate": 0.0,
+      "wrong_to_correct": [],
+      "correct_to_wrong": [],
+      "delta": 0.0,
+      "delta_ci95": [
+        0.0,
+        0.0
+      ],
+      "bootstrap_samples": 10000
+    },
+    {
+      "group": {
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+        "manifest_style": "descriptive",
+        "mode": "sharded:directory",
+        "budget": 40,
+        "run_index": null
+      },
+      "n_queries": 28,
+      "original_successes": 0,
+      "alternate_successes": 0,
+      "original_success_rate": 0.0,
+      "alternate_success_rate": 0.0,
+      "wrong_to_correct": [],
+      "correct_to_wrong": [],
+      "delta": 0.0,
+      "delta_ci95": [
+        0.0,
+        0.0
+      ],
+      "bootstrap_samples": 10000
+    },
+    {
+      "group": {
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+        "manifest_style": "descriptive",
+        "mode": "sharded:semantic",
+        "budget": 5,
+        "run_index": null
+      },
+      "n_queries": 28,
+      "original_successes": 0,
+      "alternate_successes": 0,
+      "original_success_rate": 0.0,
+      "alternate_success_rate": 0.0,
+      "wrong_to_correct": [],
+      "correct_to_wrong": [],
+      "delta": 0.0,
+      "delta_ci95": [
+        0.0,
+        0.0
+      ],
+      "bootstrap_samples": 10000
+    },
+    {
+      "group": {
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+        "manifest_style": "descriptive",
+        "mode": "sharded:semantic",
+        "budget": 10,
+        "run_index": null
+      },
+      "n_queries": 28,
+      "original_successes": 0,
+      "alternate_successes": 0,
+      "original_success_rate": 0.0,
+      "alternate_success_rate": 0.0,
+      "wrong_to_correct": [],
+      "correct_to_wrong": [],
+      "delta": 0.0,
+      "delta_ci95": [
+        0.0,
+        0.0
+      ],
+      "bootstrap_samples": 10000
+    },
+    {
+      "group": {
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+        "manifest_style": "descriptive",
+        "mode": "sharded:semantic",
+        "budget": 20,
+        "run_index": null
+      },
+      "n_queries": 28,
+      "original_successes": 0,
+      "alternate_successes": 0,
+      "original_success_rate": 0.0,
+      "alternate_success_rate": 0.0,
+      "wrong_to_correct": [],
+      "correct_to_wrong": [],
+      "delta": 0.0,
+      "delta_ci95": [
+        0.0,
+        0.0
+      ],
+      "bootstrap_samples": 10000
+    },
+    {
+      "group": {
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+        "manifest_style": "descriptive",
+        "mode": "sharded:semantic",
+        "budget": 40,
+        "run_index": null
+      },
+      "n_queries": 28,
+      "original_successes": 0,
+      "alternate_successes": 0,
+      "original_success_rate": 0.0,
+      "alternate_success_rate": 0.0,
+      "wrong_to_correct": [],
+      "correct_to_wrong": [],
+      "delta": 0.0,
+      "delta_ci95": [
+        0.0,
+        0.0
+      ],
+      "bootstrap_samples": 10000
+    }
+  ]
+}

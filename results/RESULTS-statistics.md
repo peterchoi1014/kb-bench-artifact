@@ -102,7 +102,7 @@ paired-bootstrap success-rate difference (and its bootstrap p) is shown where ap
 
 The BM25-router per-query success is the **deterministic** baseline recomputed from the unchanged
 `agent_bench.py` (descriptive manifest, `route_topk=3`); the react run reproduces the FROZEN
-baseline harness digest `d935e1ab3a311ac6…` from `RESULTS-agent-trace-llm-v3-internal-endpoint.md`, and django
+baseline harness digest `d935e1ab3a311ac6…` from `RESULTS-agent-trace-llm-v3-trapi.md`, and django
 reproduces `kb_bench/data/agent-trace-baseline-descriptive-django.csv` (8/24). It is embedded as a
 frozen constant (the `.cache` repos/embeddings it derives from are gitignored and cannot be
 committed). Each McNemar contrast is paired on the **same** query ids.

@@ -33,7 +33,7 @@ not a valid sharding test.)
 
 ## Fixed measurement protocol (declared)
 
-- gpt-4.1 (the internal endpoint `gpt-4.1_2025-04-14`, temperature 0), FROZEN v2 prompt, UNCHANGED `agent_llm_regime.py`.
+- gpt-4.1 (TRAPI `gpt-4.1_2025-04-14`, temperature 0), FROZEN v2 prompt, UNCHANGED `agent_llm_regime.py`.
 - conditions `monolithic` vs `sharded:directory`, budgets R ∈ {5,10,20,40}.
 - metric `success_at_budget`; corpus HELP verdict = mean directory−monolithic advantage over budgets ≥ 0.10.
 

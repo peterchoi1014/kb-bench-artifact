@@ -78,6 +78,7 @@ import json
 import math
 import random
 import sys
+from collections.abc import Iterable
 from pathlib import Path
 
 # ----- pre-declared constants (fixed before any run) -----------------------------------
@@ -92,7 +93,7 @@ RECALL_K = 10           # the cutoff the frozen recall numbers use
 # Section 1 — core statistical primitives (pure-python stdlib)
 # ======================================================================================
 
-def _mean(v):
+def _mean(v: Iterable[float]) -> float:
     v = list(v)
     return sum(v) / len(v) if v else float("nan")
 
@@ -191,7 +192,7 @@ def _z_for_alpha(alpha):
     return _norm_ppf(1.0 - alpha / 2.0)
 
 
-def _percentile(sorted_vals, q):
+def _percentile(sorted_vals: list[float], q: float) -> float:
     """Linear-interpolation percentile of an already-sorted list. q in [0,1]."""
     if not sorted_vals:
         return float("nan")
@@ -226,7 +227,10 @@ def bootstrap_ci(values, statistic, n_boot=N_BOOT, seed=SEED, alpha=ALPHA):
             "hi": _percentile(boots, 1.0 - alpha / 2.0), "n": n, "n_boot": n_boot}
 
 
-def paired_bootstrap_diff(a, b, n_boot=N_BOOT, seed=SEED, alpha=ALPHA):
+def paired_bootstrap_diff(
+    a: Iterable[float], b: Iterable[float], n_boot: int = N_BOOT, seed: int = SEED,
+    alpha: float = ALPHA,
+) -> dict[str, float]:
     """Percentile bootstrap CI + two-sided bootstrap p for the mean paired difference
     mean(a_i - b_i). Resamples the PAIRED indices (so the pairing is preserved). The bootstrap p
     is the percentile two-sided p: 2 * min(P(boot<=0), P(boot>=0)), clipped to [0,1] — i.e. how
@@ -256,7 +260,7 @@ def paired_bootstrap_diff(a, b, n_boot=N_BOOT, seed=SEED, alpha=ALPHA):
             "hi": _percentile(boots, 1.0 - alpha / 2.0), "p": p, "n": n, "n_boot": n_boot}
 
 
-def wilson_ci(k, n, alpha=ALPHA):
+def wilson_ci(k: int, n: int, alpha: float = ALPHA) -> tuple[float, float]:
     """Wilson score interval for a binomial proportion k/n (Wilson 1927). Returns (lo, hi).
     Defined and well-behaved at k=0 and k=n (unlike the normal/Wald interval)."""
     if n == 0:
@@ -435,7 +439,7 @@ PREDICTOR_CELLS = {
 
 # --- Deterministic BM25-router per-query success, sharded:directory, R=10 (§5.10 contrast) -----
 # Recomputed from the UNCHANGED `agent_bench.py` (descriptive manifest, route_topk=3); the react
-# run reproduces the FROZEN baseline digest d935e1ab3a311ac6... (RESULTS-agent-trace-llm-v3-internal-endpoint.md),
+# run reproduces the FROZEN baseline digest d935e1ab3a311ac6... (RESULTS-agent-trace-llm-v3-trapi.md),
 # and django reproduces kb_bench/data/agent-trace-baseline-descriptive-django.csv (8/24 = 0.3333).
 # Stored as the set of qids the BM25-router answers correctly; the qid universe is taken from the
 # agent traces (same queries), guaranteeing alignment. Reproduce:

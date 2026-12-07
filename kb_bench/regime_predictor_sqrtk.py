@@ -11,7 +11,7 @@ on THREE genuinely NEW, discriminating corpora (gold frozen BEFORE scoring):
   moby-go    (Go,   K=27, flat=5, sqrtK=5.2)  -> sqrtK predicts no,    const4 predicts shard
   influx-go  (Go,   K=32, flat=5, sqrtK=5.7)  -> sqrtK predicts no,    const4 predicts shard
 
-MEASURED (gpt-4.1 the internal endpoint temp0, n=50, mean directory advantage over R in {5,10,20,40}):
+MEASURED (gpt-4.1 TRAPI temp0, n=50, mean directory advantage over R in {5,10,20,40}):
   cdk-java   +0.035  (no help)   moby-go  -0.390 (hurts)   influx-go  -0.085 (slight hurt)
 
 HONEST OUTCOME — sqrt(K) is REFUTED out-of-sample; the constant floor flat>5 is VALIDATED.
@@ -62,7 +62,7 @@ from regime_predictor_widened10 import ALL_CELLS as K10_CELLS, cell, KMAX  # noq
 
 HELP = 0.10
 
-# Three NEW discriminating corpora, measured (gpt-4.1 the internal endpoint temp0, n=50). See PREREG-regime-sqrtk.md.
+# Three NEW discriminating corpora, measured (gpt-4.1 TRAPI temp0, n=50). See PREREG-regime-sqrtk.md.
 # corpus, budget, flat_reads, router_reads, K, n_files, n, mono, dir
 OOS_CELLS = [
     ("cdk-java",  5, 5, 1, 9, 679, 50, 0.340, 0.360),

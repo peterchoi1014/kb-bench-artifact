@@ -8,21 +8,21 @@ Parallel run: backend=reasoning deployment=gpt-5_2025-08-07 workers=8 corpus=kub
   Frozen v2 prompt OK: kb-bench-root/results/agent-trace-llm-v2-prompt.txt  sha256=41196e7c48f10ff4…  (reused verbatim; not modified)
   Frozen v2 prompt OK: kb-bench-root/results/agent-trace-llm-v2-prompt.txt  sha256=41196e7c48f10ff4…  (reused verbatim; not modified)
   Frozen v2 prompt OK: kb-bench-root/results/agent-trace-llm-v2-prompt.txt  sha256=41196e7c48f10ff4…  (reused verbatim; not modified)
-  the internal endpoint reasoning backend ready: deployment=gpt-5_2025-08-07 served_model=gpt-5-2025-08-07 endpoint=<internal-inference-endpoint> api_version=2025-01-01-preview max_completion_tokens=4096
+  TRAPI reasoning backend ready: deployment=gpt-5_2025-08-07 served_model=gpt-5-2025-08-07 endpoint=<internal-inference-endpoint> api_version=2025-01-01-preview max_completion_tokens=4096
   Probe reply: 'READ_ROUTER'
-  the internal endpoint reasoning backend ready: deployment=gpt-5_2025-08-07 served_model=gpt-5-2025-08-07 endpoint=<internal-inference-endpoint> api_version=2025-01-01-preview max_completion_tokens=4096
+  TRAPI reasoning backend ready: deployment=gpt-5_2025-08-07 served_model=gpt-5-2025-08-07 endpoint=<internal-inference-endpoint> api_version=2025-01-01-preview max_completion_tokens=4096
   Probe reply: 'READ_ROUTER'
-  the internal endpoint reasoning backend ready: deployment=gpt-5_2025-08-07 served_model=gpt-5-2025-08-07 endpoint=<internal-inference-endpoint> api_version=2025-01-01-preview max_completion_tokens=4096
+  TRAPI reasoning backend ready: deployment=gpt-5_2025-08-07 served_model=gpt-5-2025-08-07 endpoint=<internal-inference-endpoint> api_version=2025-01-01-preview max_completion_tokens=4096
   Probe reply: 'READ_ROUTER'
-  the internal endpoint reasoning backend ready: deployment=gpt-5_2025-08-07 served_model=gpt-5-2025-08-07 endpoint=<internal-inference-endpoint> api_version=2025-01-01-preview max_completion_tokens=4096
+  TRAPI reasoning backend ready: deployment=gpt-5_2025-08-07 served_model=gpt-5-2025-08-07 endpoint=<internal-inference-endpoint> api_version=2025-01-01-preview max_completion_tokens=4096
   Probe reply: 'READ_ROUTER'
-  the internal endpoint reasoning backend ready: deployment=gpt-5_2025-08-07 served_model=gpt-5-2025-08-07 endpoint=<internal-inference-endpoint> api_version=2025-01-01-preview max_completion_tokens=4096
+  TRAPI reasoning backend ready: deployment=gpt-5_2025-08-07 served_model=gpt-5-2025-08-07 endpoint=<internal-inference-endpoint> api_version=2025-01-01-preview max_completion_tokens=4096
   Probe reply: 'READ_ROUTER'
-  the internal endpoint reasoning backend ready: deployment=gpt-5_2025-08-07 served_model=gpt-5-2025-08-07 endpoint=<internal-inference-endpoint> api_version=2025-01-01-preview max_completion_tokens=4096
+  TRAPI reasoning backend ready: deployment=gpt-5_2025-08-07 served_model=gpt-5-2025-08-07 endpoint=<internal-inference-endpoint> api_version=2025-01-01-preview max_completion_tokens=4096
   Probe reply: 'READ_ROUTER'
-  the internal endpoint reasoning backend ready: deployment=gpt-5_2025-08-07 served_model=gpt-5-2025-08-07 endpoint=<internal-inference-endpoint> api_version=2025-01-01-preview max_completion_tokens=4096
+  TRAPI reasoning backend ready: deployment=gpt-5_2025-08-07 served_model=gpt-5-2025-08-07 endpoint=<internal-inference-endpoint> api_version=2025-01-01-preview max_completion_tokens=4096
   Probe reply: 'READ_ROUTER'
-  the internal endpoint reasoning backend ready: deployment=gpt-5_2025-08-07 served_model=gpt-5-2025-08-07 endpoint=<internal-inference-endpoint> api_version=2025-01-01-preview max_completion_tokens=4096
+  TRAPI reasoning backend ready: deployment=gpt-5_2025-08-07 served_model=gpt-5-2025-08-07 endpoint=<internal-inference-endpoint> api_version=2025-01-01-preview max_completion_tokens=4096
   Probe reply: 'READ_ROUTER'
   [  1/180] run=1 monolithic         R=10  k8s-02  succ=1 reads=1   pf=0 calls=2 ans=cmd/kube-controller-manager/app/controllermanage (14s)
   [  2/180] run=1 monolithic         R=10  k8s-01  succ=1 reads=1   pf=0 calls=2 ans=cmd/kube-apiserver/app/server.go (17s)
@@ -208,4 +208,4 @@ Parallel run: backend=reasoning deployment=gpt-5_2025-08-07 workers=8 corpus=kub
 Run digests: [{'run_index': 1, 'digest': '98fe292b0080c09953968625b0e8c84a41d078a52bc42ebb3303b4f286642fd0'}, {'run_index': 2, 'digest': '568927108c77324a9e85998ec00020a13ad0ce0fa8bced40753ff5ae5e729914'}, {'run_index': 3, 'digest': '9a33d009ad0884b34844fe7cc09fcc35cb1a4141817e5fda788baf503d7c7fdd'}]
 Traces frozen: kb-bench-root/results/agent-trace-capability-curve-gpt-5_2025-08-07-kubernetes-traces.jsonl
 Summary: kb-bench-root/results/agent-trace-capability-curve-gpt-5_2025-08-07-kubernetes-summary.json
-the internal endpoint stats: {'api_requests': 1242, 'retries': 0, 'empty_contents': 1, 'served_models': ['gpt-5-2025-08-07'], 'worker_count': 8}
+TRAPI stats: {'api_requests': 1242, 'retries': 0, 'empty_contents': 1, 'served_models': ['gpt-5-2025-08-07'], 'worker_count': 8}

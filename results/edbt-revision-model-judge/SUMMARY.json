@@ -1,0 +1,383 @@
+{
+ "annotator": "model judge: ultrabrain category, github-copilot/gpt-6-astra, max reasoning; one instance per worksheet",
+ "not_human": true,
+ "per_worksheet": [
+  {
+   "corpus": "react",
+   "query_set": "single",
+   "n": 28,
+   "exact": 27,
+   "exact_ci95": [
+    0.8229,
+    0.9937
+   ],
+   "mean_jaccard": 0.9643,
+   "judge_paths": 28,
+   "author_paths": 28,
+   "shared": 27,
+   "micro_precision": 0.9643,
+   "micro_recall": 0.9643,
+   "disagreement_ids": [
+    "cb-09"
+   ]
+  },
+  {
+   "corpus": "react",
+   "query_set": "multi",
+   "n": 24,
+   "exact": 7,
+   "exact_ci95": [
+    0.1491,
+    0.4917
+   ],
+   "mean_jaccard": 0.6563,
+   "judge_paths": 92,
+   "author_paths": 61,
+   "shared": 56,
+   "micro_precision": 0.6087,
+   "micro_recall": 0.918,
+   "disagreement_ids": [
+    "mt-01",
+    "mt-04",
+    "mt-05",
+    "mt-07",
+    "mt-09",
+    "mt-10",
+    "mt-11",
+    "mt-12",
+    "mt-13",
+    "mt-15",
+    "mt-16",
+    "mt-17",
+    "mt-18",
+    "mt-19",
+    "mt-20",
+    "mt-23",
+    "mt-24"
+   ]
+  },
+  {
+   "corpus": "django",
+   "query_set": "single",
+   "n": 24,
+   "exact": 24,
+   "exact_ci95": [
+    0.862,
+    1
+   ],
+   "mean_jaccard": 1,
+   "judge_paths": 24,
+   "author_paths": 24,
+   "shared": 24,
+   "micro_precision": 1,
+   "micro_recall": 1,
+   "disagreement_ids": []
+  },
+  {
+   "corpus": "django",
+   "query_set": "multi",
+   "n": 24,
+   "exact": 7,
+   "exact_ci95": [
+    0.1491,
+    0.4917
+   ],
+   "mean_jaccard": 0.7167,
+   "judge_paths": 76,
+   "author_paths": 71,
+   "shared": 60,
+   "micro_precision": 0.7895,
+   "micro_recall": 0.8451,
+   "disagreement_ids": [
+    "mt-dj-01",
+    "mt-dj-02",
+    "mt-dj-04",
+    "mt-dj-05",
+    "mt-dj-10",
+    "mt-dj-11",
+    "mt-dj-12",
+    "mt-dj-13",
+    "mt-dj-14",
+    "mt-dj-15",
+    "mt-dj-16",
+    "mt-dj-17",
+    "mt-dj-18",
+    "mt-dj-20",
+    "mt-dj-21",
+    "mt-dj-22",
+    "mt-dj-24"
+   ]
+  },
+  {
+   "corpus": "kubernetes",
+   "query_set": "single",
+   "n": 30,
+   "exact": 30,
+   "exact_ci95": [
+    0.8865,
+    1
+   ],
+   "mean_jaccard": 1,
+   "judge_paths": 30,
+   "author_paths": 30,
+   "shared": 30,
+   "micro_precision": 1,
+   "micro_recall": 1,
+   "disagreement_ids": []
+  },
+  {
+   "corpus": "kubernetes",
+   "query_set": "multi",
+   "n": 24,
+   "exact": 3,
+   "exact_ci95": [
+    0.0434,
+    0.31
+   ],
+   "mean_jaccard": 0.4262,
+   "judge_paths": 85,
+   "author_paths": 70,
+   "shared": 41,
+   "micro_precision": 0.4824,
+   "micro_recall": 0.5857,
+   "disagreement_ids": [
+    "mt-k8s-01",
+    "mt-k8s-03",
+    "mt-k8s-04",
+    "mt-k8s-05",
+    "mt-k8s-07",
+    "mt-k8s-08",
+    "mt-k8s-09",
+    "mt-k8s-10",
+    "mt-k8s-11",
+    "mt-k8s-12",
+    "mt-k8s-13",
+    "mt-k8s-14",
+    "mt-k8s-15",
+    "mt-k8s-16",
+    "mt-k8s-17",
+    "mt-k8s-18",
+    "mt-k8s-19",
+    "mt-k8s-20",
+    "mt-k8s-22",
+    "mt-k8s-23",
+    "mt-k8s-24"
+   ]
+  },
+  {
+   "corpus": "githubdocs",
+   "query_set": "single",
+   "n": 24,
+   "exact": 23,
+   "exact_ci95": [
+    0.7976,
+    0.9926
+   ],
+   "mean_jaccard": 0.9583,
+   "judge_paths": 24,
+   "author_paths": 24,
+   "shared": 23,
+   "micro_precision": 0.9583,
+   "micro_recall": 0.9583,
+   "disagreement_ids": [
+    "gd-03"
+   ]
+  },
+  {
+   "corpus": "githubdocs",
+   "query_set": "multi",
+   "n": 24,
+   "exact": 12,
+   "exact_ci95": [
+    0.3143,
+    0.6857
+   ],
+   "mean_jaccard": 0.7738,
+   "judge_paths": 115,
+   "author_paths": 118,
+   "shared": 99,
+   "micro_precision": 0.8609,
+   "micro_recall": 0.839,
+   "disagreement_ids": [
+    "gdm-01",
+    "gdm-02",
+    "gdm-03",
+    "gdm-04",
+    "gdm-05",
+    "gdm-07",
+    "gdm-12",
+    "gdm-13",
+    "gdm-15",
+    "gdm-16",
+    "gdm-21",
+    "gdm-23"
+   ]
+  },
+  {
+   "corpus": "hugodocs",
+   "query_set": "single",
+   "n": 24,
+   "exact": 23,
+   "exact_ci95": [
+    0.7976,
+    0.9926
+   ],
+   "mean_jaccard": 0.9583,
+   "judge_paths": 24,
+   "author_paths": 24,
+   "shared": 23,
+   "micro_precision": 0.9583,
+   "micro_recall": 0.9583,
+   "disagreement_ids": [
+    "hd-17"
+   ]
+  },
+  {
+   "corpus": "hugodocs",
+   "query_set": "multi",
+   "n": 24,
+   "exact": 8,
+   "exact_ci95": [
+    0.1797,
+    0.5329
+   ],
+   "mean_jaccard": 0.716,
+   "judge_paths": 68,
+   "author_paths": 80,
+   "shared": 60,
+   "micro_precision": 0.8824,
+   "micro_recall": 0.75,
+   "disagreement_ids": [
+    "mt-hd-01",
+    "mt-hd-02",
+    "mt-hd-03",
+    "mt-hd-04",
+    "mt-hd-05",
+    "mt-hd-06",
+    "mt-hd-07",
+    "mt-hd-08",
+    "mt-hd-11",
+    "mt-hd-13",
+    "mt-hd-14",
+    "mt-hd-16",
+    "mt-hd-18",
+    "mt-hd-19",
+    "mt-hd-20",
+    "mt-hd-21"
+   ]
+  }
+ ],
+ "pooled": {
+  "single": {
+   "exact": 127,
+   "n": 130,
+   "exact_rate": 0.9769,
+   "wilson95": [
+    0.9343,
+    0.9921
+   ],
+   "mean_jaccard": 0.9769,
+   "judge_paths": 130,
+   "author_paths": 130,
+   "shared": 127,
+   "micro_precision": 0.9769,
+   "micro_recall": 0.9769
+  },
+  "multi": {
+   "exact": 37,
+   "n": 120,
+   "exact_rate": 0.3083,
+   "wilson95": [
+    0.2327,
+    0.3958
+   ],
+   "mean_jaccard": 0.6578,
+   "judge_paths": 436,
+   "author_paths": 400,
+   "shared": 316,
+   "micro_precision": 0.7248,
+   "micro_recall": 0.79
+  }
+ },
+ "replay": {
+  "traces": [
+   "agent-trace-llm-v2",
+   "agent-trace-llm-v3",
+   "agent-trace-llm-v4-django",
+   "agent-trace-kubernetes-gpt-4.1_2025-04-14",
+   "agent-trace-kubernetes-gpt-4o_2024-11-20"
+  ],
+  "groups": 40,
+  "episodes": 1080,
+  "flips": 0
+ },
+ "multi_target_set_relation": {
+  "per_corpus": {
+   "react": {
+    "n": 24,
+    "identical": 7,
+    "judge_superset": 12,
+    "judge_subset": 1,
+    "partial_overlap": 4,
+    "disjoint": 0,
+    "judge_mean_size": 3.83,
+    "author_mean_size": 2.54,
+    "at_least_one_shared": 24
+   },
+   "django": {
+    "n": 24,
+    "identical": 7,
+    "judge_superset": 6,
+    "judge_subset": 6,
+    "partial_overlap": 5,
+    "disjoint": 0,
+    "judge_mean_size": 3.17,
+    "author_mean_size": 2.96,
+    "at_least_one_shared": 24
+   },
+   "kubernetes": {
+    "n": 24,
+    "identical": 3,
+    "judge_superset": 1,
+    "judge_subset": 4,
+    "partial_overlap": 16,
+    "disjoint": 0,
+    "judge_mean_size": 3.54,
+    "author_mean_size": 2.92,
+    "at_least_one_shared": 24
+   },
+   "githubdocs": {
+    "n": 24,
+    "identical": 12,
+    "judge_superset": 1,
+    "judge_subset": 2,
+    "partial_overlap": 9,
+    "disjoint": 0,
+    "judge_mean_size": 4.79,
+    "author_mean_size": 4.92,
+    "at_least_one_shared": 24
+   },
+   "hugodocs": {
+    "n": 24,
+    "identical": 8,
+    "judge_superset": 2,
+    "judge_subset": 9,
+    "partial_overlap": 4,
+    "disjoint": 1,
+    "judge_mean_size": 2.83,
+    "author_mean_size": 3.33,
+    "at_least_one_shared": 23
+   }
+  },
+  "pooled": {
+   "n": 120,
+   "identical": 37,
+   "judge_superset": 22,
+   "judge_subset": 22,
+   "partial_overlap": 38,
+   "disjoint": 1,
+   "at_least_one_shared": 119
+  },
+  "note": "judge relative to author; at_least_one_shared = n - disjoint"
+ }
+}

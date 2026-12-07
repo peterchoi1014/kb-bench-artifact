@@ -1,0 +1,15 @@
+You are an independent file-selection judge in a retrieval benchmark study. Goal: complete one blind labeling worksheet for the react corpus (single-target).
+
+Materials - use only these two directories:
+- Task directory: <scratch>/model-judge-20261204/tasks/react-single . It holds the blank worksheet react-queries.csv (columns id,query,answer_file_path,notes), LABELER-INSTRUCTIONS.md (follow it exactly), and SOURCES.md.
+- Source snapshot, your only evidence: <scratch>/model-judge-20261204/sources/react . This is facebook/react checked out at commit ad78e251e2f64638a326c038fe130b5ed00a2726.
+
+Deliverable: <scratch>/model-judge-20261204/tasks/react-single/completed/react-queries.csv - a UTF-8 CSV with the same header, the same ids and query text in the same order, and every row filled. answer_file_path holds exactly one repo-relative path, or NO_RELEVANT_FILE; notes records uncertainty, near-ties, or ambiguity. Base each judgment on the content of candidate files that you actually read, never on a filename alone.
+
+Binding independence rules:
+- Read, list, and search nothing outside the two directories above. Specifically stay out of ~/repos, ~/obsidian, any memory notes, and the sibling directories under <scratch>/model-judge-20261204/tasks and <scratch>/model-judge-20261204/sources.
+- No web search or fetch, no answer keys, no benchmark results, no other labeler's output, no subagents.
+- Use the checked-out tree only; do not consult git history.
+- Do not modify the blank worksheet or the snapshot.
+
+Done when the completed CSV exists and your own check confirms: 28 data rows, ids and queries identical to the blank worksheet, no empty answer cell, and every entered path exists as a file in the snapshot. Final message: row count, number of NO_RELEVANT_FILE rows, ids you flagged as uncertain, and any deviation from the independence rules (write 'none' if there was none).

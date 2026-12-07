@@ -12,7 +12,7 @@ compared to the n=52 set.
 ╔══════════════════════════════════════════════════════════════════════════════════════════╗
 ║ PRIVACY: this is 100% LOCAL. It reads only frontmatter METADATA (title/aliases/slug/type)  ║
 ║ via the UNCHANGED `bench.load_corpus`. It makes NO external calls and sends NO vault        ║
-║ content anywhere. (The the internal endpoint labeler — Part 4a — touches ONLY public code, never the vault.)║
+║ content anywhere. (The TRAPI labeler — Part 4a — touches ONLY public code, never the vault.)║
 ╚══════════════════════════════════════════════════════════════════════════════════════════╝
 
 Template (FIXED before any retrieval number was read; declared verbatim here and in the memo)

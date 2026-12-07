@@ -317,7 +317,7 @@ def run_llm_driver_k8s(
     print(f"\nLLM trace digest: {digest}")
     print(f"Traces frozen: {traces_path}")
     print(f"Summary: {summary_path}")
-    print(f"the internal endpoint stats: {backend_stats}")
+    print(f"TRAPI stats: {backend_stats}")
     return summary
 
 

@@ -1,0 +1,95 @@
+{
+  "backend": "reasoning",
+  "backend_stats": {
+    "api_requests": 294,
+    "empty_contents": 0,
+    "retries": 0,
+    "served_models": [
+      "deepseek-v3.2"
+    ],
+    "worker_count": 4
+  },
+  "containers": [
+    "pkg",
+    "staging/src/k8s.io"
+  ],
+  "corpus": "kubernetes",
+  "csv": "kb-bench-root/data/agent-trace-open-reasoning-deepseek-v3.2-kubernetes-k72-r10.csv",
+  "gen_config": {
+    "max_completion_tokens": 4096,
+    "max_tokens": null,
+    "temperature": "not_sent",
+    "workers": 4
+  },
+  "gold": "kb-bench-root/kb_bench/gold/codebase_queries_kubernetes.json",
+  "kind": "parallel-llm",
+  "manifest_style": "descriptive",
+  "model": "DeepSeek-V3.2_1",
+  "n_episodes": 30,
+  "n_files": 10744,
+  "n_queries": 30,
+  "repo": "kb-bench-root/kb_bench/.cache/repos/kubernetes",
+  "rows": [
+    {
+      "budget": 10,
+      "digest": "40ab8488eaee9d2541c397518a55d1508bfb311ae48b6e5f65a8d6c9f812e1ba",
+      "mean_reads_consumed": 6.7,
+      "mean_reads_to_success": 6.75,
+      "mode": "sharded:directory",
+      "model_calls": 290,
+      "n": 30,
+      "n_success": 16,
+      "parse_failure_rate": 0.0,
+      "parse_failures": 0,
+      "policy": "llm",
+      "run_index": 1,
+      "success_at_budget": 0.5333
+    }
+  ],
+  "run_digests": [
+    {
+      "digest": "40ab8488eaee9d2541c397518a55d1508bfb311ae48b6e5f65a8d6c9f812e1ba",
+      "run_index": 1
+    }
+  ],
+  "skip_dirs": [
+    ".cache",
+    ".git",
+    ".next",
+    ".yarn",
+    "__pycache__",
+    "build",
+    "coverage",
+    "dist",
+    "node_modules",
+    "out",
+    "vendor"
+  ],
+  "traces": "kb-bench-root/results/agent-trace-open-reasoning-deepseek-v3.2-kubernetes-k72-r10-traces.jsonl",
+  "worker_stats": [
+    {
+      "api_requests": 76,
+      "empty_contents": 0,
+      "retries": 0,
+      "served_model": "deepseek-v3.2"
+    },
+    {
+      "api_requests": 72,
+      "empty_contents": 0,
+      "retries": 0,
+      "served_model": "deepseek-v3.2"
+    },
+    {
+      "api_requests": 77,
+      "empty_contents": 0,
+      "retries": 0,
+      "served_model": "deepseek-v3.2"
+    },
+    {
+      "api_requests": 69,
+      "empty_contents": 0,
+      "retries": 0,
+      "served_model": "deepseek-v3.2"
+    }
+  ]
+}

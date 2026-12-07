@@ -101,7 +101,7 @@ def load_backend_reasoning(
     api_version: str = TRAPI_API_VERSION,
     max_completion_tokens: int = DEFAULT_MAX_COMPLETION_TOKENS,
 ) -> Backend:
-    """Return a Backend using the reasoning-model-compatible the internal endpoint call."""
+    """Return a Backend using the reasoning-model-compatible TRAPI call."""
     import random as _random
     from azure.identity import AzureCliCredential, get_bearer_token_provider
     from openai import AzureOpenAI
@@ -131,7 +131,7 @@ def load_backend_reasoning(
         "deployment": deployment,
         "api_version": api_version,
         "scope": scope,
-        "backend": "internal-endpoint-azure-openai-reasoning",
+        "backend": "trapi-azure-openai-reasoning",
         "temperature": "not_sent",
     }
     transient = (RateLimitError, InternalServerError, APITimeoutError, APIConnectionError)
@@ -163,10 +163,10 @@ def load_backend_reasoning(
                 return content
             except NotFoundError as e:
                 raise SystemExit(
-                    f"the internal endpoint deployment '{deployment}' at {endpoint} returned 404 — STOP. [{e}]")
+                    f"TRAPI deployment '{deployment}' at {endpoint} returned 404 — STOP. [{e}]")
             except (AuthenticationError, PermissionDeniedError) as e:
                 raise SystemExit(
-                    f"the internal endpoint auth failed for scope '{scope}' — STOP "
+                    f"TRAPI auth failed for scope '{scope}' — STOP "
                     f"(run `az account get-access-token --scope {scope}` first) [{e}]")
             except transient as e:
                 last_err = e
@@ -186,13 +186,13 @@ def load_backend_reasoning(
                                else min(backoff_cap_s, 2.0 ** attempt) + _random.uniform(0, 0.5))
                     time.sleep(backoff)
                 else:
-                    raise SystemExit(f"the internal endpoint non-retryable API error (status={code}) — STOP [{e}]")
+                    raise SystemExit(f"TRAPI non-retryable API error (status={code}) — STOP [{e}]")
         raise SystemExit(
-            f"the internal endpoint transient errors exhausted {max_api_retries} retries — STOP [{last_err}]")
+            f"TRAPI transient errors exhausted {max_api_retries} retries — STOP [{last_err}]")
 
     probe = complete("PROBE: reply with the single action READ_ROUTER and nothing else.")
     revision = stats["served_model"] or f"{endpoint}@{api_version}"
-    print(f"  the internal endpoint reasoning backend ready: deployment={deployment} "
+    print(f"  TRAPI reasoning backend ready: deployment={deployment} "
           f"served_model={stats['served_model']} endpoint={endpoint} api_version={api_version} "
           f"max_completion_tokens={max_completion_tokens}")
     print(f"  Probe reply: {probe!r}")
@@ -351,7 +351,7 @@ def run_reasoning_driver(
     print(f"Traces frozen: {traces_path}")
     print(f"CSV: {csv_path}")
     print(f"Summary: {summary_path}")
-    print(f"the internal endpoint stats: {backend_stats}")
+    print(f"TRAPI stats: {backend_stats}")
     return summary
 
 

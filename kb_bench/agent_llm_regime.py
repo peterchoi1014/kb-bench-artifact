@@ -9,7 +9,7 @@ directory containers, and skip-dirs to use — all supplied on the CLI.
 
 It runs the SAME two regime modes react/django/k8s/qiskit/union used:
     monolithic  vs  sharded:directory
-under the SAME the internal endpoint frontier model (`gpt-4.1_2025-04-14`, temperature 0) and read-budget model,
+under the SAME TRAPI frontier model (`gpt-4.1_2025-04-14`, temperature 0) and read-budget model,
 and writes a frozen trace jsonl + per-cell CSV + summary json. The measured monolithic and
 directory success at a budget are the `mono` / `dir` values of a new regime cell.
 
@@ -50,7 +50,7 @@ from agent_llm_v2 import (  # noqa: E402  (FROZEN v2 prompt + aggregation)
     _write_llm_csv,
     run_llm_episode_v2,
 )
-from agent_llm_v3 import (  # noqa: E402  (the internal endpoint backend)
+from agent_llm_v3 import (  # noqa: E402  (TRAPI backend)
     TRAPI_API_VERSION,
     TRAPI_DEPLOYMENT,
     TRAPI_ENDPOINT,
@@ -196,7 +196,7 @@ def run_llm_driver(
     print(f"\nLLM trace digest: {digest}")
     print(f"Traces frozen: {traces_path}")
     print(f"Summary: {summary_path}")
-    print(f"the internal endpoint stats: {backend_stats}")
+    print(f"TRAPI stats: {backend_stats}")
     for r in rows:
         print(f"  CELL  mode={r['mode']:<18} R={r['budget']:<3} "
               f"success@budget={r['success_at_budget']:.4f}  n={r['n']}")
@@ -218,7 +218,7 @@ def run_baseline_driver(
     query_ids: set[str] | None = None,
     limit: int | None = None,
 ) -> dict:
-    """Deterministic Oracle + BM25-router reference (no the internal endpoint). Sanity + a-priori manifest stats."""
+    """Deterministic Oracle + BM25-router reference (no TRAPI). Sanity + a-priori manifest stats."""
     files = load_files(repo, containers, skip_dirs)
     if not files:
         raise SystemExit(f"No source files found under {repo}")
@@ -264,7 +264,7 @@ def run_baseline_driver(
 
 def _self_test() -> int:
     """Offline known-answer: build a tiny synthetic corpus, and confirm a deterministic
-    OraclePolicy episode routes to and answers the gold file within budget (no the internal endpoint)."""
+    OraclePolicy episode routes to and answers the gold file within budget (no TRAPI)."""
     import tempfile
     with tempfile.TemporaryDirectory() as td:
         root = Path(td)
@@ -305,7 +305,7 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--containers", default="")
     ap.add_argument("--skip-dirs", default="", help="extra dirs to skip (comma-separated)")
     ap.add_argument("--content-prefix", default="regime-content-shards")
-    ap.add_argument("--baseline", action="store_true", help="run Oracle + BM25-router only (no the internal endpoint)")
+    ap.add_argument("--baseline", action="store_true", help="run Oracle + BM25-router only (no TRAPI)")
     ap.add_argument("--route-topk", type=int, default=ab.DEFAULT_ROUTE_TOPK)
     ap.add_argument("--deployment", default=TRAPI_DEPLOYMENT)
     ap.add_argument("--endpoint", default=TRAPI_ENDPOINT)

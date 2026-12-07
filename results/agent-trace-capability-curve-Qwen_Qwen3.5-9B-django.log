@@ -8,21 +8,21 @@ Parallel run: backend=standard deployment=Qwen/Qwen3.5-9B workers=8 corpus=djang
   Frozen v2 prompt OK: kb-bench-root/results/agent-trace-llm-v2-prompt.txt  sha256=41196e7c48f10ff4…  (reused verbatim; not modified)
   Frozen v2 prompt OK: kb-bench-root/results/agent-trace-llm-v2-prompt.txt  sha256=41196e7c48f10ff4…  (reused verbatim; not modified)
   Frozen v2 prompt OK: kb-bench-root/results/agent-trace-llm-v2-prompt.txt  sha256=41196e7c48f10ff4…  (reused verbatim; not modified)
-  the internal endpoint backend ready: deployment=Qwen/Qwen3.5-9B  served_model=Qwen/Qwen3.5-9B endpoint=<internal-inference-endpoint>  api_version=2025-01-01-preview
+  TRAPI backend ready: deployment=Qwen/Qwen3.5-9B  served_model=Qwen/Qwen3.5-9B endpoint=<internal-inference-endpoint>  api_version=2025-01-01-preview
   Probe reply: '\n\nREAD_ROUTER'
-  the internal endpoint backend ready: deployment=Qwen/Qwen3.5-9B  served_model=Qwen/Qwen3.5-9B endpoint=<internal-inference-endpoint>  api_version=2025-01-01-preview
+  TRAPI backend ready: deployment=Qwen/Qwen3.5-9B  served_model=Qwen/Qwen3.5-9B endpoint=<internal-inference-endpoint>  api_version=2025-01-01-preview
   Probe reply: '\n\nREAD_ROUTER'
-  the internal endpoint backend ready: deployment=Qwen/Qwen3.5-9B  served_model=Qwen/Qwen3.5-9B endpoint=<internal-inference-endpoint>  api_version=2025-01-01-preview
+  TRAPI backend ready: deployment=Qwen/Qwen3.5-9B  served_model=Qwen/Qwen3.5-9B endpoint=<internal-inference-endpoint>  api_version=2025-01-01-preview
   Probe reply: '\n\nREAD_ROUTER'
-  the internal endpoint backend ready: deployment=Qwen/Qwen3.5-9B  served_model=Qwen/Qwen3.5-9B endpoint=<internal-inference-endpoint>  api_version=2025-01-01-preview
+  TRAPI backend ready: deployment=Qwen/Qwen3.5-9B  served_model=Qwen/Qwen3.5-9B endpoint=<internal-inference-endpoint>  api_version=2025-01-01-preview
   Probe reply: '\n\nREAD_ROUTER'
-  the internal endpoint backend ready: deployment=Qwen/Qwen3.5-9B  served_model=Qwen/Qwen3.5-9B endpoint=<internal-inference-endpoint>  api_version=2025-01-01-preview
+  TRAPI backend ready: deployment=Qwen/Qwen3.5-9B  served_model=Qwen/Qwen3.5-9B endpoint=<internal-inference-endpoint>  api_version=2025-01-01-preview
   Probe reply: '\n\nREAD_ROUTER'
-  the internal endpoint backend ready: deployment=Qwen/Qwen3.5-9B  served_model=Qwen/Qwen3.5-9B endpoint=<internal-inference-endpoint>  api_version=2025-01-01-preview
+  TRAPI backend ready: deployment=Qwen/Qwen3.5-9B  served_model=Qwen/Qwen3.5-9B endpoint=<internal-inference-endpoint>  api_version=2025-01-01-preview
   Probe reply: '\n\nREAD_ROUTER'
-  the internal endpoint backend ready: deployment=Qwen/Qwen3.5-9B  served_model=Qwen/Qwen3.5-9B endpoint=<internal-inference-endpoint>  api_version=2025-01-01-preview
+  TRAPI backend ready: deployment=Qwen/Qwen3.5-9B  served_model=Qwen/Qwen3.5-9B endpoint=<internal-inference-endpoint>  api_version=2025-01-01-preview
   Probe reply: '\n\nREAD_ROUTER'
-  the internal endpoint backend ready: deployment=Qwen/Qwen3.5-9B  served_model=Qwen/Qwen3.5-9B endpoint=<internal-inference-endpoint>  api_version=2025-01-01-preview
+  TRAPI backend ready: deployment=Qwen/Qwen3.5-9B  served_model=Qwen/Qwen3.5-9B endpoint=<internal-inference-endpoint>  api_version=2025-01-01-preview
   Probe reply: '\n\nREAD_ROUTER'
   [  1/48] run=1 monolithic         R=10  dj-04   succ=0 reads=10  pf=0 calls=11 ans=∅ (42s)
   [  2/48] run=1 monolithic         R=10  dj-08   succ=0 reads=10  pf=0 calls=11 ans=∅ (47s)
@@ -76,4 +76,4 @@ Parallel run: backend=standard deployment=Qwen/Qwen3.5-9B workers=8 corpus=djang
 Run digests: [{'run_index': 1, 'digest': '5365887f49146ecec69297753d3979cd0283159de3b520fb51127e1e7823157a'}]
 Traces frozen: kb-bench-root/results/agent-trace-capability-curve-Qwen_Qwen3.5-9B-django-traces.jsonl
 Summary: kb-bench-root/results/agent-trace-capability-curve-Qwen_Qwen3.5-9B-django-summary.json
-the internal endpoint stats: {'api_requests': 331, 'retries': 0, 'empty_contents': 0, 'served_models': ['Qwen/Qwen3.5-9B'], 'worker_count': 8}
+TRAPI stats: {'api_requests': 331, 'retries': 0, 'empty_contents': 0, 'served_models': ['Qwen/Qwen3.5-9B'], 'worker_count': 8}

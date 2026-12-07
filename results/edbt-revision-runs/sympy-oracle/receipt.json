@@ -1,0 +1,1053 @@
+{
+  "corpus": "sympy",
+  "source_sha256": "9250761d86f37c78f94d0b15ee4ccdb96a5a3f3325017ffc88fbb52629cf1903",
+  "gold_sha256": "a7a4cc60c59a0fdff50dbb10903468b73f9463357a5a18ef26e2a54a342e9bfd",
+  "documents": 1534,
+  "source_input_bytes": 24053438,
+  "query_ids": [
+    "swebench-001",
+    "swebench-002",
+    "swebench-003",
+    "swebench-004",
+    "swebench-005",
+    "swebench-006",
+    "swebench-007",
+    "swebench-008",
+    "swebench-009",
+    "swebench-010",
+    "swebench-011",
+    "swebench-012",
+    "swebench-013",
+    "swebench-014",
+    "swebench-015",
+    "swebench-016",
+    "swebench-017",
+    "swebench-018",
+    "swebench-019",
+    "swebench-020",
+    "swebench-021",
+    "swebench-022",
+    "swebench-023",
+    "swebench-024",
+    "swebench-025",
+    "swebench-026",
+    "swebench-027",
+    "swebench-028",
+    "swebench-029",
+    "swebench-030",
+    "swebench-031",
+    "swebench-032",
+    "swebench-033",
+    "swebench-034",
+    "swebench-035",
+    "swebench-036",
+    "swebench-037",
+    "swebench-038",
+    "swebench-039",
+    "swebench-040",
+    "swebench-041",
+    "swebench-042",
+    "swebench-043",
+    "swebench-044",
+    "swebench-045",
+    "swebench-046",
+    "swebench-047",
+    "swebench-048",
+    "swebench-049",
+    "swebench-050"
+  ],
+  "queries": 50,
+  "cohorts": [
+    {
+      "documents": 1534,
+      "limit": null,
+      "path_sha256": "ebdb573827940ae34346e8ea6dad8b0b8e643726916f3ed0e878d6858cfe4e46"
+    },
+    {
+      "documents": 256,
+      "limit": 256,
+      "path_sha256": "cb8a9bcb8a9534b2360533313ed7e9252384e9826342cb0d9fb9e943879c4c00"
+    },
+    {
+      "documents": 512,
+      "limit": 512,
+      "path_sha256": "2026ba2698c56230da35fd1e22e6ccbab790e1c8278103076a4d24da9c092229"
+    },
+    {
+      "documents": 1024,
+      "limit": 1024,
+      "path_sha256": "f85ae1467958172745c1d4c7cb16775e59f4f45fe00ff2033411e8617d2dc5a8"
+    }
+  ],
+  "cohort_seed": 17,
+  "episodes_planned": 2150,
+  "cells": [
+    {
+      "world": {
+        "mode": "monolithic",
+        "partition": "native",
+        "shards": 0,
+        "description": "current",
+        "description_bytes": null,
+        "page_bytes": 20480,
+        "seed": 0,
+        "order": "path"
+      },
+      "reads": 5,
+      "visibility": "complete",
+      "documents": null,
+      "cell_id": "nfull.monolithic.native.k0.current.natural.p20480.path.s0.r5.complete"
+    },
+    {
+      "world": {
+        "mode": "sharded",
+        "partition": "native",
+        "shards": 0,
+        "description": "current",
+        "description_bytes": null,
+        "page_bytes": 20480,
+        "seed": 0,
+        "order": "path"
+      },
+      "reads": 5,
+      "visibility": "complete",
+      "documents": null,
+      "cell_id": "nfull.sharded.native.k0.current.natural.p20480.path.s0.r5.complete"
+    },
+    {
+      "world": {
+        "mode": "sharded",
+        "partition": "contiguous",
+        "shards": 73,
+        "description": "current",
+        "description_bytes": null,
+        "page_bytes": 20480,
+        "seed": 0,
+        "order": "path"
+      },
+      "reads": 5,
+      "visibility": "complete",
+      "documents": null,
+      "cell_id": "nfull.sharded.contiguous.k73.current.natural.p20480.path.s0.r5.complete"
+    },
+    {
+      "world": {
+        "mode": "sharded",
+        "partition": "contiguous",
+        "shards": 100,
+        "description": "current",
+        "description_bytes": null,
+        "page_bytes": 20480,
+        "seed": 0,
+        "order": "path"
+      },
+      "reads": 5,
+      "visibility": "complete",
+      "documents": null,
+      "cell_id": "nfull.sharded.contiguous.k100.current.natural.p20480.path.s0.r5.complete"
+    },
+    {
+      "world": {
+        "mode": "sharded",
+        "partition": "contiguous",
+        "shards": 150,
+        "description": "current",
+        "description_bytes": null,
+        "page_bytes": 20480,
+        "seed": 0,
+        "order": "path"
+      },
+      "reads": 5,
+      "visibility": "complete",
+      "documents": null,
+      "cell_id": "nfull.sharded.contiguous.k150.current.natural.p20480.path.s0.r5.complete"
+    },
+    {
+      "world": {
+        "mode": "sharded",
+        "partition": "contiguous",
+        "shards": 200,
+        "description": "current",
+        "description_bytes": null,
+        "page_bytes": 20480,
+        "seed": 0,
+        "order": "path"
+      },
+      "reads": 5,
+      "visibility": "complete",
+      "documents": null,
+      "cell_id": "nfull.sharded.contiguous.k200.current.natural.p20480.path.s0.r5.complete"
+    },
+    {
+      "world": {
+        "mode": "sharded",
+        "partition": "contiguous",
+        "shards": 250,
+        "description": "current",
+        "description_bytes": null,
+        "page_bytes": 20480,
+        "seed": 0,
+        "order": "path"
+      },
+      "reads": 5,
+      "visibility": "complete",
+      "documents": null,
+      "cell_id": "nfull.sharded.contiguous.k250.current.natural.p20480.path.s0.r5.complete"
+    },
+    {
+      "world": {
+        "mode": "sharded",
+        "partition": "contiguous",
+        "shards": 350,
+        "description": "current",
+        "description_bytes": null,
+        "page_bytes": 20480,
+        "seed": 0,
+        "order": "path"
+      },
+      "reads": 5,
+      "visibility": "complete",
+      "documents": null,
+      "cell_id": "nfull.sharded.contiguous.k350.current.natural.p20480.path.s0.r5.complete"
+    },
+    {
+      "world": {
+        "mode": "sharded",
+        "partition": "contiguous",
+        "shards": 500,
+        "description": "current",
+        "description_bytes": null,
+        "page_bytes": 20480,
+        "seed": 0,
+        "order": "path"
+      },
+      "reads": 5,
+      "visibility": "complete",
+      "documents": null,
+      "cell_id": "nfull.sharded.contiguous.k500.current.natural.p20480.path.s0.r5.complete"
+    },
+    {
+      "world": {
+        "mode": "sharded",
+        "partition": "contiguous",
+        "shards": 680,
+        "description": "current",
+        "description_bytes": null,
+        "page_bytes": 20480,
+        "seed": 0,
+        "order": "path"
+      },
+      "reads": 5,
+      "visibility": "complete",
+      "documents": null,
+      "cell_id": "nfull.sharded.contiguous.k680.current.natural.p20480.path.s0.r5.complete"
+    },
+    {
+      "world": {
+        "mode": "monolithic",
+        "partition": "native",
+        "shards": 0,
+        "description": "current",
+        "description_bytes": null,
+        "page_bytes": 20480,
+        "seed": 0,
+        "order": "path"
+      },
+      "reads": 10,
+      "visibility": "complete",
+      "documents": null,
+      "cell_id": "nfull.monolithic.native.k0.current.natural.p20480.path.s0.r10.complete"
+    },
+    {
+      "world": {
+        "mode": "sharded",
+        "partition": "native",
+        "shards": 0,
+        "description": "current",
+        "description_bytes": null,
+        "page_bytes": 20480,
+        "seed": 0,
+        "order": "path"
+      },
+      "reads": 10,
+      "visibility": "complete",
+      "documents": null,
+      "cell_id": "nfull.sharded.native.k0.current.natural.p20480.path.s0.r10.complete"
+    },
+    {
+      "world": {
+        "mode": "sharded",
+        "partition": "contiguous",
+        "shards": 73,
+        "description": "current",
+        "description_bytes": null,
+        "page_bytes": 20480,
+        "seed": 0,
+        "order": "path"
+      },
+      "reads": 10,
+      "visibility": "complete",
+      "documents": null,
+      "cell_id": "nfull.sharded.contiguous.k73.current.natural.p20480.path.s0.r10.complete"
+    },
+    {
+      "world": {
+        "mode": "sharded",
+        "partition": "contiguous",
+        "shards": 100,
+        "description": "current",
+        "description_bytes": null,
+        "page_bytes": 20480,
+        "seed": 0,
+        "order": "path"
+      },
+      "reads": 10,
+      "visibility": "complete",
+      "documents": null,
+      "cell_id": "nfull.sharded.contiguous.k100.current.natural.p20480.path.s0.r10.complete"
+    },
+    {
+      "world": {
+        "mode": "sharded",
+        "partition": "contiguous",
+        "shards": 150,
+        "description": "current",
+        "description_bytes": null,
+        "page_bytes": 20480,
+        "seed": 0,
+        "order": "path"
+      },
+      "reads": 10,
+      "visibility": "complete",
+      "documents": null,
+      "cell_id": "nfull.sharded.contiguous.k150.current.natural.p20480.path.s0.r10.complete"
+    },
+    {
+      "world": {
+        "mode": "sharded",
+        "partition": "contiguous",
+        "shards": 200,
+        "description": "current",
+        "description_bytes": null,
+        "page_bytes": 20480,
+        "seed": 0,
+        "order": "path"
+      },
+      "reads": 10,
+      "visibility": "complete",
+      "documents": null,
+      "cell_id": "nfull.sharded.contiguous.k200.current.natural.p20480.path.s0.r10.complete"
+    },
+    {
+      "world": {
+        "mode": "sharded",
+        "partition": "contiguous",
+        "shards": 250,
+        "description": "current",
+        "description_bytes": null,
+        "page_bytes": 20480,
+        "seed": 0,
+        "order": "path"
+      },
+      "reads": 10,
+      "visibility": "complete",
+      "documents": null,
+      "cell_id": "nfull.sharded.contiguous.k250.current.natural.p20480.path.s0.r10.complete"
+    },
+    {
+      "world": {
+        "mode": "sharded",
+        "partition": "contiguous",
+        "shards": 350,
+        "description": "current",
+        "description_bytes": null,
+        "page_bytes": 20480,
+        "seed": 0,
+        "order": "path"
+      },
+      "reads": 10,
+      "visibility": "complete",
+      "documents": null,
+      "cell_id": "nfull.sharded.contiguous.k350.current.natural.p20480.path.s0.r10.complete"
+    },
+    {
+      "world": {
+        "mode": "sharded",
+        "partition": "contiguous",
+        "shards": 500,
+        "description": "current",
+        "description_bytes": null,
+        "page_bytes": 20480,
+        "seed": 0,
+        "order": "path"
+      },
+      "reads": 10,
+      "visibility": "complete",
+      "documents": null,
+      "cell_id": "nfull.sharded.contiguous.k500.current.natural.p20480.path.s0.r10.complete"
+    },
+    {
+      "world": {
+        "mode": "sharded",
+        "partition": "contiguous",
+        "shards": 680,
+        "description": "current",
+        "description_bytes": null,
+        "page_bytes": 20480,
+        "seed": 0,
+        "order": "path"
+      },
+      "reads": 10,
+      "visibility": "complete",
+      "documents": null,
+      "cell_id": "nfull.sharded.contiguous.k680.current.natural.p20480.path.s0.r10.complete"
+    },
+    {
+      "world": {
+        "mode": "sharded",
+        "partition": "shuffled",
+        "shards": 200,
+        "description": "current",
+        "description_bytes": null,
+        "page_bytes": 20480,
+        "seed": 17,
+        "order": "path"
+      },
+      "reads": 10,
+      "visibility": "complete",
+      "documents": null,
+      "cell_id": "nfull.sharded.shuffled.k200.current.natural.p20480.path.s17.r10.complete"
+    },
+    {
+      "world": {
+        "mode": "sharded",
+        "partition": "skewed",
+        "shards": 200,
+        "description": "current",
+        "description_bytes": null,
+        "page_bytes": 20480,
+        "seed": 17,
+        "order": "path"
+      },
+      "reads": 10,
+      "visibility": "complete",
+      "documents": null,
+      "cell_id": "nfull.sharded.skewed.k200.current.natural.p20480.path.s17.r10.complete"
+    },
+    {
+      "world": {
+        "mode": "monolithic",
+        "partition": "native",
+        "shards": 0,
+        "description": "current",
+        "description_bytes": null,
+        "page_bytes": 20480,
+        "seed": 17,
+        "order": "shuffle"
+      },
+      "reads": 10,
+      "visibility": "complete",
+      "documents": null,
+      "cell_id": "nfull.monolithic.native.k0.current.natural.p20480.shuffle.s17.r10.complete"
+    },
+    {
+      "world": {
+        "mode": "sharded",
+        "partition": "shuffled",
+        "shards": 200,
+        "description": "current",
+        "description_bytes": null,
+        "page_bytes": 20480,
+        "seed": 29,
+        "order": "path"
+      },
+      "reads": 10,
+      "visibility": "complete",
+      "documents": null,
+      "cell_id": "nfull.sharded.shuffled.k200.current.natural.p20480.path.s29.r10.complete"
+    },
+    {
+      "world": {
+        "mode": "sharded",
+        "partition": "skewed",
+        "shards": 200,
+        "description": "current",
+        "description_bytes": null,
+        "page_bytes": 20480,
+        "seed": 29,
+        "order": "path"
+      },
+      "reads": 10,
+      "visibility": "complete",
+      "documents": null,
+      "cell_id": "nfull.sharded.skewed.k200.current.natural.p20480.path.s29.r10.complete"
+    },
+    {
+      "world": {
+        "mode": "monolithic",
+        "partition": "native",
+        "shards": 0,
+        "description": "current",
+        "description_bytes": null,
+        "page_bytes": 20480,
+        "seed": 29,
+        "order": "shuffle"
+      },
+      "reads": 10,
+      "visibility": "complete",
+      "documents": null,
+      "cell_id": "nfull.monolithic.native.k0.current.natural.p20480.shuffle.s29.r10.complete"
+    },
+    {
+      "world": {
+        "mode": "sharded",
+        "partition": "shuffled",
+        "shards": 200,
+        "description": "current",
+        "description_bytes": null,
+        "page_bytes": 20480,
+        "seed": 43,
+        "order": "path"
+      },
+      "reads": 10,
+      "visibility": "complete",
+      "documents": null,
+      "cell_id": "nfull.sharded.shuffled.k200.current.natural.p20480.path.s43.r10.complete"
+    },
+    {
+      "world": {
+        "mode": "sharded",
+        "partition": "skewed",
+        "shards": 200,
+        "description": "current",
+        "description_bytes": null,
+        "page_bytes": 20480,
+        "seed": 43,
+        "order": "path"
+      },
+      "reads": 10,
+      "visibility": "complete",
+      "documents": null,
+      "cell_id": "nfull.sharded.skewed.k200.current.natural.p20480.path.s43.r10.complete"
+    },
+    {
+      "world": {
+        "mode": "monolithic",
+        "partition": "native",
+        "shards": 0,
+        "description": "current",
+        "description_bytes": null,
+        "page_bytes": 20480,
+        "seed": 43,
+        "order": "shuffle"
+      },
+      "reads": 10,
+      "visibility": "complete",
+      "documents": null,
+      "cell_id": "nfull.monolithic.native.k0.current.natural.p20480.shuffle.s43.r10.complete"
+    },
+    {
+      "world": {
+        "mode": "monolithic",
+        "partition": "native",
+        "shards": 0,
+        "description": "current",
+        "description_bytes": null,
+        "page_bytes": 20480,
+        "seed": 0,
+        "order": "path"
+      },
+      "reads": 10,
+      "visibility": "complete",
+      "documents": 256,
+      "cell_id": "n256.monolithic.native.k0.current.natural.p20480.path.s0.r10.complete"
+    },
+    {
+      "world": {
+        "mode": "sharded",
+        "partition": "contiguous",
+        "shards": 100,
+        "description": "current",
+        "description_bytes": null,
+        "page_bytes": 20480,
+        "seed": 0,
+        "order": "path"
+      },
+      "reads": 10,
+      "visibility": "complete",
+      "documents": 256,
+      "cell_id": "n256.sharded.contiguous.k100.current.natural.p20480.path.s0.r10.complete"
+    },
+    {
+      "world": {
+        "mode": "monolithic",
+        "partition": "native",
+        "shards": 0,
+        "description": "current",
+        "description_bytes": null,
+        "page_bytes": 20480,
+        "seed": 0,
+        "order": "path"
+      },
+      "reads": 10,
+      "visibility": "complete",
+      "documents": 512,
+      "cell_id": "n512.monolithic.native.k0.current.natural.p20480.path.s0.r10.complete"
+    },
+    {
+      "world": {
+        "mode": "sharded",
+        "partition": "contiguous",
+        "shards": 100,
+        "description": "current",
+        "description_bytes": null,
+        "page_bytes": 20480,
+        "seed": 0,
+        "order": "path"
+      },
+      "reads": 10,
+      "visibility": "complete",
+      "documents": 512,
+      "cell_id": "n512.sharded.contiguous.k100.current.natural.p20480.path.s0.r10.complete"
+    },
+    {
+      "world": {
+        "mode": "monolithic",
+        "partition": "native",
+        "shards": 0,
+        "description": "current",
+        "description_bytes": null,
+        "page_bytes": 20480,
+        "seed": 0,
+        "order": "path"
+      },
+      "reads": 10,
+      "visibility": "complete",
+      "documents": 1024,
+      "cell_id": "n1024.monolithic.native.k0.current.natural.p20480.path.s0.r10.complete"
+    },
+    {
+      "world": {
+        "mode": "sharded",
+        "partition": "contiguous",
+        "shards": 100,
+        "description": "current",
+        "description_bytes": null,
+        "page_bytes": 20480,
+        "seed": 0,
+        "order": "path"
+      },
+      "reads": 10,
+      "visibility": "complete",
+      "documents": 1024,
+      "cell_id": "n1024.sharded.contiguous.k100.current.natural.p20480.path.s0.r10.complete"
+    },
+    {
+      "world": {
+        "mode": "sharded",
+        "partition": "native",
+        "shards": 0,
+        "description": "names",
+        "description_bytes": null,
+        "page_bytes": 20480,
+        "seed": 0,
+        "order": "path"
+      },
+      "reads": 10,
+      "visibility": "complete",
+      "documents": null,
+      "cell_id": "nfull.sharded.native.k0.names.natural.p20480.path.s0.r10.complete"
+    },
+    {
+      "world": {
+        "mode": "sharded",
+        "partition": "native",
+        "shards": 0,
+        "description": "terms",
+        "description_bytes": null,
+        "page_bytes": 20480,
+        "seed": 0,
+        "order": "path"
+      },
+      "reads": 10,
+      "visibility": "complete",
+      "documents": null,
+      "cell_id": "nfull.sharded.native.k0.terms.natural.p20480.path.s0.r10.complete"
+    },
+    {
+      "world": {
+        "mode": "sharded",
+        "partition": "native",
+        "shards": 0,
+        "description": "current",
+        "description_bytes": 96,
+        "page_bytes": 20480,
+        "seed": 0,
+        "order": "path"
+      },
+      "reads": 10,
+      "visibility": "complete",
+      "documents": null,
+      "cell_id": "nfull.sharded.native.k0.current.96.p20480.path.s0.r10.complete"
+    },
+    {
+      "world": {
+        "mode": "sharded",
+        "partition": "native",
+        "shards": 0,
+        "description": "terms",
+        "description_bytes": 96,
+        "page_bytes": 20480,
+        "seed": 0,
+        "order": "path"
+      },
+      "reads": 10,
+      "visibility": "complete",
+      "documents": null,
+      "cell_id": "nfull.sharded.native.k0.terms.96.p20480.path.s0.r10.complete"
+    },
+    {
+      "world": {
+        "mode": "sharded",
+        "partition": "contiguous",
+        "shards": 200,
+        "description": "names",
+        "description_bytes": null,
+        "page_bytes": 20480,
+        "seed": 0,
+        "order": "path"
+      },
+      "reads": 10,
+      "visibility": "complete",
+      "documents": null,
+      "cell_id": "nfull.sharded.contiguous.k200.names.natural.p20480.path.s0.r10.complete"
+    },
+    {
+      "world": {
+        "mode": "sharded",
+        "partition": "contiguous",
+        "shards": 200,
+        "description": "terms",
+        "description_bytes": null,
+        "page_bytes": 20480,
+        "seed": 0,
+        "order": "path"
+      },
+      "reads": 10,
+      "visibility": "complete",
+      "documents": null,
+      "cell_id": "nfull.sharded.contiguous.k200.terms.natural.p20480.path.s0.r10.complete"
+    },
+    {
+      "world": {
+        "mode": "sharded",
+        "partition": "contiguous",
+        "shards": 200,
+        "description": "current",
+        "description_bytes": 96,
+        "page_bytes": 20480,
+        "seed": 0,
+        "order": "path"
+      },
+      "reads": 10,
+      "visibility": "complete",
+      "documents": null,
+      "cell_id": "nfull.sharded.contiguous.k200.current.96.p20480.path.s0.r10.complete"
+    },
+    {
+      "world": {
+        "mode": "sharded",
+        "partition": "contiguous",
+        "shards": 200,
+        "description": "terms",
+        "description_bytes": 96,
+        "page_bytes": 20480,
+        "seed": 0,
+        "order": "path"
+      },
+      "reads": 10,
+      "visibility": "complete",
+      "documents": null,
+      "cell_id": "nfull.sharded.contiguous.k200.terms.96.p20480.path.s0.r10.complete"
+    }
+  ],
+  "contrasts": [
+    {
+      "suite": "boundary",
+      "treatment": "nfull.sharded.native.k0.current.natural.p20480.path.s0.r5.complete",
+      "reference": "nfull.monolithic.native.k0.current.natural.p20480.path.s0.r5.complete"
+    },
+    {
+      "suite": "boundary",
+      "treatment": "nfull.sharded.contiguous.k73.current.natural.p20480.path.s0.r5.complete",
+      "reference": "nfull.monolithic.native.k0.current.natural.p20480.path.s0.r5.complete"
+    },
+    {
+      "suite": "boundary",
+      "treatment": "nfull.sharded.contiguous.k100.current.natural.p20480.path.s0.r5.complete",
+      "reference": "nfull.monolithic.native.k0.current.natural.p20480.path.s0.r5.complete"
+    },
+    {
+      "suite": "boundary",
+      "treatment": "nfull.sharded.contiguous.k150.current.natural.p20480.path.s0.r5.complete",
+      "reference": "nfull.monolithic.native.k0.current.natural.p20480.path.s0.r5.complete"
+    },
+    {
+      "suite": "boundary",
+      "treatment": "nfull.sharded.contiguous.k200.current.natural.p20480.path.s0.r5.complete",
+      "reference": "nfull.monolithic.native.k0.current.natural.p20480.path.s0.r5.complete"
+    },
+    {
+      "suite": "boundary",
+      "treatment": "nfull.sharded.contiguous.k250.current.natural.p20480.path.s0.r5.complete",
+      "reference": "nfull.monolithic.native.k0.current.natural.p20480.path.s0.r5.complete"
+    },
+    {
+      "suite": "boundary",
+      "treatment": "nfull.sharded.contiguous.k350.current.natural.p20480.path.s0.r5.complete",
+      "reference": "nfull.monolithic.native.k0.current.natural.p20480.path.s0.r5.complete"
+    },
+    {
+      "suite": "boundary",
+      "treatment": "nfull.sharded.contiguous.k500.current.natural.p20480.path.s0.r5.complete",
+      "reference": "nfull.monolithic.native.k0.current.natural.p20480.path.s0.r5.complete"
+    },
+    {
+      "suite": "boundary",
+      "treatment": "nfull.sharded.contiguous.k680.current.natural.p20480.path.s0.r5.complete",
+      "reference": "nfull.monolithic.native.k0.current.natural.p20480.path.s0.r5.complete"
+    },
+    {
+      "suite": "boundary",
+      "treatment": "nfull.sharded.native.k0.current.natural.p20480.path.s0.r10.complete",
+      "reference": "nfull.monolithic.native.k0.current.natural.p20480.path.s0.r10.complete"
+    },
+    {
+      "suite": "boundary",
+      "treatment": "nfull.sharded.contiguous.k73.current.natural.p20480.path.s0.r10.complete",
+      "reference": "nfull.monolithic.native.k0.current.natural.p20480.path.s0.r10.complete"
+    },
+    {
+      "suite": "boundary",
+      "treatment": "nfull.sharded.contiguous.k100.current.natural.p20480.path.s0.r10.complete",
+      "reference": "nfull.monolithic.native.k0.current.natural.p20480.path.s0.r10.complete"
+    },
+    {
+      "suite": "boundary",
+      "treatment": "nfull.sharded.contiguous.k150.current.natural.p20480.path.s0.r10.complete",
+      "reference": "nfull.monolithic.native.k0.current.natural.p20480.path.s0.r10.complete"
+    },
+    {
+      "suite": "boundary",
+      "treatment": "nfull.sharded.contiguous.k200.current.natural.p20480.path.s0.r10.complete",
+      "reference": "nfull.monolithic.native.k0.current.natural.p20480.path.s0.r10.complete"
+    },
+    {
+      "suite": "boundary",
+      "treatment": "nfull.sharded.contiguous.k250.current.natural.p20480.path.s0.r10.complete",
+      "reference": "nfull.monolithic.native.k0.current.natural.p20480.path.s0.r10.complete"
+    },
+    {
+      "suite": "boundary",
+      "treatment": "nfull.sharded.contiguous.k350.current.natural.p20480.path.s0.r10.complete",
+      "reference": "nfull.monolithic.native.k0.current.natural.p20480.path.s0.r10.complete"
+    },
+    {
+      "suite": "boundary",
+      "treatment": "nfull.sharded.contiguous.k500.current.natural.p20480.path.s0.r10.complete",
+      "reference": "nfull.monolithic.native.k0.current.natural.p20480.path.s0.r10.complete"
+    },
+    {
+      "suite": "boundary",
+      "treatment": "nfull.sharded.contiguous.k680.current.natural.p20480.path.s0.r10.complete",
+      "reference": "nfull.monolithic.native.k0.current.natural.p20480.path.s0.r10.complete"
+    },
+    {
+      "suite": "flat-order",
+      "treatment": "nfull.monolithic.native.k0.current.natural.p20480.path.s0.r10.complete",
+      "reference": "nfull.sharded.native.k0.current.natural.p20480.path.s0.r10.complete"
+    },
+    {
+      "suite": "controls",
+      "treatment": "nfull.sharded.shuffled.k200.current.natural.p20480.path.s17.r10.complete",
+      "reference": "nfull.sharded.contiguous.k200.current.natural.p20480.path.s0.r10.complete"
+    },
+    {
+      "suite": "controls",
+      "treatment": "nfull.sharded.skewed.k200.current.natural.p20480.path.s17.r10.complete",
+      "reference": "nfull.sharded.contiguous.k200.current.natural.p20480.path.s0.r10.complete"
+    },
+    {
+      "suite": "flat-order",
+      "treatment": "nfull.monolithic.native.k0.current.natural.p20480.shuffle.s17.r10.complete",
+      "reference": "nfull.sharded.native.k0.current.natural.p20480.path.s0.r10.complete"
+    },
+    {
+      "suite": "controls",
+      "treatment": "nfull.sharded.shuffled.k200.current.natural.p20480.path.s29.r10.complete",
+      "reference": "nfull.sharded.contiguous.k200.current.natural.p20480.path.s0.r10.complete"
+    },
+    {
+      "suite": "controls",
+      "treatment": "nfull.sharded.skewed.k200.current.natural.p20480.path.s29.r10.complete",
+      "reference": "nfull.sharded.contiguous.k200.current.natural.p20480.path.s0.r10.complete"
+    },
+    {
+      "suite": "flat-order",
+      "treatment": "nfull.monolithic.native.k0.current.natural.p20480.shuffle.s29.r10.complete",
+      "reference": "nfull.sharded.native.k0.current.natural.p20480.path.s0.r10.complete"
+    },
+    {
+      "suite": "controls",
+      "treatment": "nfull.sharded.shuffled.k200.current.natural.p20480.path.s43.r10.complete",
+      "reference": "nfull.sharded.contiguous.k200.current.natural.p20480.path.s0.r10.complete"
+    },
+    {
+      "suite": "controls",
+      "treatment": "nfull.sharded.skewed.k200.current.natural.p20480.path.s43.r10.complete",
+      "reference": "nfull.sharded.contiguous.k200.current.natural.p20480.path.s0.r10.complete"
+    },
+    {
+      "suite": "flat-order",
+      "treatment": "nfull.monolithic.native.k0.current.natural.p20480.shuffle.s43.r10.complete",
+      "reference": "nfull.sharded.native.k0.current.natural.p20480.path.s0.r10.complete"
+    },
+    {
+      "suite": "size",
+      "treatment": "n256.sharded.contiguous.k100.current.natural.p20480.path.s0.r10.complete",
+      "reference": "n256.monolithic.native.k0.current.natural.p20480.path.s0.r10.complete"
+    },
+    {
+      "suite": "size",
+      "treatment": "n512.sharded.contiguous.k100.current.natural.p20480.path.s0.r10.complete",
+      "reference": "n512.monolithic.native.k0.current.natural.p20480.path.s0.r10.complete"
+    },
+    {
+      "suite": "size",
+      "treatment": "n1024.sharded.contiguous.k100.current.natural.p20480.path.s0.r10.complete",
+      "reference": "n1024.monolithic.native.k0.current.natural.p20480.path.s0.r10.complete"
+    },
+    {
+      "suite": "size",
+      "treatment": "nfull.sharded.contiguous.k100.current.natural.p20480.path.s0.r10.complete",
+      "reference": "nfull.monolithic.native.k0.current.natural.p20480.path.s0.r10.complete"
+    },
+    {
+      "suite": "descriptions",
+      "treatment": "nfull.sharded.native.k0.names.natural.p20480.path.s0.r10.complete",
+      "reference": "nfull.sharded.native.k0.current.natural.p20480.path.s0.r10.complete"
+    },
+    {
+      "suite": "descriptions",
+      "treatment": "nfull.sharded.native.k0.terms.natural.p20480.path.s0.r10.complete",
+      "reference": "nfull.sharded.native.k0.current.natural.p20480.path.s0.r10.complete"
+    },
+    {
+      "suite": "descriptions",
+      "treatment": "nfull.sharded.native.k0.names.natural.p20480.path.s0.r10.complete",
+      "reference": "nfull.sharded.native.k0.current.96.p20480.path.s0.r10.complete"
+    },
+    {
+      "suite": "descriptions",
+      "treatment": "nfull.sharded.native.k0.terms.96.p20480.path.s0.r10.complete",
+      "reference": "nfull.sharded.native.k0.current.96.p20480.path.s0.r10.complete"
+    },
+    {
+      "suite": "descriptions",
+      "treatment": "nfull.sharded.native.k0.current.96.p20480.path.s0.r10.complete",
+      "reference": "nfull.sharded.native.k0.current.natural.p20480.path.s0.r10.complete"
+    },
+    {
+      "suite": "descriptions",
+      "treatment": "nfull.sharded.native.k0.terms.96.p20480.path.s0.r10.complete",
+      "reference": "nfull.sharded.native.k0.terms.natural.p20480.path.s0.r10.complete"
+    },
+    {
+      "suite": "descriptions",
+      "treatment": "nfull.sharded.contiguous.k200.names.natural.p20480.path.s0.r10.complete",
+      "reference": "nfull.sharded.contiguous.k200.current.natural.p20480.path.s0.r10.complete"
+    },
+    {
+      "suite": "descriptions",
+      "treatment": "nfull.sharded.contiguous.k200.terms.natural.p20480.path.s0.r10.complete",
+      "reference": "nfull.sharded.contiguous.k200.current.natural.p20480.path.s0.r10.complete"
+    },
+    {
+      "suite": "descriptions",
+      "treatment": "nfull.sharded.contiguous.k200.names.natural.p20480.path.s0.r10.complete",
+      "reference": "nfull.sharded.contiguous.k200.current.96.p20480.path.s0.r10.complete"
+    },
+    {
+      "suite": "descriptions",
+      "treatment": "nfull.sharded.contiguous.k200.terms.96.p20480.path.s0.r10.complete",
+      "reference": "nfull.sharded.contiguous.k200.current.96.p20480.path.s0.r10.complete"
+    },
+    {
+      "suite": "descriptions",
+      "treatment": "nfull.sharded.contiguous.k200.current.96.p20480.path.s0.r10.complete",
+      "reference": "nfull.sharded.contiguous.k200.current.natural.p20480.path.s0.r10.complete"
+    },
+    {
+      "suite": "descriptions",
+      "treatment": "nfull.sharded.contiguous.k200.terms.96.p20480.path.s0.r10.complete",
+      "reference": "nfull.sharded.contiguous.k200.terms.natural.p20480.path.s0.r10.complete"
+    }
+  ],
+  "schema": 1,
+  "backend": "oracle",
+  "freeze_commit": "8530b8a49f4afde8c481d14f99ed19c5565d13e3",
+  "source": "external:sympy",
+  "source_pin": "a36caf5c74fe654cedc488e8a8a05fad388f8406",
+  "gold": "kb_bench/gold/swebench_sympy.json",
+  "study_sha256": {
+    "results/PREREG-edbt-revision-2026-12.md": "6bee20db20e923a53f8033716235139d1c9108cc5c6944385f136dd8ef5e9f98",
+    "results/agent-trace-llm-v2-prompt.txt": "41196e7c48f10ff4d855d86c84ad646a25c97c9c44d30632867fa95f717b5a0b",
+    "kb_bench/revision_matrix.py": "3750f31d207b2216f7afb3e17f88a122905daad21e41c92d1c19aab2ca21b907",
+    "kb_bench/revision_matrix_checks.py": "ec1c63b0ddfffbd42af871a8b71a7268cbfb77c14610d296c800e13321aebb98",
+    "kb_bench/revision_run.py": "3cf7d5bf3c2b72a6796f31e69a16dc95b76e7ba21e306ad3a0009939e7d27f26",
+    "kb_bench/revision_analysis.py": "aa2adbbef95e3e98f01d8f927e2f8066d4b42265fa29a09dfdd8774e20c00dbb",
+    "kb_bench/revision_run_checks.py": "e9d579198dd8685f1e8203a139907ab96b3e0fb53ff58bd725320f057dc9cb0b",
+    "kb_bench/revision_data.py": "455bcf711e3467b598a3455df0397afe45a439ffcdf71c102223392845e5b1a1",
+    "kb_bench/revision_nfcorpus.py": "c97e2cb7e3f74c9ae04165c5f8e6cd319d291b1492e0b59ab9e6881354ac4ce2",
+    "kb_bench/revision_world.py": "701a59b79507bbed6968b91bc86c96805e9f63dc3231d8961d35ffe839f4a868",
+    "kb_bench/stats.py": "35504c3f003ece01e20dc1e727e3470f93c9e0892c863f89b799f91a91392b74",
+    "kb_bench/agent_bench.py": "09458511469e5a29f3db9d23bce9d619dd413b4a382bd6c0c6870a924f35c64a",
+    "kb_bench/agent_prompt.py": "e0c9f9d7b0a1f084648b9ef4becf72bab4011848e2c5e42e40a52028653ddddb",
+    "kb_bench/agent_llm.py": "8f89827676c7113f72fbbf6ff1e49d5d3e68d6e8ee6d8bc43302ac70b480fa80",
+    "kb_bench/agent_llm_v2.py": "9723c3390109db95e0190f09d02f0334c2f1efaae2de72e5ab073578d6c06692",
+    "kb_bench/agent_llm_v3.py": "5a6e4bb7e2d81f3c9add4329bf33c649d38e91659da3f682e7f59ab652650365",
+    "kb_bench/bench.py": "e986e4305870349b329ede959400355d2ac8a594b65d9505dc8342a934761d56",
+    "kb_bench/codebase_bench.py": "ca52578c162c5928d1d47290916d9d0da06fea0829f2b19c42116cbb8adebb07",
+    "kb_bench/content_bench.py": "8b4283cee959d4ff8bd78adfcf06b8de28b1be45210e794086531124496cc2f8",
+    "kb_bench/gold/swebench_sympy.json": "a7a4cc60c59a0fdff50dbb10903468b73f9463357a5a18ef26e2a54a342e9bfd"
+  },
+  "system_prompt_sha256": "41196e7c48f10ff4d855d86c84ad646a25c97c9c44d30632867fa95f717b5a0b",
+  "system_prompt_source": "results/agent-trace-llm-v2-prompt.txt",
+  "system_prompt_source_sha256": "41196e7c48f10ff4d855d86c84ad646a25c97c9c44d30632867fa95f717b5a0b",
+  "user_prompt_source": "kb_bench/agent_prompt.py",
+  "user_prompt_source_sha256": "e0c9f9d7b0a1f084648b9ef4becf72bab4011848e2c5e42e40a52028653ddddb",
+  "containers": [
+    "sympy"
+  ],
+  "source_loading_seconds": 0.9390912000089884,
+  "success_metric": "single_answer_success",
+  "suites": [
+    "boundary",
+    "controls",
+    "descriptions"
+  ],
+  "route_topk": 3,
+  "oracle_target": "first sorted judged path",
+  "deterministic_max_steps": "8*R+16",
+  "max_api_requests": null,
+  "trapi": null,
+  "machine": "normalized",
+  "python": "3.12.3",
+  "cache_state": "OS cache uncontrolled",
+  "status": "complete",
+  "episodes_completed": 2150,
+  "model": {},
+  "backend_stats": {},
+  "probe_requests": null,
+  "backend_seconds": null
+}

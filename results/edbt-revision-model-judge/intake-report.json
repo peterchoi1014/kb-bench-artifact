@@ -1,0 +1,112 @@
+[
+ {
+  "task": "django-multi",
+  "file": "<scratch>/model-judge-20261204/tasks/django-multi/completed/django-multitarget-queries.csv",
+  "status": "ok",
+  "rows": 24,
+  "paths": 76,
+  "no_relevant_file": 0,
+  "rows_with_notes": 24,
+  "sha256": "0ea7df60c04eb7c799abf060404f3b9176beec5dce3d4022a1a19bf21dd245ec",
+  "problems": []
+ },
+ {
+  "task": "django-single",
+  "file": "<scratch>/model-judge-20261204/tasks/django-single/completed/django-queries.csv",
+  "status": "ok",
+  "rows": 24,
+  "paths": 24,
+  "no_relevant_file": 0,
+  "rows_with_notes": 24,
+  "sha256": "ce5f86b7d15f42920ec56ffa40d3d514bd6289aba26fa5c5d67390f6d45da271",
+  "problems": []
+ },
+ {
+  "task": "githubdocs-multi",
+  "file": "<scratch>/model-judge-20261204/tasks/githubdocs-multi/completed/githubdocs-multitarget-queries.csv",
+  "status": "ok",
+  "rows": 24,
+  "paths": 115,
+  "no_relevant_file": 0,
+  "rows_with_notes": 24,
+  "sha256": "a11f17f68ce7813f9bf070f6b25cdb46b19f337d7de6cad9f34e7cae2a5eaa67",
+  "problems": []
+ },
+ {
+  "task": "githubdocs-single",
+  "file": "<scratch>/model-judge-20261204/tasks/githubdocs-single/completed/githubdocs-queries.csv",
+  "status": "ok",
+  "rows": 24,
+  "paths": 24,
+  "no_relevant_file": 0,
+  "rows_with_notes": 24,
+  "sha256": "9c72a5eced9e6b7fc0bb98abc063c3248dd772faea9bc3a4b75f46d0e88dcb16",
+  "problems": []
+ },
+ {
+  "task": "hugodocs-multi",
+  "file": "<scratch>/model-judge-20261204/tasks/hugodocs-multi/completed/hugodocs-multitarget-queries.csv",
+  "status": "ok",
+  "rows": 24,
+  "paths": 68,
+  "no_relevant_file": 0,
+  "rows_with_notes": 24,
+  "sha256": "d9e2caf40f57a1ad0643991251d01ab9a0b9b8f460cbecf516c5d672c1fb8874",
+  "problems": []
+ },
+ {
+  "task": "hugodocs-single",
+  "file": "<scratch>/model-judge-20261204/tasks/hugodocs-single/completed/hugodocs-queries.csv",
+  "status": "ok",
+  "rows": 24,
+  "paths": 24,
+  "no_relevant_file": 0,
+  "rows_with_notes": 24,
+  "sha256": "c1a3bef5be88ead75cdefc36438ae29bc06cb009942b7190ca6f0de41e9809ed",
+  "problems": []
+ },
+ {
+  "task": "kubernetes-multi",
+  "file": "<scratch>/model-judge-20261204/tasks/kubernetes-multi/completed/kubernetes-multitarget-queries.csv",
+  "status": "ok",
+  "rows": 24,
+  "paths": 85,
+  "no_relevant_file": 0,
+  "rows_with_notes": 24,
+  "sha256": "f6996e7cc3600b25d1e91d2bf84a391603e43793953dd1a95252b92c0deb4e75",
+  "problems": []
+ },
+ {
+  "task": "kubernetes-single",
+  "file": "<scratch>/model-judge-20261204/tasks/kubernetes-single/completed/kubernetes-queries.csv",
+  "status": "ok",
+  "rows": 30,
+  "paths": 30,
+  "no_relevant_file": 0,
+  "rows_with_notes": 30,
+  "sha256": "84313589ebb78c890e4343707a849d695f7ed5b032983353b00eb3fcfa307cc2",
+  "problems": []
+ },
+ {
+  "task": "react-multi",
+  "file": "<scratch>/model-judge-20261204/tasks/react-multi/completed/react-multitarget-queries.csv",
+  "status": "ok",
+  "rows": 24,
+  "paths": 92,
+  "no_relevant_file": 0,
+  "rows_with_notes": 24,
+  "sha256": "1558539e25b6664b34022ceddc1da6d77b6b4329ffac6c2324af0254fd45daa9",
+  "problems": []
+ },
+ {
+  "task": "react-single",
+  "file": "<scratch>/model-judge-20261204/tasks/react-single/completed/react-queries.csv",
+  "status": "ok",
+  "rows": 28,
+  "paths": 28,
+  "no_relevant_file": 0,
+  "rows_with_notes": 28,
+  "sha256": "ed0589c5424779bb699c90233e357ce5a1d24967299949ac11e7a5d73d835107",
+  "problems": []
+ }
+]

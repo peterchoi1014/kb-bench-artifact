@@ -57,7 +57,7 @@ _PNG_META = {"Software": None}
 #   Llama-3.1-8B (react) : results/RESULTS-agent-trace-llm-v2.md   -> data/agent-trace-llm-v2.csv
 #       (v2 is the descriptive-NL-manifest 8B run; v3 is the SAME harness with the model
 #        swapped to gpt-4.1, so v2 is the apples-to-apples 8B comparator.)
-#   gpt-4.1 (react)      : results/RESULTS-agent-trace-llm-v3-internal-endpoint.md  -> data/agent-trace-llm-v3.csv
+#   gpt-4.1 (react)      : results/RESULTS-agent-trace-llm-v3-trapi.md  -> data/agent-trace-llm-v3.csv
 #   gpt-4.1 (django)     : results/RESULTS-agent-trace-llm-v4-django.md -> data/agent-trace-llm-v4.csv
 # Llama-3.1-8B was never run on django (no such frozen CSV) -> rendered as "n/a".
 R_BUDGET = 10

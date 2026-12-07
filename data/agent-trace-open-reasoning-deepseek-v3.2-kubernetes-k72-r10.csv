@@ -1,0 +1,2 @@
+run_index,mode,policy,budget,n,n_success,success_at_budget,mean_reads_to_success,mean_reads_consumed,parse_failures,model_calls,parse_failure_rate,digest
+1,sharded:directory,llm,10,30,16,0.5333,6.75,6.7,0,290,0.0,40ab8488eaee9d2541c397518a55d1508bfb311ae48b6e5f65a8d6c9f812e1ba

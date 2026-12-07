@@ -17,7 +17,7 @@ NEW module `regime_predictor_widened10.py` (the k=8 module is left unchanged).
     flat_reads = ceil(flat_manifest_bytes / 20 KB)  (a-priori, index-free)
     K          = # directory shards                 (a-priori, index-free)
     HELP label = measured advantage (dir_success - mono_success) >= +0.10  (pre-registered)
-`mono`/`dir` = gpt-4.1_2025-04-14 (the internal endpoint gcr/shared, temperature 0) monolithic vs
+`mono`/`dir` = gpt-4.1_2025-04-14 (TRAPI internal deployment, temperature 0) monolithic vs
 sharded:directory agent success on FROZEN external gold, via the UNCHANGED agent-trace harness.
 
 ## New corpora (a-priori features measured deterministically BEFORE scoring)

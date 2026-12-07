@@ -119,6 +119,7 @@ DATA_DIR = HERE / "data"
 READ_ROUTER = "READ_ROUTER"
 READ_SHARD = "READ_SHARD"
 OPEN_FILE = "OPEN_FILE"
+GREP = "GREP"
 ANSWER = "ANSWER"
 
 # Default driver sweep.
@@ -172,12 +173,12 @@ class Observation:
     reads_used: int
     router_pages_read: int            # how many router/flat pages have been read
     router_pages_total: int
-    shards_seen: list                 # [(name, count)] revealed by reading the router (sharded)
-    discovered: list                  # [(path, summary, shard)] files seen so far
-    opened: dict                      # path -> summary, for files OPEN_FILE'd
+    shards_seen: list[tuple[str, int]]  # [(name, count)] revealed by reading the router (sharded)
+    discovered: list[tuple[str, str, str]]  # [(path, summary, shard)] files seen so far
+    opened: dict[str, str]             # path -> summary, for files OPEN_FILE'd
     text: str                         # last observation text (for the LLM prompt)
-    available: list                   # human-readable list of currently-legal actions
-    shard_descriptors: dict = field(default_factory=dict)  # name -> NL description (descriptive
+    available: list[str]              # human-readable list of currently-legal actions
+    shard_descriptors: dict[str, str] = field(default_factory=dict)  # name -> NL description (descriptive
                                       # manifest only; empty {} in terse mode so v1 prompts are
                                       # unchanged). Populated for shards revealed by READ_ROUTER.
 
@@ -192,15 +193,15 @@ class _Document:
     fixed order; each item has a byte length so we can compute which page reveals it."""
     name: str
     header_bytes: int
-    items: list              # list of CodeFile in render order
-    item_bytes: list         # parallel list of entry_line() byte lengths
+    items: list[CodeFile]    # list of CodeFile in render order
+    item_bytes: list[int]    # parallel list of entry_line() byte lengths
     total_bytes: int
-    start_offsets: list      # byte offset where each item's entry STARTS
+    start_offsets: list[int]  # byte offset where each item's entry STARTS
 
     def pages(self, budget: int) -> int:
         return reads_for(self.total_bytes, budget)
 
-    def discovered_after(self, pages_read: int, budget: int) -> list:
+    def discovered_after(self, pages_read: int, budget: int) -> list[CodeFile]:
         """Items whose entry starts within the first `pages_read` pages."""
         if pages_read <= 0:
             return []
@@ -208,7 +209,7 @@ class _Document:
         return [it for it, s in zip(self.items, self.start_offsets) if s < window]
 
 
-def _make_document(name: str, header: str, members: list) -> _Document:
+def make_document(name: str, header: str, members: list[CodeFile]) -> _Document:
     """Build a paged document whose byte model matches codebase_bench.CodeManifest exactly."""
     header_bytes = len(header.encode("utf-8"))
     item_bytes = [len(m.entry_line().encode("utf-8")) for m in members]
@@ -221,7 +222,7 @@ def _make_document(name: str, header: str, members: list) -> _Document:
                      item_bytes=item_bytes, total_bytes=off, start_offsets=starts)
 
 
-def _shard_descriptor(mode: str, key: str, members: list) -> str:
+def shard_descriptor(mode: str, key: str, members: list[CodeFile]) -> str:
     """A short, content-only natural-language description of a shard for the DESCRIPTIVE router.
 
     Blind by construction: it reads ONLY file paths/summaries (never the gold, the query, or any
@@ -252,8 +253,10 @@ class ManifestWorld:
     `descriptive` (one content-derived description per shard). Monolithic mode has no router, so
     its byte model is independent of the style (the flat listing already carries file summaries)."""
 
-    def __init__(self, mode: str, files: list, labels: dict, containers: set, budget: int,
-                 manifest_style: str = "terse"):
+    def __init__(self, mode: str, files: list[CodeFile], labels: dict[str, str],
+                 containers: set[str], budget: int, manifest_style: str = "terse",
+                 *, file_order: list[str] | None = None,
+                 descriptions: dict[str, str] | None = None):
         if manifest_style not in MANIFEST_STYLES:
             raise SystemExit(f"unknown manifest_style '{manifest_style}' (want terse/descriptive)")
         self.mode = mode
@@ -278,15 +281,17 @@ class ManifestWorld:
         for key in sorted(by_shard):
             members = by_shard[key]
             header = f"# Shard: {key} ({len(members)} files)\n\n"
-            self.shard_docs[key] = _make_document(key, header, members)
+            self.shard_docs[key] = make_document(key, header, members)
 
         # Flat manifest = header + entries grouped by sorted shard key (NO per-shard headers),
         # matching CodeManifest.flat_bytes exactly.
-        flat_members: list = []
+        flat_members: list[CodeFile] = []
         for key in sorted(by_shard):
             flat_members.extend(by_shard[key])
-        self.flat_doc = _make_document("(flat)", "# Codebase manifest (flat) — all files\n\n",
-                                       flat_members)
+        if file_order is not None:
+            flat_members = [self.by_path[path] for path in file_order]
+        self.flat_doc = make_document("(flat)", "# Codebase manifest (flat) — all files\n\n",
+                                      flat_members)
 
         # ---- router byte model + per-shard descriptions ----
         # `shard_descriptors[name] -> str` is populated only for the descriptive style; in terse
@@ -294,7 +299,7 @@ class ManifestWorld:
         # (name, count) regardless of style; the description rides alongside in shard_descriptors.
         self.shard_descriptors: dict[str, str] = {}
         if manifest_style == "descriptive" and mode.startswith("sharded:"):
-            self._build_descriptive_router(by_shard, budget)
+            self._build_descriptive_router(by_shard, budget, descriptions)
         else:
             self._build_terse_router(by_shard, budget)
 
@@ -303,7 +308,7 @@ class ManifestWorld:
         for key, d in self.shard_docs.items():
             assert d.total_bytes == self.manifest.shard_bytes[key], f"shard byte model drift: {key}"
 
-    def _build_terse_router(self, by_shard: dict, budget: int) -> None:
+    def _build_terse_router(self, by_shard: dict[str, list[CodeFile]], budget: int) -> None:
         """Original `| shard | files |` router — byte-identical to CodeManifest.router_bytes."""
         router_header = "# Codebase manifest — ROUTER (read first)\n\n| shard | files |\n|---|---|\n"
         self.router_pages = reads_for(self.manifest.router_bytes, budget)
@@ -319,7 +324,8 @@ class ManifestWorld:
         self.router_bytes = off
         assert self.router_bytes == self.manifest.router_bytes, "terse router byte model drift"
 
-    def _build_descriptive_router(self, by_shard: dict, budget: int) -> None:
+    def _build_descriptive_router(self, by_shard: dict[str, list[CodeFile]], budget: int,
+                                  descriptions: dict[str, str] | None = None) -> None:
         """DESCRIPTIVE router — a 3rd `description` column carries one content-derived NL line per
         shard. The router is paged by its OWN (larger) byte total via the UNCHANGED `reads_for`, so
         the richer router honestly costs more reads when it spills past a page; in this corpus it
@@ -329,7 +335,8 @@ class ManifestWorld:
         rows = []
         for key in sorted(by_shard):
             members = by_shard[key]
-            desc = _shard_descriptor(self.mode, key, members)
+            desc = (shard_descriptor(self.mode, key, members)
+                    if descriptions is None else descriptions[key])
             self.shard_descriptors[key] = desc
             rows.append((key, len(members), desc))
         self._router_rows = [(key, cnt) for (key, cnt, _d) in rows]
@@ -361,7 +368,7 @@ class ManifestWorld:
         return self.flat_doc.pages(self.budget)
 
     # -- sharded router helpers --
-    def router_shards_after(self, pages_read: int) -> list:
+    def router_shards_after(self, pages_read: int) -> list[tuple[str, int]]:
         if pages_read <= 0:
             return []
         window = pages_read * self.budget
@@ -448,12 +455,12 @@ class Environment:
         return self.budget - self.reads_used
 
     # -- observation builders --
-    def _shards_seen(self) -> list:
+    def _shards_seen(self) -> list[tuple[str, int]]:
         if self.monolithic:
             return []
         return self.world.router_shards_after(self.router_pages_read)
 
-    def observe(self, text: str = "", available: Optional[list] = None) -> Observation:
+    def observe(self, text: str = "", available: Optional[list[str]] = None) -> Observation:
         disc = [(cf.path, cf.summary, cf.shard) for cf in self.discovered.values()]
         shards_seen = self._shards_seen()
         # Surface the NL description for each REVEALED shard (descriptive style only). In terse
@@ -475,7 +482,7 @@ class Environment:
             shard_descriptors=shard_descriptors,
         )
 
-    def _available(self) -> list:
+    def _available(self) -> list[str]:
         acts = ["READ_ROUTER", "ANSWER <path>"]
         if not self.monolithic and self.router_pages_read > 0:
             acts.append("READ_SHARD <name>")
@@ -826,10 +833,10 @@ class EpisodeResult:
     reads: int
     answer: str
     n_steps: int
-    trace: list                     # compact [(action, cost, reads_after, note)]
+    trace: list[tuple[str, int, int, str]]  # compact [(action, cost, reads_after, note)]
 
 
-def run_episode(world: ManifestWorld, policy: Policy, query: str, gold: set, budget: int,
+def run_episode(world: ManifestWorld, policy: Policy, query: str, gold: set[str], budget: int,
                 qid: str = "", max_steps: Optional[int] = None) -> EpisodeResult:
     monolithic = (world.mode == "monolithic")
     env = Environment(world, query, gold, budget, monolithic)

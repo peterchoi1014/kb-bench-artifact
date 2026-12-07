@@ -1,0 +1,339 @@
+{
+  "corpus": "hugodocs",
+  "query_set": "single",
+  "source_commit": "edc02f64025ced707dd49b9d33567bb8acb1045b",
+  "annotator_kind": "model-judge",
+  "model_judge_a_vs_author": {
+    "n_queries": 24,
+    "exact_matches": 23,
+    "exact_set_agreement": 0.9583333333333334,
+    "exact_set_ci95": [
+      0.7975819352134406,
+      0.9926065438344942
+    ],
+    "mean_jaccard": 0.9583333333333334,
+    "left_path_count": 24,
+    "right_path_count": 24,
+    "intersection_count": 23,
+    "queries": [
+      {
+        "id": "hd-01",
+        "left_paths": [
+          "content/en/getting-started/directory-structure.md"
+        ],
+        "right_paths": [
+          "content/en/getting-started/directory-structure.md"
+        ],
+        "intersection_count": 1,
+        "union_count": 1,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "hd-02",
+        "left_paths": [
+          "content/en/getting-started/quick-start.md"
+        ],
+        "right_paths": [
+          "content/en/getting-started/quick-start.md"
+        ],
+        "intersection_count": 1,
+        "union_count": 1,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "hd-03",
+        "left_paths": [
+          "content/en/getting-started/usage.md"
+        ],
+        "right_paths": [
+          "content/en/getting-started/usage.md"
+        ],
+        "intersection_count": 1,
+        "union_count": 1,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "hd-04",
+        "left_paths": [
+          "content/en/content-management/organization/index.md"
+        ],
+        "right_paths": [
+          "content/en/content-management/organization/index.md"
+        ],
+        "intersection_count": 1,
+        "union_count": 1,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "hd-05",
+        "left_paths": [
+          "content/en/content-management/page-bundles.md"
+        ],
+        "right_paths": [
+          "content/en/content-management/page-bundles.md"
+        ],
+        "intersection_count": 1,
+        "union_count": 1,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "hd-06",
+        "left_paths": [
+          "content/en/content-management/page-resources.md"
+        ],
+        "right_paths": [
+          "content/en/content-management/page-resources.md"
+        ],
+        "intersection_count": 1,
+        "union_count": 1,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "hd-07",
+        "left_paths": [
+          "content/en/content-management/front-matter.md"
+        ],
+        "right_paths": [
+          "content/en/content-management/front-matter.md"
+        ],
+        "intersection_count": 1,
+        "union_count": 1,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "hd-08",
+        "left_paths": [
+          "content/en/content-management/taxonomies.md"
+        ],
+        "right_paths": [
+          "content/en/content-management/taxonomies.md"
+        ],
+        "intersection_count": 1,
+        "union_count": 1,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "hd-09",
+        "left_paths": [
+          "content/en/content-management/multilingual.md"
+        ],
+        "right_paths": [
+          "content/en/content-management/multilingual.md"
+        ],
+        "intersection_count": 1,
+        "union_count": 1,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "hd-10",
+        "left_paths": [
+          "content/en/content-management/menus.md"
+        ],
+        "right_paths": [
+          "content/en/content-management/menus.md"
+        ],
+        "intersection_count": 1,
+        "union_count": 1,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "hd-11",
+        "left_paths": [
+          "content/en/content-management/image-processing/index.md"
+        ],
+        "right_paths": [
+          "content/en/content-management/image-processing/index.md"
+        ],
+        "intersection_count": 1,
+        "union_count": 1,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "hd-12",
+        "left_paths": [
+          "content/en/configuration/languages.md"
+        ],
+        "right_paths": [
+          "content/en/configuration/languages.md"
+        ],
+        "intersection_count": 1,
+        "union_count": 1,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "hd-13",
+        "left_paths": [
+          "content/en/configuration/permalinks.md"
+        ],
+        "right_paths": [
+          "content/en/configuration/permalinks.md"
+        ],
+        "intersection_count": 1,
+        "union_count": 1,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "hd-14",
+        "left_paths": [
+          "content/en/configuration/module.md"
+        ],
+        "right_paths": [
+          "content/en/configuration/module.md"
+        ],
+        "intersection_count": 1,
+        "union_count": 1,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "hd-15",
+        "left_paths": [
+          "content/en/render-hooks/links.md"
+        ],
+        "right_paths": [
+          "content/en/render-hooks/links.md"
+        ],
+        "intersection_count": 1,
+        "union_count": 1,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "hd-16",
+        "left_paths": [
+          "content/en/shortcodes/ref.md"
+        ],
+        "right_paths": [
+          "content/en/shortcodes/ref.md"
+        ],
+        "intersection_count": 1,
+        "union_count": 1,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "hd-17",
+        "left_paths": [
+          "content/en/functions/css/Sass.md"
+        ],
+        "right_paths": [
+          "content/en/hugo-pipes/transpile-sass-to-css.md"
+        ],
+        "intersection_count": 0,
+        "union_count": 2,
+        "exact": false,
+        "jaccard": 0.0
+      },
+      {
+        "id": "hd-18",
+        "left_paths": [
+          "content/en/hugo-pipes/js.md"
+        ],
+        "right_paths": [
+          "content/en/hugo-pipes/js.md"
+        ],
+        "intersection_count": 1,
+        "union_count": 1,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "hd-19",
+        "left_paths": [
+          "content/en/host-and-deploy/host-on-github-pages/index.md"
+        ],
+        "right_paths": [
+          "content/en/host-and-deploy/host-on-github-pages/index.md"
+        ],
+        "intersection_count": 1,
+        "union_count": 1,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "hd-20",
+        "left_paths": [
+          "content/en/host-and-deploy/host-on-netlify/index.md"
+        ],
+        "right_paths": [
+          "content/en/host-and-deploy/host-on-netlify/index.md"
+        ],
+        "intersection_count": 1,
+        "union_count": 1,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "hd-21",
+        "left_paths": [
+          "content/en/functions/collections/Where.md"
+        ],
+        "right_paths": [
+          "content/en/functions/collections/Where.md"
+        ],
+        "intersection_count": 1,
+        "union_count": 1,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "hd-22",
+        "left_paths": [
+          "content/en/functions/resources/Get.md"
+        ],
+        "right_paths": [
+          "content/en/functions/resources/Get.md"
+        ],
+        "intersection_count": 1,
+        "union_count": 1,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "hd-23",
+        "left_paths": [
+          "content/en/methods/page/GetPage.md"
+        ],
+        "right_paths": [
+          "content/en/methods/page/GetPage.md"
+        ],
+        "intersection_count": 1,
+        "union_count": 1,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "hd-24",
+        "left_paths": [
+          "content/en/commands/hugo_mod_vendor.md"
+        ],
+        "right_paths": [
+          "content/en/commands/hugo_mod_vendor.md"
+        ],
+        "intersection_count": 1,
+        "union_count": 1,
+        "exact": true,
+        "jaccard": 1.0
+      }
+    ],
+    "disagreement_ids": [
+      "hd-17"
+    ],
+    "micro_precision": 0.9583333333333334,
+    "micro_recall": 0.9583333333333334
+  },
+  "model_judge_pair_agreement": null
+}

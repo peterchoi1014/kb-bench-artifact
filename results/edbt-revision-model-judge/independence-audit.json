@@ -1,0 +1,128 @@
+{
+ "method": "Each judge session log was scanned: every absolute path in tool-call arguments had to fall under the task directory or the pinned snapshot, and tool calls and results were searched for the benchmark repository, gold files, answer keys, web tools, and non-source URLs. URLs printed from snapshot files were reviewed and excluded.",
+ "limit": "Blindness was set by instruction and checked from logs; there was no technical barrier.",
+ "judges": {
+  "django-multi": {
+   "task_id": "st_01a2435a",
+   "sessions": 1,
+   "top_level_tool_calls": 37,
+   "tool_names": [
+    "read",
+    "todo",
+    "eval",
+    "apply_patch"
+   ],
+   "paths_outside_allowed_dirs": 0,
+   "flagged_non_source_matches": 0
+  },
+  "kubernetes-single": {
+   "task_id": "st_01a2435b",
+   "sessions": 1,
+   "top_level_tool_calls": 38,
+   "tool_names": [
+    "todo",
+    "eval",
+    "apply_patch"
+   ],
+   "paths_outside_allowed_dirs": 0,
+   "flagged_non_source_matches": 0
+  },
+  "react-single": {
+   "task_id": "st_01a24357",
+   "sessions": 1,
+   "top_level_tool_calls": 39,
+   "tool_names": [
+    "eval",
+    "todo",
+    "apply_patch"
+   ],
+   "paths_outside_allowed_dirs": 0,
+   "flagged_non_source_matches": 0
+  },
+  "django-single": {
+   "task_id": "st_01a24359",
+   "sessions": 1,
+   "top_level_tool_calls": 28,
+   "tool_names": [
+    "eval",
+    "todo",
+    "apply_patch"
+   ],
+   "paths_outside_allowed_dirs": 0,
+   "flagged_non_source_matches": 0
+  },
+  "githubdocs-single": {
+   "task_id": "st_01a2435d",
+   "sessions": 1,
+   "top_level_tool_calls": 19,
+   "tool_names": [
+    "todo",
+    "eval",
+    "apply_patch"
+   ],
+   "paths_outside_allowed_dirs": 0,
+   "flagged_non_source_matches": 0
+  },
+  "githubdocs-multi": {
+   "task_id": "st_01a2435e",
+   "sessions": 1,
+   "top_level_tool_calls": 51,
+   "tool_names": [
+    "read",
+    "todo",
+    "eval"
+   ],
+   "paths_outside_allowed_dirs": 0,
+   "flagged_non_source_matches": 0
+  },
+  "kubernetes-multi": {
+   "task_id": "st_01a2435c",
+   "sessions": 1,
+   "top_level_tool_calls": 51,
+   "tool_names": [
+    "read",
+    "eval",
+    "todo"
+   ],
+   "paths_outside_allowed_dirs": 0,
+   "flagged_non_source_matches": 0
+  },
+  "hugodocs-multi": {
+   "task_id": "st_01a24360",
+   "sessions": 1,
+   "top_level_tool_calls": 82,
+   "tool_names": [
+    "read",
+    "eval",
+    "todo",
+    "apply_patch"
+   ],
+   "paths_outside_allowed_dirs": 0,
+   "flagged_non_source_matches": 0
+  },
+  "hugodocs-single": {
+   "task_id": "st_01a2435f",
+   "sessions": 1,
+   "top_level_tool_calls": 27,
+   "tool_names": [
+    "eval",
+    "todo",
+    "apply_patch"
+   ],
+   "paths_outside_allowed_dirs": 0,
+   "flagged_non_source_matches": 0
+  },
+  "react-multi": {
+   "task_id": "st_01a24358",
+   "sessions": 1,
+   "top_level_tool_calls": 43,
+   "tool_names": [
+    "read",
+    "eval",
+    "todo"
+   ],
+   "paths_outside_allowed_dirs": 0,
+   "flagged_non_source_matches": 0
+  }
+ }
+}

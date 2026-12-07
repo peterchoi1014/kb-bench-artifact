@@ -1,0 +1,92 @@
+{
+  "trace_sha256": "e4337d89cadbad1ba36c7e6be96f2aeda9eac828c928ec5b124c952eb27113c1",
+  "source_repo": "facebook/react",
+  "source_commit": "ad78e251e2f64638a326c038fe130b5ed00a2726",
+  "source_evidence": "results/RESULTS-agent-trace-llm-v2.md:41-51; results/RESULTS-agent-trace-llm-v2.md:135-143; results/RESULTS-agent-trace-llm-v2.md:378",
+  "groups": [
+    {
+      "model": "meta-llama/Llama-3.1-8B-Instruct",
+      "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+      "manifest_style": "descriptive",
+      "mode": "monolithic",
+      "budget": 5
+    },
+    {
+      "model": "meta-llama/Llama-3.1-8B-Instruct",
+      "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+      "manifest_style": "descriptive",
+      "mode": "monolithic",
+      "budget": 10
+    },
+    {
+      "model": "meta-llama/Llama-3.1-8B-Instruct",
+      "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+      "manifest_style": "descriptive",
+      "mode": "monolithic",
+      "budget": 20
+    },
+    {
+      "model": "meta-llama/Llama-3.1-8B-Instruct",
+      "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+      "manifest_style": "descriptive",
+      "mode": "monolithic",
+      "budget": 40
+    },
+    {
+      "model": "meta-llama/Llama-3.1-8B-Instruct",
+      "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+      "manifest_style": "descriptive",
+      "mode": "sharded:directory",
+      "budget": 5
+    },
+    {
+      "model": "meta-llama/Llama-3.1-8B-Instruct",
+      "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+      "manifest_style": "descriptive",
+      "mode": "sharded:directory",
+      "budget": 10
+    },
+    {
+      "model": "meta-llama/Llama-3.1-8B-Instruct",
+      "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+      "manifest_style": "descriptive",
+      "mode": "sharded:directory",
+      "budget": 20
+    },
+    {
+      "model": "meta-llama/Llama-3.1-8B-Instruct",
+      "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+      "manifest_style": "descriptive",
+      "mode": "sharded:directory",
+      "budget": 40
+    },
+    {
+      "model": "meta-llama/Llama-3.1-8B-Instruct",
+      "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+      "manifest_style": "descriptive",
+      "mode": "sharded:semantic",
+      "budget": 5
+    },
+    {
+      "model": "meta-llama/Llama-3.1-8B-Instruct",
+      "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+      "manifest_style": "descriptive",
+      "mode": "sharded:semantic",
+      "budget": 10
+    },
+    {
+      "model": "meta-llama/Llama-3.1-8B-Instruct",
+      "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+      "manifest_style": "descriptive",
+      "mode": "sharded:semantic",
+      "budget": 20
+    },
+    {
+      "model": "meta-llama/Llama-3.1-8B-Instruct",
+      "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+      "manifest_style": "descriptive",
+      "mode": "sharded:semantic",
+      "budget": 40
+    }
+  ]
+}

@@ -1,0 +1,454 @@
+{
+  "corpus": "hugodocs",
+  "query_set": "multi",
+  "source_commit": "edc02f64025ced707dd49b9d33567bb8acb1045b",
+  "annotator_kind": "model-judge",
+  "model_judge_a_vs_author": {
+    "n_queries": 24,
+    "exact_matches": 8,
+    "exact_set_agreement": 0.3333333333333333,
+    "exact_set_ci95": [
+      0.17972190327297752,
+      0.5329368316186824
+    ],
+    "mean_jaccard": 0.7159722222222222,
+    "left_path_count": 68,
+    "right_path_count": 80,
+    "intersection_count": 60,
+    "queries": [
+      {
+        "id": "mt-hd-01",
+        "left_paths": [
+          "content/en/configuration/languages.md",
+          "content/en/content-management/multilingual.md",
+          "content/en/functions/lang/Translate.md",
+          "content/en/methods/page/Translations.md"
+        ],
+        "right_paths": [
+          "content/en/configuration/languages.md",
+          "content/en/content-management/multilingual.md",
+          "content/en/functions/lang/Translate.md",
+          "content/en/methods/page/AllTranslations.md"
+        ],
+        "intersection_count": 3,
+        "union_count": 5,
+        "exact": false,
+        "jaccard": 0.6
+      },
+      {
+        "id": "mt-hd-02",
+        "left_paths": [
+          "content/en/configuration/taxonomies.md",
+          "content/en/content-management/taxonomies.md",
+          "content/en/methods/page/GetTerms.md"
+        ],
+        "right_paths": [
+          "content/en/configuration/taxonomies.md",
+          "content/en/content-management/taxonomies.md",
+          "content/en/methods/taxonomy/Get.md"
+        ],
+        "intersection_count": 2,
+        "union_count": 4,
+        "exact": false,
+        "jaccard": 0.5
+      },
+      {
+        "id": "mt-hd-03",
+        "left_paths": [
+          "content/en/content-management/image-processing/index.md",
+          "content/en/content-management/page-bundles.md",
+          "content/en/content-management/page-resources.md"
+        ],
+        "right_paths": [
+          "content/en/content-management/image-processing/index.md",
+          "content/en/content-management/page-bundles.md",
+          "content/en/content-management/page-resources.md",
+          "content/en/functions/images/Process.md"
+        ],
+        "intersection_count": 3,
+        "union_count": 4,
+        "exact": false,
+        "jaccard": 0.75
+      },
+      {
+        "id": "mt-hd-04",
+        "left_paths": [
+          "content/en/functions/css/PostCSS.md",
+          "content/en/functions/css/Sass.md"
+        ],
+        "right_paths": [
+          "content/en/hugo-pipes/fingerprint.md",
+          "content/en/hugo-pipes/minification.md",
+          "content/en/hugo-pipes/postcss.md",
+          "content/en/hugo-pipes/transpile-sass-to-css.md"
+        ],
+        "intersection_count": 0,
+        "union_count": 6,
+        "exact": false,
+        "jaccard": 0.0
+      },
+      {
+        "id": "mt-hd-05",
+        "left_paths": [
+          "content/en/functions/js/Build.md",
+          "content/en/hugo-modules/nodejs-dependencies.md"
+        ],
+        "right_paths": [
+          "content/en/functions/js/Build.md",
+          "content/en/hugo-modules/nodejs-dependencies.md",
+          "content/en/hugo-pipes/js.md"
+        ],
+        "intersection_count": 2,
+        "union_count": 3,
+        "exact": false,
+        "jaccard": 0.6666666666666666
+      },
+      {
+        "id": "mt-hd-06",
+        "left_paths": [
+          "content/en/configuration/module.md",
+          "content/en/hugo-modules/use-modules.md"
+        ],
+        "right_paths": [
+          "content/en/configuration/module.md",
+          "content/en/hugo-modules/theme-components.md",
+          "content/en/hugo-modules/use-modules.md"
+        ],
+        "intersection_count": 2,
+        "union_count": 3,
+        "exact": false,
+        "jaccard": 0.6666666666666666
+      },
+      {
+        "id": "mt-hd-07",
+        "left_paths": [
+          "content/en/configuration/deployment.md",
+          "content/en/host-and-deploy/deploy-with-hugo-deploy.md"
+        ],
+        "right_paths": [
+          "content/en/commands/hugo_deploy.md",
+          "content/en/configuration/deployment.md",
+          "content/en/host-and-deploy/deploy-with-hugo-deploy.md"
+        ],
+        "intersection_count": 2,
+        "union_count": 3,
+        "exact": false,
+        "jaccard": 0.6666666666666666
+      },
+      {
+        "id": "mt-hd-08",
+        "left_paths": [
+          "content/en/configuration/menus.md",
+          "content/en/content-management/menus.md",
+          "content/en/templates/menu.md"
+        ],
+        "right_paths": [
+          "content/en/configuration/menus.md",
+          "content/en/content-management/menus.md",
+          "content/en/methods/menu-entry/URL.md",
+          "content/en/templates/menu.md"
+        ],
+        "intersection_count": 3,
+        "union_count": 4,
+        "exact": false,
+        "jaccard": 0.75
+      },
+      {
+        "id": "mt-hd-09",
+        "left_paths": [
+          "content/en/content-management/shortcodes.md",
+          "content/en/shortcodes/figure.md",
+          "content/en/templates/shortcode.md"
+        ],
+        "right_paths": [
+          "content/en/content-management/shortcodes.md",
+          "content/en/shortcodes/figure.md",
+          "content/en/templates/shortcode.md"
+        ],
+        "intersection_count": 3,
+        "union_count": 3,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "mt-hd-10",
+        "left_paths": [
+          "content/en/render-hooks/code-blocks.md",
+          "content/en/render-hooks/headings.md",
+          "content/en/render-hooks/images.md",
+          "content/en/render-hooks/links.md"
+        ],
+        "right_paths": [
+          "content/en/render-hooks/code-blocks.md",
+          "content/en/render-hooks/headings.md",
+          "content/en/render-hooks/images.md",
+          "content/en/render-hooks/links.md"
+        ],
+        "intersection_count": 4,
+        "union_count": 4,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "mt-hd-11",
+        "left_paths": [
+          "content/en/configuration/related-content.md",
+          "content/en/content-management/summaries.md"
+        ],
+        "right_paths": [
+          "content/en/configuration/related-content.md",
+          "content/en/content-management/related-content.md",
+          "content/en/content-management/summaries.md"
+        ],
+        "intersection_count": 2,
+        "union_count": 3,
+        "exact": false,
+        "jaccard": 0.6666666666666666
+      },
+      {
+        "id": "mt-hd-12",
+        "left_paths": [
+          "content/en/configuration/output-formats.md",
+          "content/en/configuration/outputs.md",
+          "content/en/templates/rss.md",
+          "content/en/templates/sitemap.md"
+        ],
+        "right_paths": [
+          "content/en/configuration/output-formats.md",
+          "content/en/configuration/outputs.md",
+          "content/en/templates/rss.md",
+          "content/en/templates/sitemap.md"
+        ],
+        "intersection_count": 4,
+        "union_count": 4,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "mt-hd-13",
+        "left_paths": [
+          "content/en/content-management/build-options.md",
+          "content/en/content-management/front-matter.md"
+        ],
+        "right_paths": [
+          "content/en/configuration/cascade.md",
+          "content/en/configuration/front-matter.md",
+          "content/en/content-management/build-options.md",
+          "content/en/content-management/front-matter.md"
+        ],
+        "intersection_count": 2,
+        "union_count": 4,
+        "exact": false,
+        "jaccard": 0.5
+      },
+      {
+        "id": "mt-hd-14",
+        "left_paths": [
+          "content/en/content-management/data-sources.md",
+          "content/en/functions/encoding/Jsonify.md",
+          "content/en/functions/hugo/Data.md"
+        ],
+        "right_paths": [
+          "content/en/content-management/data-sources.md",
+          "content/en/functions/encoding/Jsonify.md",
+          "content/en/templates/introduction.md"
+        ],
+        "intersection_count": 2,
+        "union_count": 4,
+        "exact": false,
+        "jaccard": 0.5
+      },
+      {
+        "id": "mt-hd-15",
+        "left_paths": [
+          "content/en/content-management/image-processing/index.md",
+          "content/en/content-management/markdown-attributes.md",
+          "content/en/render-hooks/images.md"
+        ],
+        "right_paths": [
+          "content/en/content-management/image-processing/index.md",
+          "content/en/content-management/markdown-attributes.md",
+          "content/en/render-hooks/images.md"
+        ],
+        "intersection_count": 3,
+        "union_count": 3,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "mt-hd-16",
+        "left_paths": [
+          "content/en/commands/hugo_config_mounts.md",
+          "content/en/commands/hugo_mod_vendor.md"
+        ],
+        "right_paths": [
+          "content/en/commands/hugo_config_mounts.md",
+          "content/en/commands/hugo_mod_vendor.md",
+          "content/en/configuration/module.md",
+          "content/en/hugo-modules/use-modules.md"
+        ],
+        "intersection_count": 2,
+        "union_count": 4,
+        "exact": false,
+        "jaccard": 0.5
+      },
+      {
+        "id": "mt-hd-17",
+        "left_paths": [
+          "content/en/configuration/permalinks.md",
+          "content/en/content-management/urls.md",
+          "content/en/methods/page/RelPermalink.md"
+        ],
+        "right_paths": [
+          "content/en/configuration/permalinks.md",
+          "content/en/content-management/urls.md",
+          "content/en/methods/page/RelPermalink.md"
+        ],
+        "intersection_count": 3,
+        "union_count": 3,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "mt-hd-18",
+        "left_paths": [
+          "content/en/methods/pager/TotalPages.md",
+          "content/en/templates/pagination.md"
+        ],
+        "right_paths": [
+          "content/en/configuration/pagination.md",
+          "content/en/methods/pager/PageNumber.md",
+          "content/en/templates/pagination.md"
+        ],
+        "intersection_count": 1,
+        "union_count": 4,
+        "exact": false,
+        "jaccard": 0.25
+      },
+      {
+        "id": "mt-hd-19",
+        "left_paths": [
+          "content/en/functions/partials/Include.md",
+          "content/en/templates/partial-decorators.md"
+        ],
+        "right_paths": [
+          "content/en/functions/partials/Include.md",
+          "content/en/templates/introduction.md",
+          "content/en/templates/partial-decorators.md"
+        ],
+        "intersection_count": 2,
+        "union_count": 3,
+        "exact": false,
+        "jaccard": 0.6666666666666666
+      },
+      {
+        "id": "mt-hd-20",
+        "left_paths": [
+          "content/en/_common/syntax-highlighting-options.md",
+          "content/en/configuration/markup.md",
+          "content/en/content-management/syntax-highlighting.md",
+          "content/en/shortcodes/highlight.md"
+        ],
+        "right_paths": [
+          "content/en/configuration/markup.md",
+          "content/en/content-management/syntax-highlighting.md",
+          "content/en/shortcodes/highlight.md"
+        ],
+        "intersection_count": 3,
+        "union_count": 4,
+        "exact": false,
+        "jaccard": 0.75
+      },
+      {
+        "id": "mt-hd-21",
+        "left_paths": [
+          "content/en/configuration/privacy.md",
+          "content/en/configuration/security.md",
+          "content/en/configuration/services.md",
+          "content/en/templates/embedded.md"
+        ],
+        "right_paths": [
+          "content/en/configuration/privacy.md",
+          "content/en/configuration/security.md",
+          "content/en/configuration/services.md"
+        ],
+        "intersection_count": 3,
+        "union_count": 4,
+        "exact": false,
+        "jaccard": 0.75
+      },
+      {
+        "id": "mt-hd-22",
+        "left_paths": [
+          "content/en/configuration/params.md",
+          "content/en/methods/page/Param.md",
+          "content/en/shortcodes/param.md"
+        ],
+        "right_paths": [
+          "content/en/configuration/params.md",
+          "content/en/methods/page/Param.md",
+          "content/en/shortcodes/param.md"
+        ],
+        "intersection_count": 3,
+        "union_count": 3,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "mt-hd-23",
+        "left_paths": [
+          "content/en/commands/hugo_new_content.md",
+          "content/en/content-management/archetypes.md",
+          "content/en/getting-started/directory-structure.md"
+        ],
+        "right_paths": [
+          "content/en/commands/hugo_new_content.md",
+          "content/en/content-management/archetypes.md",
+          "content/en/getting-started/directory-structure.md"
+        ],
+        "intersection_count": 3,
+        "union_count": 3,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "mt-hd-24",
+        "left_paths": [
+          "content/en/host-and-deploy/host-on-cloudflare/index.md",
+          "content/en/host-and-deploy/host-on-github-pages/index.md",
+          "content/en/host-and-deploy/host-on-netlify/index.md"
+        ],
+        "right_paths": [
+          "content/en/host-and-deploy/host-on-cloudflare/index.md",
+          "content/en/host-and-deploy/host-on-github-pages/index.md",
+          "content/en/host-and-deploy/host-on-netlify/index.md"
+        ],
+        "intersection_count": 3,
+        "union_count": 3,
+        "exact": true,
+        "jaccard": 1.0
+      }
+    ],
+    "disagreement_ids": [
+      "mt-hd-01",
+      "mt-hd-02",
+      "mt-hd-03",
+      "mt-hd-04",
+      "mt-hd-05",
+      "mt-hd-06",
+      "mt-hd-07",
+      "mt-hd-08",
+      "mt-hd-11",
+      "mt-hd-13",
+      "mt-hd-14",
+      "mt-hd-16",
+      "mt-hd-18",
+      "mt-hd-19",
+      "mt-hd-20",
+      "mt-hd-21"
+    ],
+    "micro_precision": 0.8823529411764706,
+    "micro_recall": 0.75
+  },
+  "model_judge_pair_agreement": null
+}

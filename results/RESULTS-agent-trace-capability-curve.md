@@ -35,7 +35,7 @@ Integrity constraints:
 - Qwen default `max_tokens=64` produced a measurement confound: visible reasoning was truncated before an action. Retained pilot artifacts: `results/agent-trace-capability-curve-Qwen_Qwen3.5-9B-react-pure64-pilot-traces.jsonl` and `results/agent-trace-capability-curve-Qwen_Qwen3.5-397B-A17B-GPTQ-Int4-react-pure64-pilot-traces.jsonl` (both `pf=6`, `reads=0`; 397B digest `32b556e7…`); raw excerpt starts `The user is asking ... Let me start with REA`.
 - Official Qwen rows therefore use the same frozen prompt/harness/backend, `temperature=0`, and `max_tokens=1024` to allow a parseable action. Thresholds were not changed. This is a documented measurement fix, not a prompt/gold/scorer change.
 - Slow hosted-model runs were executed with `kb_bench/agent_llm_parallel.py`, a scheduling adapter that runs independent episodes concurrently but calls the same frozen `run_llm_episode_v2` loop and the same backend call shape. `kb_bench/agent_bench.py` and `kb_bench/stats.py` were not modified.
-- the internal endpoint transient handling in `agent_llm_v3.py` / `agent_llm_reasoning.py` was made more robust for upstream `424/503` resets; this changes retry behavior only.
+- TRAPI transient handling in `agent_llm_v3.py` / `agent_llm_reasoning.py` was made more robust for upstream `424/503` resets; this changes retry behavior only.
 
 ---
 
@@ -222,7 +222,7 @@ Reported for directory cells with success `>=0.60`. For GPT-5, BM25 labels are r
 2. Parallel scheduling changes request concurrency and adds one probe per worker, but each episode still uses the frozen prompt, unchanged harness loop, same scorer, and same backend parameters.
 3. GPT-5 is non-deterministic; the memo reports 3 runs and pooled Wilson CIs, but those are repeated hosted-model draws rather than deterministic replicates.
 4. GPT-5 McNemar tests replicate BM25 labels across the three runs; this preserves pairing by query/run but does not make the three model draws independent gold sets.
-5. the internal endpoint hosted backends had transient `424/503` resets during pilots; retry behavior was hardened without changing scoring. API request counts include probes and retries where applicable.
+5. TRAPI hosted backends had transient `424/503` resets during pilots; retry behavior was hardened without changing scoring. API request counts include probes and retries where applicable.
 6. n is small (react 28, django 24, k8s 30); Wilson intervals are wide.
 7. k8s is one pinned public corpus and one directory granularity; no shard-size sweep was run.
 8. No prompt, gold, manifest, `agent_bench.py`, or `stats.py` tuning was performed after scores.

@@ -8,7 +8,7 @@ retriever:
   1. Build/freeze top-10 dense rankings with bge-small over the same file-summary representation that
      content_bench.semantic_embeddings uses (Doc(title='', aliases=[], body=cf.summary)).
   2. For budget B, expose the top-B retrieved files as already-read, grounded file entries.
-  3. Ask the same the internal endpoint gpt-4.1 backend, temperature 0, for one ANSWER <path> action.
+  3. Ask the same TRAPI gpt-4.1 backend, temperature 0, for one ANSWER <path> action.
 
 Dense index construction is infrastructure. The top-B file reads are counted as B reads. Success is
 mechanically the unchanged grounded answer bit: answer path is in the gold set, was in the top-B
@@ -362,7 +362,7 @@ def score_rankings(corpus: str, repo: Path, gold_path: Path, containers: set[str
         summary_path.write_text(text, encoding="utf-8")
         print(f"Wrote summary {summary_path} sha256={_sha_text(text)}")
     print(f"Dense-RAG trace digest: {digest}")
-    print(f"the internal endpoint request stats: total_api_requests={st.get('api_requests')} retries={st.get('retries')} empty_contents={st.get('empty_contents')} served_model={st.get('served_model')}")
+    print(f"TRAPI request stats: total_api_requests={st.get('api_requests')} retries={st.get('retries')} empty_contents={st.get('empty_contents')} served_model={st.get('served_model')}")
     return summary
 
 

@@ -8,21 +8,21 @@ Parallel run: backend=standard deployment=Qwen/Qwen3.5-27B workers=8 corpus=reac
   Frozen v2 prompt OK: kb-bench-root/results/agent-trace-llm-v2-prompt.txt  sha256=41196e7c48f10ff4…  (reused verbatim; not modified)
   Frozen v2 prompt OK: kb-bench-root/results/agent-trace-llm-v2-prompt.txt  sha256=41196e7c48f10ff4…  (reused verbatim; not modified)
   Frozen v2 prompt OK: kb-bench-root/results/agent-trace-llm-v2-prompt.txt  sha256=41196e7c48f10ff4…  (reused verbatim; not modified)
-  the internal endpoint backend ready: deployment=Qwen/Qwen3.5-27B  served_model=Qwen/Qwen3.5-27B endpoint=<internal-inference-endpoint>  api_version=2025-01-01-preview
+  TRAPI backend ready: deployment=Qwen/Qwen3.5-27B  served_model=Qwen/Qwen3.5-27B endpoint=<internal-inference-endpoint>  api_version=2025-01-01-preview
   Probe reply: '\n\nREAD_ROUTER'
-  the internal endpoint backend ready: deployment=Qwen/Qwen3.5-27B  served_model=Qwen/Qwen3.5-27B endpoint=<internal-inference-endpoint>  api_version=2025-01-01-preview
+  TRAPI backend ready: deployment=Qwen/Qwen3.5-27B  served_model=Qwen/Qwen3.5-27B endpoint=<internal-inference-endpoint>  api_version=2025-01-01-preview
   Probe reply: '\n\nREAD_ROUTER'
-  the internal endpoint backend ready: deployment=Qwen/Qwen3.5-27B  served_model=Qwen/Qwen3.5-27B endpoint=<internal-inference-endpoint>  api_version=2025-01-01-preview
+  TRAPI backend ready: deployment=Qwen/Qwen3.5-27B  served_model=Qwen/Qwen3.5-27B endpoint=<internal-inference-endpoint>  api_version=2025-01-01-preview
   Probe reply: '\n\nREAD_ROUTER'
-  the internal endpoint backend ready: deployment=Qwen/Qwen3.5-27B  served_model=Qwen/Qwen3.5-27B endpoint=<internal-inference-endpoint>  api_version=2025-01-01-preview
+  TRAPI backend ready: deployment=Qwen/Qwen3.5-27B  served_model=Qwen/Qwen3.5-27B endpoint=<internal-inference-endpoint>  api_version=2025-01-01-preview
   Probe reply: '\n\nREAD_ROUTER'
-  the internal endpoint backend ready: deployment=Qwen/Qwen3.5-27B  served_model=Qwen/Qwen3.5-27B endpoint=<internal-inference-endpoint>  api_version=2025-01-01-preview
+  TRAPI backend ready: deployment=Qwen/Qwen3.5-27B  served_model=Qwen/Qwen3.5-27B endpoint=<internal-inference-endpoint>  api_version=2025-01-01-preview
   Probe reply: '\n\nREAD_ROUTER'
-  the internal endpoint backend ready: deployment=Qwen/Qwen3.5-27B  served_model=Qwen/Qwen3.5-27B endpoint=<internal-inference-endpoint>  api_version=2025-01-01-preview
+  TRAPI backend ready: deployment=Qwen/Qwen3.5-27B  served_model=Qwen/Qwen3.5-27B endpoint=<internal-inference-endpoint>  api_version=2025-01-01-preview
   Probe reply: '\n\nREAD_ROUTER'
-  the internal endpoint backend ready: deployment=Qwen/Qwen3.5-27B  served_model=Qwen/Qwen3.5-27B endpoint=<internal-inference-endpoint>  api_version=2025-01-01-preview
+  TRAPI backend ready: deployment=Qwen/Qwen3.5-27B  served_model=Qwen/Qwen3.5-27B endpoint=<internal-inference-endpoint>  api_version=2025-01-01-preview
   Probe reply: '\n\nREAD_ROUTER'
-  the internal endpoint backend ready: deployment=Qwen/Qwen3.5-27B  served_model=Qwen/Qwen3.5-27B endpoint=<internal-inference-endpoint>  api_version=2025-01-01-preview
+  TRAPI backend ready: deployment=Qwen/Qwen3.5-27B  served_model=Qwen/Qwen3.5-27B endpoint=<internal-inference-endpoint>  api_version=2025-01-01-preview
   Probe reply: '\n\nREAD_ROUTER'
   [  1/56] run=1 monolithic         R=10  cb-07   succ=0 reads=10  pf=0 calls=11 ans=∅ (120s)
   [  2/56] run=1 monolithic         R=10  cb-06   succ=0 reads=10  pf=0 calls=11 ans=∅ (127s)
@@ -84,4 +84,4 @@ Parallel run: backend=standard deployment=Qwen/Qwen3.5-27B workers=8 corpus=reac
 Run digests: [{'run_index': 1, 'digest': '1016115680573325a101da7dfc35b124d8fa3cb688599e4e887f683d4d1c84c8'}]
 Traces frozen: kb-bench-root/results/agent-trace-capability-curve-Qwen_Qwen3.5-27B-react-traces.jsonl
 Summary: kb-bench-root/results/agent-trace-capability-curve-Qwen_Qwen3.5-27B-react-summary.json
-the internal endpoint stats: {'api_requests': 455, 'retries': 2, 'empty_contents': 0, 'served_models': ['Qwen/Qwen3.5-27B'], 'worker_count': 8}
+TRAPI stats: {'api_requests': 455, 'retries': 2, 'empty_contents': 0, 'served_models': ['Qwen/Qwen3.5-27B'], 'worker_count': 8}

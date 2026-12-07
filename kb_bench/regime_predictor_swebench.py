@@ -49,7 +49,7 @@ from regime_predictor_widened10 import KMAX  # noqa: E402
 
 HELP = 0.10
 
-# Two NEW second-source corpora (SWE-bench Verified), measured gpt-4.1 the internal endpoint temp0.
+# Two NEW second-source corpora (SWE-bench Verified), measured gpt-4.1 TRAPI temp0.
 # corpus, budget, flat_reads, router_reads, K, n_files, n, mono, dir
 SWEBENCH_CELLS = [
     ("sympy", 5, 14, 1, 52, 1534, 50, 0.220, 0.620),

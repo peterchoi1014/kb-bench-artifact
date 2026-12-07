@@ -36,7 +36,7 @@ irreducible a-priori confound; confirmed by an autoscientist sweep of ~13 forms 
    read-budget-aware manifest is the pragmatic navigation substrate.
 
 ## Integrity
-Stdlib, deterministic, frozen cells (provenance in the module header: gpt-4.1 the internal endpoint traces +
+Stdlib, deterministic, frozen cells (provenance in the module header: gpt-4.1 TRAPI traces +
 pinned-commit manifest stats). `--self-test` PASS (known-answer). REPORT-DIGEST below.
 Exploration lab (isolated): `~/repos/read-budget-regime-lab` (autoscientist, LOCO-as-metric).
 

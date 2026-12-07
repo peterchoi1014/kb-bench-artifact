@@ -4,7 +4,7 @@
 The frozen 5-corpus predictor (`regime_predictor.py`, LOCO 0.909, digest 0e7cd38f…) is left
 byte-identical. This NEW module adds THREE structurally distinct corpora — github-docs (hand
 docs gold), thredds (external CodeSearchNet java/test), juju (external CodeSearchNet go/train) —
-each swept over R∈{5,10,20,40} with the gpt-4.1 (the internal endpoint, temp 0) agent (mono vs sharded:directory),
+each swept over R∈{5,10,20,40} with the gpt-4.1 (TRAPI, temp 0) agent (mono vs sharded:directory),
 and re-evaluates the design rule over 8 corpora / 23 cells. Provenance for the new cells:
   github-docs  results/agent-trace-githubdocs-gpt-4.1_2025-04-14-traces.jsonl   (n=24)
   thredds      results/agent-trace-thredds-java-gpt-4.1_2025-04-14-traces.jsonl (n=99, CSN java/test)

@@ -1,0 +1,391 @@
+{
+  "corpus": "react",
+  "query_set": "single",
+  "source_commit": "ad78e251e2f64638a326c038fe130b5ed00a2726",
+  "annotator_kind": "model-judge",
+  "model_judge_a_vs_author": {
+    "n_queries": 28,
+    "exact_matches": 27,
+    "exact_set_agreement": 0.9642857142857143,
+    "exact_set_ci95": [
+      0.8228780225664669,
+      0.9936674801509624
+    ],
+    "mean_jaccard": 0.9642857142857143,
+    "left_path_count": 28,
+    "right_path_count": 28,
+    "intersection_count": 27,
+    "queries": [
+      {
+        "id": "cb-01",
+        "left_paths": [
+          "packages/react-reconciler/src/ReactFiberWorkLoop.js"
+        ],
+        "right_paths": [
+          "packages/react-reconciler/src/ReactFiberWorkLoop.js"
+        ],
+        "intersection_count": 1,
+        "union_count": 1,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "cb-02",
+        "left_paths": [
+          "packages/react-reconciler/src/ReactFiberHooks.js"
+        ],
+        "right_paths": [
+          "packages/react-reconciler/src/ReactFiberHooks.js"
+        ],
+        "intersection_count": 1,
+        "union_count": 1,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "cb-03",
+        "left_paths": [
+          "packages/react-reconciler/src/ReactFiberLane.js"
+        ],
+        "right_paths": [
+          "packages/react-reconciler/src/ReactFiberLane.js"
+        ],
+        "intersection_count": 1,
+        "union_count": 1,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "cb-04",
+        "left_paths": [
+          "packages/react-reconciler/src/ReactChildFiber.js"
+        ],
+        "right_paths": [
+          "packages/react-reconciler/src/ReactChildFiber.js"
+        ],
+        "intersection_count": 1,
+        "union_count": 1,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "cb-05",
+        "left_paths": [
+          "packages/react-reconciler/src/ReactFiber.js"
+        ],
+        "right_paths": [
+          "packages/react-reconciler/src/ReactFiber.js"
+        ],
+        "intersection_count": 1,
+        "union_count": 1,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "cb-06",
+        "left_paths": [
+          "packages/react-reconciler/src/ReactFiberBeginWork.js"
+        ],
+        "right_paths": [
+          "packages/react-reconciler/src/ReactFiberBeginWork.js"
+        ],
+        "intersection_count": 1,
+        "union_count": 1,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "cb-07",
+        "left_paths": [
+          "packages/react-reconciler/src/ReactFiberCompleteWork.js"
+        ],
+        "right_paths": [
+          "packages/react-reconciler/src/ReactFiberCompleteWork.js"
+        ],
+        "intersection_count": 1,
+        "union_count": 1,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "cb-08",
+        "left_paths": [
+          "packages/react-reconciler/src/ReactFiberCommitWork.js"
+        ],
+        "right_paths": [
+          "packages/react-reconciler/src/ReactFiberCommitWork.js"
+        ],
+        "intersection_count": 1,
+        "union_count": 1,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "cb-09",
+        "left_paths": [
+          "packages/react-reconciler/src/ReactFiberBeginWork.js"
+        ],
+        "right_paths": [
+          "packages/react-reconciler/src/ReactFiberSuspenseComponent.js"
+        ],
+        "intersection_count": 0,
+        "union_count": 2,
+        "exact": false,
+        "jaccard": 0.0
+      },
+      {
+        "id": "cb-10",
+        "left_paths": [
+          "packages/react-reconciler/src/ReactFiberThrow.js"
+        ],
+        "right_paths": [
+          "packages/react-reconciler/src/ReactFiberThrow.js"
+        ],
+        "intersection_count": 1,
+        "union_count": 1,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "cb-11",
+        "left_paths": [
+          "packages/react-reconciler/src/ReactFiberNewContext.js"
+        ],
+        "right_paths": [
+          "packages/react-reconciler/src/ReactFiberNewContext.js"
+        ],
+        "intersection_count": 1,
+        "union_count": 1,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "cb-12",
+        "left_paths": [
+          "packages/react-reconciler/src/ReactFiberHydrationContext.js"
+        ],
+        "right_paths": [
+          "packages/react-reconciler/src/ReactFiberHydrationContext.js"
+        ],
+        "intersection_count": 1,
+        "union_count": 1,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "cb-13",
+        "left_paths": [
+          "packages/react-reconciler/src/ReactFiberClassComponent.js"
+        ],
+        "right_paths": [
+          "packages/react-reconciler/src/ReactFiberClassComponent.js"
+        ],
+        "intersection_count": 1,
+        "union_count": 1,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "cb-14",
+        "left_paths": [
+          "packages/react-dom-bindings/src/events/DOMPluginEventSystem.js"
+        ],
+        "right_paths": [
+          "packages/react-dom-bindings/src/events/DOMPluginEventSystem.js"
+        ],
+        "intersection_count": 1,
+        "union_count": 1,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "cb-15",
+        "left_paths": [
+          "packages/react-dom-bindings/src/events/SyntheticEvent.js"
+        ],
+        "right_paths": [
+          "packages/react-dom-bindings/src/events/SyntheticEvent.js"
+        ],
+        "intersection_count": 1,
+        "union_count": 1,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "cb-16",
+        "left_paths": [
+          "packages/react-dom-bindings/src/events/ReactDOMEventListener.js"
+        ],
+        "right_paths": [
+          "packages/react-dom-bindings/src/events/ReactDOMEventListener.js"
+        ],
+        "intersection_count": 1,
+        "union_count": 1,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "cb-17",
+        "left_paths": [
+          "packages/react-dom-bindings/src/events/ReactDOMEventReplaying.js"
+        ],
+        "right_paths": [
+          "packages/react-dom-bindings/src/events/ReactDOMEventReplaying.js"
+        ],
+        "intersection_count": 1,
+        "union_count": 1,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "cb-18",
+        "left_paths": [
+          "packages/react-dom-bindings/src/client/CSSPropertyOperations.js"
+        ],
+        "right_paths": [
+          "packages/react-dom-bindings/src/client/CSSPropertyOperations.js"
+        ],
+        "intersection_count": 1,
+        "union_count": 1,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "cb-19",
+        "left_paths": [
+          "packages/react-dom/src/client/ReactDOMRoot.js"
+        ],
+        "right_paths": [
+          "packages/react-dom/src/client/ReactDOMRoot.js"
+        ],
+        "intersection_count": 1,
+        "union_count": 1,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "cb-20",
+        "left_paths": [
+          "packages/shared/ReactSymbols.js"
+        ],
+        "right_paths": [
+          "packages/shared/ReactSymbols.js"
+        ],
+        "intersection_count": 1,
+        "union_count": 1,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "cb-21",
+        "left_paths": [
+          "packages/shared/ReactFeatureFlags.js"
+        ],
+        "right_paths": [
+          "packages/shared/ReactFeatureFlags.js"
+        ],
+        "intersection_count": 1,
+        "union_count": 1,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "cb-22",
+        "left_paths": [
+          "packages/scheduler/src/SchedulerMinHeap.js"
+        ],
+        "right_paths": [
+          "packages/scheduler/src/SchedulerMinHeap.js"
+        ],
+        "intersection_count": 1,
+        "union_count": 1,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "cb-23",
+        "left_paths": [
+          "packages/scheduler/src/SchedulerPriorities.js"
+        ],
+        "right_paths": [
+          "packages/scheduler/src/SchedulerPriorities.js"
+        ],
+        "intersection_count": 1,
+        "union_count": 1,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "cb-24",
+        "left_paths": [
+          "packages/scheduler/src/forks/Scheduler.js"
+        ],
+        "right_paths": [
+          "packages/scheduler/src/forks/Scheduler.js"
+        ],
+        "intersection_count": 1,
+        "union_count": 1,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "cb-25",
+        "left_paths": [
+          "packages/react-server/src/ReactFizzServer.js"
+        ],
+        "right_paths": [
+          "packages/react-server/src/ReactFizzServer.js"
+        ],
+        "intersection_count": 1,
+        "union_count": 1,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "cb-26",
+        "left_paths": [
+          "packages/react-server/src/ReactFlightServer.js"
+        ],
+        "right_paths": [
+          "packages/react-server/src/ReactFlightServer.js"
+        ],
+        "intersection_count": 1,
+        "union_count": 1,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "cb-27",
+        "left_paths": [
+          "packages/react-refresh/src/ReactFreshRuntime.js"
+        ],
+        "right_paths": [
+          "packages/react-refresh/src/ReactFreshRuntime.js"
+        ],
+        "intersection_count": 1,
+        "union_count": 1,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "cb-28",
+        "left_paths": [
+          "ReactVersions.js"
+        ],
+        "right_paths": [
+          "ReactVersions.js"
+        ],
+        "intersection_count": 1,
+        "union_count": 1,
+        "exact": true,
+        "jaccard": 1.0
+      }
+    ],
+    "disagreement_ids": [
+      "cb-09"
+    ],
+    "micro_precision": 0.9642857142857143,
+    "micro_recall": 0.9642857142857143
+  },
+  "model_judge_pair_agreement": null
+}

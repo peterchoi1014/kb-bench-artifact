@@ -13,7 +13,7 @@
   "digest": "06fa0ce3f9a8eb3eac7f182939ebf0b34e634920258c208b8542f9ca9eb4332c",
   "gen_config": {
     "api_version": "2025-01-01-preview",
-    "backend": "internal-endpoint-azure-openai",
+    "backend": "trapi-azure-openai",
     "deployment": "Qwen/Qwen3.5-397B-A17B-GPTQ-Int4",
     "endpoint": "<internal-inference-endpoint>",
     "max_tokens": 1024,

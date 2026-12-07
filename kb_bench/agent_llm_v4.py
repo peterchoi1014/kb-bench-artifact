@@ -2,7 +2,7 @@
 """agent_llm_v4.py — v4 DIRECTORY-primary CONFIRMATORY run on a SECOND corpus (django).
 
 This is a PURE CORPUS SWAP on the already-audited v3 backend+harness. v3 (`agent_llm_v3.py`,
-commit 88ea962) ran frontier `gpt-4.1` via the internal endpoint on the FROZEN v2 descriptive-manifest harness over
+commit 88ea962) ran frontier `gpt-4.1` via TRAPI on the FROZEN v2 descriptive-manifest harness over
 facebook/react and found the agent reaches the gold file **0.786 @ R=10 on the DIRECTORY-sharded
 manifest** vs 0.036 monolithic vs 0.071 lexical BM25 — a strong end-to-end realization of the
 read-budget architecture. BUT v1/v2/v3's pre-registered hypotheses bet on the SEMANTIC key (which
@@ -12,7 +12,7 @@ DIRECTORY-primary claim on a NEW corpus (django/django @ tag 4.2) to LOCK + GENE
 What v4 changes vs v3: **only the corpus (and its frozen content shards + a new blind gold).**
 Everything that touches the model or the agent's view of the world is imported from v3 / v2 and
 reused VERBATIM:
-  - the the internal endpoint Azure-OpenAI backend (`agent_llm_v3.load_backend_trapi`), unchanged;
+  - the TRAPI Azure-OpenAI backend (`agent_llm_v3.load_backend_trapi`), unchanged;
   - the FROZEN v2 system prompt (loaded from `results/agent-trace-llm-v2-prompt.txt`; its sha256 is
     asserted == 41196e7c… before the run — if it differs, the run STOPS);
   - the descriptive-manifest prompt builder `build_prompt_v2`, the env, the run loop
@@ -33,7 +33,7 @@ Pre-registered claims (DIRECTORY-primary; report each PASS/FAIL @ R=10; NO combi
   HD2 agent out-routes lexical : success sharded:directory > BM25Router success on django
   (semantic reported for completeness, NOT a primary claim.)
 
-VERIFIED the internal endpoint config (reused from v3 EXACTLY; NOT switched without saying so):
+VERIFIED TRAPI config (reused from v3 EXACTLY; NOT switched without saying so):
   endpoint    : <internal-inference-endpoint>
   deployment  : gpt-4.1_2025-04-14         (served model: gpt-4.1-2025-04-14)
   scope       : <internal-scope>
@@ -57,7 +57,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
-# Import the UNCHANGED v3 the internal endpoint backend + helpers (which themselves reuse the FROZEN v2 prompt and
+# Import the UNCHANGED v3 TRAPI backend + helpers (which themselves reuse the FROZEN v2 prompt and
 # the v2 mechanics verbatim). agent_llm_v3 is torch-free; importing it here stays torch-free.
 import agent_bench as ab  # noqa: E402
 from agent_bench import build_world, DATA_DIR, _load_gold  # noqa: E402
@@ -116,7 +116,7 @@ V4_CSV = str(DATA_DIR / "agent-trace-llm-v4.csv")
 
 def main(argv: list) -> int:
     ap = argparse.ArgumentParser(
-        description="v4 DIRECTORY-primary confirmatory run — frontier gpt-4.1 via the internal endpoint on the FROZEN "
+        description="v4 DIRECTORY-primary confirmatory run — frontier gpt-4.1 via TRAPI on the FROZEN "
                     "v2 descriptive-manifest harness, SECOND corpus (django). Pure corpus swap on v3.")
     ap.add_argument("--repo", default=V4_REPO)
     ap.add_argument("--gold", default=V4_GOLD)

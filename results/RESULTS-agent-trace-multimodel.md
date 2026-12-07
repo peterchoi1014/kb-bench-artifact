@@ -8,9 +8,9 @@ Setup: the **UNCHANGED agent-trace harness** + the **FROZEN v2 prompt** (sha256 
 
 Metric: `success@budget` = the frozen harness success bit: the agent answers the gold file path within read budget and the path is grounded in the revealed listing. Reported for directory-sharded manifest (PRIMARY) and monolithic (secondary), per corpus. Primary budget: `R=10`, matching the frozen v3/v4 agent-trace bracket.
 
-Bracket: non-LLM baselines reuse frozen numbers from `RESULTS-agent-trace-llm-v3-internal-endpoint.md` and `RESULTS-agent-trace-llm-v4-django.md`; do NOT recompute for tuning. Include Oracle, BM25-router, the frozen `gpt-4.1_2025-04-14` ceiling, and the frozen Llama-3.1-8B floor (`0/336`).
+Bracket: non-LLM baselines reuse frozen numbers from `RESULTS-agent-trace-llm-v3-trapi.md` and `RESULTS-agent-trace-llm-v4-django.md`; do NOT recompute for tuning. Include Oracle, BM25-router, the frozen `gpt-4.1_2025-04-14` ceiling, and the frozen Llama-3.1-8B floor (`0/336`).
 
-New models to run (the internal endpoint deployments, all confirmed reachable 2026-06-19):
+New models to run (TRAPI deployments, all confirmed reachable 2026-06-19):
 - `gpt-4o_2024-11-20`
 - `gpt-4.1-mini_2025-04-14`
 - `gpt-4o-mini_2024-07-18`
@@ -206,7 +206,7 @@ PY
 
 ## Threats / confounds
 
-1. Hosted the internal endpoint models at `temperature=0` are deterministic best-effort, not a mathematical guarantee; no repeated stability sweep was added for T1-A.
+1. Hosted TRAPI models at `temperature=0` are deterministic best-effort, not a mathematical guarantee; no repeated stability sweep was added for T1-A.
 2. The official JSONL trace schema persists logical `model_calls`, served model, and decisions, but not backend retry counters. The first three new run summaries reported 0 retries; later final stdout was truncated by the CLI capture, so api_requests are reported as lower bounds (`model_calls + probe`) if hidden retries occurred.
 3. The Llama-3.1-8B floor is the frozen aggregate `0/336` from the prior react v2 run; it was not rerun on django.
 4. Frozen gpt-4.1 rows come from full v3/v4 runs (all modes/budgets); this memo compares their R=10 monolithic/directory subset to the new R=10-only sweeps.

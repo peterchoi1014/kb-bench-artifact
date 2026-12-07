@@ -12,7 +12,7 @@ the fragile part of the archival claim. We add **three structurally distinct** c
 leave-one-corpus-out (LOCO).
 
 ## Method (pre-registered, blind/frozen gold before scoring)
-Three new corpora × R∈{5,10,20,40}, gpt-4.1_2025-04-14 (the internal endpoint gcr/shared, temp 0), monolithic vs
+Three new corpora × R∈{5,10,20,40}, gpt-4.1_2025-04-14 (TRAPI internal deployment, temp 0), monolithic vs
 sharded:directory, via the UNCHANGED agent-trace harness (`agent_bench.py` byte-identical; NEW
 adapters only: `agent_llm_regime.py`, `csn_corpus.py`). A-priori features measured before scoring.
 

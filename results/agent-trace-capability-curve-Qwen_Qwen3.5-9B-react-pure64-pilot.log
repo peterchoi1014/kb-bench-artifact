@@ -1,8 +1,8 @@
   Frozen v2 prompt OK: kb-bench-root/results/agent-trace-llm-v2-prompt.txt  sha256=41196e7c48f10ff4…  (reused verbatim; not modified)
-  the internal endpoint backend ready: deployment=Qwen/Qwen3.5-9B  served_model=Qwen/Qwen3.5-9B endpoint=<internal-inference-endpoint>  api_version=2025-01-01-preview
+  TRAPI backend ready: deployment=Qwen/Qwen3.5-9B  served_model=Qwen/Qwen3.5-9B endpoint=<internal-inference-endpoint>  api_version=2025-01-01-preview
   Probe reply: '\n\nREAD_ROUTER'
 Repo: facebook/react @ ad78e251e2f6
-Model: Qwen/Qwen3.5-9B @ Qwen/Qwen3.5-9B  gen={'temperature': 0, 'max_tokens': 64, 'top_p': None, 'endpoint': '<internal-inference-endpoint>', 'deployment': 'Qwen/Qwen3.5-9B', 'api_version': '2025-01-01-preview', 'scope': '<internal-scope>', 'backend': 'internal-endpoint-azure-openai'}
+Model: Qwen/Qwen3.5-9B @ Qwen/Qwen3.5-9B  gen={'temperature': 0, 'max_tokens': 64, 'top_p': None, 'endpoint': '<internal-inference-endpoint>', 'deployment': 'Qwen/Qwen3.5-9B', 'api_version': '2025-01-01-preview', 'scope': '<internal-scope>', 'backend': 'trapi-azure-openai'}
 Manifest style: descriptive  Files indexed: 6582   Queries: 1   Modes: sharded:directory   Budget sweep R: [10]
 
   [  1/1] sharded:directory  R=10  cb-01  succ=0 reads=0   pf=6 calls=12 ans=∅  (369s)
@@ -11,5 +11,5 @@ LLM v2 trace digest (sha256 over all episodes): 32b556e73fb6912934d63b937e168e54
 Traces frozen: kb-bench-root/results/agent-trace-capability-curve-Qwen_Qwen3.5-9B-react-pure64-pilot-traces.jsonl
 Per-condition CSV: kb-bench-root/kb_bench/data/agent-trace-capability-curve-Qwen_Qwen3.5-9B-react-pure64-pilot.csv
 
-the internal endpoint request stats: total_api_requests=13 retries=0 empty_contents=0 served_model=Qwen/Qwen3.5-9B
+TRAPI request stats: total_api_requests=13 retries=0 empty_contents=0 served_model=Qwen/Qwen3.5-9B
 Episode model_calls (logical, from runner): 12

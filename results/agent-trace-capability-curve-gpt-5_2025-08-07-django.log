@@ -8,21 +8,21 @@ Parallel run: backend=reasoning deployment=gpt-5_2025-08-07 workers=8 corpus=dja
   Frozen v2 prompt OK: kb-bench-root/results/agent-trace-llm-v2-prompt.txt  sha256=41196e7c48f10ff4…  (reused verbatim; not modified)
   Frozen v2 prompt OK: kb-bench-root/results/agent-trace-llm-v2-prompt.txt  sha256=41196e7c48f10ff4…  (reused verbatim; not modified)
   Frozen v2 prompt OK: kb-bench-root/results/agent-trace-llm-v2-prompt.txt  sha256=41196e7c48f10ff4…  (reused verbatim; not modified)
-  the internal endpoint reasoning backend ready: deployment=gpt-5_2025-08-07 served_model=gpt-5-2025-08-07 endpoint=<internal-inference-endpoint> api_version=2025-01-01-preview max_completion_tokens=4096
+  TRAPI reasoning backend ready: deployment=gpt-5_2025-08-07 served_model=gpt-5-2025-08-07 endpoint=<internal-inference-endpoint> api_version=2025-01-01-preview max_completion_tokens=4096
   Probe reply: 'READ_ROUTER'
-  the internal endpoint reasoning backend ready: deployment=gpt-5_2025-08-07 served_model=gpt-5-2025-08-07 endpoint=<internal-inference-endpoint> api_version=2025-01-01-preview max_completion_tokens=4096
+  TRAPI reasoning backend ready: deployment=gpt-5_2025-08-07 served_model=gpt-5-2025-08-07 endpoint=<internal-inference-endpoint> api_version=2025-01-01-preview max_completion_tokens=4096
   Probe reply: 'READ_ROUTER'
-  the internal endpoint reasoning backend ready: deployment=gpt-5_2025-08-07 served_model=gpt-5-2025-08-07 endpoint=<internal-inference-endpoint> api_version=2025-01-01-preview max_completion_tokens=4096
+  TRAPI reasoning backend ready: deployment=gpt-5_2025-08-07 served_model=gpt-5-2025-08-07 endpoint=<internal-inference-endpoint> api_version=2025-01-01-preview max_completion_tokens=4096
   Probe reply: 'READ_ROUTER'
-  the internal endpoint reasoning backend ready: deployment=gpt-5_2025-08-07 served_model=gpt-5-2025-08-07 endpoint=<internal-inference-endpoint> api_version=2025-01-01-preview max_completion_tokens=4096
+  TRAPI reasoning backend ready: deployment=gpt-5_2025-08-07 served_model=gpt-5-2025-08-07 endpoint=<internal-inference-endpoint> api_version=2025-01-01-preview max_completion_tokens=4096
   Probe reply: 'READ_ROUTER'
-  the internal endpoint reasoning backend ready: deployment=gpt-5_2025-08-07 served_model=gpt-5-2025-08-07 endpoint=<internal-inference-endpoint> api_version=2025-01-01-preview max_completion_tokens=4096
+  TRAPI reasoning backend ready: deployment=gpt-5_2025-08-07 served_model=gpt-5-2025-08-07 endpoint=<internal-inference-endpoint> api_version=2025-01-01-preview max_completion_tokens=4096
   Probe reply: 'READ_ROUTER'
-  the internal endpoint reasoning backend ready: deployment=gpt-5_2025-08-07 served_model=gpt-5-2025-08-07 endpoint=<internal-inference-endpoint> api_version=2025-01-01-preview max_completion_tokens=4096
+  TRAPI reasoning backend ready: deployment=gpt-5_2025-08-07 served_model=gpt-5-2025-08-07 endpoint=<internal-inference-endpoint> api_version=2025-01-01-preview max_completion_tokens=4096
   Probe reply: 'READ_ROUTER'
-  the internal endpoint reasoning backend ready: deployment=gpt-5_2025-08-07 served_model=gpt-5-2025-08-07 endpoint=<internal-inference-endpoint> api_version=2025-01-01-preview max_completion_tokens=4096
+  TRAPI reasoning backend ready: deployment=gpt-5_2025-08-07 served_model=gpt-5-2025-08-07 endpoint=<internal-inference-endpoint> api_version=2025-01-01-preview max_completion_tokens=4096
   Probe reply: 'READ_ROUTER'
-  the internal endpoint reasoning backend ready: deployment=gpt-5_2025-08-07 served_model=gpt-5-2025-08-07 endpoint=<internal-inference-endpoint> api_version=2025-01-01-preview max_completion_tokens=4096
+  TRAPI reasoning backend ready: deployment=gpt-5_2025-08-07 served_model=gpt-5-2025-08-07 endpoint=<internal-inference-endpoint> api_version=2025-01-01-preview max_completion_tokens=4096
   Probe reply: 'READ_ROUTER'
   [  1/144] run=1 monolithic         R=10  dj-05   succ=0 reads=2   pf=0 calls=3 ans=django/db/models/manager.py (15s)
   [  2/144] run=1 monolithic         R=10  dj-09   succ=1 reads=7   pf=0 calls=8 ans=django/core/validators.py (54s)
@@ -172,4 +172,4 @@ Parallel run: backend=reasoning deployment=gpt-5_2025-08-07 workers=8 corpus=dja
 Run digests: [{'run_index': 1, 'digest': '9c7803dbad76596f3b72fedaf0d6cb72b3e2e97c0257ee265028eb83bbd07024'}, {'run_index': 2, 'digest': 'e1df43760bc6eb0befa3fdd1473850803518327cc62a280abe563b389bab86fa'}, {'run_index': 3, 'digest': '361246f6828228814893de6f70a53dd2662ef9d04b2475feeb7165c08a7275d9'}]
 Traces frozen: kb-bench-root/results/agent-trace-capability-curve-gpt-5_2025-08-07-django-traces.jsonl
 Summary: kb-bench-root/results/agent-trace-capability-curve-gpt-5_2025-08-07-django-summary.json
-the internal endpoint stats: {'api_requests': 839, 'retries': 0, 'empty_contents': 0, 'served_models': ['gpt-5-2025-08-07'], 'worker_count': 8}
+TRAPI stats: {'api_requests': 839, 'retries': 0, 'empty_contents': 0, 'served_models': ['gpt-5-2025-08-07'], 'worker_count': 8}

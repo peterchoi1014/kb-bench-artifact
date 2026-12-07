@@ -12,7 +12,7 @@
   "digest": "71ac277681b2c12d60c29dcceb6e7fe70ef6a556a0ee7478559338083eeff21c",
   "gen_config": {
     "api_version": "2025-01-01-preview",
-    "backend": "internal-endpoint-azure-openai",
+    "backend": "trapi-azure-openai",
     "deployment": "gpt-4.1_2025-04-14",
     "endpoint": "<internal-inference-endpoint>",
     "max_tokens": 64,

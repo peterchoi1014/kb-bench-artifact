@@ -4,7 +4,7 @@
 **Module:** `kb_bench/regime_predictor_swebench.py` (`--self-test` PASS; REPORT-DIGEST
 `c5ab699542be8cdfe80101bb015f980fd6d6513d404c89c7e240bc8a33d58967`).
 **Data:** `kb_bench/data/regime-predictor-k15.csv`. **Gold:** `kb_bench/gold/swebench_{sympy,astropy}.json`
-(frozen + committed before scoring, commit `bbcf306`). **Model:** gpt-4.1 (the internal endpoint `gpt-4.1_2025-04-14`,
+(frozen + committed before scoring, commit `bbcf306`). **Model:** gpt-4.1 (TRAPI `gpt-4.1_2025-04-14`,
 temperature 0), UNCHANGED harness.
 
 ## Why this test

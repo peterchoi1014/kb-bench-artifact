@@ -20,7 +20,7 @@ sharding helped) contrast at k=10 — but that is IN-SAMPLE; here we test it on 
     R_const5  :  SHARD iff flat_reads > 5       AND K < 200   (post-hoc tuned form)
     R_sqrtK   :  SHARD iff flat_reads > sqrt(K) AND K < 200   (mechanistic, under test)
 HELP label = measured advantage (dir_success - mono_success) >= +0.10 (pre-registered).
-`mono`/`dir` = gpt-4.1_2025-04-14 (the internal endpoint, temp 0) monolithic vs sharded:directory, UNCHANGED
+`mono`/`dir` = gpt-4.1_2025-04-14 (TRAPI, temp 0) monolithic vs sharded:directory, UNCHANGED
 agent-trace harness; n=50 (deterministic prefix); R in {5,10,20,40}.
 
 ## The three NEW corpora (a-priori features measured BEFORE scoring) — chosen to DISCRIMINATE

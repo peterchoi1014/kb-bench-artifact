@@ -47,7 +47,7 @@ at k=13).
 
 - **Query text:** the cleaned `problem_statement`, truncated to a fixed **2000-character** cap
   (declared here, before any run, to bound prompt size uniformly). No other edit.
-- **Agent:** gpt-4.1 (the internal endpoint `gpt-4.1_2025-04-14`, temperature 0), the FROZEN v2 prompt + descriptive
+- **Agent:** gpt-4.1 (TRAPI `gpt-4.1_2025-04-14`, temperature 0), the FROZEN v2 prompt + descriptive
   NL manifest, the UNCHANGED `agent_llm_regime.py` harness.
 - **Conditions:** `monolithic` vs `sharded:directory`, budgets R ∈ {5, 10, 20, 40}, per corpus.
 - **Metric:** `success_at_budget` = fraction of queries whose gold file the agent OPENs within budget.

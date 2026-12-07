@@ -1,8 +1,8 @@
   Frozen v2 prompt OK: kb-bench-root/results/agent-trace-llm-v2-prompt.txt  sha256=41196e7c48f10ff4…  (reused verbatim; not modified)
-  the internal endpoint backend ready: deployment=Qwen/Qwen3.5-397B-A17B-GPTQ-Int4  served_model=Qwen/Qwen3.5-397B-A17B-GPTQ-Int4 endpoint=<internal-inference-endpoint>  api_version=2025-01-01-preview
+  TRAPI backend ready: deployment=Qwen/Qwen3.5-397B-A17B-GPTQ-Int4  served_model=Qwen/Qwen3.5-397B-A17B-GPTQ-Int4 endpoint=<internal-inference-endpoint>  api_version=2025-01-01-preview
   Probe reply: '\n\nREAD_ROUTER'
 Repo: kubernetes/kubernetes @ 3f7a50f38688
-Model: Qwen/Qwen3.5-397B-A17B-GPTQ-Int4 @ Qwen/Qwen3.5-397B-A17B-GPTQ-Int4  gen={'temperature': 0, 'max_tokens': 1024, 'top_p': None, 'endpoint': '<internal-inference-endpoint>', 'deployment': 'Qwen/Qwen3.5-397B-A17B-GPTQ-Int4', 'api_version': '2025-01-01-preview', 'scope': '<internal-scope>', 'backend': 'internal-endpoint-azure-openai'}
+Model: Qwen/Qwen3.5-397B-A17B-GPTQ-Int4 @ Qwen/Qwen3.5-397B-A17B-GPTQ-Int4  gen={'temperature': 0, 'max_tokens': 1024, 'top_p': None, 'endpoint': '<internal-inference-endpoint>', 'deployment': 'Qwen/Qwen3.5-397B-A17B-GPTQ-Int4', 'api_version': '2025-01-01-preview', 'scope': '<internal-scope>', 'backend': 'trapi-azure-openai'}
 Manifest style: descriptive  Files indexed: 10744  Queries: 30  Modes: monolithic, sharded:directory  R=[10]
 Containers: ['pkg', 'staging/src/k8s.io']  Skip dirs include: vendor
 
@@ -72,4 +72,4 @@ Containers: ['pkg', 'staging/src/k8s.io']  Skip dirs include: vendor
 LLM trace digest: 06fa0ce3f9a8eb3eac7f182939ebf0b34e634920258c208b8542f9ca9eb4332c
 Traces frozen: kb-bench-root/results/agent-trace-capability-curve-Qwen_Qwen3.5-397B-A17B-GPTQ-Int4-kubernetes-traces.jsonl
 Summary: kb-bench-root/results/agent-trace-capability-curve-Qwen_Qwen3.5-397B-A17B-GPTQ-Int4-kubernetes-summary.json
-the internal endpoint stats: {'api_requests': 582, 'retries': 0, 'empty_contents': 0, 'served_model': 'Qwen/Qwen3.5-397B-A17B-GPTQ-Int4'}
+TRAPI stats: {'api_requests': 582, 'retries': 0, 'empty_contents': 0, 'served_model': 'Qwen/Qwen3.5-397B-A17B-GPTQ-Int4'}

@@ -1,0 +1,22 @@
+{
+  "trace_sha256": "bb2adadb22379583504c90dbd0262941003947447a541b8ae31dcce36f511578",
+  "source_repo": "kubernetes/kubernetes",
+  "source_commit": "3f7a50f38688eb332e2a1b013678c6435d539ae6",
+  "source_evidence": "results/RESULTS-agent-trace-kubernetes.md:5-7; results/RESULTS-agent-trace-kubernetes.md:19-27; results/RESULTS-agent-trace-kubernetes.md:47-48; results/RESULTS-agent-trace-kubernetes.md:89; results/agent-trace-kubernetes-gpt-4.1_2025-04-14-summary.json:25-59",
+  "groups": [
+    {
+      "model": "gpt-4.1_2025-04-14",
+      "revision": "gpt-4.1-2025-04-14",
+      "manifest_style": "descriptive",
+      "mode": "monolithic",
+      "budget": 10
+    },
+    {
+      "model": "gpt-4.1_2025-04-14",
+      "revision": "gpt-4.1-2025-04-14",
+      "manifest_style": "descriptive",
+      "mode": "sharded:directory",
+      "budget": 10
+    }
+  ]
+}

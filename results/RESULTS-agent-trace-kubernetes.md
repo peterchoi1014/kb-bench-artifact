@@ -4,7 +4,7 @@
 
 - Corpus: `kubernetes/kubernetes` tag `v1.29.0`, commit `3f7a50f38688eb332e2a1b013678c6435d539ae6`; `vendor/` skipped; directory containers `{pkg, staging/src/k8s.io}`; 10,744 indexed files; K=72 directory shards.
 - Gold: N=30 single-target queries in `kb_bench/gold/codebase_queries_kubernetes.json`, authored blind from the source tree only and frozen alone in commit `2fa042fffc1a` before any k8s scoring/manifest run.
-- Harness: unchanged `kb_bench/agent_bench.py`; frozen v2 prompt sha256 prefix `41196e7c48f10ff4`; manifest style `descriptive`; budget R=10; temperature 0 for the internal endpoint models.
+- Harness: unchanged `kb_bench/agent_bench.py`; frozen v2 prompt sha256 prefix `41196e7c48f10ff4`; manifest style `descriptive`; budget R=10; temperature 0 for TRAPI models.
 - H1: gpt-4.1 directory-sharded success >= 0.60 AND beats BM25-router on same queries by paired exact McNemar p<0.05. PASS iff both conjuncts hold.
 - H2: gpt-4.1 k8s directory-sharded success versus react 0.79 / django 0.96 band. PASS iff >= 0.60.
 - H3: report mean reads-to-commit for directory-sharded vs monolithic and relate to §5.9(i) oracle read-reduction 80.4%. Descriptive only; no PASS/FAIL threshold was pre-registered.
@@ -86,7 +86,7 @@ PY
 - Single-author gold, even though it was blind and frozen before scoring.
 - n=30 is above the pre-registered minimum but still small; Wilson intervals are wide.
 - One public corpus at one pinned tag; directory granularity reuses the prior k8s setting `{pkg, staging/src/k8s.io}` and is not swept here.
-- Temperature 0 is deterministic best-effort for the internal endpoint; no repeated frontier runs were performed.
+- Temperature 0 is deterministic best-effort for TRAPI; no repeated frontier runs were performed.
 - The frozen harness scores a grounded `ANSWER <path>` commit within budget; it does not separately require that the final successful path appeared in an `OPEN_FILE` action. The harness was not changed.
 - Llama-3.1-8B is a prior frozen floor citation, not a fresh k8s run.
 - Same frozen prompt/agent loop acts as the single judge of navigation behavior; no alternate prompt or judge was tried.

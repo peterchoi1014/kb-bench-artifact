@@ -242,12 +242,12 @@ def eval_corpus(repo: Path, gold_path: Path, containers: set[str]) -> dict:
 
 
 # Frontier-agent routing competence — CITED from the agent-trace memos (NOT recomputed here).
-# success@R=10 = the gpt-4.1 (2025-04-14, via the internal endpoint) agent ANSWERs the gold path within a
+# success@R=10 = the gpt-4.1 (2025-04-14, via TRAPI) agent ANSWERs the gold path within a
 # 10-read budget on the DIRECTORY-sharded descriptive manifest.  This is a reach-the-file
 # success rate (subsumes routing), not a route@k, and is shown only for context.
 AGENT_CITED = {
     "facebook/react": {"success_at_R10": 0.786, "mean_reads": "~2.3",
-                       "src": "results/RESULTS-agent-trace-llm-v3-internal-endpoint.md (22/28 @ R=10)"},
+                       "src": "results/RESULTS-agent-trace-llm-v3-trapi.md (22/28 @ R=10)"},
     "django/django": {"success_at_R10": 0.958, "mean_reads": "~2.2",
                       "src": "results/RESULTS-agent-trace-llm-v4-django.md (23/24 @ R=10)"},
 }

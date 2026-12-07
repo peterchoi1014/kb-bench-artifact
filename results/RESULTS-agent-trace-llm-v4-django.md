@@ -1,19 +1,19 @@
-# Experiment 5 (v4) — DIRECTORY-primary CONFIRMATORY agent-trace on a 2nd corpus (django), gpt-4.1 via the internal endpoint
+# Experiment 5 (v4) — DIRECTORY-primary CONFIRMATORY agent-trace on a 2nd corpus (django), gpt-4.1 via TRAPI
 
 **Status: numbers + mechanical per-claim PASS/FAIL only. NO final research verdict — STOPPED for operator (persona) review.**
 
 This is the **v4** run of Experiment 5. It is a **PURE CORPUS SWAP** on the already-audited **v3**
-backend+harness: the agent (frontier `gpt-4.1` (2025-04-14) via the internal endpoint), the **FROZEN v2 system
+backend+harness: the agent (frontier `gpt-4.1` (2025-04-14) via TRAPI), the **FROZEN v2 system
 prompt**, the **descriptive NL manifest**, the env/scorer/`_digest`, the conditions and the metrics
 are all **reused verbatim**. The **only** things that change vs v3 are the **corpus** and its
 already-frozen artifacts: **django/django @ tag 4.2** instead of facebook/react, the **frozen django
 content shards** for the semantic key, and a **new, blind, single-target django gold**. The runner
-(`kb_bench/agent_llm_v4.py`) imports the v3 the internal endpoint backend (`load_backend_trapi`) and the v2 mechanics
+(`kb_bench/agent_llm_v4.py`) imports the v3 TRAPI backend (`load_backend_trapi`) and the v2 mechanics
 (`build_prompt_v2`, `run_llm_episode_v2`, `run_llm_driver_v2`, `MANIFEST_STYLE="descriptive"`)
 **unchanged**; it adds only django corpus defaults. No torch/transformers is imported;
 `agent_bench.py` is untouched and stays torch-free.
 
-**Why v4.** react **v3** (`results/RESULTS-agent-trace-llm-v3-internal-endpoint.md`, commit `88ea962`) found that
+**Why v4.** react **v3** (`results/RESULTS-agent-trace-llm-v3-trapi.md`, commit `88ea962`) found that
 gpt-4.1 reaches the gold file **0.786 @ R=10 on the DIRECTORY-sharded manifest** vs **0.036**
 monolithic vs **0.071** lexical BM25 — a strong end-to-end realization of the read-budget
 architecture. **But** v1/v2/v3 pre-registered their hypotheses on the **SEMANTIC** key (which failed);
@@ -43,7 +43,7 @@ django corpus wiring (a thin wrapper over the v3 backend + v2 mechanics).
 
 | | |
 |---|---|
-| Backend | **Azure-OpenAI via the internal endpoint** (`internal-endpoint-azure-openai`) |
+| Backend | **Azure-OpenAI via TRAPI** (`trapi-azure-openai`) |
 | Endpoint | `<internal-inference-endpoint>` |
 | Deployment (model) | **`gpt-4.1_2025-04-14`** |
 | Served model (reported by API) | `gpt-4.1-2025-04-14` |
@@ -55,7 +55,7 @@ django corpus wiring (a thin wrapper over the v3 backend + v2 mechanics).
 | Corpus | django/django @ tag 4.2 / commit `879e5d587b84…` (2877 files indexed) |
 | Gold | `kb_bench/gold/codebase_queries_django.json` — 24 single-target blind queries (NEW, this run) |
 | **LLM v4 trace digest (this run)** | **`becb6ada119e60b043d83a5a8adbaf5692f6fe5ac8c943546ea7473b366305e7`** (recomputes byte-identically from the frozen JSONL) |
-| Total the internal endpoint calls (official run) | **2155** = 2154 episode chat-completions + 1 connectivity probe; **0 retries**, 0 empty contents |
+| Total TRAPI calls (official run) | **2155** = 2154 episode chat-completions + 1 connectivity probe; **0 retries**, 0 empty contents |
 
 `az account get-access-token --scope <internal-scope>` was verified to succeed before the run.
 
@@ -192,7 +192,7 @@ navigation error (below), not a grounding artifact.
 
 **0.000** — **0 parse failures across all 2154 episode model calls** (288 episodes). gpt-4.1 reliably
 emits one well-formed action line that `parse_action` accepts; the `RETRY_SUFFIX` was never needed.
-**0 the internal endpoint transient errors** (0 retries, 0 empty contents).
+**0 TRAPI transient errors** (0 retries, 0 empty contents).
 
 **Commit rate:** voluntary `ANSWER` emitted in **226/288** episodes (0.785). By mode: monolithic
 **96/96**, directory **93/96**, semantic **37/96**.
@@ -205,7 +205,7 @@ The single greedy-style run is the official result; its harness `_digest` over a
 `EpisodeResult`s is **`becb6ada119e60b043d83a5a8adbaf5692f6fe5ac8c943546ea7473b366305e7`** and
 **recomputes byte-identically from the frozen JSONL** (`results/agent-trace-llm-v4-django-traces.jsonl`).
 
-A 2× re-run of three episodes (separate from the official run; +31 the internal endpoint calls) shows **clean
+A 2× re-run of three episodes (separate from the official run; +31 TRAPI calls) shows **clean
 reproduction on django — including the semantic stall**:
 
 | episode | identical across 2 reps? | notes |
@@ -338,7 +338,7 @@ sharding *margin* at R=10 collapses on django even as the directory *agent* is a
 ## Deviations from the literal instructions (all frozen; none tuned against scores)
 
 - **Separate v4 runner (`kb_bench/agent_llm_v4.py`).** v1/v2/v3 code and all their artifacts are left
-  untouched. v4 imports the v3 the internal endpoint backend (`load_backend_trapi`) and the v2 mechanics
+  untouched. v4 imports the v3 TRAPI backend (`load_backend_trapi`) and the v2 mechanics
   (`build_prompt_v2`, `run_llm_episode_v2`, `run_llm_driver_v2`, `MANIFEST_STYLE`) **unchanged**, and
   sets only django corpus defaults (`--repo`, `--gold`, `--containers django`, `--content-prefix
   django-content-shards`). `agent_bench.py` was already corpus-parametrized (`--repo`,
@@ -351,7 +351,7 @@ sharding *margin* at R=10 collapses on django even as the directory *agent* is a
   `stability_check_v4` that threads `content_prefix`; **v3 is not modified.** (Found and fixed while
   running `--stability`; it does not affect the official sweep, which uses `run_llm_driver_v2`.)
 - **One connectivity probe before the sweep.** A single throwaway `complete()` call confirms
-  deployment/auth (fails fast on 404/auth). Counted in `total the internal endpoint calls` (2155) but not in any
+  deployment/auth (fails fast on 404/auth). Counted in `total TRAPI calls` (2155) but not in any
   episode's `model_calls` (2154).
 - **Transient-error retries.** Bounded exponential backoff on 429/5xx (≤8 retries); 404/auth → hard
   STOP. This run needed **0 retries**.
@@ -360,7 +360,7 @@ sharding *margin* at R=10 collapses on django even as the directory *agent* is a
 
 ## Artifacts
 
-- `kb_bench/agent_llm_v4.py` — django corpus wrapper over the v3 the internal endpoint backend + v2 mechanics
+- `kb_bench/agent_llm_v4.py` — django corpus wrapper over the v3 TRAPI backend + v2 mechanics
   (unchanged); **no torch** added to `agent_bench.py`.
 - `kb_bench/gold/codebase_queries_django.json` — **NEW** blind single-target django gold (24 queries),
   committed alone at `83c1ea3` before any scoring.
@@ -379,7 +379,7 @@ sharding *margin* at R=10 collapses on django even as the directory *agent* is a
 ```bash
 # Env: API backend deps in the kb-bench venv
 VIRTUAL_ENV=~/.venvs/kb-bench uv pip install openai azure-identity
-az account get-access-token --scope <internal-scope>                 # must succeed (the internal endpoint auth)
+az account get-access-token --scope <internal-scope>                 # must succeed (TRAPI auth)
 
 # django pinned @ tag 4.2 (corpus is gitignored; clone once)
 git -C kb_bench/.cache/repos/django rev-parse HEAD                       # 879e5d587b84…
@@ -390,7 +390,7 @@ python3 kb_bench/agent_bench.py --repo kb_bench/.cache/repos/django \
   --content-prefix django-content-shards --manifest-style descriptive \
   --csv kb_bench/data/agent-trace-baseline-descriptive-django.csv        # digest 34854740…
 
-# v4 frontier run via the internal endpoint (best-effort deterministic; ~45 min; ~2155 API calls)
+# v4 frontier run via TRAPI (best-effort deterministic; ~45 min; ~2155 API calls)
 ~/.venvs/kb-bench/bin/python kb_bench/agent_llm_v4.py
 #  -> results/agent-trace-llm-v4-django-traces.jsonl + kb_bench/data/agent-trace-llm-v4.csv
 #     prints LLM v4 trace digest becb6ada…

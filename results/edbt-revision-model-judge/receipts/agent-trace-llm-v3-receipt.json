@@ -1,0 +1,92 @@
+{
+  "trace_sha256": "79a9b24f264eacf44be37d232109b4956a3acbcf3d86da42e31e02e12a03aeb3",
+  "source_repo": "facebook/react",
+  "source_commit": "ad78e251e2f64638a326c038fe130b5ed00a2726",
+  "source_evidence": "results/RESULTS-agent-trace-llm-v3-trapi.md:29; results/RESULTS-agent-trace-llm-v3-trapi.md:45-54; results/RESULTS-agent-trace-llm-v3-trapi.md:63-66; results/RESULTS-agent-trace-llm-v3-trapi.md:196-198; results/RESULTS-agent-trace-llm-v3-trapi.md:319",
+  "groups": [
+    {
+      "model": "gpt-4.1_2025-04-14",
+      "revision": "gpt-4.1-2025-04-14",
+      "manifest_style": "descriptive",
+      "mode": "monolithic",
+      "budget": 5
+    },
+    {
+      "model": "gpt-4.1_2025-04-14",
+      "revision": "gpt-4.1-2025-04-14",
+      "manifest_style": "descriptive",
+      "mode": "monolithic",
+      "budget": 10
+    },
+    {
+      "model": "gpt-4.1_2025-04-14",
+      "revision": "gpt-4.1-2025-04-14",
+      "manifest_style": "descriptive",
+      "mode": "monolithic",
+      "budget": 20
+    },
+    {
+      "model": "gpt-4.1_2025-04-14",
+      "revision": "gpt-4.1-2025-04-14",
+      "manifest_style": "descriptive",
+      "mode": "monolithic",
+      "budget": 40
+    },
+    {
+      "model": "gpt-4.1_2025-04-14",
+      "revision": "gpt-4.1-2025-04-14",
+      "manifest_style": "descriptive",
+      "mode": "sharded:directory",
+      "budget": 5
+    },
+    {
+      "model": "gpt-4.1_2025-04-14",
+      "revision": "gpt-4.1-2025-04-14",
+      "manifest_style": "descriptive",
+      "mode": "sharded:directory",
+      "budget": 10
+    },
+    {
+      "model": "gpt-4.1_2025-04-14",
+      "revision": "gpt-4.1-2025-04-14",
+      "manifest_style": "descriptive",
+      "mode": "sharded:directory",
+      "budget": 20
+    },
+    {
+      "model": "gpt-4.1_2025-04-14",
+      "revision": "gpt-4.1-2025-04-14",
+      "manifest_style": "descriptive",
+      "mode": "sharded:directory",
+      "budget": 40
+    },
+    {
+      "model": "gpt-4.1_2025-04-14",
+      "revision": "gpt-4.1-2025-04-14",
+      "manifest_style": "descriptive",
+      "mode": "sharded:semantic",
+      "budget": 5
+    },
+    {
+      "model": "gpt-4.1_2025-04-14",
+      "revision": "gpt-4.1-2025-04-14",
+      "manifest_style": "descriptive",
+      "mode": "sharded:semantic",
+      "budget": 10
+    },
+    {
+      "model": "gpt-4.1_2025-04-14",
+      "revision": "gpt-4.1-2025-04-14",
+      "manifest_style": "descriptive",
+      "mode": "sharded:semantic",
+      "budget": 20
+    },
+    {
+      "model": "gpt-4.1_2025-04-14",
+      "revision": "gpt-4.1-2025-04-14",
+      "manifest_style": "descriptive",
+      "mode": "sharded:semantic",
+      "budget": 40
+    }
+  ]
+}

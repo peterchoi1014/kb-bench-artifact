@@ -40,7 +40,7 @@ every condition and the lexical BM25 router stays low.
 
 The 8B comparator is **v2** (descriptive-NL-manifest run); **v3** is the *same* harness with the
 model swapped to gpt-4.1, so v2/v3 are apples-to-apples (`RESULTS-agent-trace-llm-v2.md`,
-`RESULTS-agent-trace-llm-v3-internal-endpoint.md`). Llama-3.1-8B was never run on django, so its django bars are
+`RESULTS-agent-trace-llm-v3-trapi.md`). Llama-3.1-8B was never run on django, so its django bars are
 drawn as `n/a` (not 0).
 
 **Exact values plotted (success@budget, R=10):**

@@ -1,41 +1,34 @@
-# Labeler instructions — read-budget code-gold second-labeling
+# File selection instructions
 
-Thank you for helping validate a research benchmark. Your job: for each query, name the **one
-file** in the codebase that best answers it. This is a blind task — please do **not** look at any
-answer key, retriever output, or discuss with the original author while labeling.
+For each query, choose the source file or set of source files that best answers
+it. The worksheets cover React, Django, Kubernetes, GitHub Docs, and HugoDocs.
+`SOURCES.md` links to the repository trees at the exact snapshots to use.
 
-## What you get
-- One worksheet CSV: either `react-queries.csv` (28 queries) or `django-queries.csv` (24 queries).
-- The codebase to browse (see "Where to look" below).
+1. Open a worksheet in a spreadsheet or CSV editor. Read the query and browse
+   the matching source tree at the listed commit. Ordinary source browsing and
+   file/text search within the snapshot are fine. For GitHub Docs and HugoDocs,
+   select the English documentation source files.
+2. In single-target worksheets (filenames without `-multitarget-`), put the one best file in
+   `answer_file_path`. If several seem plausible, choose the most direct answer.
+3. In `*-multitarget-queries.csv` worksheets, select the files
+   that together answer the query. There is no prescribed number of files.
+   One file is a valid judgment if it suffices. Include files that provide distinct parts of
+   the answer; leave out incidental references and redundant alternatives.
+   Put the paths in the same `answer_file_path` cell, separated by semicolons.
+   Order does not matter.
+4. Use paths relative to the repository root, with the exact spelling and case
+   shown in the tree. Format examples: `some/dir/file.ext` for one path and
+   `some/dir/first.ext; other/dir/second.ext` for a set. Use forward slashes.
+   Leave off leading slashes, URLs, line numbers, and fragments.
+5. If no file in the pinned snapshot answers a query, enter `NO_RELEVANT_FILE`
+   and explain that judgment in `notes`. This is a completed judgment, distinct
+   from an unanswered blank.
+6. Fill every row. Use `notes` to flag uncertainty, near-ties, or ambiguity.
+   If you cannot complete a worksheet, tell the coordinator which rows remain
+   and why. Leave the IDs, queries, and header unchanged.
 
-## What to do
-1. Open the worksheet in any spreadsheet editor (Excel, Google Sheets, LibreOffice).
-2. For each row, read the `query`. Decide which **single file** in the codebase best answers it —
-   the file you would open first to satisfy that query, judged by topic and intent.
-3. Put that file's **repository-relative path** in the `answer_file_path` column. Examples:
-   - react: `packages/react-reconciler/src/ReactFiberWorkLoop.js`
-   - django: `django/db/models/query.py`
-   (Use the path exactly as it appears in the repo — forward slashes, no leading `/`, no URL.)
-4. If a query feels genuinely ambiguous or you picked among near-ties, jot a short note in the
-   `notes` column (optional but helpful for adjudication).
-5. Fill **every** row. If you truly cannot decide, put your best single guess and flag it in `notes`.
-6. Save the file keeping the **same columns**. Name it with your initials, e.g.
-   `react-queries-<yourinitials>.csv`.
+Work independently. Use the query and pinned source tree only. Avoid existing
+answer keys, benchmark results, automated answer suggestions, and discussions
+with the benchmark authors or anyone else labeling these queries.
 
-## Where to look (browse at the pinned commit)
-Browse the source read-only. Do not run retrieval tools; judge by reading the tree + files.
-- **react** — `facebook/react` at commit `ad78e251e2f64638a326c038fe130b5ed00a2726`
-  GitHub: https://github.com/facebook/react/tree/ad78e251e2f64638a326c038fe130b5ed00a2726
-- **django** — `django/django` at commit `879e5d587b84e6fc961829611999431778eb9f6a` (tag 4.2)
-  GitHub: https://github.com/django/django/tree/879e5d587b84e6fc961829611999431778eb9f6a
-
-Tip: GitHub's `t` file-finder (press `t` on the repo page) lets you search paths by keyword.
-
-## Rules
-- **One** file path per query (the single best answer).
-- Judge by **topic/intent**, not by guessing what a tool would return.
-- Do **not** consult the benchmark's gold answers or the original author's labels.
-- Independent work only — if a second labeler is also doing this, don't compare notes until both
-  are done.
-
-That's it. Return your saved CSV to the experimenter.
+Save and return the completed worksheets as UTF-8 CSVs with the same columns.

@@ -8,21 +8,21 @@ Parallel run: backend=reasoning deployment=gpt-5_2025-08-07 workers=8 corpus=rea
   Frozen v2 prompt OK: kb-bench-root/results/agent-trace-llm-v2-prompt.txt  sha256=41196e7c48f10ff4…  (reused verbatim; not modified)
   Frozen v2 prompt OK: kb-bench-root/results/agent-trace-llm-v2-prompt.txt  sha256=41196e7c48f10ff4…  (reused verbatim; not modified)
   Frozen v2 prompt OK: kb-bench-root/results/agent-trace-llm-v2-prompt.txt  sha256=41196e7c48f10ff4…  (reused verbatim; not modified)
-  the internal endpoint reasoning backend ready: deployment=gpt-5_2025-08-07 served_model=gpt-5-2025-08-07 endpoint=<internal-inference-endpoint> api_version=2025-01-01-preview max_completion_tokens=4096
+  TRAPI reasoning backend ready: deployment=gpt-5_2025-08-07 served_model=gpt-5-2025-08-07 endpoint=<internal-inference-endpoint> api_version=2025-01-01-preview max_completion_tokens=4096
   Probe reply: 'READ_ROUTER'
-  the internal endpoint reasoning backend ready: deployment=gpt-5_2025-08-07 served_model=gpt-5-2025-08-07 endpoint=<internal-inference-endpoint> api_version=2025-01-01-preview max_completion_tokens=4096
+  TRAPI reasoning backend ready: deployment=gpt-5_2025-08-07 served_model=gpt-5-2025-08-07 endpoint=<internal-inference-endpoint> api_version=2025-01-01-preview max_completion_tokens=4096
   Probe reply: 'READ_ROUTER'
-  the internal endpoint reasoning backend ready: deployment=gpt-5_2025-08-07 served_model=gpt-5-2025-08-07 endpoint=<internal-inference-endpoint> api_version=2025-01-01-preview max_completion_tokens=4096
+  TRAPI reasoning backend ready: deployment=gpt-5_2025-08-07 served_model=gpt-5-2025-08-07 endpoint=<internal-inference-endpoint> api_version=2025-01-01-preview max_completion_tokens=4096
   Probe reply: 'READ_ROUTER'
-  the internal endpoint reasoning backend ready: deployment=gpt-5_2025-08-07 served_model=gpt-5-2025-08-07 endpoint=<internal-inference-endpoint> api_version=2025-01-01-preview max_completion_tokens=4096
+  TRAPI reasoning backend ready: deployment=gpt-5_2025-08-07 served_model=gpt-5-2025-08-07 endpoint=<internal-inference-endpoint> api_version=2025-01-01-preview max_completion_tokens=4096
   Probe reply: 'READ_ROUTER'
-  the internal endpoint reasoning backend ready: deployment=gpt-5_2025-08-07 served_model=gpt-5-2025-08-07 endpoint=<internal-inference-endpoint> api_version=2025-01-01-preview max_completion_tokens=4096
+  TRAPI reasoning backend ready: deployment=gpt-5_2025-08-07 served_model=gpt-5-2025-08-07 endpoint=<internal-inference-endpoint> api_version=2025-01-01-preview max_completion_tokens=4096
   Probe reply: 'READ_ROUTER'
-  the internal endpoint reasoning backend ready: deployment=gpt-5_2025-08-07 served_model=gpt-5-2025-08-07 endpoint=<internal-inference-endpoint> api_version=2025-01-01-preview max_completion_tokens=4096
+  TRAPI reasoning backend ready: deployment=gpt-5_2025-08-07 served_model=gpt-5-2025-08-07 endpoint=<internal-inference-endpoint> api_version=2025-01-01-preview max_completion_tokens=4096
   Probe reply: 'READ_ROUTER'
-  the internal endpoint reasoning backend ready: deployment=gpt-5_2025-08-07 served_model=gpt-5-2025-08-07 endpoint=<internal-inference-endpoint> api_version=2025-01-01-preview max_completion_tokens=4096
+  TRAPI reasoning backend ready: deployment=gpt-5_2025-08-07 served_model=gpt-5-2025-08-07 endpoint=<internal-inference-endpoint> api_version=2025-01-01-preview max_completion_tokens=4096
   Probe reply: 'READ_ROUTER'
-  the internal endpoint reasoning backend ready: deployment=gpt-5_2025-08-07 served_model=gpt-5-2025-08-07 endpoint=<internal-inference-endpoint> api_version=2025-01-01-preview max_completion_tokens=4096
+  TRAPI reasoning backend ready: deployment=gpt-5_2025-08-07 served_model=gpt-5-2025-08-07 endpoint=<internal-inference-endpoint> api_version=2025-01-01-preview max_completion_tokens=4096
   Probe reply: 'READ_ROUTER'
   [  1/168] run=1 monolithic         R=10  cb-06   succ=0 reads=8   pf=0 calls=9 ans=packages/react-reconciler/src/ReactFiberBeginWor (102s)
   [  2/168] run=1 monolithic         R=10  cb-02   succ=0 reads=10  pf=0 calls=11 ans=packages/react-reconciler/src/ReactFiberHooks.ne (117s)
@@ -196,4 +196,4 @@ Parallel run: backend=reasoning deployment=gpt-5_2025-08-07 workers=8 corpus=rea
 Run digests: [{'run_index': 1, 'digest': 'fd4a761b281a7963b63637c9a619d642f4e093555e8ba4ca6f3389eed8eaf0ba'}, {'run_index': 2, 'digest': '57715274353b337ea737ca295217d5f6273eb297e5229cf822086ceb64bbc5af'}, {'run_index': 3, 'digest': '3d1af407446b0b5502ebb1cb9a0bbc8b442bf909c80e8dc67f6c0073f46f8cae'}]
 Traces frozen: kb-bench-root/results/agent-trace-capability-curve-gpt-5_2025-08-07-react-traces.jsonl
 Summary: kb-bench-root/results/agent-trace-capability-curve-gpt-5_2025-08-07-react-summary.json
-the internal endpoint stats: {'api_requests': 1123, 'retries': 0, 'empty_contents': 0, 'served_models': ['gpt-5-2025-08-07'], 'worker_count': 8}
+TRAPI stats: {'api_requests': 1123, 'retries': 0, 'empty_contents': 0, 'served_models': ['gpt-5-2025-08-07'], 'worker_count': 8}

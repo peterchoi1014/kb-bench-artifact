@@ -1,8 +1,8 @@
   Frozen v2 prompt OK: kb-bench-root/results/agent-trace-llm-v2-prompt.txt  sha256=41196e7c48f10ff4…  (reused verbatim; not modified)
-  the internal endpoint backend ready: deployment=Qwen/Qwen3.5-122B-A10B  served_model=Qwen/Qwen3.5-122B-A10B endpoint=<internal-inference-endpoint>  api_version=2025-01-01-preview
+  TRAPI backend ready: deployment=Qwen/Qwen3.5-122B-A10B  served_model=Qwen/Qwen3.5-122B-A10B endpoint=<internal-inference-endpoint>  api_version=2025-01-01-preview
   Probe reply: '\n\nREAD_ROUTER'
 Repo: django/django @ 879e5d587b84
-Model: Qwen/Qwen3.5-122B-A10B @ Qwen/Qwen3.5-122B-A10B  gen={'temperature': 0, 'max_tokens': 1024, 'top_p': None, 'endpoint': '<internal-inference-endpoint>', 'deployment': 'Qwen/Qwen3.5-122B-A10B', 'api_version': '2025-01-01-preview', 'scope': '<internal-scope>', 'backend': 'internal-endpoint-azure-openai'}
+Model: Qwen/Qwen3.5-122B-A10B @ Qwen/Qwen3.5-122B-A10B  gen={'temperature': 0, 'max_tokens': 1024, 'top_p': None, 'endpoint': '<internal-inference-endpoint>', 'deployment': 'Qwen/Qwen3.5-122B-A10B', 'api_version': '2025-01-01-preview', 'scope': '<internal-scope>', 'backend': 'trapi-azure-openai'}
 Manifest style: descriptive  Files indexed: 2877   Queries: 24   Modes: monolithic, sharded:directory   Budget sweep R: [10]
 
   [  1/48] monolithic         R=10  dj-01  succ=1 reads=10  pf=0 calls=11 ans=django/urls/resolvers.py  (50s)
@@ -58,5 +58,5 @@ LLM v2 trace digest (sha256 over all episodes): 684d45bb7b3ee14e40474a4fe1904fb2
 Traces frozen: kb-bench-root/results/agent-trace-capability-curve-Qwen_Qwen3.5-122B-A10B-django-traces.jsonl
 Per-condition CSV: kb-bench-root/kb_bench/data/agent-trace-capability-curve-Qwen_Qwen3.5-122B-A10B-django.csv
 
-the internal endpoint request stats: total_api_requests=325 retries=0 empty_contents=0 served_model=Qwen/Qwen3.5-122B-A10B
+TRAPI request stats: total_api_requests=325 retries=0 empty_contents=0 served_model=Qwen/Qwen3.5-122B-A10B
 Episode model_calls (logical, from runner): 324

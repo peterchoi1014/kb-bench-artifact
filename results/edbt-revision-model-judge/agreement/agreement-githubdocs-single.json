@@ -1,0 +1,339 @@
+{
+  "corpus": "githubdocs",
+  "query_set": "single",
+  "source_commit": "6bbac12f692331057f64881bba6232c15e1e1fe8",
+  "annotator_kind": "model-judge",
+  "model_judge_a_vs_author": {
+    "n_queries": 24,
+    "exact_matches": 23,
+    "exact_set_agreement": 0.9583333333333334,
+    "exact_set_ci95": [
+      0.7975819352134406,
+      0.9926065438344942
+    ],
+    "mean_jaccard": 0.9583333333333334,
+    "left_path_count": 24,
+    "right_path_count": 24,
+    "intersection_count": 23,
+    "queries": [
+      {
+        "id": "gd-01",
+        "left_paths": [
+          "content/actions/get-started/quickstart.md"
+        ],
+        "right_paths": [
+          "content/actions/get-started/quickstart.md"
+        ],
+        "intersection_count": 1,
+        "union_count": 1,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "gd-02",
+        "left_paths": [
+          "content/actions/reference/workflows-and-actions/workflow-syntax.md"
+        ],
+        "right_paths": [
+          "content/actions/reference/workflows-and-actions/workflow-syntax.md"
+        ],
+        "intersection_count": 1,
+        "union_count": 1,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "gd-03",
+        "left_paths": [
+          "content/actions/reference/workflows-and-actions/dependency-caching.md"
+        ],
+        "right_paths": [
+          "content/actions/concepts/workflows-and-actions/dependency-caching.md"
+        ],
+        "intersection_count": 0,
+        "union_count": 2,
+        "exact": false,
+        "jaccard": 0.0
+      },
+      {
+        "id": "gd-04",
+        "left_paths": [
+          "content/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-cloud-providers.md"
+        ],
+        "right_paths": [
+          "content/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-cloud-providers.md"
+        ],
+        "intersection_count": 1,
+        "union_count": 1,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "gd-05",
+        "left_paths": [
+          "content/code-security/getting-started/quickstart-for-securing-your-repository.md"
+        ],
+        "right_paths": [
+          "content/code-security/getting-started/quickstart-for-securing-your-repository.md"
+        ],
+        "intersection_count": 1,
+        "union_count": 1,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "gd-06",
+        "left_paths": [
+          "content/code-security/concepts/secret-security/secret-scanning.md"
+        ],
+        "right_paths": [
+          "content/code-security/concepts/secret-security/secret-scanning.md"
+        ],
+        "intersection_count": 1,
+        "union_count": 1,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "gd-07",
+        "left_paths": [
+          "content/code-security/concepts/supply-chain-security/dependabot-version-updates.md"
+        ],
+        "right_paths": [
+          "content/code-security/concepts/supply-chain-security/dependabot-version-updates.md"
+        ],
+        "intersection_count": 1,
+        "union_count": 1,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "gd-08",
+        "left_paths": [
+          "content/code-security/concepts/code-scanning/codeql/custom-queries.md"
+        ],
+        "right_paths": [
+          "content/code-security/concepts/code-scanning/codeql/custom-queries.md"
+        ],
+        "intersection_count": 1,
+        "union_count": 1,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "gd-09",
+        "left_paths": [
+          "content/copilot/concepts/agents/cloud-agent/about-cloud-agent.md"
+        ],
+        "right_paths": [
+          "content/copilot/concepts/agents/cloud-agent/about-cloud-agent.md"
+        ],
+        "intersection_count": 1,
+        "union_count": 1,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "gd-10",
+        "left_paths": [
+          "content/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli.md"
+        ],
+        "right_paths": [
+          "content/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli.md"
+        ],
+        "intersection_count": 1,
+        "union_count": 1,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "gd-11",
+        "left_paths": [
+          "content/apps/creating-github-apps/registering-a-github-app/registering-a-github-app.md"
+        ],
+        "right_paths": [
+          "content/apps/creating-github-apps/registering-a-github-app/registering-a-github-app.md"
+        ],
+        "intersection_count": 1,
+        "union_count": 1,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "gd-12",
+        "left_paths": [
+          "content/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-json-web-token-jwt-for-a-github-app.md"
+        ],
+        "right_paths": [
+          "content/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-json-web-token-jwt-for-a-github-app.md"
+        ],
+        "intersection_count": 1,
+        "union_count": 1,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "gd-13",
+        "left_paths": [
+          "content/rest/using-the-rest-api/rate-limits-for-the-rest-api.md"
+        ],
+        "right_paths": [
+          "content/rest/using-the-rest-api/rate-limits-for-the-rest-api.md"
+        ],
+        "intersection_count": 1,
+        "union_count": 1,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "gd-14",
+        "left_paths": [
+          "content/graphql/guides/using-pagination-in-the-graphql-api.md"
+        ],
+        "right_paths": [
+          "content/graphql/guides/using-pagination-in-the-graphql-api.md"
+        ],
+        "intersection_count": 1,
+        "union_count": 1,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "gd-15",
+        "left_paths": [
+          "content/webhooks/using-webhooks/validating-webhook-deliveries.md"
+        ],
+        "right_paths": [
+          "content/webhooks/using-webhooks/validating-webhook-deliveries.md"
+        ],
+        "intersection_count": 1,
+        "union_count": 1,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "gd-16",
+        "left_paths": [
+          "content/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent.md"
+        ],
+        "right_paths": [
+          "content/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent.md"
+        ],
+        "intersection_count": 1,
+        "union_count": 1,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "gd-17",
+        "left_paths": [
+          "content/authentication/securing-your-account-with-two-factor-authentication-2fa/recovering-your-account-if-you-lose-your-2fa-credentials.md"
+        ],
+        "right_paths": [
+          "content/authentication/securing-your-account-with-two-factor-authentication-2fa/recovering-your-account-if-you-lose-your-2fa-credentials.md"
+        ],
+        "intersection_count": 1,
+        "union_count": 1,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "gd-18",
+        "left_paths": [
+          "content/authentication/managing-commit-signature-verification/signing-commits.md"
+        ],
+        "right_paths": [
+          "content/authentication/managing-commit-signature-verification/signing-commits.md"
+        ],
+        "intersection_count": 1,
+        "union_count": 1,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "gd-19",
+        "left_paths": [
+          "content/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/managing-a-branch-protection-rule.md"
+        ],
+        "right_paths": [
+          "content/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/managing-a-branch-protection-rule.md"
+        ],
+        "intersection_count": 1,
+        "union_count": 1,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "gd-20",
+        "left_paths": [
+          "content/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/creating-rulesets-for-a-repository.md"
+        ],
+        "right_paths": [
+          "content/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/creating-rulesets-for-a-repository.md"
+        ],
+        "intersection_count": 1,
+        "union_count": 1,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "gd-21",
+        "left_paths": [
+          "content/issues/using-labels-and-milestones-to-track-work/managing-labels.md"
+        ],
+        "right_paths": [
+          "content/issues/using-labels-and-milestones-to-track-work/managing-labels.md"
+        ],
+        "intersection_count": 1,
+        "union_count": 1,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "gd-22",
+        "left_paths": [
+          "content/discussions/managing-discussions-for-your-community/creating-discussion-category-forms.md"
+        ],
+        "right_paths": [
+          "content/discussions/managing-discussions-for-your-community/creating-discussion-category-forms.md"
+        ],
+        "intersection_count": 1,
+        "union_count": 1,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "gd-23",
+        "left_paths": [
+          "content/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site.md"
+        ],
+        "right_paths": [
+          "content/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site.md"
+        ],
+        "intersection_count": 1,
+        "union_count": 1,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "gd-24",
+        "left_paths": [
+          "content/packages/working-with-a-github-packages-registry/working-with-the-container-registry.md"
+        ],
+        "right_paths": [
+          "content/packages/working-with-a-github-packages-registry/working-with-the-container-registry.md"
+        ],
+        "intersection_count": 1,
+        "union_count": 1,
+        "exact": true,
+        "jaccard": 1.0
+      }
+    ],
+    "disagreement_ids": [
+      "gd-03"
+    ],
+    "micro_precision": 0.9583333333333334,
+    "micro_recall": 0.9583333333333334
+  },
+  "model_judge_pair_agreement": null
+}

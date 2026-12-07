@@ -4,7 +4,7 @@
 Threat defended: "single-author gold". The code gold (`gold/codebase_queries.json` react @
 ad78e251…, `gold/codebase_queries_django.json` django @ 4.2) was authored by one person reading
 source only. A reviewer may worry the relevance labels are idiosyncratic. This runner asks an
-INDEPENDENT frontier judge (gpt-4.1 via the internal endpoint) to re-label relevance BLIND — it never sees the
+INDEPENDENT frontier judge (gpt-4.1 via TRAPI) to re-label relevance BLIND — it never sees the
 gold — and measures agreement with the self-authored gold. High agreement / Cohen's κ ≥ ~0.6
 supports gold reliability; disagreements are INSPECTED, not assumed wrong.
 
@@ -33,10 +33,10 @@ Metrics (per corpus + pooled)
     resampling over queries) are attached to BOTH agreement and κ.
   * Confusion examples where judge ≠ gold are recorded for inspection.
 
-Privacy: this uses ONLY the PUBLIC code corpora (react/django) with the internal endpoint. NO vault content is
+Privacy: this uses ONLY the PUBLIC code corpora (react/django) with TRAPI. NO vault content is
 ever sent anywhere. (Part 4c is the LOCAL vault expansion; it makes no external calls.)
 
-the internal endpoint config (same VERIFIED deployment as agent_llm_v3.py):
+TRAPI config (same VERIFIED deployment as agent_llm_v3.py):
   endpoint <internal-inference-endpoint>  deployment gpt-4.1_2025-04-14
   scope <internal-scope>  api_version 2025-01-01-preview  AzureCliCredential bearer token,
   temperature=0 (deterministic best-effort).
@@ -71,7 +71,7 @@ from codebase_bench import DEFAULT_CONTAINERS, load_repo, to_docs  # noqa: E402
 from stats import bootstrap_ci  # noqa: E402
 
 # --------------------------------------------------------------------------------------
-# VERIFIED the internal endpoint config — FROZEN defaults (same deployment agent_llm_v3.py uses live).
+# VERIFIED TRAPI config — FROZEN defaults (same deployment agent_llm_v3.py uses live).
 # --------------------------------------------------------------------------------------
 TRAPI_ENDPOINT = "<internal-inference-endpoint>"
 TRAPI_DEPLOYMENT = "gpt-4.1_2025-04-14"
@@ -214,7 +214,7 @@ def cohen_kappa(items: list[dict]) -> float:
 
 
 # --------------------------------------------------------------------------------------
-# the internal endpoint backend: complete(system, user) -> text. Mirrors agent_llm_v3.load_backend_trapi.
+# TRAPI backend: complete(system, user) -> text. Mirrors agent_llm_v3.load_backend_trapi.
 # --------------------------------------------------------------------------------------
 
 def load_backend(endpoint: str = TRAPI_ENDPOINT, deployment: str = TRAPI_DEPLOYMENT,
@@ -254,11 +254,11 @@ def load_backend(endpoint: str = TRAPI_ENDPOINT, deployment: str = TRAPI_DEPLOYM
                 return content
             except (NotFoundError,) as e:
                 raise SystemExit(
-                    f"the internal endpoint deployment '{deployment}' at {endpoint} returned 404 — STOP "
+                    f"TRAPI deployment '{deployment}' at {endpoint} returned 404 — STOP "
                     f"(do NOT switch model/endpoint without saying so) [{e}]")
             except (AuthenticationError, PermissionDeniedError) as e:
                 raise SystemExit(
-                    f"the internal endpoint auth failed for scope '{scope}' — STOP "
+                    f"TRAPI auth failed for scope '{scope}' — STOP "
                     f"(run `az account get-access-token --scope {scope}` first) [{e}]")
             except transient as e:
                 last_err = e
@@ -275,8 +275,8 @@ def load_backend(endpoint: str = TRAPI_ENDPOINT, deployment: str = TRAPI_DEPLOYM
                         break
                     time.sleep(min(BACKOFF_CAP_S, 2.0 ** attempt) + _random.uniform(0, 0.5))
                 else:
-                    raise SystemExit(f"the internal endpoint non-retryable API error (status={code}) — STOP [{e}]")
-        raise SystemExit(f"the internal endpoint transient errors exhausted {MAX_API_RETRIES} retries — STOP [{last_err}]")
+                    raise SystemExit(f"TRAPI non-retryable API error (status={code}) — STOP [{e}]")
+        raise SystemExit(f"TRAPI transient errors exhausted {MAX_API_RETRIES} retries — STOP [{last_err}]")
 
     return complete, stats
 
@@ -439,7 +439,7 @@ def self_test() -> int:
 
 def main(argv: list) -> int:
     ap = argparse.ArgumentParser(description="roadmap #4a — independent LLM second labeler on the "
-                                             "public code gold (the internal endpoint gpt-4.1, blind).")
+                                             "public code gold (TRAPI gpt-4.1, blind).")
     ap.add_argument("--react-repo", default=str(HERE / ".cache/repos/react"))
     ap.add_argument("--django-repo", default=str(HERE / ".cache/repos/django"))
     ap.add_argument("--react-gold", default=str(HERE / "gold/codebase_queries.json"))
@@ -467,7 +467,7 @@ def main(argv: list) -> int:
     complete, stats = load_backend(endpoint=args.endpoint, deployment=args.deployment,
                                    scope=args.scope, api_version=args.api_version)
     probe = complete("Reply with the single token OK and nothing else.", "PROBE")
-    print(f"  the internal endpoint backend ready: deployment={args.deployment} served_model={stats['served_model']} "
+    print(f"  TRAPI backend ready: deployment={args.deployment} served_model={stats['served_model']} "
           f"endpoint={args.endpoint}")
     print(f"  Probe reply: {probe!r}\n")
 
@@ -485,7 +485,7 @@ def main(argv: list) -> int:
         pick = parse_pick(resp, cands)
         print(f"\nSMOKE {q['id']}: gold={q['relevant'][0]}  raw={resp!r}  pick={pick}  "
               f"agree={pick == q['relevant'][0]}")
-        print(f"the internal endpoint stats: {stats}")
+        print(f"TRAPI stats: {stats}")
         return 0
 
     react = run_corpus("react", Path(args.react_repo).expanduser().resolve(),
@@ -524,7 +524,7 @@ def main(argv: list) -> int:
 
     print(f"\nTRAPI request stats: total_api_requests={stats['api_requests']} "
           f"(incl. 1 probe + retries={stats['retries']})  served_model={stats['served_model']}")
-    print("PRIVACY: only public react/django code sent to the internal endpoint; NO vault content. STOP for operator review.")
+    print("PRIVACY: only public react/django code sent to TRAPI; NO vault content. STOP for operator review.")
     return 0
 
 

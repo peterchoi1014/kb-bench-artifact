@@ -8,7 +8,7 @@
 >
 > Companion to `RESULTS-codebase-generalization.md` (the directory-sharded read-budget harness),
 > `RESULTS-second-repo-generalization.md` (the ordinal routing-tax predictor across shard *keys*),
-> and the agent-trace memos `RESULTS-agent-trace-llm-v3-internal-endpoint.md` (react) /
+> and the agent-trace memos `RESULTS-agent-trace-llm-v3-trapi.md` (react) /
 > `RESULTS-agent-trace-llm-v4-django.md` (django, frontier `gpt-4.1`).
 >
 > **Reproduce:**
@@ -97,8 +97,8 @@ Oracle = 1.0 by construction.
 | **Oracle** | **1.000** | **1.000** |
 | agent `gpt-4.1` (cited, context) | — | — |
 
-> agent context: gpt-4.1 (2025-04-14, the internal endpoint) **directory** success@R=10 = **0.786** (22/28) at
-> **~2.3 reads** — `RESULTS-agent-trace-llm-v3-internal-endpoint.md`. This is a *reach-the-gold-file-within-
+> agent context: gpt-4.1 (2025-04-14, TRAPI) **directory** success@R=10 = **0.786** (22/28) at
+> **~2.3 reads** — `RESULTS-agent-trace-llm-v3-trapi.md`. This is a *reach-the-gold-file-within-
 > budget* success rate (it subsumes routing), **not** a route@k, shown only for context.
 
 ### django — django/django @ `879e5d587b84` (tag 4.2; 2 877 files · 24 dir shards · 24 queries)
@@ -111,7 +111,7 @@ Oracle = 1.0 by construction.
 | **Oracle** | **1.000** | **1.000** |
 | agent `gpt-4.1` (cited, context) | — | — |
 
-> agent context: gpt-4.1 (2025-04-14, the internal endpoint) **directory** success@R=10 = **0.958** (23/24) at
+> agent context: gpt-4.1 (2025-04-14, TRAPI) **directory** success@R=10 = **0.958** (23/24) at
 > **~2.2 reads** — `RESULTS-agent-trace-llm-v4-django.md`. Same caveat: reach-the-file success,
 > not route@k.
 

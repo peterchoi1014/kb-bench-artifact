@@ -8,7 +8,7 @@ Goal: test the missing end-to-end baseline T2-C: whether embedding-free sharded-
 
 Frozen inputs and conditions:
 - Corpora: react (`kb_bench/gold/codebase_queries.json`, n=28) and django (`kb_bench/gold/codebase_queries_django.json`, n=24).
-- Frontier agent: `gpt-4.1_2025-04-14` via the internal endpoint, temperature 0, frozen v2 prompt sha256 `41196e7c48f10ff4d855d86c84ad646a25c97c9c44d30632867fa95f717b5a0b`.
+- Frontier agent: `gpt-4.1_2025-04-14` via TRAPI, temperature 0, frozen v2 prompt sha256 `41196e7c48f10ff4d855d86c84ad646a25c97c9c44d30632867fa95f717b5a0b`.
 - Success bit: unchanged harness criterion — grounded `ANSWER` of the gold path within budget.
 - Budgets: B in `{2,3,5,10}` reads.
 - Sharded-manifest regime: directory-sharded agent. B=5/10 reuse frozen §5.10 traces; B=2/3 were rerun only because those budgets were absent from the frozen sweep.
@@ -116,7 +116,7 @@ sha256sum results/agent-trace-llm-v2-prompt.txt
 ~/.venvs/finetune/bin/python kb_bench/dense_rag_agent.py --corpus react --build-rankings
 ~/.venvs/finetune/bin/python kb_bench/dense_rag_agent.py --corpus django --build-rankings
 
-# Dense-RAG agent scoring via the internal endpoint
+# Dense-RAG agent scoring via TRAPI
 ~/.venvs/kb-bench/bin/python kb_bench/dense_rag_agent.py --corpus react --score
 ~/.venvs/kb-bench/bin/python kb_bench/dense_rag_agent.py --corpus django --score
 

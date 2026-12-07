@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""agent_llm_v3.py — v3 FRONTIER backend (Azure-OpenAI via the internal endpoint) + runner for the agent-trace
+"""agent_llm_v3.py — v3 FRONTIER backend (Azure-OpenAI via TRAPI) + runner for the agent-trace
 harness (exp 5). This is a PURE MODEL SWAP on the already-audited v2 harness.
 
 v2 (`agent_llm_v2.py`, commit 9d33cd8) ran GREEDY meta-llama/Llama-3.1-8B-Instruct on the FIXED
@@ -28,7 +28,7 @@ Pre-registered claims (UNCHANGED from v1/v2; report each PASS/FAIL @ R=10; NO co
   H2 LLM > lexical  : LLM success sharded:semantic > 0.071   (the content-indexed BM25 value)
   H3 semantic ≥ dir : LLM success sharded:semantic ≥ sharded:directory
 
-VERIFIED the internal endpoint config (confirmed working live; NOT to be switched without saying so):
+VERIFIED TRAPI config (confirmed working live; NOT to be switched without saying so):
   endpoint    : <internal-inference-endpoint>
   deployment  : gpt-4.1_2025-04-14         (served model: gpt-4.1-2025-04-14)
   scope       : <internal-scope>
@@ -50,7 +50,10 @@ import hashlib
 import sys
 import time
 from pathlib import Path
-from typing import Optional
+from typing import TYPE_CHECKING, Optional
+
+if TYPE_CHECKING:
+    from openai.types.chat import ChatCompletionMessageParam
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -70,7 +73,7 @@ from codebase_bench import DEFAULT_CONTAINERS, load_repo  # noqa: E402
 from bench import DEFAULT_READ_BUDGET  # noqa: E402
 
 # --------------------------------------------------------------------------------------
-# VERIFIED the internal endpoint config — FROZEN defaults (confirmed working live before this run).
+# VERIFIED TRAPI config — FROZEN defaults (confirmed working live before this run).
 # --------------------------------------------------------------------------------------
 TRAPI_ENDPOINT = "<internal-inference-endpoint>"
 TRAPI_DEPLOYMENT = "gpt-4.1_2025-04-14"
@@ -113,55 +116,65 @@ def load_frozen_prompt(path: Path = PROMPT_PATH,
 
 
 # ======================================================================================
-# Backend: a complete(prompt) -> text callable wrapping the FRONTIER model via the internal endpoint.
+# Backend: a complete(prompt) -> text callable wrapping the FRONTIER model via TRAPI.
 # Builds chat messages the SAME way agent_llm_v2 does: [system=frozen prompt, user=prompt].
 # ======================================================================================
 
 def load_backend_trapi(endpoint: str = TRAPI_ENDPOINT, deployment: str = TRAPI_DEPLOYMENT,
                        scope: str = TRAPI_SCOPE, api_version: str = TRAPI_API_VERSION,
-                       max_tokens: int = MAX_NEW_TOKENS) -> Backend:
-    """Return a Backend whose `complete(prompt)` calls the the internal endpoint Azure-OpenAI deployment under the
+                       max_tokens: int = MAX_NEW_TOKENS, *,
+                       request_stats: dict[str, int | str | None] | None = None,
+                       sdk_max_retries: int | None = None,
+                       sdk_timeout: float | None = None,
+                       system_prompt: str | None = None) -> Backend:
+    """Return a Backend whose `complete(prompt)` calls the TRAPI Azure-OpenAI deployment under the
     FROZEN v2 system prompt, deterministic best-effort (temperature=0). Robust to transient
     429/5xx with bounded exponential backoff. Hard-STOPS on 404 (deployment missing) or auth
     failure — never silently switches model/endpoint."""
     import random as _random
     from azure.identity import AzureCliCredential, get_bearer_token_provider
-    from openai import AzureOpenAI
+    from openai import DEFAULT_MAX_RETRIES, NOT_GIVEN, AzureOpenAI, DefaultHttpxClient
     from openai import (
         APIConnectionError, APITimeoutError, InternalServerError,
         RateLimitError, APIStatusError, NotFoundError,
         AuthenticationError, PermissionDeniedError,
     )
 
-    system_prompt = load_frozen_prompt()
+    # A caller that owns this map can inspect failures even if the probe never returns.
+    stats = {} if request_stats is None else request_stats
+    stats.update(api_requests=0, retries=0, empty_contents=0, served_model=None)
+    api_requests = retries = empty_contents = 0
+    prompt_text = load_frozen_prompt() if system_prompt is None else system_prompt
 
     token_provider = get_bearer_token_provider(AzureCliCredential(), scope)
     client = AzureOpenAI(
         azure_endpoint=endpoint,
         azure_ad_token_provider=token_provider,
         api_version=api_version,
+        max_retries=DEFAULT_MAX_RETRIES if sdk_max_retries is None else sdk_max_retries,
+        timeout=NOT_GIVEN if sdk_timeout is None else sdk_timeout,
+        http_client=DefaultHttpxClient(follow_redirects=False) if sdk_max_retries == 0 else None,
     )
-
-    # Live mutable run stats (the internal endpoint HTTP requests incl. retries; served-model identity).
-    stats = {"api_requests": 0, "retries": 0, "empty_contents": 0, "served_model": None}
 
     gen_config = {
         "temperature": 0, "max_tokens": max_tokens, "top_p": None,
         "endpoint": endpoint, "deployment": deployment, "api_version": api_version,
-        "scope": scope, "backend": "internal-endpoint-azure-openai",
+        "scope": scope, "backend": "trapi-azure-openai",
     }
 
     transient = (RateLimitError, InternalServerError, APITimeoutError, APIConnectionError)
 
     def complete(prompt: str) -> str:
-        messages = [
-            {"role": "system", "content": system_prompt},
+        nonlocal api_requests, retries, empty_contents
+        messages: list[ChatCompletionMessageParam] = [
+            {"role": "system", "content": prompt_text},
             {"role": "user", "content": prompt},
         ]
         last_err: Optional[Exception] = None
         for attempt in range(MAX_API_RETRIES + 1):
             try:
-                stats["api_requests"] += 1
+                api_requests += 1
+                stats["api_requests"] = api_requests
                 resp = client.chat.completions.create(
                     model=deployment,
                     messages=messages,
@@ -172,20 +185,22 @@ def load_backend_trapi(endpoint: str = TRAPI_ENDPOINT, deployment: str = TRAPI_D
                     stats["served_model"] = getattr(resp, "model", None)
                 content = resp.choices[0].message.content
                 if content is None:
-                    stats["empty_contents"] += 1
+                    empty_contents += 1
+                    stats["empty_contents"] = empty_contents
                     return ""
                 return content
             except (NotFoundError,) as e:
                 raise SystemExit(
-                    f"the internal endpoint deployment '{deployment}' at {endpoint} returned 404 — STOP. "
+                    f"TRAPI deployment '{deployment}' at {endpoint} returned 404 — STOP. "
                     f"(do NOT switch model/endpoint without saying so) [{e}]")
             except (AuthenticationError, PermissionDeniedError) as e:
                 raise SystemExit(
-                    f"the internal endpoint auth failed for scope '{scope}' — STOP "
+                    f"TRAPI auth failed for scope '{scope}' — STOP "
                     f"(run `az account get-access-token --scope {scope}` first) [{e}]")
             except transient as e:
                 last_err = e
-                stats["retries"] += 1
+                retries += 1
+                stats["retries"] = retries
                 if attempt >= MAX_API_RETRIES:
                     break
                 backoff = min(BACKOFF_CAP_S, 2.0 ** attempt) + _random.uniform(0, 0.5)
@@ -195,7 +210,8 @@ def load_backend_trapi(endpoint: str = TRAPI_ENDPOINT, deployment: str = TRAPI_D
                 code = getattr(e, "status_code", None)
                 if code is not None and (code in (424, 429) or 500 <= code < 600):
                     last_err = e
-                    stats["retries"] += 1
+                    retries += 1
+                    stats["retries"] = retries
                     if attempt >= MAX_API_RETRIES:
                         break
                     backoff = (1.0 + _random.uniform(0, 0.5)
@@ -203,22 +219,22 @@ def load_backend_trapi(endpoint: str = TRAPI_ENDPOINT, deployment: str = TRAPI_D
                                else min(BACKOFF_CAP_S, 2.0 ** attempt) + _random.uniform(0, 0.5))
                     time.sleep(backoff)
                 else:
-                    raise SystemExit(f"the internal endpoint non-retryable API error (status={code}) — STOP [{e}]")
+                    raise SystemExit(f"TRAPI non-retryable API error (status={code}) — STOP [{e}]")
         raise SystemExit(
-            f"the internal endpoint transient errors exhausted {MAX_API_RETRIES} retries — STOP [{last_err}]")
+            f"TRAPI transient errors exhausted {MAX_API_RETRIES} retries — STOP [{last_err}]")
 
     # Probe once so the served-model revision is known up front and any 404/auth fails FAST.
     _probe = complete("PROBE: reply with the single action READ_ROUTER and nothing else.")
     revision = (stats["served_model"] or f"{endpoint}@{api_version}")
     # The probe is a throwaway connectivity check — it is NOT part of an episode and is not counted
     # in episode model_calls (it IS counted in stats['api_requests'], reported separately).
-    print(f"  the internal endpoint backend ready: deployment={deployment}  served_model={stats['served_model']} "
+    print(f"  TRAPI backend ready: deployment={deployment}  served_model={stats['served_model']} "
           f"endpoint={endpoint}  api_version={api_version}")
     print(f"  Probe reply: {_probe!r}")
 
     backend = Backend(model_id=deployment, revision=str(revision),
                       complete=complete, gen_config=gen_config)
-    backend.stats = stats  # type: ignore[attr-defined]
+    setattr(backend, "stats", stats)
     return backend
 
 
@@ -262,7 +278,7 @@ def stability_check(repo: Path, gold: Path, backend: Backend, containers: set,
 
 def main(argv: list) -> int:
     ap = argparse.ArgumentParser(
-        description="v3 FRONTIER backend (Azure-OpenAI via the internal endpoint) + runner for the agent-trace "
+        description="v3 FRONTIER backend (Azure-OpenAI via TRAPI) + runner for the agent-trace "
                     "read-budget harness (descriptive manifest; pure model swap on v2).")
     ap.add_argument("--repo", default=str(HERE / ".cache/repos/react"))
     ap.add_argument("--gold", default=str(HERE / "gold/codebase_queries.json"))

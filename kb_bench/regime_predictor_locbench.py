@@ -13,7 +13,7 @@ curated localization benchmark:
   dask    (Python, K=46, flat=4, n=20)   pin 076b1f4d5928
   sqlglot (Python, K=29, flat=1, n=14)   pin 946cd4234a2c
 
-MEASURED (gpt-4.1 the internal endpoint temp0, mean directory advantage over R in {5,10,20,40}):
+MEASURED (gpt-4.1 TRAPI temp0, mean directory advantage over R in {5,10,20,40}):
   dask    +0.013  (no help -- nothing to save; sharding neither helps nor hurts)
   sqlglot -0.125  (HURTS -- routing overhead over a 1-read flat manifest)
 
@@ -48,7 +48,7 @@ from regime_predictor_widened10 import KMAX  # noqa: E402
 
 HELP = 0.10
 
-# Two NEW third-benchmark NO-SHARD-side corpora (LocBench), measured gpt-4.1 the internal endpoint temp0.
+# Two NEW third-benchmark NO-SHARD-side corpora (LocBench), measured gpt-4.1 TRAPI temp0.
 # corpus, budget, flat_reads, router_reads, K, n_files, n, mono, dir
 LOCBENCH_CELLS = [
     ("dask", 5, 4, 1, 46, 272, 20, 0.600, 0.600),

@@ -13,7 +13,7 @@ not by us; the pairing (docstring -> its function's file) is theirs. Agent succe
 the agent-as-router claim on gold **no author of this paper produced**.
 
 **Protocol.** UNCHANGED `agent_bench.py` environment + frozen v2 descriptive prompt + the same
-the internal endpoint frontier model (`gpt-4.1_2025-04-14`, temperature 0) used for react/django/k8s. Corpus =
+TRAPI frontier model (`gpt-4.1_2025-04-14`, temperature 0) used for react/django/k8s. Corpus =
 the materialized qiskit-terra source (165 files, 20 directory shards, container `qiskit`; mirrors
 react's `packages`). Modes: `monolithic` vs `sharded:directory`. Budget R=10. Success = the agent
 issues a grounded `ANSWER` of a gold file within budget (identical success bit to §5.10). Traces

@@ -2,7 +2,7 @@
 """Parallel execution adapter for the frozen agent-trace harness.
 
 This changes execution scheduling only: every episode still uses the frozen v2
-prompt, unchanged `run_llm_episode_v2`, and the same the internal endpoint backend call shape as
+prompt, unchanged `run_llm_episode_v2`, and the same TRAPI backend call shape as
 the selected backend. It exists so slow hosted models can be measured without
 changing the prompt, gold, scorer, or success rule.
 """
@@ -321,7 +321,7 @@ def main(argv: list[str]) -> int:
     print(f"\nRun digests: {run_digests}")
     print(f"Traces frozen: {traces}")
     print(f"Summary: {summary_path}")
-    print(f"the internal endpoint stats: {total_stats}")
+    print(f"TRAPI stats: {total_stats}")
     return 0
 
 

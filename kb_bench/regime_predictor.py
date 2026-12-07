@@ -37,7 +37,7 @@ calibrated law — consistent with the paper's stance on the ordinal predictor.
 
 Provenance of the frozen cells (REGIME_CELLS below)
 ---------------------------------------------------
-  * mono / dir = gpt-4.1_2025-04-14 (the internal endpoint gcr/shared, temp 0) directory-sharded vs monolithic
+  * mono / dir = gpt-4.1_2025-04-14 (TRAPI internal deployment, temp 0) directory-sharded vs monolithic
     agent success on blind, frozen, single/multi-target gold, from the frozen trace files:
       react   results/agent-trace-llm-v3-traces.jsonl              (n=28,  R in {5,10,20,40})
       django  results/agent-trace-llm-v4-django-traces.jsonl       (n=24,  R in {5,10,20,40})
@@ -325,7 +325,7 @@ irreducible a-priori confound; confirmed by an autoscientist sweep of ~13 forms 
    read-budget-aware manifest is the pragmatic navigation substrate.
 
 ## Integrity
-Stdlib, deterministic, frozen cells (provenance in the module header: gpt-4.1 the internal endpoint traces +
+Stdlib, deterministic, frozen cells (provenance in the module header: gpt-4.1 TRAPI traces +
 pinned-commit manifest stats). `--self-test` PASS (known-answer). REPORT-DIGEST below.
 Exploration lab (isolated): `~/repos/read-budget-regime-lab` (autoscientist, LOCO-as-metric).
 

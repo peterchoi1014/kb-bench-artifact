@@ -1,7 +1,7 @@
 # RESULTS — cross-model robustness of the whether-to-shard rule (second agent: gpt-5)
 
 **Harness:** `kb_bench/agent_llm_parallel.py --backend reasoning` — gpt-5 reasoning backend
-(`max_completion_tokens`, no `temperature`; served `gpt-5-2025-08-07` via the internal endpoint), reusing the FROZEN
+(`max_completion_tokens`, no `temperature`; served `gpt-5-2025-08-07` via TRAPI), reusing the FROZEN
 v2 manifest prompt, gold, budgets, and scorer UNCHANGED. A pure backend swap on the k17 harness.
 **Data:** `kb_bench/data/regime-predictor-k17-gpt5.csv` (59 frozen cells, 17 corpora) +
 `results/agent-trace-regime-gpt-5_2025-08-07-*-summary.json` (per-corpus, incl. `django-3x`).

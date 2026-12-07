@@ -1,0 +1,70 @@
+{
+  "analysis": "bounded single-answer localization sensitivity",
+  "corpus": "kubernetes",
+  "labels_kind": "model-judge",
+  "labels_source_repo": "kubernetes/kubernetes",
+  "fixture_only": false,
+  "labels_source_commit": "3f7a50f38688eb332e2a1b013678c6435d539ae6",
+  "labels_sha256": "84313589ebb78c890e4343707a849d695f7ed5b032983353b00eb3fcfa307cc2",
+  "trace_sha256": "bb2adadb22379583504c90dbd0262941003947447a541b8ae31dcce36f511578",
+  "trace_receipt_sha256": "ce217110d79f284613d2ad77cb2d324cf12fd3dbcaf5677627dbcec4ce92a45b",
+  "original_gold_projection_sha256": "5955d1236be0e41cc2623fcc61e67997a5d7a1cb0a6d5a65975eb687ae15868e",
+  "trace_source_identity": {
+    "repo": "kubernetes/kubernetes",
+    "commit": "3f7a50f38688eb332e2a1b013678c6435d539ae6",
+    "status": "operator-attested; checkout not independently verified",
+    "evidence": "results/RESULTS-agent-trace-kubernetes.md:5-7; results/RESULTS-agent-trace-kubernetes.md:19-27; results/RESULTS-agent-trace-kubernetes.md:47-48; results/RESULTS-agent-trace-kubernetes.md:89; results/agent-trace-kubernetes-gpt-4.1_2025-04-14-summary.json:25-59"
+  },
+  "candidate_index_sha256": null,
+  "labels_outside_candidate_index": null,
+  "candidate_coverage": "unknown",
+  "empty_label_qids": [],
+  "groups": [
+    {
+      "group": {
+        "model": "gpt-4.1_2025-04-14",
+        "revision": "gpt-4.1-2025-04-14",
+        "manifest_style": "descriptive",
+        "mode": "monolithic",
+        "budget": 10,
+        "run_index": null
+      },
+      "n_queries": 30,
+      "original_successes": 4,
+      "alternate_successes": 4,
+      "original_success_rate": 0.13333333333333333,
+      "alternate_success_rate": 0.13333333333333333,
+      "wrong_to_correct": [],
+      "correct_to_wrong": [],
+      "delta": 0.0,
+      "delta_ci95": [
+        0.0,
+        0.0
+      ],
+      "bootstrap_samples": 10000
+    },
+    {
+      "group": {
+        "model": "gpt-4.1_2025-04-14",
+        "revision": "gpt-4.1-2025-04-14",
+        "manifest_style": "descriptive",
+        "mode": "sharded:directory",
+        "budget": 10,
+        "run_index": null
+      },
+      "n_queries": 30,
+      "original_successes": 15,
+      "alternate_successes": 15,
+      "original_success_rate": 0.5,
+      "alternate_success_rate": 0.5,
+      "wrong_to_correct": [],
+      "correct_to_wrong": [],
+      "delta": 0.0,
+      "delta_ci95": [
+        0.0,
+        0.0
+      ],
+      "bootstrap_samples": 10000
+    }
+  ]
+}
