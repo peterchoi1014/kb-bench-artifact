@@ -1,4 +1,4 @@
 kind=local-edbt-revision-candidate
-version=v1.2-edbt-rc
-base_commit=396a9d2623ca617cf24bca005b1f1bfc02bb61df
-builder_sha256=0bc70758ff21c309d31894b011f79a33c006da3c78d759fe315813b073ba92fd
+version=v1.3-edbt-rc
+base_commit=42474cfc63d203859f18ea620707105c6f816738
+builder_sha256=9dc99fa964ec644752e57b41c71f0473699102f9b932dd7d8e18e88a4f0888c1

@@ -1,8 +1,10 @@
 # Model-judge relabeling of the custom gold — EDBT paper 132 revision
 
 Collected and scored 2026-12-04. This is model agreement with the single author's
-labels. No independent human relabeled these queries, so the reviewers' request for independent
-human agreement (M3; R1 O3/RR3) stays open.
+labels. One human annotator later relabeled the multi-target queries
+(`../edbt-revision-human-annotator/`, with its provenance limits); there is no second human
+and no adjudication, so the reviewers' request for inter-annotator agreement (M3; R1 O3/RR3)
+is met only in part.
 
 ## Design
 
@@ -84,7 +86,8 @@ python3 -B results/edbt-revision-model-judge/whichkey-rescore/verify.py
 It recomputes every cell, pick, regret and count from the saved per-query
 measurements and checks the author gold, the judge worksheets and the frozen shard
 maps shipped here against the report (prints `PACKAGED_VERIFIED`, then
-`PACKAGED_VERIFIED_JUDGE2` for the second judge's report in `judge-2/`). It does not
+`PACKAGED_VERIFIED_JUDGE2` for the second judge's report in `judge-2/` and
+`PACKAGED_VERIFIED_HUMAN` for the human annotator's report). It does not
 regenerate the rankings: `prepare_judge.py`, `run_stage.py`, `measure.py` and
 `assemble.py` need the pinned corpus snapshots, the embedding model at the revision
 recorded in the report, and the source run's workspace files, which are not shipped.
@@ -111,6 +114,14 @@ the which-key development counts are 8 of 9 (raw) and 9 of 9 (corrected), agains
 9 each with the first judge's sets: the counts depend on the label set on two corpora
 whose keys are near-ties (Django, Kubernetes). `judge-2/README.md` gives the tables,
 the provenance and its limits.
+
+## Human annotator
+
+`../edbt-revision-human-annotator/` holds one person's relabeling of the same five
+worksheets. The author reports a colleague outside the project working by hand for 1 to
+2.5 hours; the submission carried no record of the session. The sets are identical to
+the author's on 50 of 120 queries (mean Jaccard 0.732) and overlap the two judges' at
+0.818 and 0.783. With them the which-key development counts are 8 of 9 and 9 of 9.
 
 ## Reproduce
 

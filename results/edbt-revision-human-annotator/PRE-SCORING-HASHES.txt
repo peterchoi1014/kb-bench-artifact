@@ -1,0 +1,11 @@
+recorded_utc=2026-12-08T02:15:38Z
+received_zip_sha256=e0600c196de3c293ec6dc405cf20dd348d9ef092ed4c29c6087e376b4a4d8365
+received_zip=labels-20261207.zip (five worksheets, no provenance file)
+repo_head=116a54d4ad3ed800b10d773695c0c444eddbf3f6
+frozen_files_check=unchanged
+--- raw submissions
+7e68ea66a9f44b99d5cb317bc6f324ba8061048af0fc71cd10042086e40d42cc  tasks/django-multi/completed/django-multitarget-queries.csv
+f4643fa75037da79482b8438078ead9963de408e73f152db789f7edb51b296d1  tasks/githubdocs-multi/completed/githubdocs-multitarget-queries.csv
+1e8e2ca2743b4c82b50166acca1b5b9006d9d1b04fe1a6ca548ab0e03ebb56f6  tasks/hugodocs-multi/completed/hugodocs-multitarget-queries.csv
+41b9b020f9c8627620a98530cb33345f8daa13d8024fcd25481bb35893aaf5bf  tasks/kubernetes-multi/completed/kubernetes-multitarget-queries.csv
+51d2d6794c9806228f3c746a7de2e693c6f7d64fcbe315ab96853946e7c04c3f  tasks/react-multi/completed/react-multitarget-queries.csv

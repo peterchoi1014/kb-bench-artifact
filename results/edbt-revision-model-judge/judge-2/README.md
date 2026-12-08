@@ -2,8 +2,8 @@
 
 Labeled 2026-12-07, scored 2026-12-08. A second model annotator relabeled the five
 multi-target worksheets (120 queries on React, Django, Kubernetes, GitHub Docs, and
-HugoDocs). This is model agreement. No independent human relabeled these queries, so
-the reviewers' request for independent human agreement (M3; R1 O3/RR3) stays open.
+HugoDocs). This is model agreement. One human annotator's relabeling of the same
+worksheets, received later, is in `../../edbt-revision-human-annotator/`.
 
 ## Provenance
 

@@ -19,9 +19,11 @@ from typing import Any, Final
 OUT: Final = Path(__file__).resolve().parent
 ROOT: Final = OUT.parents[2]
 JUDGE2: Final = OUT.parent / "judge-2"
+HUMAN: Final = ROOT / "results/edbt-revision-human-annotator"
 SOURCE_TREES: Final = {
     "<scratch>/whichkey-judge-rescore/src/": ROOT,
     "<scratch>/whichkey-judge2-rescore/submissions/": JUDGE2 / "submissions",
+    "<scratch>/whichkey-sub3-rescore/submissions/": HUMAN / "submissions",
 }
 KEYS: Final = ("directory", "semantic", "lexical")
 
@@ -226,6 +228,8 @@ def main() -> None:
     print("PACKAGED_VERIFIED " + json.dumps(packaged_summary(report, cells, queries)), flush=True)
     second = json.loads((JUDGE2 / "whichkey-judge2-rescore.json").read_text())
     print("PACKAGED_VERIFIED_JUDGE2 " + json.dumps(packaged_summary(second, *check_runs(second))), flush=True)
+    third = json.loads((HUMAN / "whichkey-human-rescore.json").read_text())
+    print("PACKAGED_VERIFIED_HUMAN " + json.dumps(packaged_summary(third, *check_runs(third))), flush=True)
 
 
 if __name__ == "__main__":

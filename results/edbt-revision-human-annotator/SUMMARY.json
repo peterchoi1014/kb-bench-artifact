@@ -1,0 +1,213 @@
+{
+ "provenance": {
+  "kind": "one human annotator, as reported by the author; not verifiable from the submission",
+  "reported_by_author_2026-12-08": {
+   "labeler": "a colleague who is not on the project; anonymous",
+   "method": "by hand, with no model help",
+   "time_spent": "1 to 2.5 hours for the 120 queries",
+   "access": "the kit (five blank worksheets, instructions, source links) and the pinned snapshots only"
+  },
+  "recorded_at_intake": {
+   "package": "a zip holding the five completed worksheets and no provenance file",
+   "kit_generated_local": "2026-12-07 15:18 PST",
+   "worksheets_last_saved_local": "2026-12-07 17:57-17:58 PST",
+   "session_record": "none",
+   "blindness": "by the labeler instructions; not enforced or audited"
+  }
+ },
+ "scope": "five multi-target worksheets, 120 queries; one annotator; unadjudicated; exploratory, outside the frozen protocol",
+ "agreement": {
+  "human_vs": {
+   "author": {
+    "n_queries": 120,
+    "exact_matches": 50,
+    "mean_jaccard": 0.7319907407407408,
+    "left_path_count": 427,
+    "right_path_count": 400,
+    "intersection_count": 334,
+    "micro_precision": 0.7822014051522248,
+    "micro_recall": 0.835
+   },
+   "judge_1": {
+    "n_queries": 120,
+    "exact_matches": 59,
+    "mean_jaccard": 0.8184490740740741,
+    "left_path_count": 427,
+    "right_path_count": 436,
+    "intersection_count": 381,
+    "micro_precision": 0.892271662763466,
+    "micro_recall": 0.8738532110091743
+   },
+   "judge_2": {
+    "n_queries": 120,
+    "exact_matches": 51,
+    "mean_jaccard": 0.7828472222222221,
+    "left_path_count": 427,
+    "right_path_count": 424,
+    "intersection_count": 366,
+    "micro_precision": 0.8571428571428571,
+    "micro_recall": 0.8632075471698113
+   }
+  },
+  "by_corpus": {
+   "react": {
+    "author": {
+     "n_queries": 24,
+     "exact_matches": 16,
+     "mean_jaccard": 0.85,
+     "left_path_count": 66,
+     "right_path_count": 61,
+     "intersection_count": 56
+    },
+    "judge_1": {
+     "n_queries": 24,
+     "exact_matches": 8,
+     "mean_jaccard": 0.748611111111111,
+     "left_path_count": 66,
+     "right_path_count": 92,
+     "intersection_count": 65
+    },
+    "judge_2": {
+     "n_queries": 24,
+     "exact_matches": 8,
+     "mean_jaccard": 0.7123015873015873,
+     "left_path_count": 66,
+     "right_path_count": 87,
+     "intersection_count": 61
+    }
+   },
+   "django": {
+    "author": {
+     "n_queries": 24,
+     "exact_matches": 8,
+     "mean_jaccard": 0.7340277777777778,
+     "left_path_count": 74,
+     "right_path_count": 71,
+     "intersection_count": 60
+    },
+    "judge_1": {
+     "n_queries": 24,
+     "exact_matches": 15,
+     "mean_jaccard": 0.8972222222222223,
+     "left_path_count": 74,
+     "right_path_count": 76,
+     "intersection_count": 70
+    },
+    "judge_2": {
+     "n_queries": 24,
+     "exact_matches": 13,
+     "mean_jaccard": 0.8638888888888889,
+     "left_path_count": 74,
+     "right_path_count": 75,
+     "intersection_count": 68
+    }
+   },
+   "kubernetes": {
+    "author": {
+     "n_queries": 24,
+     "exact_matches": 3,
+     "mean_jaccard": 0.48095238095238096,
+     "left_path_count": 82,
+     "right_path_count": 70,
+     "intersection_count": 45
+    },
+    "judge_1": {
+     "n_queries": 24,
+     "exact_matches": 8,
+     "mean_jaccard": 0.7280092592592592,
+     "left_path_count": 82,
+     "right_path_count": 85,
+     "intersection_count": 68
+    },
+    "judge_2": {
+     "n_queries": 24,
+     "exact_matches": 8,
+     "mean_jaccard": 0.725,
+     "left_path_count": 82,
+     "right_path_count": 88,
+     "intersection_count": 69
+    }
+   },
+   "githubdocs": {
+    "author": {
+     "n_queries": 24,
+     "exact_matches": 13,
+     "mean_jaccard": 0.8352513227513229,
+     "left_path_count": 125,
+     "right_path_count": 118,
+     "intersection_count": 108
+    },
+    "judge_1": {
+     "n_queries": 24,
+     "exact_matches": 15,
+     "mean_jaccard": 0.8892361111111112,
+     "left_path_count": 125,
+     "right_path_count": 115,
+     "intersection_count": 112
+    },
+    "judge_2": {
+     "n_queries": 24,
+     "exact_matches": 10,
+     "mean_jaccard": 0.8220734126984127,
+     "left_path_count": 125,
+     "right_path_count": 109,
+     "intersection_count": 105
+    }
+   },
+   "hugodocs": {
+    "author": {
+     "n_queries": 24,
+     "exact_matches": 10,
+     "mean_jaccard": 0.7597222222222223,
+     "left_path_count": 80,
+     "right_path_count": 80,
+     "intersection_count": 65
+    },
+    "judge_1": {
+     "n_queries": 24,
+     "exact_matches": 13,
+     "mean_jaccard": 0.8291666666666666,
+     "left_path_count": 80,
+     "right_path_count": 68,
+     "intersection_count": 66
+    },
+    "judge_2": {
+     "n_queries": 24,
+     "exact_matches": 12,
+     "mean_jaccard": 0.7909722222222223,
+     "left_path_count": 80,
+     "right_path_count": 65,
+     "intersection_count": 63
+    }
+   }
+  },
+  "per_query_relation": {
+   "identical to author": 17,
+   "identical to author and judge_1": 7,
+   "identical to author and judge_1 and judge_2": 24,
+   "identical to author and judge_2": 2,
+   "identical to judge_1": 7,
+   "identical to judge_1 and judge_2": 21,
+   "identical to judge_2": 4,
+   "identical to none": 38
+  }
+ },
+ "whichkey_counts": {
+  "author": {
+   "nine_raw": 8,
+   "nine_corrected": 9
+  },
+  "judge_1": {
+   "nine_raw": 7,
+   "nine_corrected": 7
+  },
+  "judge_2": {
+   "nine_raw": 8,
+   "nine_corrected": 9
+  },
+  "human_annotator": {
+   "nine_raw": 8,
+   "nine_corrected": 9
+  }
+ }
+}
