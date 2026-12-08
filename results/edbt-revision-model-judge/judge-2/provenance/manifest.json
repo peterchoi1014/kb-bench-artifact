@@ -1,0 +1,170 @@
+{
+  "package": "labels-ultrabrain-20261207",
+  "kit": "handoff-20261207-multitarget",
+  "paper": "paper132",
+  "task": "multitarget file selection",
+  "labeled_local": "2026-12-07 16:08-16:20 PST",
+  "labeler": {
+    "type": "model annotator",
+    "model": "GPT-6.2 Astra",
+    "model_id": "github-copilot/gpt-6.2-astra",
+    "reasoning": "max",
+    "task_category": "ultrabrain",
+    "workers": 5,
+    "worker_scope": "one worker per worksheet, separate contexts, run in parallel",
+    "restrictions_enforced_by": "instruction only; no sandbox; transcripts not audited"
+  },
+  "answer_separator": "; ",
+  "columns": [
+    "id",
+    "query",
+    "answer_file_path",
+    "notes"
+  ],
+  "totals": {
+    "rows": 120,
+    "path_selections": 424,
+    "rows_with_notes": 28,
+    "no_relevant_file_rows": 0
+  },
+  "checks": {
+    "scope": "format and path existence only; answer correctness not reviewed",
+    "passed": [
+      "header unchanged",
+      "ids, query text, row order, column count unchanged",
+      "no blank answers",
+      "every path present in git ls-tree of the pinned commit",
+      "no duplicate paths within a row",
+      "UTF-8, LF, no BOM, final newline"
+    ]
+  },
+  "kit_inputs_sha256": {
+    "LABELER-INSTRUCTIONS.md": "d85b7faf460f44654301734bcff08dfb1ac1ee12e888c8e99f493fbaa038df97",
+    "SOURCES.md": "26e02bcf1e58d6392a379de64f51ef3658c16822a9d84c7ce219ab5f5e54f189",
+    "react-multitarget-queries.csv": "898ff60dd8d8f82d7de10e26cff4b47a59bb98be479b8ce4e0b6e96927e9354c",
+    "django-multitarget-queries.csv": "18bf9ce50f408bcc0b6a41fd1b9208b1f9fc25cb5f33aaacb6d58caee1ccbbf0",
+    "kubernetes-multitarget-queries.csv": "05dd0aa8d3df43441c516f0e04f1912618daf6cdcdb55a0efc67277cf8969701",
+    "githubdocs-multitarget-queries.csv": "f6e63865cede99cd400516a7f8fb90581dd8f68c6793cf281ee27420df3f5b64",
+    "hugodocs-multitarget-queries.csv": "1f35c3f563ebe87bf44de430490a335c19558286653af4749c46fb166c37baac"
+  },
+  "worksheets": [
+    {
+      "file": "react-multitarget-queries.csv",
+      "repo": "react",
+      "snapshot_commit": "ad78e251e2f64638a326c038fe130b5ed00a2726",
+      "sha256": "763ab438adf4350ce89e6003858dc715470567d7c7f2e894e8d2ea3ff1553e67",
+      "bytes": 8374,
+      "rows": 24,
+      "path_selections": 87,
+      "distinct_files": 66,
+      "files_per_row_min": 1,
+      "files_per_row_max": 7,
+      "no_relevant_file_rows": 0,
+      "rows_with_notes": [
+        "mt-03",
+        "mt-09",
+        "mt-15",
+        "mt-16",
+        "mt-20"
+      ],
+      "validator_problems": []
+    },
+    {
+      "file": "django-multitarget-queries.csv",
+      "repo": "django",
+      "snapshot_commit": "879e5d587b84e6fc961829611999431778eb9f6a",
+      "sha256": "36ff70b45c9e3a8ed13905aff1038a08ede540f2cd39a2bbd6fe16c98d5e0a94",
+      "bytes": 5782,
+      "rows": 24,
+      "path_selections": 75,
+      "distinct_files": 66,
+      "files_per_row_min": 2,
+      "files_per_row_max": 5,
+      "no_relevant_file_rows": 0,
+      "rows_with_notes": [
+        "mt-dj-01",
+        "mt-dj-02",
+        "mt-dj-13",
+        "mt-dj-17"
+      ],
+      "validator_problems": []
+    },
+    {
+      "file": "kubernetes-multitarget-queries.csv",
+      "repo": "kubernetes",
+      "snapshot_commit": "3f7a50f38688eb332e2a1b013678c6435d539ae6",
+      "sha256": "0cc0242906948c95e50a6b56c726a64390a24360658b0834ba244939fbc32b79",
+      "bytes": 7473,
+      "rows": 24,
+      "path_selections": 88,
+      "distinct_files": 85,
+      "files_per_row_min": 1,
+      "files_per_row_max": 6,
+      "no_relevant_file_rows": 0,
+      "rows_with_notes": [
+        "mt-k8s-12",
+        "mt-k8s-18",
+        "mt-k8s-19",
+        "mt-k8s-24"
+      ],
+      "validator_problems": []
+    },
+    {
+      "file": "githubdocs-multitarget-queries.csv",
+      "repo": "githubdocs",
+      "snapshot_commit": "6bbac12f692331057f64881bba6232c15e1e1fe8",
+      "sha256": "b2aabe20e71b3f3575bfa31f4e877353995e386d3086e8f5d7429c4b8228af05",
+      "bytes": 15070,
+      "rows": 24,
+      "path_selections": 109,
+      "distinct_files": 109,
+      "files_per_row_min": 2,
+      "files_per_row_max": 6,
+      "no_relevant_file_rows": 0,
+      "rows_with_notes": [
+        "gdm-02",
+        "gdm-03",
+        "gdm-05",
+        "gdm-06",
+        "gdm-07",
+        "gdm-16",
+        "gdm-21",
+        "gdm-23"
+      ],
+      "validator_problems": []
+    },
+    {
+      "file": "hugodocs-multitarget-queries.csv",
+      "repo": "hugodocs",
+      "snapshot_commit": "edc02f64025ced707dd49b9d33567bb8acb1045b",
+      "sha256": "37096b787ce8c069cd02e91e02fdeaaf7632ed3e348b08a444a93ab60485b763",
+      "bytes": 6613,
+      "rows": 24,
+      "path_selections": 65,
+      "distinct_files": 63,
+      "files_per_row_min": 1,
+      "files_per_row_max": 4,
+      "no_relevant_file_rows": 0,
+      "rows_with_notes": [
+        "mt-hd-01",
+        "mt-hd-02",
+        "mt-hd-04",
+        "mt-hd-06",
+        "mt-hd-18",
+        "mt-hd-23",
+        "mt-hd-24"
+      ],
+      "validator_problems": []
+    }
+  ],
+  "review_first": [
+    "mt-hd-24",
+    "mt-k8s-18",
+    "mt-k8s-19",
+    "mt-09",
+    "mt-20",
+    "mt-16",
+    "gdm-07",
+    "gdm-21"
+  ]
+}

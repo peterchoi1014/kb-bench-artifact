@@ -18,7 +18,11 @@ from typing import Any, Final
 
 OUT: Final = Path(__file__).resolve().parent
 ROOT: Final = OUT.parents[2]
-SOURCE_TREE: Final = "<scratch>/whichkey-judge-rescore/src/"
+JUDGE2: Final = OUT.parent / "judge-2"
+SOURCE_TREES: Final = {
+    "<scratch>/whichkey-judge-rescore/src/": ROOT,
+    "<scratch>/whichkey-judge2-rescore/submissions/": JUDGE2 / "submissions",
+}
 KEYS: Final = ("directory", "semantic", "lexical")
 
 
@@ -111,8 +115,10 @@ def check_runs(report: dict[str, Any]) -> tuple[int, int]:
 
 
 def archived(recorded: str) -> Path:
-    assert recorded.startswith(SOURCE_TREE), recorded
-    return ROOT / recorded.removeprefix(SOURCE_TREE)
+    for prefix, base in SOURCE_TREES.items():
+        if recorded.startswith(prefix):
+            return base / recorded.removeprefix(prefix)
+    raise AssertionError(recorded)
 
 
 def check_carried(report: dict[str, Any]) -> int:
@@ -200,6 +206,16 @@ def check_source_machine(report: dict[str, Any], path: Path, cells: int, queries
         sys.exit(1)
 
 
+def packaged_summary(report: dict[str, Any], cells: int, queries: int) -> dict[str, Any]:
+    return {
+        "cells_checked": cells, "query_cells_checked": queries,
+        "archive_files_checked": check_archive(report),
+        "carried_cells_checked": check_carried(report),
+        "nine_corpora": report["counts"]["nine_corpora"],
+        "not_checked": "recorded source-machine inputs; rankings need the pinned corpora and embeddings",
+    }
+
+
 def main() -> None:
     path = OUT / "whichkey-judge-rescore.json"
     report = json.loads(path.read_text())
@@ -207,13 +223,9 @@ def main() -> None:
     if "packaging" not in report:
         check_source_machine(report, path, cells, queries)
         return
-    print("PACKAGED_VERIFIED " + json.dumps({
-        "cells_checked": cells, "query_cells_checked": queries,
-        "archive_files_checked": check_archive(report),
-        "carried_cells_checked": check_carried(report),
-        "nine_corpora": report["counts"]["nine_corpora"],
-        "not_checked": "recorded source-machine inputs; rankings need the pinned corpora and embeddings",
-    }), flush=True)
+    print("PACKAGED_VERIFIED " + json.dumps(packaged_summary(report, cells, queries)), flush=True)
+    second = json.loads((JUDGE2 / "whichkey-judge2-rescore.json").read_text())
+    print("PACKAGED_VERIFIED_JUDGE2 " + json.dumps(packaged_summary(second, *check_runs(second))), flush=True)
 
 
 if __name__ == "__main__":

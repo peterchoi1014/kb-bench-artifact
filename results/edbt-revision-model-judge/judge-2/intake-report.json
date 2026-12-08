@@ -1,0 +1,57 @@
+[
+ {
+  "task": "django-multi",
+  "file": "submissions/django-multitarget-queries.csv",
+  "status": "ok",
+  "rows": 24,
+  "paths": 75,
+  "no_relevant_file": 0,
+  "rows_with_notes": 4,
+  "sha256": "36ff70b45c9e3a8ed13905aff1038a08ede540f2cd39a2bbd6fe16c98d5e0a94",
+  "problems": []
+ },
+ {
+  "task": "githubdocs-multi",
+  "file": "submissions/githubdocs-multitarget-queries.csv",
+  "status": "ok",
+  "rows": 24,
+  "paths": 109,
+  "no_relevant_file": 0,
+  "rows_with_notes": 8,
+  "sha256": "b2aabe20e71b3f3575bfa31f4e877353995e386d3086e8f5d7429c4b8228af05",
+  "problems": []
+ },
+ {
+  "task": "hugodocs-multi",
+  "file": "submissions/hugodocs-multitarget-queries.csv",
+  "status": "ok",
+  "rows": 24,
+  "paths": 65,
+  "no_relevant_file": 0,
+  "rows_with_notes": 7,
+  "sha256": "37096b787ce8c069cd02e91e02fdeaaf7632ed3e348b08a444a93ab60485b763",
+  "problems": []
+ },
+ {
+  "task": "kubernetes-multi",
+  "file": "submissions/kubernetes-multitarget-queries.csv",
+  "status": "ok",
+  "rows": 24,
+  "paths": 88,
+  "no_relevant_file": 0,
+  "rows_with_notes": 4,
+  "sha256": "0cc0242906948c95e50a6b56c726a64390a24360658b0834ba244939fbc32b79",
+  "problems": []
+ },
+ {
+  "task": "react-multi",
+  "file": "submissions/react-multitarget-queries.csv",
+  "status": "ok",
+  "rows": 24,
+  "paths": 87,
+  "no_relevant_file": 0,
+  "rows_with_notes": 5,
+  "sha256": "763ab438adf4350ce89e6003858dc715470567d7c7f2e894e8d2ea3ff1553e67",
+  "problems": []
+ }
+]

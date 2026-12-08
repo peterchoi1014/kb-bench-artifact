@@ -1,0 +1,1569 @@
+{
+  "corpus": "githubdocs",
+  "query_set": "multi",
+  "source_commit": "6bbac12f692331057f64881bba6232c15e1e1fe8",
+  "annotator_kind": "model-judge",
+  "model_judge_a_vs_author": {
+    "n_queries": 24,
+    "exact_matches": 12,
+    "exact_set_agreement": 0.5,
+    "exact_set_ci95": [
+      0.3142742581957336,
+      0.6857257418042664
+    ],
+    "mean_jaccard": 0.7802579365079364,
+    "left_path_count": 109,
+    "right_path_count": 118,
+    "intersection_count": 98,
+    "queries": [
+      {
+        "id": "gdm-01",
+        "left_paths": [
+          "content/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets.md",
+          "content/actions/how-tos/write-workflows/choose-what-workflows-do/use-variables.md",
+          "content/actions/reference/workflows-and-actions/contexts.md",
+          "content/actions/reference/workflows-and-actions/workflow-syntax.md",
+          "content/actions/tutorials/authenticate-with-github_token.md"
+        ],
+        "right_paths": [
+          "content/actions/concepts/security/secrets.md",
+          "content/actions/concepts/workflows-and-actions/contexts.md",
+          "content/actions/concepts/workflows-and-actions/variables.md",
+          "content/actions/reference/workflows-and-actions/workflow-syntax.md",
+          "content/actions/tutorials/authenticate-with-github_token.md"
+        ],
+        "intersection_count": 2,
+        "union_count": 8,
+        "exact": false,
+        "jaccard": 0.25
+      },
+      {
+        "id": "gdm-02",
+        "left_paths": [
+          "content/actions/how-tos/manage-runners/self-hosted-runners/add-runners.md",
+          "content/actions/how-tos/write-workflows/choose-where-workflows-run/choose-the-runner-for-a-job.md"
+        ],
+        "right_paths": [
+          "content/actions/concepts/runners/github-hosted-runners.md",
+          "content/actions/concepts/runners/self-hosted-runners.md",
+          "content/actions/how-tos/manage-runners/self-hosted-runners/add-runners.md",
+          "content/actions/how-tos/manage-runners/self-hosted-runners/use-in-a-workflow.md"
+        ],
+        "intersection_count": 1,
+        "union_count": 5,
+        "exact": false,
+        "jaccard": 0.2
+      },
+      {
+        "id": "gdm-03",
+        "left_paths": [
+          "content/code-security/getting-started/quickstart-for-securing-your-repository.md",
+          "content/code-security/how-tos/secure-your-supply-chain/secure-your-dependencies/configure-dependabot-alerts.md"
+        ],
+        "right_paths": [
+          "content/code-security/getting-started/quickstart-for-securing-your-repository.md",
+          "content/code-security/how-tos/find-and-fix-code-vulnerabilities/configure-code-scanning/configure-code-scanning.md",
+          "content/code-security/how-tos/secure-your-secrets/detect-secret-leaks/enable-secret-scanning.md",
+          "content/code-security/how-tos/secure-your-supply-chain/secure-your-dependencies/configure-dependabot-alerts.md"
+        ],
+        "intersection_count": 2,
+        "union_count": 4,
+        "exact": false,
+        "jaccard": 0.5
+      },
+      {
+        "id": "gdm-04",
+        "left_paths": [
+          "content/code-security/concepts/supply-chain-security/about-the-dependabot-yml-file.md",
+          "content/code-security/concepts/supply-chain-security/dependabot-security-updates.md",
+          "content/code-security/concepts/supply-chain-security/dependabot-version-updates.md",
+          "content/code-security/how-tos/secure-your-supply-chain/manage-your-dependency-security/configure-access-to-private-registries.md"
+        ],
+        "right_paths": [
+          "content/code-security/concepts/supply-chain-security/about-the-dependabot-yml-file.md",
+          "content/code-security/concepts/supply-chain-security/dependabot-security-updates.md",
+          "content/code-security/concepts/supply-chain-security/dependabot-version-updates.md",
+          "content/code-security/how-tos/secure-your-supply-chain/manage-your-dependency-security/configure-private-registries.md"
+        ],
+        "intersection_count": 3,
+        "union_count": 5,
+        "exact": false,
+        "jaccard": 0.6
+      },
+      {
+        "id": "gdm-05",
+        "left_paths": [
+          "content/code-security/concepts/code-scanning/codeql/codeql-cli.md",
+          "content/code-security/concepts/code-scanning/codeql/custom-queries.md",
+          "content/code-security/concepts/code-scanning/codeql/query-packs.md",
+          "content/code-security/how-tos/find-and-fix-code-vulnerabilities/scan-from-vs-code/install-codeql-for-vs-code.md",
+          "content/code-security/how-tos/find-and-fix-code-vulnerabilities/scan-from-vs-code/running-codeql-queries.md",
+          "content/code-security/how-tos/find-and-fix-code-vulnerabilities/scan-from-vs-code/set-up-codeql-workspace.md"
+        ],
+        "right_paths": [
+          "content/code-security/concepts/code-scanning/codeql/codeql-cli.md",
+          "content/code-security/concepts/code-scanning/codeql/custom-queries.md",
+          "content/code-security/concepts/code-scanning/codeql/query-packs.md",
+          "content/code-security/how-tos/find-and-fix-code-vulnerabilities/scan-from-the-command-line/set-up-codeql-cli.md",
+          "content/code-security/how-tos/find-and-fix-code-vulnerabilities/scan-from-vs-code/running-codeql-queries.md"
+        ],
+        "intersection_count": 4,
+        "union_count": 7,
+        "exact": false,
+        "jaccard": 0.5714285714285714
+      },
+      {
+        "id": "gdm-06",
+        "left_paths": [
+          "content/copilot/how-tos/copilot-cli/cli-getting-started.md",
+          "content/copilot/how-tos/copilot-cli/set-up-copilot-cli/authenticate-copilot-cli.md",
+          "content/copilot/how-tos/copilot-cli/use-copilot-cli/steer-agents.md"
+        ],
+        "right_paths": [
+          "content/copilot/concepts/agents/copilot-cli/about-copilot-cli.md",
+          "content/copilot/how-tos/copilot-cli/cli-getting-started.md",
+          "content/copilot/how-tos/copilot-cli/set-up-copilot-cli/authenticate-copilot-cli.md",
+          "content/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli.md",
+          "content/copilot/how-tos/copilot-cli/use-copilot-cli/steer-agents.md"
+        ],
+        "intersection_count": 3,
+        "union_count": 5,
+        "exact": false,
+        "jaccard": 0.6
+      },
+      {
+        "id": "gdm-07",
+        "left_paths": [
+          "content/copilot/how-tos/administer-copilot/manage-for-organization/add-copilot-cloud-agent.md",
+          "content/copilot/how-tos/administer-copilot/manage-for-organization/configure-runner-for-coding-agent.md",
+          "content/copilot/how-tos/copilot-on-github/use-copilot-agents/kick-off-a-task.md",
+          "content/copilot/how-tos/copilot-on-github/use-copilot-agents/review-copilot-output.md"
+        ],
+        "right_paths": [
+          "content/copilot/concepts/agents/cloud-agent/about-cloud-agent.md",
+          "content/copilot/how-tos/administer-copilot/manage-for-enterprise/manage-agents/enable-copilot-cloud-agent.md",
+          "content/copilot/how-tos/administer-copilot/manage-for-organization/configure-runner-for-coding-agent.md",
+          "content/copilot/how-tos/copilot-on-github/use-copilot-agents/kick-off-a-task.md",
+          "content/copilot/how-tos/copilot-on-github/use-copilot-agents/review-copilot-output.md"
+        ],
+        "intersection_count": 3,
+        "union_count": 6,
+        "exact": false,
+        "jaccard": 0.5
+      },
+      {
+        "id": "gdm-08",
+        "left_paths": [
+          "content/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-json-web-token-jwt-for-a-github-app.md",
+          "content/apps/creating-github-apps/authenticating-with-a-github-app/generating-an-installation-access-token-for-a-github-app.md",
+          "content/apps/creating-github-apps/authenticating-with-a-github-app/managing-private-keys-for-github-apps.md",
+          "content/apps/creating-github-apps/registering-a-github-app/choosing-permissions-for-a-github-app.md",
+          "content/apps/creating-github-apps/registering-a-github-app/registering-a-github-app.md"
+        ],
+        "right_paths": [
+          "content/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-json-web-token-jwt-for-a-github-app.md",
+          "content/apps/creating-github-apps/authenticating-with-a-github-app/generating-an-installation-access-token-for-a-github-app.md",
+          "content/apps/creating-github-apps/authenticating-with-a-github-app/managing-private-keys-for-github-apps.md",
+          "content/apps/creating-github-apps/registering-a-github-app/choosing-permissions-for-a-github-app.md",
+          "content/apps/creating-github-apps/registering-a-github-app/registering-a-github-app.md"
+        ],
+        "intersection_count": 5,
+        "union_count": 5,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "gdm-09",
+        "left_paths": [
+          "content/webhooks/testing-and-troubleshooting-webhooks/redelivering-webhooks.md",
+          "content/webhooks/testing-and-troubleshooting-webhooks/viewing-webhook-deliveries.md",
+          "content/webhooks/using-webhooks/best-practices-for-using-webhooks.md",
+          "content/webhooks/using-webhooks/creating-webhooks.md",
+          "content/webhooks/using-webhooks/validating-webhook-deliveries.md"
+        ],
+        "right_paths": [
+          "content/webhooks/testing-and-troubleshooting-webhooks/redelivering-webhooks.md",
+          "content/webhooks/testing-and-troubleshooting-webhooks/viewing-webhook-deliveries.md",
+          "content/webhooks/using-webhooks/best-practices-for-using-webhooks.md",
+          "content/webhooks/using-webhooks/creating-webhooks.md",
+          "content/webhooks/using-webhooks/validating-webhook-deliveries.md"
+        ],
+        "intersection_count": 5,
+        "union_count": 5,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "gdm-10",
+        "left_paths": [
+          "content/rest/authentication/authenticating-to-the-rest-api.md",
+          "content/rest/using-the-rest-api/getting-started-with-the-rest-api.md",
+          "content/rest/using-the-rest-api/rate-limits-for-the-rest-api.md",
+          "content/rest/using-the-rest-api/troubleshooting-the-rest-api.md",
+          "content/rest/using-the-rest-api/using-pagination-in-the-rest-api.md"
+        ],
+        "right_paths": [
+          "content/rest/authentication/authenticating-to-the-rest-api.md",
+          "content/rest/using-the-rest-api/getting-started-with-the-rest-api.md",
+          "content/rest/using-the-rest-api/rate-limits-for-the-rest-api.md",
+          "content/rest/using-the-rest-api/troubleshooting-the-rest-api.md",
+          "content/rest/using-the-rest-api/using-pagination-in-the-rest-api.md"
+        ],
+        "intersection_count": 5,
+        "union_count": 5,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "gdm-11",
+        "left_paths": [
+          "content/graphql/guides/forming-calls-with-graphql.md",
+          "content/graphql/guides/introduction-to-graphql.md",
+          "content/graphql/guides/using-global-node-ids.md",
+          "content/graphql/guides/using-pagination-in-the-graphql-api.md",
+          "content/graphql/overview/rate-limits-and-query-limits-for-the-graphql-api.md"
+        ],
+        "right_paths": [
+          "content/graphql/guides/forming-calls-with-graphql.md",
+          "content/graphql/guides/introduction-to-graphql.md",
+          "content/graphql/guides/using-global-node-ids.md",
+          "content/graphql/guides/using-pagination-in-the-graphql-api.md",
+          "content/graphql/overview/rate-limits-and-query-limits-for-the-graphql-api.md"
+        ],
+        "intersection_count": 5,
+        "union_count": 5,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "gdm-12",
+        "left_paths": [
+          "content/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account.md",
+          "content/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent.md",
+          "content/authentication/connecting-to-github-with-ssh/testing-your-ssh-connection.md",
+          "content/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens.md",
+          "content/authentication/securing-your-account-with-two-factor-authentication-2fa/configuring-two-factor-authentication-recovery-methods.md"
+        ],
+        "right_paths": [
+          "content/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account.md",
+          "content/authentication/connecting-to-github-with-ssh/testing-your-ssh-connection.md",
+          "content/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens.md",
+          "content/authentication/securing-your-account-with-two-factor-authentication-2fa/configuring-two-factor-authentication-recovery-methods.md",
+          "content/authentication/securing-your-account-with-two-factor-authentication-2fa/configuring-two-factor-authentication.md"
+        ],
+        "intersection_count": 4,
+        "union_count": 6,
+        "exact": false,
+        "jaccard": 0.6666666666666666
+      },
+      {
+        "id": "gdm-13",
+        "left_paths": [
+          "content/organizations/granting-access-to-your-organization-with-saml-single-sign-on/viewing-and-managing-a-members-saml-access-to-your-organization.md",
+          "content/organizations/managing-saml-single-sign-on-for-your-organization/about-scim-for-organizations.md",
+          "content/organizations/managing-saml-single-sign-on-for-your-organization/configuring-saml-single-sign-on-and-scim-using-okta.md",
+          "content/organizations/managing-saml-single-sign-on-for-your-organization/enforcing-saml-single-sign-on-for-your-organization.md"
+        ],
+        "right_paths": [
+          "content/organizations/granting-access-to-your-organization-with-saml-single-sign-on/viewing-and-managing-a-members-saml-access-to-your-organization.md",
+          "content/organizations/managing-saml-single-sign-on-for-your-organization/about-scim-for-organizations.md",
+          "content/organizations/managing-saml-single-sign-on-for-your-organization/configuring-saml-single-sign-on-and-scim-using-okta.md",
+          "content/organizations/managing-saml-single-sign-on-for-your-organization/enabling-and-testing-saml-single-sign-on-for-your-organization.md",
+          "content/organizations/managing-saml-single-sign-on-for-your-organization/enforcing-saml-single-sign-on-for-your-organization.md"
+        ],
+        "intersection_count": 4,
+        "union_count": 5,
+        "exact": false,
+        "jaccard": 0.8
+      },
+      {
+        "id": "gdm-14",
+        "left_paths": [
+          "content/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/managing-team-access-to-an-organization-repository.md",
+          "content/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/repository-roles-for-an-organization.md",
+          "content/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/setting-base-permissions-for-an-organization.md",
+          "content/organizations/organizing-members-into-teams/adding-organization-members-to-a-team.md",
+          "content/organizations/organizing-members-into-teams/creating-a-team.md"
+        ],
+        "right_paths": [
+          "content/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/managing-team-access-to-an-organization-repository.md",
+          "content/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/repository-roles-for-an-organization.md",
+          "content/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/setting-base-permissions-for-an-organization.md",
+          "content/organizations/organizing-members-into-teams/adding-organization-members-to-a-team.md",
+          "content/organizations/organizing-members-into-teams/creating-a-team.md"
+        ],
+        "intersection_count": 5,
+        "union_count": 5,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "gdm-15",
+        "left_paths": [
+          "content/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue.md",
+          "content/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches.md",
+          "content/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/managing-a-branch-protection-rule.md",
+          "content/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets.md"
+        ],
+        "right_paths": [
+          "content/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue.md",
+          "content/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches.md",
+          "content/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/managing-a-branch-protection-rule.md",
+          "content/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets.md",
+          "content/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/creating-rulesets-for-a-repository.md"
+        ],
+        "intersection_count": 4,
+        "union_count": 5,
+        "exact": false,
+        "jaccard": 0.8
+      },
+      {
+        "id": "gdm-16",
+        "left_paths": [
+          "content/pull-requests/collaborating-with-pull-requests/collaborating-on-repositories-with-code-quality-features/about-status-checks.md",
+          "content/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request-from-a-fork.md",
+          "content/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/requesting-a-pull-request-review.md",
+          "content/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/approving-a-pull-request-with-required-reviews.md",
+          "content/pull-requests/collaborating-with-pull-requests/working-with-forks/allowing-changes-to-a-pull-request-branch-created-from-a-fork.md"
+        ],
+        "right_paths": [
+          "content/pull-requests/collaborating-with-pull-requests/collaborating-on-repositories-with-code-quality-features/troubleshooting-required-status-checks.md",
+          "content/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request-from-a-fork.md",
+          "content/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/requesting-a-pull-request-review.md",
+          "content/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/approving-a-pull-request-with-required-reviews.md",
+          "content/pull-requests/collaborating-with-pull-requests/working-with-forks/allowing-changes-to-a-pull-request-branch-created-from-a-fork.md"
+        ],
+        "intersection_count": 4,
+        "union_count": 6,
+        "exact": false,
+        "jaccard": 0.6666666666666666
+      },
+      {
+        "id": "gdm-17",
+        "left_paths": [
+          "content/issues/planning-and-tracking-with-projects/automating-your-project/adding-items-automatically.md",
+          "content/issues/planning-and-tracking-with-projects/automating-your-project/using-the-api-to-manage-projects.md",
+          "content/issues/planning-and-tracking-with-projects/creating-projects/creating-a-project.md",
+          "content/issues/using-labels-and-milestones-to-track-work/about-milestones.md",
+          "content/issues/using-labels-and-milestones-to-track-work/managing-labels.md"
+        ],
+        "right_paths": [
+          "content/issues/planning-and-tracking-with-projects/automating-your-project/adding-items-automatically.md",
+          "content/issues/planning-and-tracking-with-projects/automating-your-project/using-the-api-to-manage-projects.md",
+          "content/issues/planning-and-tracking-with-projects/creating-projects/creating-a-project.md",
+          "content/issues/using-labels-and-milestones-to-track-work/about-milestones.md",
+          "content/issues/using-labels-and-milestones-to-track-work/managing-labels.md"
+        ],
+        "intersection_count": 5,
+        "union_count": 5,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "gdm-18",
+        "left_paths": [
+          "content/discussions/collaborating-with-your-community-using-discussions/about-discussions.md",
+          "content/discussions/managing-discussions-for-your-community/creating-discussion-category-forms.md",
+          "content/discussions/managing-discussions-for-your-community/managing-categories-for-discussions.md",
+          "content/discussions/managing-discussions-for-your-community/moderating-discussions.md",
+          "content/discussions/managing-discussions-for-your-community/syntax-for-discussion-category-forms.md"
+        ],
+        "right_paths": [
+          "content/discussions/collaborating-with-your-community-using-discussions/about-discussions.md",
+          "content/discussions/managing-discussions-for-your-community/creating-discussion-category-forms.md",
+          "content/discussions/managing-discussions-for-your-community/managing-categories-for-discussions.md",
+          "content/discussions/managing-discussions-for-your-community/moderating-discussions.md",
+          "content/discussions/managing-discussions-for-your-community/syntax-for-discussion-category-forms.md"
+        ],
+        "intersection_count": 5,
+        "union_count": 5,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "gdm-19",
+        "left_paths": [
+          "content/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site.md",
+          "content/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site.md",
+          "content/pages/getting-started-with-github-pages/creating-a-github-pages-site.md",
+          "content/pages/getting-started-with-github-pages/securing-your-github-pages-site-with-https.md",
+          "content/pages/getting-started-with-github-pages/troubleshooting-404-errors-for-github-pages-sites.md"
+        ],
+        "right_paths": [
+          "content/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site.md",
+          "content/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site.md",
+          "content/pages/getting-started-with-github-pages/creating-a-github-pages-site.md",
+          "content/pages/getting-started-with-github-pages/securing-your-github-pages-site-with-https.md",
+          "content/pages/getting-started-with-github-pages/troubleshooting-404-errors-for-github-pages-sites.md"
+        ],
+        "intersection_count": 5,
+        "union_count": 5,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "gdm-20",
+        "left_paths": [
+          "content/packages/learn-github-packages/about-permissions-for-github-packages.md",
+          "content/packages/learn-github-packages/introduction-to-github-packages.md",
+          "content/packages/learn-github-packages/publishing-a-package.md",
+          "content/packages/working-with-a-github-packages-registry/working-with-the-container-registry.md",
+          "content/packages/working-with-a-github-packages-registry/working-with-the-npm-registry.md"
+        ],
+        "right_paths": [
+          "content/packages/learn-github-packages/about-permissions-for-github-packages.md",
+          "content/packages/learn-github-packages/introduction-to-github-packages.md",
+          "content/packages/learn-github-packages/publishing-a-package.md",
+          "content/packages/working-with-a-github-packages-registry/working-with-the-container-registry.md",
+          "content/packages/working-with-a-github-packages-registry/working-with-the-npm-registry.md"
+        ],
+        "intersection_count": 5,
+        "union_count": 5,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "gdm-21",
+        "left_paths": [
+          "content/codespaces/developing-in-a-codespace/forwarding-ports-in-your-codespace.md",
+          "content/codespaces/managing-codespaces-for-your-organization/managing-development-environment-secrets-for-your-repository-or-organization.md",
+          "content/codespaces/prebuilding-your-codespaces/configuring-prebuilds.md",
+          "content/codespaces/quickstart.md",
+          "content/codespaces/setting-up-your-project-for-codespaces/adding-a-dev-container-configuration/introduction-to-dev-containers.md"
+        ],
+        "right_paths": [
+          "content/codespaces/developing-in-a-codespace/forwarding-ports-in-your-codespace.md",
+          "content/codespaces/managing-your-codespaces/managing-your-account-specific-secrets-for-github-codespaces.md",
+          "content/codespaces/prebuilding-your-codespaces/configuring-prebuilds.md",
+          "content/codespaces/quickstart.md",
+          "content/codespaces/setting-up-your-project-for-codespaces/adding-a-dev-container-configuration/introduction-to-dev-containers.md",
+          "content/codespaces/setting-up-your-project-for-codespaces/configuring-dev-containers/index.md"
+        ],
+        "intersection_count": 4,
+        "union_count": 7,
+        "exact": false,
+        "jaccard": 0.5714285714285714
+      },
+      {
+        "id": "gdm-22",
+        "left_paths": [
+          "content/admin/concepts/security-and-compliance/audit-log-for-an-enterprise.md",
+          "content/admin/monitoring-activity-in-your-enterprise/reviewing-audit-logs-for-your-enterprise/accessing-the-audit-log-for-your-enterprise.md",
+          "content/admin/monitoring-activity-in-your-enterprise/reviewing-audit-logs-for-your-enterprise/exporting-audit-log-activity-for-your-enterprise.md",
+          "content/admin/monitoring-activity-in-your-enterprise/reviewing-audit-logs-for-your-enterprise/streaming-the-audit-log-for-your-enterprise.md",
+          "content/admin/monitoring-activity-in-your-enterprise/reviewing-audit-logs-for-your-enterprise/using-the-audit-log-api-for-your-enterprise.md"
+        ],
+        "right_paths": [
+          "content/admin/concepts/security-and-compliance/audit-log-for-an-enterprise.md",
+          "content/admin/monitoring-activity-in-your-enterprise/reviewing-audit-logs-for-your-enterprise/accessing-the-audit-log-for-your-enterprise.md",
+          "content/admin/monitoring-activity-in-your-enterprise/reviewing-audit-logs-for-your-enterprise/exporting-audit-log-activity-for-your-enterprise.md",
+          "content/admin/monitoring-activity-in-your-enterprise/reviewing-audit-logs-for-your-enterprise/streaming-the-audit-log-for-your-enterprise.md",
+          "content/admin/monitoring-activity-in-your-enterprise/reviewing-audit-logs-for-your-enterprise/using-the-audit-log-api-for-your-enterprise.md"
+        ],
+        "intersection_count": 5,
+        "union_count": 5,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "gdm-23",
+        "left_paths": [
+          "content/search-github/getting-started-with-searching-on-github/understanding-the-search-syntax.md",
+          "content/search-github/github-code-search/understanding-github-code-search-syntax.md",
+          "content/search-github/github-code-search/using-github-code-search.md",
+          "content/search-github/searching-on-github/searching-issues-and-pull-requests.md",
+          "content/search-github/searching-on-github/searching-wikis.md"
+        ],
+        "right_paths": [
+          "content/search-github/getting-started-with-searching-on-github/understanding-the-search-syntax.md",
+          "content/search-github/github-code-search/understanding-github-code-search-syntax.md",
+          "content/search-github/github-code-search/using-github-code-search.md",
+          "content/search-github/searching-on-github/searching-issues-and-pull-requests.md",
+          "content/search-github/searching-on-github/searching-wikis.md"
+        ],
+        "intersection_count": 5,
+        "union_count": 5,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "gdm-24",
+        "left_paths": [
+          "content/billing/concepts/budgets-and-alerts.md",
+          "content/billing/how-tos/products/estimate-spending.md",
+          "content/billing/how-tos/set-up-budgets.md",
+          "content/billing/reference/billing-reports.md",
+          "content/billing/tutorials/automate-usage-reporting.md"
+        ],
+        "right_paths": [
+          "content/billing/concepts/budgets-and-alerts.md",
+          "content/billing/how-tos/products/estimate-spending.md",
+          "content/billing/how-tos/set-up-budgets.md",
+          "content/billing/reference/billing-reports.md",
+          "content/billing/tutorials/automate-usage-reporting.md"
+        ],
+        "intersection_count": 5,
+        "union_count": 5,
+        "exact": true,
+        "jaccard": 1.0
+      }
+    ],
+    "disagreement_ids": [
+      "gdm-01",
+      "gdm-02",
+      "gdm-03",
+      "gdm-04",
+      "gdm-05",
+      "gdm-06",
+      "gdm-07",
+      "gdm-12",
+      "gdm-13",
+      "gdm-15",
+      "gdm-16",
+      "gdm-21"
+    ],
+    "micro_precision": 0.8990825688073395,
+    "micro_recall": 0.8305084745762712
+  },
+  "model_judge_b_vs_author": {
+    "n_queries": 24,
+    "exact_matches": 12,
+    "exact_set_agreement": 0.5,
+    "exact_set_ci95": [
+      0.3142742581957336,
+      0.6857257418042664
+    ],
+    "mean_jaccard": 0.7737599206349207,
+    "left_path_count": 115,
+    "right_path_count": 118,
+    "intersection_count": 99,
+    "queries": [
+      {
+        "id": "gdm-01",
+        "left_paths": [
+          "content/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets.md",
+          "content/actions/how-tos/write-workflows/choose-what-workflows-do/use-variables.md",
+          "content/actions/reference/workflows-and-actions/contexts.md",
+          "content/actions/reference/workflows-and-actions/workflow-syntax.md",
+          "content/actions/tutorials/authenticate-with-github_token.md"
+        ],
+        "right_paths": [
+          "content/actions/concepts/security/secrets.md",
+          "content/actions/concepts/workflows-and-actions/contexts.md",
+          "content/actions/concepts/workflows-and-actions/variables.md",
+          "content/actions/reference/workflows-and-actions/workflow-syntax.md",
+          "content/actions/tutorials/authenticate-with-github_token.md"
+        ],
+        "intersection_count": 2,
+        "union_count": 8,
+        "exact": false,
+        "jaccard": 0.25
+      },
+      {
+        "id": "gdm-02",
+        "left_paths": [
+          "content/actions/how-tos/manage-runners/self-hosted-runners/add-runners.md",
+          "content/actions/how-tos/write-workflows/choose-where-workflows-run/choose-the-runner-for-a-job.md"
+        ],
+        "right_paths": [
+          "content/actions/concepts/runners/github-hosted-runners.md",
+          "content/actions/concepts/runners/self-hosted-runners.md",
+          "content/actions/how-tos/manage-runners/self-hosted-runners/add-runners.md",
+          "content/actions/how-tos/manage-runners/self-hosted-runners/use-in-a-workflow.md"
+        ],
+        "intersection_count": 1,
+        "union_count": 5,
+        "exact": false,
+        "jaccard": 0.2
+      },
+      {
+        "id": "gdm-03",
+        "left_paths": [
+          "content/code-security/how-tos/find-and-fix-code-vulnerabilities/configure-code-scanning/configure-code-scanning.md",
+          "content/code-security/how-tos/secure-your-secrets/detect-secret-leaks/enable-secret-scanning.md",
+          "content/code-security/how-tos/secure-your-supply-chain/secure-your-dependencies/configure-dependabot-alerts.md"
+        ],
+        "right_paths": [
+          "content/code-security/getting-started/quickstart-for-securing-your-repository.md",
+          "content/code-security/how-tos/find-and-fix-code-vulnerabilities/configure-code-scanning/configure-code-scanning.md",
+          "content/code-security/how-tos/secure-your-secrets/detect-secret-leaks/enable-secret-scanning.md",
+          "content/code-security/how-tos/secure-your-supply-chain/secure-your-dependencies/configure-dependabot-alerts.md"
+        ],
+        "intersection_count": 3,
+        "union_count": 4,
+        "exact": false,
+        "jaccard": 0.75
+      },
+      {
+        "id": "gdm-04",
+        "left_paths": [
+          "content/code-security/concepts/supply-chain-security/about-the-dependabot-yml-file.md",
+          "content/code-security/concepts/supply-chain-security/dependabot-security-updates.md",
+          "content/code-security/concepts/supply-chain-security/dependabot-version-updates.md",
+          "content/code-security/how-tos/secure-your-supply-chain/manage-your-dependency-security/configure-access-to-private-registries.md"
+        ],
+        "right_paths": [
+          "content/code-security/concepts/supply-chain-security/about-the-dependabot-yml-file.md",
+          "content/code-security/concepts/supply-chain-security/dependabot-security-updates.md",
+          "content/code-security/concepts/supply-chain-security/dependabot-version-updates.md",
+          "content/code-security/how-tos/secure-your-supply-chain/manage-your-dependency-security/configure-private-registries.md"
+        ],
+        "intersection_count": 3,
+        "union_count": 5,
+        "exact": false,
+        "jaccard": 0.6
+      },
+      {
+        "id": "gdm-05",
+        "left_paths": [
+          "content/code-security/concepts/code-scanning/codeql/codeql-cli.md",
+          "content/code-security/concepts/code-scanning/codeql/query-packs.md",
+          "content/code-security/how-tos/find-and-fix-code-vulnerabilities/scan-from-the-command-line/write-custom-queries.md",
+          "content/code-security/how-tos/find-and-fix-code-vulnerabilities/scan-from-vs-code/install-codeql-for-vs-code.md",
+          "content/code-security/how-tos/find-and-fix-code-vulnerabilities/scan-from-vs-code/running-codeql-queries.md",
+          "content/code-security/how-tos/find-and-fix-code-vulnerabilities/scan-from-vs-code/set-up-codeql-workspace.md"
+        ],
+        "right_paths": [
+          "content/code-security/concepts/code-scanning/codeql/codeql-cli.md",
+          "content/code-security/concepts/code-scanning/codeql/custom-queries.md",
+          "content/code-security/concepts/code-scanning/codeql/query-packs.md",
+          "content/code-security/how-tos/find-and-fix-code-vulnerabilities/scan-from-the-command-line/set-up-codeql-cli.md",
+          "content/code-security/how-tos/find-and-fix-code-vulnerabilities/scan-from-vs-code/running-codeql-queries.md"
+        ],
+        "intersection_count": 3,
+        "union_count": 8,
+        "exact": false,
+        "jaccard": 0.375
+      },
+      {
+        "id": "gdm-06",
+        "left_paths": [
+          "content/copilot/concepts/agents/copilot-cli/about-copilot-cli.md",
+          "content/copilot/how-tos/copilot-cli/cli-getting-started.md",
+          "content/copilot/how-tos/copilot-cli/set-up-copilot-cli/authenticate-copilot-cli.md",
+          "content/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli.md",
+          "content/copilot/how-tos/copilot-cli/use-copilot-cli/steer-agents.md"
+        ],
+        "right_paths": [
+          "content/copilot/concepts/agents/copilot-cli/about-copilot-cli.md",
+          "content/copilot/how-tos/copilot-cli/cli-getting-started.md",
+          "content/copilot/how-tos/copilot-cli/set-up-copilot-cli/authenticate-copilot-cli.md",
+          "content/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli.md",
+          "content/copilot/how-tos/copilot-cli/use-copilot-cli/steer-agents.md"
+        ],
+        "intersection_count": 5,
+        "union_count": 5,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "gdm-07",
+        "left_paths": [
+          "content/copilot/how-tos/administer-copilot/manage-for-organization/add-copilot-cloud-agent.md",
+          "content/copilot/how-tos/administer-copilot/manage-for-organization/configure-runner-for-coding-agent.md",
+          "content/copilot/how-tos/copilot-on-github/use-copilot-agents/kick-off-a-task.md",
+          "content/copilot/how-tos/copilot-on-github/use-copilot-agents/review-copilot-output.md"
+        ],
+        "right_paths": [
+          "content/copilot/concepts/agents/cloud-agent/about-cloud-agent.md",
+          "content/copilot/how-tos/administer-copilot/manage-for-enterprise/manage-agents/enable-copilot-cloud-agent.md",
+          "content/copilot/how-tos/administer-copilot/manage-for-organization/configure-runner-for-coding-agent.md",
+          "content/copilot/how-tos/copilot-on-github/use-copilot-agents/kick-off-a-task.md",
+          "content/copilot/how-tos/copilot-on-github/use-copilot-agents/review-copilot-output.md"
+        ],
+        "intersection_count": 3,
+        "union_count": 6,
+        "exact": false,
+        "jaccard": 0.5
+      },
+      {
+        "id": "gdm-08",
+        "left_paths": [
+          "content/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-json-web-token-jwt-for-a-github-app.md",
+          "content/apps/creating-github-apps/authenticating-with-a-github-app/generating-an-installation-access-token-for-a-github-app.md",
+          "content/apps/creating-github-apps/authenticating-with-a-github-app/managing-private-keys-for-github-apps.md",
+          "content/apps/creating-github-apps/registering-a-github-app/choosing-permissions-for-a-github-app.md",
+          "content/apps/creating-github-apps/registering-a-github-app/registering-a-github-app.md"
+        ],
+        "right_paths": [
+          "content/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-json-web-token-jwt-for-a-github-app.md",
+          "content/apps/creating-github-apps/authenticating-with-a-github-app/generating-an-installation-access-token-for-a-github-app.md",
+          "content/apps/creating-github-apps/authenticating-with-a-github-app/managing-private-keys-for-github-apps.md",
+          "content/apps/creating-github-apps/registering-a-github-app/choosing-permissions-for-a-github-app.md",
+          "content/apps/creating-github-apps/registering-a-github-app/registering-a-github-app.md"
+        ],
+        "intersection_count": 5,
+        "union_count": 5,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "gdm-09",
+        "left_paths": [
+          "content/webhooks/testing-and-troubleshooting-webhooks/redelivering-webhooks.md",
+          "content/webhooks/testing-and-troubleshooting-webhooks/viewing-webhook-deliveries.md",
+          "content/webhooks/using-webhooks/best-practices-for-using-webhooks.md",
+          "content/webhooks/using-webhooks/creating-webhooks.md",
+          "content/webhooks/using-webhooks/validating-webhook-deliveries.md"
+        ],
+        "right_paths": [
+          "content/webhooks/testing-and-troubleshooting-webhooks/redelivering-webhooks.md",
+          "content/webhooks/testing-and-troubleshooting-webhooks/viewing-webhook-deliveries.md",
+          "content/webhooks/using-webhooks/best-practices-for-using-webhooks.md",
+          "content/webhooks/using-webhooks/creating-webhooks.md",
+          "content/webhooks/using-webhooks/validating-webhook-deliveries.md"
+        ],
+        "intersection_count": 5,
+        "union_count": 5,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "gdm-10",
+        "left_paths": [
+          "content/rest/authentication/authenticating-to-the-rest-api.md",
+          "content/rest/using-the-rest-api/getting-started-with-the-rest-api.md",
+          "content/rest/using-the-rest-api/rate-limits-for-the-rest-api.md",
+          "content/rest/using-the-rest-api/troubleshooting-the-rest-api.md",
+          "content/rest/using-the-rest-api/using-pagination-in-the-rest-api.md"
+        ],
+        "right_paths": [
+          "content/rest/authentication/authenticating-to-the-rest-api.md",
+          "content/rest/using-the-rest-api/getting-started-with-the-rest-api.md",
+          "content/rest/using-the-rest-api/rate-limits-for-the-rest-api.md",
+          "content/rest/using-the-rest-api/troubleshooting-the-rest-api.md",
+          "content/rest/using-the-rest-api/using-pagination-in-the-rest-api.md"
+        ],
+        "intersection_count": 5,
+        "union_count": 5,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "gdm-11",
+        "left_paths": [
+          "content/graphql/guides/forming-calls-with-graphql.md",
+          "content/graphql/guides/introduction-to-graphql.md",
+          "content/graphql/guides/using-global-node-ids.md",
+          "content/graphql/guides/using-pagination-in-the-graphql-api.md",
+          "content/graphql/overview/rate-limits-and-query-limits-for-the-graphql-api.md"
+        ],
+        "right_paths": [
+          "content/graphql/guides/forming-calls-with-graphql.md",
+          "content/graphql/guides/introduction-to-graphql.md",
+          "content/graphql/guides/using-global-node-ids.md",
+          "content/graphql/guides/using-pagination-in-the-graphql-api.md",
+          "content/graphql/overview/rate-limits-and-query-limits-for-the-graphql-api.md"
+        ],
+        "intersection_count": 5,
+        "union_count": 5,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "gdm-12",
+        "left_paths": [
+          "content/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account.md",
+          "content/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent.md",
+          "content/authentication/connecting-to-github-with-ssh/testing-your-ssh-connection.md",
+          "content/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens.md",
+          "content/authentication/securing-your-account-with-two-factor-authentication-2fa/configuring-two-factor-authentication-recovery-methods.md",
+          "content/authentication/securing-your-account-with-two-factor-authentication-2fa/configuring-two-factor-authentication.md"
+        ],
+        "right_paths": [
+          "content/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account.md",
+          "content/authentication/connecting-to-github-with-ssh/testing-your-ssh-connection.md",
+          "content/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens.md",
+          "content/authentication/securing-your-account-with-two-factor-authentication-2fa/configuring-two-factor-authentication-recovery-methods.md",
+          "content/authentication/securing-your-account-with-two-factor-authentication-2fa/configuring-two-factor-authentication.md"
+        ],
+        "intersection_count": 5,
+        "union_count": 6,
+        "exact": false,
+        "jaccard": 0.8333333333333334
+      },
+      {
+        "id": "gdm-13",
+        "left_paths": [
+          "content/organizations/granting-access-to-your-organization-with-saml-single-sign-on/viewing-and-managing-a-members-saml-access-to-your-organization.md",
+          "content/organizations/managing-saml-single-sign-on-for-your-organization/about-identity-and-access-management-with-saml-single-sign-on.md",
+          "content/organizations/managing-saml-single-sign-on-for-your-organization/about-scim-for-organizations.md",
+          "content/organizations/managing-saml-single-sign-on-for-your-organization/configuring-saml-single-sign-on-and-scim-using-okta.md",
+          "content/organizations/managing-saml-single-sign-on-for-your-organization/enforcing-saml-single-sign-on-for-your-organization.md"
+        ],
+        "right_paths": [
+          "content/organizations/granting-access-to-your-organization-with-saml-single-sign-on/viewing-and-managing-a-members-saml-access-to-your-organization.md",
+          "content/organizations/managing-saml-single-sign-on-for-your-organization/about-scim-for-organizations.md",
+          "content/organizations/managing-saml-single-sign-on-for-your-organization/configuring-saml-single-sign-on-and-scim-using-okta.md",
+          "content/organizations/managing-saml-single-sign-on-for-your-organization/enabling-and-testing-saml-single-sign-on-for-your-organization.md",
+          "content/organizations/managing-saml-single-sign-on-for-your-organization/enforcing-saml-single-sign-on-for-your-organization.md"
+        ],
+        "intersection_count": 4,
+        "union_count": 6,
+        "exact": false,
+        "jaccard": 0.6666666666666666
+      },
+      {
+        "id": "gdm-14",
+        "left_paths": [
+          "content/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/managing-team-access-to-an-organization-repository.md",
+          "content/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/repository-roles-for-an-organization.md",
+          "content/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/setting-base-permissions-for-an-organization.md",
+          "content/organizations/organizing-members-into-teams/adding-organization-members-to-a-team.md",
+          "content/organizations/organizing-members-into-teams/creating-a-team.md"
+        ],
+        "right_paths": [
+          "content/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/managing-team-access-to-an-organization-repository.md",
+          "content/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/repository-roles-for-an-organization.md",
+          "content/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/setting-base-permissions-for-an-organization.md",
+          "content/organizations/organizing-members-into-teams/adding-organization-members-to-a-team.md",
+          "content/organizations/organizing-members-into-teams/creating-a-team.md"
+        ],
+        "intersection_count": 5,
+        "union_count": 5,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "gdm-15",
+        "left_paths": [
+          "content/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue.md",
+          "content/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches.md",
+          "content/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/managing-a-branch-protection-rule.md",
+          "content/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets.md"
+        ],
+        "right_paths": [
+          "content/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue.md",
+          "content/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches.md",
+          "content/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/managing-a-branch-protection-rule.md",
+          "content/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets.md",
+          "content/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/creating-rulesets-for-a-repository.md"
+        ],
+        "intersection_count": 4,
+        "union_count": 5,
+        "exact": false,
+        "jaccard": 0.8
+      },
+      {
+        "id": "gdm-16",
+        "left_paths": [
+          "content/pull-requests/collaborating-with-pull-requests/collaborating-on-repositories-with-code-quality-features/about-status-checks.md",
+          "content/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/requesting-a-pull-request-review.md",
+          "content/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/approving-a-pull-request-with-required-reviews.md",
+          "content/pull-requests/collaborating-with-pull-requests/working-with-forks/about-forks.md",
+          "content/pull-requests/collaborating-with-pull-requests/working-with-forks/allowing-changes-to-a-pull-request-branch-created-from-a-fork.md"
+        ],
+        "right_paths": [
+          "content/pull-requests/collaborating-with-pull-requests/collaborating-on-repositories-with-code-quality-features/troubleshooting-required-status-checks.md",
+          "content/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request-from-a-fork.md",
+          "content/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/requesting-a-pull-request-review.md",
+          "content/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/approving-a-pull-request-with-required-reviews.md",
+          "content/pull-requests/collaborating-with-pull-requests/working-with-forks/allowing-changes-to-a-pull-request-branch-created-from-a-fork.md"
+        ],
+        "intersection_count": 3,
+        "union_count": 7,
+        "exact": false,
+        "jaccard": 0.42857142857142855
+      },
+      {
+        "id": "gdm-17",
+        "left_paths": [
+          "content/issues/planning-and-tracking-with-projects/automating-your-project/adding-items-automatically.md",
+          "content/issues/planning-and-tracking-with-projects/automating-your-project/using-the-api-to-manage-projects.md",
+          "content/issues/planning-and-tracking-with-projects/creating-projects/creating-a-project.md",
+          "content/issues/using-labels-and-milestones-to-track-work/about-milestones.md",
+          "content/issues/using-labels-and-milestones-to-track-work/managing-labels.md"
+        ],
+        "right_paths": [
+          "content/issues/planning-and-tracking-with-projects/automating-your-project/adding-items-automatically.md",
+          "content/issues/planning-and-tracking-with-projects/automating-your-project/using-the-api-to-manage-projects.md",
+          "content/issues/planning-and-tracking-with-projects/creating-projects/creating-a-project.md",
+          "content/issues/using-labels-and-milestones-to-track-work/about-milestones.md",
+          "content/issues/using-labels-and-milestones-to-track-work/managing-labels.md"
+        ],
+        "intersection_count": 5,
+        "union_count": 5,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "gdm-18",
+        "left_paths": [
+          "content/discussions/collaborating-with-your-community-using-discussions/about-discussions.md",
+          "content/discussions/managing-discussions-for-your-community/creating-discussion-category-forms.md",
+          "content/discussions/managing-discussions-for-your-community/managing-categories-for-discussions.md",
+          "content/discussions/managing-discussions-for-your-community/moderating-discussions.md",
+          "content/discussions/managing-discussions-for-your-community/syntax-for-discussion-category-forms.md"
+        ],
+        "right_paths": [
+          "content/discussions/collaborating-with-your-community-using-discussions/about-discussions.md",
+          "content/discussions/managing-discussions-for-your-community/creating-discussion-category-forms.md",
+          "content/discussions/managing-discussions-for-your-community/managing-categories-for-discussions.md",
+          "content/discussions/managing-discussions-for-your-community/moderating-discussions.md",
+          "content/discussions/managing-discussions-for-your-community/syntax-for-discussion-category-forms.md"
+        ],
+        "intersection_count": 5,
+        "union_count": 5,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "gdm-19",
+        "left_paths": [
+          "content/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site.md",
+          "content/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site.md",
+          "content/pages/getting-started-with-github-pages/creating-a-github-pages-site.md",
+          "content/pages/getting-started-with-github-pages/securing-your-github-pages-site-with-https.md",
+          "content/pages/getting-started-with-github-pages/troubleshooting-404-errors-for-github-pages-sites.md"
+        ],
+        "right_paths": [
+          "content/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site.md",
+          "content/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site.md",
+          "content/pages/getting-started-with-github-pages/creating-a-github-pages-site.md",
+          "content/pages/getting-started-with-github-pages/securing-your-github-pages-site-with-https.md",
+          "content/pages/getting-started-with-github-pages/troubleshooting-404-errors-for-github-pages-sites.md"
+        ],
+        "intersection_count": 5,
+        "union_count": 5,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "gdm-20",
+        "left_paths": [
+          "content/packages/learn-github-packages/about-permissions-for-github-packages.md",
+          "content/packages/learn-github-packages/introduction-to-github-packages.md",
+          "content/packages/learn-github-packages/publishing-a-package.md",
+          "content/packages/working-with-a-github-packages-registry/working-with-the-container-registry.md",
+          "content/packages/working-with-a-github-packages-registry/working-with-the-npm-registry.md"
+        ],
+        "right_paths": [
+          "content/packages/learn-github-packages/about-permissions-for-github-packages.md",
+          "content/packages/learn-github-packages/introduction-to-github-packages.md",
+          "content/packages/learn-github-packages/publishing-a-package.md",
+          "content/packages/working-with-a-github-packages-registry/working-with-the-container-registry.md",
+          "content/packages/working-with-a-github-packages-registry/working-with-the-npm-registry.md"
+        ],
+        "intersection_count": 5,
+        "union_count": 5,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "gdm-21",
+        "left_paths": [
+          "content/codespaces/developing-in-a-codespace/forwarding-ports-in-your-codespace.md",
+          "content/codespaces/managing-codespaces-for-your-organization/managing-development-environment-secrets-for-your-repository-or-organization.md",
+          "content/codespaces/managing-your-codespaces/managing-your-account-specific-secrets-for-github-codespaces.md",
+          "content/codespaces/prebuilding-your-codespaces/about-github-codespaces-prebuilds.md",
+          "content/codespaces/quickstart.md",
+          "content/codespaces/setting-up-your-project-for-codespaces/adding-a-dev-container-configuration/introduction-to-dev-containers.md"
+        ],
+        "right_paths": [
+          "content/codespaces/developing-in-a-codespace/forwarding-ports-in-your-codespace.md",
+          "content/codespaces/managing-your-codespaces/managing-your-account-specific-secrets-for-github-codespaces.md",
+          "content/codespaces/prebuilding-your-codespaces/configuring-prebuilds.md",
+          "content/codespaces/quickstart.md",
+          "content/codespaces/setting-up-your-project-for-codespaces/adding-a-dev-container-configuration/introduction-to-dev-containers.md",
+          "content/codespaces/setting-up-your-project-for-codespaces/configuring-dev-containers/index.md"
+        ],
+        "intersection_count": 4,
+        "union_count": 8,
+        "exact": false,
+        "jaccard": 0.5
+      },
+      {
+        "id": "gdm-22",
+        "left_paths": [
+          "content/admin/concepts/security-and-compliance/audit-log-for-an-enterprise.md",
+          "content/admin/monitoring-activity-in-your-enterprise/reviewing-audit-logs-for-your-enterprise/accessing-the-audit-log-for-your-enterprise.md",
+          "content/admin/monitoring-activity-in-your-enterprise/reviewing-audit-logs-for-your-enterprise/exporting-audit-log-activity-for-your-enterprise.md",
+          "content/admin/monitoring-activity-in-your-enterprise/reviewing-audit-logs-for-your-enterprise/streaming-the-audit-log-for-your-enterprise.md",
+          "content/admin/monitoring-activity-in-your-enterprise/reviewing-audit-logs-for-your-enterprise/using-the-audit-log-api-for-your-enterprise.md"
+        ],
+        "right_paths": [
+          "content/admin/concepts/security-and-compliance/audit-log-for-an-enterprise.md",
+          "content/admin/monitoring-activity-in-your-enterprise/reviewing-audit-logs-for-your-enterprise/accessing-the-audit-log-for-your-enterprise.md",
+          "content/admin/monitoring-activity-in-your-enterprise/reviewing-audit-logs-for-your-enterprise/exporting-audit-log-activity-for-your-enterprise.md",
+          "content/admin/monitoring-activity-in-your-enterprise/reviewing-audit-logs-for-your-enterprise/streaming-the-audit-log-for-your-enterprise.md",
+          "content/admin/monitoring-activity-in-your-enterprise/reviewing-audit-logs-for-your-enterprise/using-the-audit-log-api-for-your-enterprise.md"
+        ],
+        "intersection_count": 5,
+        "union_count": 5,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "gdm-23",
+        "left_paths": [
+          "content/search-github/getting-started-with-searching-on-github/understanding-the-search-syntax.md",
+          "content/search-github/github-code-search/about-github-code-search.md",
+          "content/search-github/github-code-search/understanding-github-code-search-syntax.md",
+          "content/search-github/searching-on-github/searching-issues-and-pull-requests.md",
+          "content/search-github/searching-on-github/searching-wikis.md"
+        ],
+        "right_paths": [
+          "content/search-github/getting-started-with-searching-on-github/understanding-the-search-syntax.md",
+          "content/search-github/github-code-search/understanding-github-code-search-syntax.md",
+          "content/search-github/github-code-search/using-github-code-search.md",
+          "content/search-github/searching-on-github/searching-issues-and-pull-requests.md",
+          "content/search-github/searching-on-github/searching-wikis.md"
+        ],
+        "intersection_count": 4,
+        "union_count": 6,
+        "exact": false,
+        "jaccard": 0.6666666666666666
+      },
+      {
+        "id": "gdm-24",
+        "left_paths": [
+          "content/billing/concepts/budgets-and-alerts.md",
+          "content/billing/how-tos/products/estimate-spending.md",
+          "content/billing/how-tos/set-up-budgets.md",
+          "content/billing/reference/billing-reports.md",
+          "content/billing/tutorials/automate-usage-reporting.md"
+        ],
+        "right_paths": [
+          "content/billing/concepts/budgets-and-alerts.md",
+          "content/billing/how-tos/products/estimate-spending.md",
+          "content/billing/how-tos/set-up-budgets.md",
+          "content/billing/reference/billing-reports.md",
+          "content/billing/tutorials/automate-usage-reporting.md"
+        ],
+        "intersection_count": 5,
+        "union_count": 5,
+        "exact": true,
+        "jaccard": 1.0
+      }
+    ],
+    "disagreement_ids": [
+      "gdm-01",
+      "gdm-02",
+      "gdm-03",
+      "gdm-04",
+      "gdm-05",
+      "gdm-07",
+      "gdm-12",
+      "gdm-13",
+      "gdm-15",
+      "gdm-16",
+      "gdm-21",
+      "gdm-23"
+    ],
+    "micro_precision": 0.8608695652173913,
+    "micro_recall": 0.8389830508474576
+  },
+  "model_judge_pair_agreement": {
+    "n_queries": 24,
+    "exact_matches": 16,
+    "exact_set_agreement": 0.6666666666666666,
+    "exact_set_ci95": [
+      0.46706316838131745,
+      0.8202780967270223
+    ],
+    "mean_jaccard": 0.879265873015873,
+    "left_path_count": 109,
+    "right_path_count": 115,
+    "intersection_count": 104,
+    "queries": [
+      {
+        "id": "gdm-01",
+        "left_paths": [
+          "content/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets.md",
+          "content/actions/how-tos/write-workflows/choose-what-workflows-do/use-variables.md",
+          "content/actions/reference/workflows-and-actions/contexts.md",
+          "content/actions/reference/workflows-and-actions/workflow-syntax.md",
+          "content/actions/tutorials/authenticate-with-github_token.md"
+        ],
+        "right_paths": [
+          "content/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets.md",
+          "content/actions/how-tos/write-workflows/choose-what-workflows-do/use-variables.md",
+          "content/actions/reference/workflows-and-actions/contexts.md",
+          "content/actions/reference/workflows-and-actions/workflow-syntax.md",
+          "content/actions/tutorials/authenticate-with-github_token.md"
+        ],
+        "intersection_count": 5,
+        "union_count": 5,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "gdm-02",
+        "left_paths": [
+          "content/actions/how-tos/manage-runners/self-hosted-runners/add-runners.md",
+          "content/actions/how-tos/write-workflows/choose-where-workflows-run/choose-the-runner-for-a-job.md"
+        ],
+        "right_paths": [
+          "content/actions/how-tos/manage-runners/self-hosted-runners/add-runners.md",
+          "content/actions/how-tos/write-workflows/choose-where-workflows-run/choose-the-runner-for-a-job.md"
+        ],
+        "intersection_count": 2,
+        "union_count": 2,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "gdm-03",
+        "left_paths": [
+          "content/code-security/getting-started/quickstart-for-securing-your-repository.md",
+          "content/code-security/how-tos/secure-your-supply-chain/secure-your-dependencies/configure-dependabot-alerts.md"
+        ],
+        "right_paths": [
+          "content/code-security/how-tos/find-and-fix-code-vulnerabilities/configure-code-scanning/configure-code-scanning.md",
+          "content/code-security/how-tos/secure-your-secrets/detect-secret-leaks/enable-secret-scanning.md",
+          "content/code-security/how-tos/secure-your-supply-chain/secure-your-dependencies/configure-dependabot-alerts.md"
+        ],
+        "intersection_count": 1,
+        "union_count": 4,
+        "exact": false,
+        "jaccard": 0.25
+      },
+      {
+        "id": "gdm-04",
+        "left_paths": [
+          "content/code-security/concepts/supply-chain-security/about-the-dependabot-yml-file.md",
+          "content/code-security/concepts/supply-chain-security/dependabot-security-updates.md",
+          "content/code-security/concepts/supply-chain-security/dependabot-version-updates.md",
+          "content/code-security/how-tos/secure-your-supply-chain/manage-your-dependency-security/configure-access-to-private-registries.md"
+        ],
+        "right_paths": [
+          "content/code-security/concepts/supply-chain-security/about-the-dependabot-yml-file.md",
+          "content/code-security/concepts/supply-chain-security/dependabot-security-updates.md",
+          "content/code-security/concepts/supply-chain-security/dependabot-version-updates.md",
+          "content/code-security/how-tos/secure-your-supply-chain/manage-your-dependency-security/configure-access-to-private-registries.md"
+        ],
+        "intersection_count": 4,
+        "union_count": 4,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "gdm-05",
+        "left_paths": [
+          "content/code-security/concepts/code-scanning/codeql/codeql-cli.md",
+          "content/code-security/concepts/code-scanning/codeql/custom-queries.md",
+          "content/code-security/concepts/code-scanning/codeql/query-packs.md",
+          "content/code-security/how-tos/find-and-fix-code-vulnerabilities/scan-from-vs-code/install-codeql-for-vs-code.md",
+          "content/code-security/how-tos/find-and-fix-code-vulnerabilities/scan-from-vs-code/running-codeql-queries.md",
+          "content/code-security/how-tos/find-and-fix-code-vulnerabilities/scan-from-vs-code/set-up-codeql-workspace.md"
+        ],
+        "right_paths": [
+          "content/code-security/concepts/code-scanning/codeql/codeql-cli.md",
+          "content/code-security/concepts/code-scanning/codeql/query-packs.md",
+          "content/code-security/how-tos/find-and-fix-code-vulnerabilities/scan-from-the-command-line/write-custom-queries.md",
+          "content/code-security/how-tos/find-and-fix-code-vulnerabilities/scan-from-vs-code/install-codeql-for-vs-code.md",
+          "content/code-security/how-tos/find-and-fix-code-vulnerabilities/scan-from-vs-code/running-codeql-queries.md",
+          "content/code-security/how-tos/find-and-fix-code-vulnerabilities/scan-from-vs-code/set-up-codeql-workspace.md"
+        ],
+        "intersection_count": 5,
+        "union_count": 7,
+        "exact": false,
+        "jaccard": 0.7142857142857143
+      },
+      {
+        "id": "gdm-06",
+        "left_paths": [
+          "content/copilot/how-tos/copilot-cli/cli-getting-started.md",
+          "content/copilot/how-tos/copilot-cli/set-up-copilot-cli/authenticate-copilot-cli.md",
+          "content/copilot/how-tos/copilot-cli/use-copilot-cli/steer-agents.md"
+        ],
+        "right_paths": [
+          "content/copilot/concepts/agents/copilot-cli/about-copilot-cli.md",
+          "content/copilot/how-tos/copilot-cli/cli-getting-started.md",
+          "content/copilot/how-tos/copilot-cli/set-up-copilot-cli/authenticate-copilot-cli.md",
+          "content/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli.md",
+          "content/copilot/how-tos/copilot-cli/use-copilot-cli/steer-agents.md"
+        ],
+        "intersection_count": 3,
+        "union_count": 5,
+        "exact": false,
+        "jaccard": 0.6
+      },
+      {
+        "id": "gdm-07",
+        "left_paths": [
+          "content/copilot/how-tos/administer-copilot/manage-for-organization/add-copilot-cloud-agent.md",
+          "content/copilot/how-tos/administer-copilot/manage-for-organization/configure-runner-for-coding-agent.md",
+          "content/copilot/how-tos/copilot-on-github/use-copilot-agents/kick-off-a-task.md",
+          "content/copilot/how-tos/copilot-on-github/use-copilot-agents/review-copilot-output.md"
+        ],
+        "right_paths": [
+          "content/copilot/how-tos/administer-copilot/manage-for-organization/add-copilot-cloud-agent.md",
+          "content/copilot/how-tos/administer-copilot/manage-for-organization/configure-runner-for-coding-agent.md",
+          "content/copilot/how-tos/copilot-on-github/use-copilot-agents/kick-off-a-task.md",
+          "content/copilot/how-tos/copilot-on-github/use-copilot-agents/review-copilot-output.md"
+        ],
+        "intersection_count": 4,
+        "union_count": 4,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "gdm-08",
+        "left_paths": [
+          "content/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-json-web-token-jwt-for-a-github-app.md",
+          "content/apps/creating-github-apps/authenticating-with-a-github-app/generating-an-installation-access-token-for-a-github-app.md",
+          "content/apps/creating-github-apps/authenticating-with-a-github-app/managing-private-keys-for-github-apps.md",
+          "content/apps/creating-github-apps/registering-a-github-app/choosing-permissions-for-a-github-app.md",
+          "content/apps/creating-github-apps/registering-a-github-app/registering-a-github-app.md"
+        ],
+        "right_paths": [
+          "content/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-json-web-token-jwt-for-a-github-app.md",
+          "content/apps/creating-github-apps/authenticating-with-a-github-app/generating-an-installation-access-token-for-a-github-app.md",
+          "content/apps/creating-github-apps/authenticating-with-a-github-app/managing-private-keys-for-github-apps.md",
+          "content/apps/creating-github-apps/registering-a-github-app/choosing-permissions-for-a-github-app.md",
+          "content/apps/creating-github-apps/registering-a-github-app/registering-a-github-app.md"
+        ],
+        "intersection_count": 5,
+        "union_count": 5,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "gdm-09",
+        "left_paths": [
+          "content/webhooks/testing-and-troubleshooting-webhooks/redelivering-webhooks.md",
+          "content/webhooks/testing-and-troubleshooting-webhooks/viewing-webhook-deliveries.md",
+          "content/webhooks/using-webhooks/best-practices-for-using-webhooks.md",
+          "content/webhooks/using-webhooks/creating-webhooks.md",
+          "content/webhooks/using-webhooks/validating-webhook-deliveries.md"
+        ],
+        "right_paths": [
+          "content/webhooks/testing-and-troubleshooting-webhooks/redelivering-webhooks.md",
+          "content/webhooks/testing-and-troubleshooting-webhooks/viewing-webhook-deliveries.md",
+          "content/webhooks/using-webhooks/best-practices-for-using-webhooks.md",
+          "content/webhooks/using-webhooks/creating-webhooks.md",
+          "content/webhooks/using-webhooks/validating-webhook-deliveries.md"
+        ],
+        "intersection_count": 5,
+        "union_count": 5,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "gdm-10",
+        "left_paths": [
+          "content/rest/authentication/authenticating-to-the-rest-api.md",
+          "content/rest/using-the-rest-api/getting-started-with-the-rest-api.md",
+          "content/rest/using-the-rest-api/rate-limits-for-the-rest-api.md",
+          "content/rest/using-the-rest-api/troubleshooting-the-rest-api.md",
+          "content/rest/using-the-rest-api/using-pagination-in-the-rest-api.md"
+        ],
+        "right_paths": [
+          "content/rest/authentication/authenticating-to-the-rest-api.md",
+          "content/rest/using-the-rest-api/getting-started-with-the-rest-api.md",
+          "content/rest/using-the-rest-api/rate-limits-for-the-rest-api.md",
+          "content/rest/using-the-rest-api/troubleshooting-the-rest-api.md",
+          "content/rest/using-the-rest-api/using-pagination-in-the-rest-api.md"
+        ],
+        "intersection_count": 5,
+        "union_count": 5,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "gdm-11",
+        "left_paths": [
+          "content/graphql/guides/forming-calls-with-graphql.md",
+          "content/graphql/guides/introduction-to-graphql.md",
+          "content/graphql/guides/using-global-node-ids.md",
+          "content/graphql/guides/using-pagination-in-the-graphql-api.md",
+          "content/graphql/overview/rate-limits-and-query-limits-for-the-graphql-api.md"
+        ],
+        "right_paths": [
+          "content/graphql/guides/forming-calls-with-graphql.md",
+          "content/graphql/guides/introduction-to-graphql.md",
+          "content/graphql/guides/using-global-node-ids.md",
+          "content/graphql/guides/using-pagination-in-the-graphql-api.md",
+          "content/graphql/overview/rate-limits-and-query-limits-for-the-graphql-api.md"
+        ],
+        "intersection_count": 5,
+        "union_count": 5,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "gdm-12",
+        "left_paths": [
+          "content/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account.md",
+          "content/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent.md",
+          "content/authentication/connecting-to-github-with-ssh/testing-your-ssh-connection.md",
+          "content/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens.md",
+          "content/authentication/securing-your-account-with-two-factor-authentication-2fa/configuring-two-factor-authentication-recovery-methods.md"
+        ],
+        "right_paths": [
+          "content/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account.md",
+          "content/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent.md",
+          "content/authentication/connecting-to-github-with-ssh/testing-your-ssh-connection.md",
+          "content/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens.md",
+          "content/authentication/securing-your-account-with-two-factor-authentication-2fa/configuring-two-factor-authentication-recovery-methods.md",
+          "content/authentication/securing-your-account-with-two-factor-authentication-2fa/configuring-two-factor-authentication.md"
+        ],
+        "intersection_count": 5,
+        "union_count": 6,
+        "exact": false,
+        "jaccard": 0.8333333333333334
+      },
+      {
+        "id": "gdm-13",
+        "left_paths": [
+          "content/organizations/granting-access-to-your-organization-with-saml-single-sign-on/viewing-and-managing-a-members-saml-access-to-your-organization.md",
+          "content/organizations/managing-saml-single-sign-on-for-your-organization/about-scim-for-organizations.md",
+          "content/organizations/managing-saml-single-sign-on-for-your-organization/configuring-saml-single-sign-on-and-scim-using-okta.md",
+          "content/organizations/managing-saml-single-sign-on-for-your-organization/enforcing-saml-single-sign-on-for-your-organization.md"
+        ],
+        "right_paths": [
+          "content/organizations/granting-access-to-your-organization-with-saml-single-sign-on/viewing-and-managing-a-members-saml-access-to-your-organization.md",
+          "content/organizations/managing-saml-single-sign-on-for-your-organization/about-identity-and-access-management-with-saml-single-sign-on.md",
+          "content/organizations/managing-saml-single-sign-on-for-your-organization/about-scim-for-organizations.md",
+          "content/organizations/managing-saml-single-sign-on-for-your-organization/configuring-saml-single-sign-on-and-scim-using-okta.md",
+          "content/organizations/managing-saml-single-sign-on-for-your-organization/enforcing-saml-single-sign-on-for-your-organization.md"
+        ],
+        "intersection_count": 4,
+        "union_count": 5,
+        "exact": false,
+        "jaccard": 0.8
+      },
+      {
+        "id": "gdm-14",
+        "left_paths": [
+          "content/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/managing-team-access-to-an-organization-repository.md",
+          "content/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/repository-roles-for-an-organization.md",
+          "content/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/setting-base-permissions-for-an-organization.md",
+          "content/organizations/organizing-members-into-teams/adding-organization-members-to-a-team.md",
+          "content/organizations/organizing-members-into-teams/creating-a-team.md"
+        ],
+        "right_paths": [
+          "content/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/managing-team-access-to-an-organization-repository.md",
+          "content/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/repository-roles-for-an-organization.md",
+          "content/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/setting-base-permissions-for-an-organization.md",
+          "content/organizations/organizing-members-into-teams/adding-organization-members-to-a-team.md",
+          "content/organizations/organizing-members-into-teams/creating-a-team.md"
+        ],
+        "intersection_count": 5,
+        "union_count": 5,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "gdm-15",
+        "left_paths": [
+          "content/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue.md",
+          "content/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches.md",
+          "content/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/managing-a-branch-protection-rule.md",
+          "content/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets.md"
+        ],
+        "right_paths": [
+          "content/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue.md",
+          "content/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches.md",
+          "content/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/managing-a-branch-protection-rule.md",
+          "content/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets.md"
+        ],
+        "intersection_count": 4,
+        "union_count": 4,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "gdm-16",
+        "left_paths": [
+          "content/pull-requests/collaborating-with-pull-requests/collaborating-on-repositories-with-code-quality-features/about-status-checks.md",
+          "content/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request-from-a-fork.md",
+          "content/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/requesting-a-pull-request-review.md",
+          "content/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/approving-a-pull-request-with-required-reviews.md",
+          "content/pull-requests/collaborating-with-pull-requests/working-with-forks/allowing-changes-to-a-pull-request-branch-created-from-a-fork.md"
+        ],
+        "right_paths": [
+          "content/pull-requests/collaborating-with-pull-requests/collaborating-on-repositories-with-code-quality-features/about-status-checks.md",
+          "content/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/requesting-a-pull-request-review.md",
+          "content/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/approving-a-pull-request-with-required-reviews.md",
+          "content/pull-requests/collaborating-with-pull-requests/working-with-forks/about-forks.md",
+          "content/pull-requests/collaborating-with-pull-requests/working-with-forks/allowing-changes-to-a-pull-request-branch-created-from-a-fork.md"
+        ],
+        "intersection_count": 4,
+        "union_count": 6,
+        "exact": false,
+        "jaccard": 0.6666666666666666
+      },
+      {
+        "id": "gdm-17",
+        "left_paths": [
+          "content/issues/planning-and-tracking-with-projects/automating-your-project/adding-items-automatically.md",
+          "content/issues/planning-and-tracking-with-projects/automating-your-project/using-the-api-to-manage-projects.md",
+          "content/issues/planning-and-tracking-with-projects/creating-projects/creating-a-project.md",
+          "content/issues/using-labels-and-milestones-to-track-work/about-milestones.md",
+          "content/issues/using-labels-and-milestones-to-track-work/managing-labels.md"
+        ],
+        "right_paths": [
+          "content/issues/planning-and-tracking-with-projects/automating-your-project/adding-items-automatically.md",
+          "content/issues/planning-and-tracking-with-projects/automating-your-project/using-the-api-to-manage-projects.md",
+          "content/issues/planning-and-tracking-with-projects/creating-projects/creating-a-project.md",
+          "content/issues/using-labels-and-milestones-to-track-work/about-milestones.md",
+          "content/issues/using-labels-and-milestones-to-track-work/managing-labels.md"
+        ],
+        "intersection_count": 5,
+        "union_count": 5,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "gdm-18",
+        "left_paths": [
+          "content/discussions/collaborating-with-your-community-using-discussions/about-discussions.md",
+          "content/discussions/managing-discussions-for-your-community/creating-discussion-category-forms.md",
+          "content/discussions/managing-discussions-for-your-community/managing-categories-for-discussions.md",
+          "content/discussions/managing-discussions-for-your-community/moderating-discussions.md",
+          "content/discussions/managing-discussions-for-your-community/syntax-for-discussion-category-forms.md"
+        ],
+        "right_paths": [
+          "content/discussions/collaborating-with-your-community-using-discussions/about-discussions.md",
+          "content/discussions/managing-discussions-for-your-community/creating-discussion-category-forms.md",
+          "content/discussions/managing-discussions-for-your-community/managing-categories-for-discussions.md",
+          "content/discussions/managing-discussions-for-your-community/moderating-discussions.md",
+          "content/discussions/managing-discussions-for-your-community/syntax-for-discussion-category-forms.md"
+        ],
+        "intersection_count": 5,
+        "union_count": 5,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "gdm-19",
+        "left_paths": [
+          "content/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site.md",
+          "content/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site.md",
+          "content/pages/getting-started-with-github-pages/creating-a-github-pages-site.md",
+          "content/pages/getting-started-with-github-pages/securing-your-github-pages-site-with-https.md",
+          "content/pages/getting-started-with-github-pages/troubleshooting-404-errors-for-github-pages-sites.md"
+        ],
+        "right_paths": [
+          "content/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site.md",
+          "content/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site.md",
+          "content/pages/getting-started-with-github-pages/creating-a-github-pages-site.md",
+          "content/pages/getting-started-with-github-pages/securing-your-github-pages-site-with-https.md",
+          "content/pages/getting-started-with-github-pages/troubleshooting-404-errors-for-github-pages-sites.md"
+        ],
+        "intersection_count": 5,
+        "union_count": 5,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "gdm-20",
+        "left_paths": [
+          "content/packages/learn-github-packages/about-permissions-for-github-packages.md",
+          "content/packages/learn-github-packages/introduction-to-github-packages.md",
+          "content/packages/learn-github-packages/publishing-a-package.md",
+          "content/packages/working-with-a-github-packages-registry/working-with-the-container-registry.md",
+          "content/packages/working-with-a-github-packages-registry/working-with-the-npm-registry.md"
+        ],
+        "right_paths": [
+          "content/packages/learn-github-packages/about-permissions-for-github-packages.md",
+          "content/packages/learn-github-packages/introduction-to-github-packages.md",
+          "content/packages/learn-github-packages/publishing-a-package.md",
+          "content/packages/working-with-a-github-packages-registry/working-with-the-container-registry.md",
+          "content/packages/working-with-a-github-packages-registry/working-with-the-npm-registry.md"
+        ],
+        "intersection_count": 5,
+        "union_count": 5,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "gdm-21",
+        "left_paths": [
+          "content/codespaces/developing-in-a-codespace/forwarding-ports-in-your-codespace.md",
+          "content/codespaces/managing-codespaces-for-your-organization/managing-development-environment-secrets-for-your-repository-or-organization.md",
+          "content/codespaces/prebuilding-your-codespaces/configuring-prebuilds.md",
+          "content/codespaces/quickstart.md",
+          "content/codespaces/setting-up-your-project-for-codespaces/adding-a-dev-container-configuration/introduction-to-dev-containers.md"
+        ],
+        "right_paths": [
+          "content/codespaces/developing-in-a-codespace/forwarding-ports-in-your-codespace.md",
+          "content/codespaces/managing-codespaces-for-your-organization/managing-development-environment-secrets-for-your-repository-or-organization.md",
+          "content/codespaces/managing-your-codespaces/managing-your-account-specific-secrets-for-github-codespaces.md",
+          "content/codespaces/prebuilding-your-codespaces/about-github-codespaces-prebuilds.md",
+          "content/codespaces/quickstart.md",
+          "content/codespaces/setting-up-your-project-for-codespaces/adding-a-dev-container-configuration/introduction-to-dev-containers.md"
+        ],
+        "intersection_count": 4,
+        "union_count": 7,
+        "exact": false,
+        "jaccard": 0.5714285714285714
+      },
+      {
+        "id": "gdm-22",
+        "left_paths": [
+          "content/admin/concepts/security-and-compliance/audit-log-for-an-enterprise.md",
+          "content/admin/monitoring-activity-in-your-enterprise/reviewing-audit-logs-for-your-enterprise/accessing-the-audit-log-for-your-enterprise.md",
+          "content/admin/monitoring-activity-in-your-enterprise/reviewing-audit-logs-for-your-enterprise/exporting-audit-log-activity-for-your-enterprise.md",
+          "content/admin/monitoring-activity-in-your-enterprise/reviewing-audit-logs-for-your-enterprise/streaming-the-audit-log-for-your-enterprise.md",
+          "content/admin/monitoring-activity-in-your-enterprise/reviewing-audit-logs-for-your-enterprise/using-the-audit-log-api-for-your-enterprise.md"
+        ],
+        "right_paths": [
+          "content/admin/concepts/security-and-compliance/audit-log-for-an-enterprise.md",
+          "content/admin/monitoring-activity-in-your-enterprise/reviewing-audit-logs-for-your-enterprise/accessing-the-audit-log-for-your-enterprise.md",
+          "content/admin/monitoring-activity-in-your-enterprise/reviewing-audit-logs-for-your-enterprise/exporting-audit-log-activity-for-your-enterprise.md",
+          "content/admin/monitoring-activity-in-your-enterprise/reviewing-audit-logs-for-your-enterprise/streaming-the-audit-log-for-your-enterprise.md",
+          "content/admin/monitoring-activity-in-your-enterprise/reviewing-audit-logs-for-your-enterprise/using-the-audit-log-api-for-your-enterprise.md"
+        ],
+        "intersection_count": 5,
+        "union_count": 5,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "gdm-23",
+        "left_paths": [
+          "content/search-github/getting-started-with-searching-on-github/understanding-the-search-syntax.md",
+          "content/search-github/github-code-search/understanding-github-code-search-syntax.md",
+          "content/search-github/github-code-search/using-github-code-search.md",
+          "content/search-github/searching-on-github/searching-issues-and-pull-requests.md",
+          "content/search-github/searching-on-github/searching-wikis.md"
+        ],
+        "right_paths": [
+          "content/search-github/getting-started-with-searching-on-github/understanding-the-search-syntax.md",
+          "content/search-github/github-code-search/about-github-code-search.md",
+          "content/search-github/github-code-search/understanding-github-code-search-syntax.md",
+          "content/search-github/searching-on-github/searching-issues-and-pull-requests.md",
+          "content/search-github/searching-on-github/searching-wikis.md"
+        ],
+        "intersection_count": 4,
+        "union_count": 6,
+        "exact": false,
+        "jaccard": 0.6666666666666666
+      },
+      {
+        "id": "gdm-24",
+        "left_paths": [
+          "content/billing/concepts/budgets-and-alerts.md",
+          "content/billing/how-tos/products/estimate-spending.md",
+          "content/billing/how-tos/set-up-budgets.md",
+          "content/billing/reference/billing-reports.md",
+          "content/billing/tutorials/automate-usage-reporting.md"
+        ],
+        "right_paths": [
+          "content/billing/concepts/budgets-and-alerts.md",
+          "content/billing/how-tos/products/estimate-spending.md",
+          "content/billing/how-tos/set-up-budgets.md",
+          "content/billing/reference/billing-reports.md",
+          "content/billing/tutorials/automate-usage-reporting.md"
+        ],
+        "intersection_count": 5,
+        "union_count": 5,
+        "exact": true,
+        "jaccard": 1.0
+      }
+    ],
+    "disagreement_ids": [
+      "gdm-03",
+      "gdm-05",
+      "gdm-06",
+      "gdm-12",
+      "gdm-13",
+      "gdm-16",
+      "gdm-21",
+      "gdm-23"
+    ]
+  }
+}

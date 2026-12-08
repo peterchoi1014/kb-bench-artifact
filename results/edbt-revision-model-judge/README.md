@@ -83,7 +83,8 @@ python3 -B results/edbt-revision-model-judge/whichkey-rescore/verify.py
 
 It recomputes every cell, pick, regret and count from the saved per-query
 measurements and checks the author gold, the judge worksheets and the frozen shard
-maps shipped here against the report (prints `PACKAGED_VERIFIED`). It does not
+maps shipped here against the report (prints `PACKAGED_VERIFIED`, then
+`PACKAGED_VERIFIED_JUDGE2` for the second judge's report in `judge-2/`). It does not
 regenerate the rankings: `prepare_judge.py`, `run_stage.py`, `measure.py` and
 `assemble.py` need the pinned corpus snapshots, the embedding model at the revision
 recorded in the report, and the source run's workspace files, which are not shipped.
@@ -99,6 +100,17 @@ record omits its checkout commit and no HugoDocs agent trace is archived
 (`receipts/PROVENANCE.md`). The replay covers single-target localization only;
 the which-key rescoring above covers the multi-target sets. The oracle read-cost
 illustrations that use multi-target sets were not recomputed.
+
+## Second model judge
+
+`judge-2/` holds a second model annotator's relabeling of the five multi-target
+worksheets (GPT-6.2 Astra, the same model family as the judge above; restrictions by
+instruction only, transcripts not audited). It is identical to the author on 32 of 120
+sets (mean Jaccard 0.643) and to the first judge on 84 of 120 (0.900). With its sets
+the which-key development counts are 8 of 9 (raw) and 9 of 9 (corrected), against 7 of
+9 each with the first judge's sets: the counts depend on the label set on two corpora
+whose keys are near-ties (Django, Kubernetes). `judge-2/README.md` gives the tables,
+the provenance and its limits.
 
 ## Reproduce
 

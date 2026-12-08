@@ -5,7 +5,7 @@ retrieval**: selective search under a per-read truncation budget, the regime an 
 it navigates a corpus by issuing reads of bounded (~20 KB) context windows.
 
 The historical EDBT paper and workshop preview share the benchmark and retained outputs.
-The **paper 132 revision artifact** (release `v1.1-edbt-revision`) adds prospective study tooling
+The **paper 132 revision artifact** (release `v1.2-edbt-revision`) adds prospective study tooling
 and results. It leaves the original results and the `v1.0-artifact` release unchanged.
 
 | Tier | What it establishes | Inputs |
@@ -86,8 +86,9 @@ Memos: `results/RESULTS-regime-*.md`, `results/PREREG-regime-*.md`.
 
 On nine development corpora the raw routing probe picks the lowest-measured-tax key on 8/9, and a
 concentration `(1 − C)` correction on 9/9. Both match only 1/3 on three fresh multi-target corpora,
-where the correction changes no pick. With a model judge's multi-target labels both development
-counts are 7/9 (`results/edbt-revision-model-judge/whichkey-rescore/`). The probe needs candidate
+where the correction changes no pick. With one model judge's multi-target labels both development
+counts are 7/9; with a second model judge's they are 8/9 and 9/9
+(`results/edbt-revision-model-judge/whichkey-rescore/` and `judge-2/`). The probe needs candidate
 partitions, labeled queries, a full-corpus BM25 ranking, and embeddings for the semantic candidate.
 
 ```bash
@@ -175,7 +176,8 @@ preparation steps (outside the frozen protocol), with its scripts and notes; mac
 it are rewritten to `<scratch>`, `<repo>` and `<home>`. The labeling kit
 under `kb_bench/human_eval/` contains ten blank worksheets covering 250 queries across five
 custom corpora. A model judge completed them; `results/edbt-revision-model-judge/` holds its raw
-worksheets, agreement reports, replay reports, and the commands that reproduce them. No
+worksheets, agreement reports, replay reports, and the commands that reproduce them. A second
+model judge relabeled the five multi-target worksheets (`judge-2/` in that folder). No
 independent human relabeling or adjudication was collected. Synthetic tool tests are implementation evidence only.
 
 The revision runner requires a frozen protocol and clean committed study inputs for real
@@ -213,7 +215,7 @@ From the source checkout:
 bash artifact/make_artifact.sh --edbt-revision
 ```
 
-The archive in `dist/` is named `read-budget-retrieval-artifact-v1.1-edbt-rc-<base>-<payload>.tar.gz`.
+The archive in `dist/` is named `read-budget-retrieval-artifact-v1.2-edbt-rc-<base>-<payload>.tar.gz`.
 The builder starts from a Git commit and overlays only the named revision worktree paths.
 `SOURCE-IDENTITY.txt` records the full base commit and builder hash;
 `SOURCE-OVERLAYS.sha256` records the exact pre-scrub overlay bytes; when the worktree is clean these
@@ -221,7 +223,8 @@ files equal the base commit's. `REPRODUCE.md` becomes
 the bundled `README.md`. `MANIFEST.sha256` covers every other file in the final, anonymized
 payload. Verify it from the extracted archive root with `sha256sum -c MANIFEST.sha256`.
 These receipts identify the built snapshot; they do not certify a protocol freeze. Release
-`v1.1-edbt-revision` is one such build.
+`v1.2-edbt-revision` is one such build; it supersedes `v1.1-edbt-revision` by adding the
+second model judge.
 
 ## 7. Layout
 

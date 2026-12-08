@@ -1,0 +1,610 @@
+{
+ "recorded_utc": "2026-12-08T01:22:59Z",
+ "annotator": {
+  "kind": "model-judge",
+  "label": "judge 2",
+  "model_id": "github-copilot/gpt-6.2-astra",
+  "source": "package README.md and manifest.json",
+  "restrictions": "instruction only; no sandbox; transcripts not audited",
+  "labeled_local": "2026-12-07 16:08-16:20 PST"
+ },
+ "received_zip_sha256": "9ca033d7e411f0f256399d58cb9160c6769c01bf83bedcdd755f29f0b2777e63",
+ "scope": "five multi-target worksheets, 120 queries; unadjudicated; exploratory, outside the frozen protocol",
+ "agreement_pooled": {
+  "judge2_vs_author": {
+   "n_queries": 120,
+   "exact_matches": 32,
+   "exact_set_agreement": 0.26666666666666666,
+   "exact_set_ci95": [
+    0.19568455046725244,
+    0.352124393861476
+   ],
+   "mean_jaccard": 0.6425992063492063,
+   "left_path_count": 424,
+   "right_path_count": 400,
+   "intersection_count": 310,
+   "micro_precision": 0.7311320754716981,
+   "micro_recall": 0.775
+  },
+  "judge1_vs_author": {
+   "n_queries": 120,
+   "exact_matches": 37,
+   "exact_set_agreement": 0.30833333333333335,
+   "exact_set_ci95": [
+    0.23272736988916298,
+    0.39582997723800684
+   ],
+   "mean_jaccard": 0.657797619047619,
+   "left_path_count": 436,
+   "right_path_count": 400,
+   "intersection_count": 316,
+   "micro_precision": 0.7247706422018348,
+   "micro_recall": 0.79
+  },
+  "judge2_vs_judge1": {
+   "n_queries": 120,
+   "exact_matches": 84,
+   "exact_set_agreement": 0.7,
+   "exact_set_ci95": [
+    0.6128485756752643,
+    0.7747437577572543
+   ],
+   "mean_jaccard": 0.8995634920634921,
+   "left_path_count": 424,
+   "right_path_count": 436,
+   "intersection_count": 403,
+   "micro_precision": 0.9504716981132075,
+   "micro_recall": 0.9243119266055045
+  }
+ },
+ "agreement_by_corpus": {
+  "react": {
+   "judge2_vs_author": {
+    "exact_matches": 5,
+    "n_queries": 24,
+    "mean_jaccard": 0.6071428571428571,
+    "left_path_count": 87,
+    "right_path_count": 61,
+    "intersection_count": 52
+   },
+   "judge1_vs_author": {
+    "exact_matches": 7,
+    "n_queries": 24,
+    "mean_jaccard": 0.6563492063492063,
+    "left_path_count": 92,
+    "right_path_count": 61,
+    "intersection_count": 56
+   },
+   "judge2_vs_judge1": {
+    "exact_matches": 15,
+    "n_queries": 24,
+    "mean_jaccard": 0.889186507936508,
+    "left_path_count": 87,
+    "right_path_count": 92,
+    "intersection_count": 84
+   }
+  },
+  "django": {
+   "judge2_vs_author": {
+    "exact_matches": 6,
+    "n_queries": 24,
+    "mean_jaccard": 0.7020833333333334,
+    "left_path_count": 75,
+    "right_path_count": 71,
+    "intersection_count": 59
+   },
+   "judge1_vs_author": {
+    "exact_matches": 7,
+    "n_queries": 24,
+    "mean_jaccard": 0.7166666666666667,
+    "left_path_count": 76,
+    "right_path_count": 71,
+    "intersection_count": 60
+   },
+   "judge2_vs_judge1": {
+    "exact_matches": 17,
+    "n_queries": 24,
+    "mean_jaccard": 0.9034722222222222,
+    "left_path_count": 75,
+    "right_path_count": 76,
+    "intersection_count": 71
+   }
+  },
+  "kubernetes": {
+   "judge2_vs_author": {
+    "exact_matches": 3,
+    "n_queries": 24,
+    "mean_jaccard": 0.44920634920634916,
+    "left_path_count": 88,
+    "right_path_count": 70,
+    "intersection_count": 44
+   },
+   "judge1_vs_author": {
+    "exact_matches": 3,
+    "n_queries": 24,
+    "mean_jaccard": 0.42624007936507935,
+    "left_path_count": 85,
+    "right_path_count": 70,
+    "intersection_count": 41
+   },
+   "judge2_vs_judge1": {
+    "exact_matches": 16,
+    "n_queries": 24,
+    "mean_jaccard": 0.8953373015873015,
+    "left_path_count": 88,
+    "right_path_count": 85,
+    "intersection_count": 80
+   }
+  },
+  "githubdocs": {
+   "judge2_vs_author": {
+    "exact_matches": 12,
+    "n_queries": 24,
+    "mean_jaccard": 0.7802579365079364,
+    "left_path_count": 109,
+    "right_path_count": 118,
+    "intersection_count": 98
+   },
+   "judge1_vs_author": {
+    "exact_matches": 12,
+    "n_queries": 24,
+    "mean_jaccard": 0.7737599206349207,
+    "left_path_count": 115,
+    "right_path_count": 118,
+    "intersection_count": 99
+   },
+   "judge2_vs_judge1": {
+    "exact_matches": 16,
+    "n_queries": 24,
+    "mean_jaccard": 0.879265873015873,
+    "left_path_count": 109,
+    "right_path_count": 115,
+    "intersection_count": 104
+   }
+  },
+  "hugodocs": {
+   "judge2_vs_author": {
+    "exact_matches": 6,
+    "n_queries": 24,
+    "mean_jaccard": 0.6743055555555556,
+    "left_path_count": 65,
+    "right_path_count": 80,
+    "intersection_count": 57
+   },
+   "judge1_vs_author": {
+    "exact_matches": 8,
+    "n_queries": 24,
+    "mean_jaccard": 0.7159722222222222,
+    "left_path_count": 68,
+    "right_path_count": 80,
+    "intersection_count": 60
+   },
+   "judge2_vs_judge1": {
+    "exact_matches": 20,
+    "n_queries": 24,
+    "mean_jaccard": 0.9305555555555555,
+    "left_path_count": 65,
+    "right_path_count": 68,
+    "intersection_count": 64
+   }
+  }
+ },
+ "per_query_relation": {
+  "pooled": {
+   "all three identical": 29,
+   "judges identical, author differs": 55,
+   "judge 2 = author only": 3,
+   "judge 1 = author only": 8,
+   "all three differ": 25
+  },
+  "by_corpus": {
+   "react": {
+    "all three identical": 5,
+    "judges identical, author differs": 10,
+    "judge 2 = author only": 0,
+    "judge 1 = author only": 2,
+    "all three differ": 7
+   },
+   "django": {
+    "all three identical": 5,
+    "judges identical, author differs": 12,
+    "judge 2 = author only": 1,
+    "judge 1 = author only": 2,
+    "all three differ": 4
+   },
+   "kubernetes": {
+    "all three identical": 3,
+    "judges identical, author differs": 13,
+    "judge 2 = author only": 0,
+    "judge 1 = author only": 0,
+    "all three differ": 8
+   },
+   "githubdocs": {
+    "all three identical": 11,
+    "judges identical, author differs": 5,
+    "judge 2 = author only": 1,
+    "judge 1 = author only": 1,
+    "all three differ": 6
+   },
+   "hugodocs": {
+    "all three identical": 5,
+    "judges identical, author differs": 15,
+    "judge 2 = author only": 1,
+    "judge 1 = author only": 3,
+    "all three differ": 0
+   }
+  },
+  "all_three_share_a_file": 119
+ },
+ "whichkey": {
+  "workspace": "whichkey-judge2-rescore",
+  "inputs_identical_to_author_and_judge1_runs": true,
+  "by_corpus": {
+   "react": {
+    "author": {
+     "raw": "semantic",
+     "corrected": "semantic",
+     "oracle": "semantic",
+     "raw_regret": 0.0,
+     "corrected_regret": 0.0,
+     "measured_tax": {
+      "directory": 26.851851851851848,
+      "semantic": 10.416666666666663,
+      "lexical": 23.495370370370367
+     },
+     "predicted_tax": {
+      "directory": 29.72608024691358,
+      "semantic": 19.241898148148145,
+      "lexical": 28.896604938271604
+     },
+     "C": {
+      "directory": 0.8106501567414459,
+      "semantic": 0.8473256544429139,
+      "lexical": 0.8339213909955961
+     }
+    },
+    "judge1": {
+     "raw": "semantic",
+     "corrected": "semantic",
+     "oracle": "semantic",
+     "raw_regret": 0.0,
+     "corrected_regret": 0.0,
+     "measured_tax": {
+      "directory": 20.416666666666668,
+      "semantic": 6.64351851851852,
+      "lexical": 19.51388888888889
+     },
+     "predicted_tax": {
+      "directory": 22.704475308641975,
+      "semantic": 12.777006172839508,
+      "lexical": 23.87075617283951
+     },
+     "C": {
+      "directory": 0.8139886564963672,
+      "semantic": 0.7944842109180928,
+      "lexical": 0.7554606048844207
+     }
+    },
+    "judge2": {
+     "raw": "semantic",
+     "corrected": "semantic",
+     "oracle": "semantic",
+     "raw_regret": 0.0,
+     "corrected_regret": 0.0,
+     "measured_tax": {
+      "directory": 19.421296296296294,
+      "semantic": 3.326719576719576,
+      "lexical": 18.171296296296294
+     },
+     "predicted_tax": {
+      "directory": 20.887345679012345,
+      "semantic": 11.386574074074074,
+      "lexical": 22.866512345679013
+     },
+     "C": {
+      "directory": 0.8343771990474957,
+      "semantic": 0.8088309776552562,
+      "lexical": 0.768280911548648
+     }
+    }
+   },
+   "django": {
+    "author": {
+     "raw": "lexical",
+     "corrected": "lexical",
+     "oracle": "lexical",
+     "raw_regret": 0.0,
+     "corrected_regret": 0.0,
+     "measured_tax": {
+      "directory": 16.666666666666668,
+      "semantic": 22.68518518518518,
+      "lexical": 11.805555555555555
+     },
+     "predicted_tax": {
+      "directory": 25.61728395061728,
+      "semantic": 30.09259259259259,
+      "lexical": 21.604938271604937
+     },
+     "C": {
+      "directory": 0.7444471630644905,
+      "semantic": 0.7725119221820321,
+      "lexical": 0.7262718053990297
+     }
+    },
+    "judge1": {
+     "raw": "lexical",
+     "corrected": "directory",
+     "oracle": "lexical",
+     "raw_regret": 0.0,
+     "corrected_regret": 0.1388888888888875,
+     "measured_tax": {
+      "directory": 13.726851851851848,
+      "semantic": 21.689814814814813,
+      "lexical": 13.58796296296296
+     },
+     "predicted_tax": {
+      "directory": 21.588348765432098,
+      "semantic": 28.524691358024693,
+      "lexical": 20.99151234567901
+     },
+     "C": {
+      "directory": 0.793833861147212,
+      "semantic": 0.776224262606299,
+      "lexical": 0.7447544733104734
+     }
+    },
+    "judge2": {
+     "raw": "directory",
+     "corrected": "directory",
+     "oracle": "directory",
+     "raw_regret": 0.0,
+     "corrected_regret": 0.0,
+     "measured_tax": {
+      "directory": 13.356481481481483,
+      "semantic": 22.430555555555557,
+      "lexical": 14.722222222222223
+     },
+     "predicted_tax": {
+      "directory": 21.07716049382716,
+      "semantic": 28.524691358024693,
+      "lexical": 21.2133487654321
+     },
+     "C": {
+      "directory": 0.7836312753142806,
+      "semantic": 0.7868891740976743,
+      "lexical": 0.7524243225152452
+     }
+    }
+   },
+   "kubernetes": {
+    "author": {
+     "raw": "directory",
+     "corrected": "directory",
+     "oracle": "directory",
+     "raw_regret": 0.0,
+     "corrected_regret": 0.0,
+     "measured_tax": {
+      "directory": 1.157407407407407,
+      "semantic": 4.166666666666665,
+      "lexical": 8.333333333333332
+     },
+     "predicted_tax": {
+      "directory": 9.62577160493827,
+      "semantic": 14.023919753086417,
+      "lexical": 15.624999999999995
+     },
+     "C": {
+      "directory": 0.8367268456808826,
+      "semantic": 0.8069112651413652,
+      "lexical": 0.8084616213616593
+     }
+    },
+    "judge1": {
+     "raw": "directory",
+     "corrected": "directory",
+     "oracle": "semantic",
+     "raw_regret": 0.46626984126984067,
+     "corrected_regret": 0.46626984126984067,
+     "measured_tax": {
+      "directory": -0.11574074074074041,
+      "semantic": -0.5820105820105811,
+      "lexical": 0.548941798941799
+     },
+     "predicted_tax": {
+      "directory": 7.567901234567902,
+      "semantic": 11.67283950617284,
+      "lexical": 12.527777777777777
+     },
+     "C": {
+      "directory": 0.9045309992971887,
+      "semantic": 0.8108602584301297,
+      "lexical": 0.7876418150920116
+     }
+    },
+    "judge2": {
+     "raw": "directory",
+     "corrected": "directory",
+     "oracle": "directory",
+     "raw_regret": 0.0,
+     "corrected_regret": 0.0,
+     "measured_tax": {
+      "directory": -0.6944444444444438,
+      "semantic": 0.7407407407407397,
+      "lexical": 1.0416666666666672
+     },
+     "predicted_tax": {
+      "directory": 7.2743055555555545,
+      "semantic": 12.198688271604937,
+      "lexical": 12.319444444444445
+     },
+     "C": {
+      "directory": 0.8998876629301001,
+      "semantic": 0.8154899334329109,
+      "lexical": 0.7821576173115036
+     }
+    }
+   },
+   "githubdocs": {
+    "author": {
+     "raw": "lexical",
+     "corrected": "directory",
+     "oracle": "directory",
+     "raw_regret": 4.409722222222222,
+     "corrected_regret": 0.0,
+     "measured_tax": {
+      "directory": -4.131944444444438,
+      "semantic": 72.91666666666667,
+      "lexical": 0.2777777777777842
+     },
+     "predicted_tax": {
+      "directory": 2.500000000000002,
+      "semantic": 73.00000000000001,
+      "lexical": 0.19444444444444522
+     },
+     "C": {
+      "directory": 1.0,
+      "semantic": 0.9942681492436934,
+      "lexical": 0.9942681492436934
+     }
+    },
+    "judge1": {
+     "raw": "lexical",
+     "corrected": "directory",
+     "oracle": "directory",
+     "raw_regret": 5.069444444444445,
+     "corrected_regret": 0.0,
+     "measured_tax": {
+      "directory": -4.791666666666661,
+      "semantic": 70.79861111111111,
+      "lexical": 0.2777777777777842
+     },
+     "predicted_tax": {
+      "directory": 2.500000000000002,
+      "semantic": 70.88194444444446,
+      "lexical": 0.19444444444444522
+     },
+     "C": {
+      "directory": 1.0,
+      "semantic": 0.9942681492436934,
+      "lexical": 0.9942681492436934
+     }
+    },
+    "judge2": {
+     "raw": "lexical",
+     "corrected": "directory",
+     "oracle": "directory",
+     "raw_regret": 4.930555555555549,
+     "corrected_regret": 0.0,
+     "measured_tax": {
+      "directory": -4.652777777777772,
+      "semantic": 71.18055555555556,
+      "lexical": 0.2777777777777768
+     },
+     "predicted_tax": {
+      "directory": 2.500000000000002,
+      "semantic": 71.2638888888889,
+      "lexical": 0.19444444444444522
+     },
+     "C": {
+      "directory": 1.0,
+      "semantic": 0.9942681492436934,
+      "lexical": 0.9942681492436934
+     }
+    }
+   },
+   "hugodocs": {
+    "author": {
+     "raw": "lexical",
+     "corrected": "lexical",
+     "oracle": "lexical",
+     "raw_regret": 0.0,
+     "corrected_regret": 0.0,
+     "measured_tax": {
+      "directory": 31.886574074074076,
+      "semantic": 69.09722222222221,
+      "lexical": 2.777777777777775
+     },
+     "predicted_tax": {
+      "directory": 36.61747685185185,
+      "semantic": 69.09722222222221,
+      "lexical": 2.777777777777775
+     },
+     "C": {
+      "directory": 0.8780461575272804,
+      "semantic": 0.924355630133928,
+      "lexical": 1.0
+     }
+    },
+    "judge1": {
+     "raw": "lexical",
+     "corrected": "lexical",
+     "oracle": "lexical",
+     "raw_regret": 0.0,
+     "corrected_regret": 0.0,
+     "measured_tax": {
+      "directory": 35.30092592592593,
+      "semantic": 73.09027777777779,
+      "lexical": 2.777777777777779
+     },
+     "predicted_tax": {
+      "directory": 39.24093364197531,
+      "semantic": 73.09027777777779,
+      "lexical": 2.777777777777779
+     },
+     "C": {
+      "directory": 0.8985357838541644,
+      "semantic": 0.9224548036458319,
+      "lexical": 1.0
+     }
+    },
+    "judge2": {
+     "raw": "lexical",
+     "corrected": "lexical",
+     "oracle": "lexical",
+     "raw_regret": 0.0,
+     "corrected_regret": 0.0,
+     "measured_tax": {
+      "directory": 34.60648148148149,
+      "semantic": 72.04861111111111,
+      "lexical": 2.777777777777779
+     },
+     "predicted_tax": {
+      "directory": 38.31500771604939,
+      "semantic": 72.04861111111111,
+      "lexical": 2.777777777777779
+     },
+     "C": {
+      "directory": 0.9084011993799582,
+      "semantic": 0.9348832069940461,
+      "lexical": 1.0
+     }
+    }
+   }
+  },
+  "counts": {
+   "author": {
+    "five_raw": 4,
+    "five_corrected": 5,
+    "nine_raw": 8,
+    "nine_corrected": 9
+   },
+   "judge1": {
+    "five_raw": 3,
+    "five_corrected": 3,
+    "nine_raw": 7,
+    "nine_corrected": 7
+   },
+   "judge2": {
+    "five_raw": 4,
+    "five_corrected": 5,
+    "nine_raw": 8,
+    "nine_corrected": 9
+   }
+  },
+  "kubernetes_absent_path": {
+   "mt-k8s-01": [
+    "staging/src/k8s.io/cri-api/pkg/apis/runtime/v1/api.proto"
+   ]
+  }
+ }
+}

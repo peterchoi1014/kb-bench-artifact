@@ -1,0 +1,1339 @@
+{
+  "corpus": "django",
+  "query_set": "multi",
+  "source_commit": "879e5d587b84e6fc961829611999431778eb9f6a",
+  "annotator_kind": "model-judge",
+  "model_judge_a_vs_author": {
+    "n_queries": 24,
+    "exact_matches": 6,
+    "exact_set_agreement": 0.25,
+    "exact_set_ci95": [
+      0.11999366228595007,
+      0.44899444005154
+    ],
+    "mean_jaccard": 0.7020833333333334,
+    "left_path_count": 75,
+    "right_path_count": 71,
+    "intersection_count": 59,
+    "queries": [
+      {
+        "id": "mt-dj-01",
+        "left_paths": [
+          "django/core/handlers/base.py",
+          "django/core/handlers/wsgi.py",
+          "django/core/wsgi.py",
+          "django/urls/resolvers.py"
+        ],
+        "right_paths": [
+          "django/core/handlers/base.py",
+          "django/core/handlers/wsgi.py",
+          "django/urls/resolvers.py"
+        ],
+        "intersection_count": 3,
+        "union_count": 4,
+        "exact": false,
+        "jaccard": 0.75
+      },
+      {
+        "id": "mt-dj-02",
+        "left_paths": [
+          "django/core/handlers/exception.py",
+          "django/urls/resolvers.py"
+        ],
+        "right_paths": [
+          "django/core/handlers/exception.py",
+          "django/http/response.py",
+          "django/urls/resolvers.py"
+        ],
+        "intersection_count": 2,
+        "union_count": 3,
+        "exact": false,
+        "jaccard": 0.6666666666666666
+      },
+      {
+        "id": "mt-dj-03",
+        "left_paths": [
+          "django/core/validators.py",
+          "django/forms/fields.py",
+          "django/forms/forms.py"
+        ],
+        "right_paths": [
+          "django/core/validators.py",
+          "django/forms/fields.py",
+          "django/forms/forms.py"
+        ],
+        "intersection_count": 3,
+        "union_count": 3,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "mt-dj-04",
+        "left_paths": [
+          "django/db/models/fields/__init__.py",
+          "django/forms/models.py"
+        ],
+        "right_paths": [
+          "django/db/models/base.py",
+          "django/db/models/fields/__init__.py",
+          "django/forms/models.py"
+        ],
+        "intersection_count": 2,
+        "union_count": 3,
+        "exact": false,
+        "jaccard": 0.6666666666666666
+      },
+      {
+        "id": "mt-dj-05",
+        "left_paths": [
+          "django/core/management/commands/migrate.py",
+          "django/db/migrations/executor.py",
+          "django/db/migrations/graph.py",
+          "django/db/migrations/loader.py",
+          "django/db/migrations/migration.py"
+        ],
+        "right_paths": [
+          "django/core/management/commands/migrate.py",
+          "django/db/migrations/executor.py",
+          "django/db/migrations/loader.py"
+        ],
+        "intersection_count": 3,
+        "union_count": 5,
+        "exact": false,
+        "jaccard": 0.6
+      },
+      {
+        "id": "mt-dj-06",
+        "left_paths": [
+          "django/core/management/commands/makemigrations.py",
+          "django/db/migrations/autodetector.py",
+          "django/db/migrations/graph.py",
+          "django/db/migrations/state.py"
+        ],
+        "right_paths": [
+          "django/core/management/commands/makemigrations.py",
+          "django/db/migrations/autodetector.py",
+          "django/db/migrations/state.py"
+        ],
+        "intersection_count": 3,
+        "union_count": 4,
+        "exact": false,
+        "jaccard": 0.75
+      },
+      {
+        "id": "mt-dj-07",
+        "left_paths": [
+          "django/core/cache/__init__.py",
+          "django/middleware/cache.py",
+          "django/utils/cache.py"
+        ],
+        "right_paths": [
+          "django/core/cache/__init__.py",
+          "django/middleware/cache.py",
+          "django/utils/cache.py"
+        ],
+        "intersection_count": 3,
+        "union_count": 3,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "mt-dj-08",
+        "left_paths": [
+          "django/db/models/base.py",
+          "django/db/models/signals.py",
+          "django/dispatch/dispatcher.py"
+        ],
+        "right_paths": [
+          "django/db/models/base.py",
+          "django/db/models/signals.py",
+          "django/dispatch/dispatcher.py"
+        ],
+        "intersection_count": 3,
+        "union_count": 3,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "mt-dj-09",
+        "left_paths": [
+          "django/core/handlers/base.py",
+          "django/template/loader.py",
+          "django/template/response.py",
+          "django/views/generic/base.py"
+        ],
+        "right_paths": [
+          "django/template/loader.py",
+          "django/template/response.py",
+          "django/views/generic/base.py"
+        ],
+        "intersection_count": 3,
+        "union_count": 4,
+        "exact": false,
+        "jaccard": 0.75
+      },
+      {
+        "id": "mt-dj-10",
+        "left_paths": [
+          "django/middleware/csrf.py",
+          "django/utils/crypto.py"
+        ],
+        "right_paths": [
+          "django/http/request.py",
+          "django/middleware/csrf.py",
+          "django/utils/crypto.py"
+        ],
+        "intersection_count": 2,
+        "union_count": 3,
+        "exact": false,
+        "jaccard": 0.6666666666666666
+      },
+      {
+        "id": "mt-dj-11",
+        "left_paths": [
+          "django/contrib/auth/backends.py",
+          "django/contrib/auth/base_user.py",
+          "django/contrib/auth/hashers.py",
+          "django/utils/crypto.py"
+        ],
+        "right_paths": [
+          "django/contrib/auth/__init__.py",
+          "django/contrib/auth/hashers.py",
+          "django/utils/crypto.py"
+        ],
+        "intersection_count": 2,
+        "union_count": 5,
+        "exact": false,
+        "jaccard": 0.4
+      },
+      {
+        "id": "mt-dj-12",
+        "left_paths": [
+          "django/middleware/locale.py",
+          "django/utils/translation/trans_real.py"
+        ],
+        "right_paths": [
+          "django/middleware/locale.py",
+          "django/utils/translation/__init__.py",
+          "django/utils/translation/trans_real.py"
+        ],
+        "intersection_count": 2,
+        "union_count": 3,
+        "exact": false,
+        "jaccard": 0.6666666666666666
+      },
+      {
+        "id": "mt-dj-13",
+        "left_paths": [
+          "django/http/response.py",
+          "django/shortcuts.py",
+          "django/urls/base.py",
+          "django/urls/resolvers.py"
+        ],
+        "right_paths": [
+          "django/http/response.py",
+          "django/shortcuts.py",
+          "django/urls/base.py"
+        ],
+        "intersection_count": 3,
+        "union_count": 4,
+        "exact": false,
+        "jaccard": 0.75
+      },
+      {
+        "id": "mt-dj-14",
+        "left_paths": [
+          "django/core/serializers/base.py",
+          "django/core/serializers/json.py",
+          "django/core/serializers/python.py"
+        ],
+        "right_paths": [
+          "django/core/serializers/json.py",
+          "django/core/serializers/python.py",
+          "django/db/models/base.py"
+        ],
+        "intersection_count": 2,
+        "union_count": 4,
+        "exact": false,
+        "jaccard": 0.5
+      },
+      {
+        "id": "mt-dj-15",
+        "left_paths": [
+          "django/core/files/storage/base.py",
+          "django/db/models/fields/files.py",
+          "django/forms/fields.py"
+        ],
+        "right_paths": [
+          "django/core/files/storage/filesystem.py",
+          "django/db/models/fields/files.py",
+          "django/forms/fields.py"
+        ],
+        "intersection_count": 2,
+        "union_count": 4,
+        "exact": false,
+        "jaccard": 0.5
+      },
+      {
+        "id": "mt-dj-16",
+        "left_paths": [
+          "django/core/paginator.py",
+          "django/views/generic/list.py"
+        ],
+        "right_paths": [
+          "django/core/paginator.py",
+          "django/db/models/query.py",
+          "django/views/generic/list.py"
+        ],
+        "intersection_count": 2,
+        "union_count": 3,
+        "exact": false,
+        "jaccard": 0.6666666666666666
+      },
+      {
+        "id": "mt-dj-17",
+        "left_paths": [
+          "django/contrib/contenttypes/fields.py",
+          "django/contrib/contenttypes/models.py",
+          "django/db/models/fields/mixins.py"
+        ],
+        "right_paths": [
+          "django/contrib/contenttypes/fields.py",
+          "django/db/models/fields/related.py"
+        ],
+        "intersection_count": 1,
+        "union_count": 4,
+        "exact": false,
+        "jaccard": 0.25
+      },
+      {
+        "id": "mt-dj-18",
+        "left_paths": [
+          "django/core/mail/__init__.py",
+          "django/core/mail/backends/smtp.py",
+          "django/core/mail/message.py"
+        ],
+        "right_paths": [
+          "django/conf/global_settings.py",
+          "django/core/mail/__init__.py",
+          "django/core/mail/backends/smtp.py"
+        ],
+        "intersection_count": 2,
+        "union_count": 4,
+        "exact": false,
+        "jaccard": 0.5
+      },
+      {
+        "id": "mt-dj-19",
+        "left_paths": [
+          "django/core/exceptions.py",
+          "django/db/models/base.py",
+          "django/db/models/fields/__init__.py"
+        ],
+        "right_paths": [
+          "django/core/exceptions.py",
+          "django/db/models/base.py",
+          "django/db/models/fields/__init__.py"
+        ],
+        "intersection_count": 3,
+        "union_count": 3,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "mt-dj-20",
+        "left_paths": [
+          "django/middleware/gzip.py",
+          "django/utils/text.py"
+        ],
+        "right_paths": [
+          "django/http/response.py",
+          "django/middleware/gzip.py",
+          "django/utils/text.py"
+        ],
+        "intersection_count": 2,
+        "union_count": 3,
+        "exact": false,
+        "jaccard": 0.6666666666666666
+      },
+      {
+        "id": "mt-dj-21",
+        "left_paths": [
+          "django/http/request.py",
+          "django/middleware/common.py",
+          "django/urls/base.py"
+        ],
+        "right_paths": [
+          "django/http/response.py",
+          "django/middleware/common.py",
+          "django/urls/base.py"
+        ],
+        "intersection_count": 2,
+        "union_count": 4,
+        "exact": false,
+        "jaccard": 0.5
+      },
+      {
+        "id": "mt-dj-22",
+        "left_paths": [
+          "django/contrib/staticfiles/finders.py",
+          "django/contrib/staticfiles/handlers.py",
+          "django/contrib/staticfiles/management/commands/runserver.py",
+          "django/contrib/staticfiles/views.py",
+          "django/views/static.py"
+        ],
+        "right_paths": [
+          "django/contrib/staticfiles/handlers.py",
+          "django/contrib/staticfiles/views.py",
+          "django/views/static.py"
+        ],
+        "intersection_count": 3,
+        "union_count": 5,
+        "exact": false,
+        "jaccard": 0.6
+      },
+      {
+        "id": "mt-dj-23",
+        "left_paths": [
+          "django/template/base.py",
+          "django/utils/html.py",
+          "django/utils/safestring.py"
+        ],
+        "right_paths": [
+          "django/template/base.py",
+          "django/utils/html.py",
+          "django/utils/safestring.py"
+        ],
+        "intersection_count": 3,
+        "union_count": 3,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "mt-dj-24",
+        "left_paths": [
+          "django/__init__.py",
+          "django/conf/global_settings.py",
+          "django/utils/log.py"
+        ],
+        "right_paths": [
+          "django/__init__.py",
+          "django/conf/global_settings.py",
+          "django/utils/log.py"
+        ],
+        "intersection_count": 3,
+        "union_count": 3,
+        "exact": true,
+        "jaccard": 1.0
+      }
+    ],
+    "disagreement_ids": [
+      "mt-dj-01",
+      "mt-dj-02",
+      "mt-dj-04",
+      "mt-dj-05",
+      "mt-dj-06",
+      "mt-dj-09",
+      "mt-dj-10",
+      "mt-dj-11",
+      "mt-dj-12",
+      "mt-dj-13",
+      "mt-dj-14",
+      "mt-dj-15",
+      "mt-dj-16",
+      "mt-dj-17",
+      "mt-dj-18",
+      "mt-dj-20",
+      "mt-dj-21",
+      "mt-dj-22"
+    ],
+    "micro_precision": 0.7866666666666666,
+    "micro_recall": 0.8309859154929577
+  },
+  "model_judge_b_vs_author": {
+    "n_queries": 24,
+    "exact_matches": 7,
+    "exact_set_agreement": 0.2916666666666667,
+    "exact_set_ci95": [
+      0.14914648196960875,
+      0.49167693664496637
+    ],
+    "mean_jaccard": 0.7166666666666667,
+    "left_path_count": 76,
+    "right_path_count": 71,
+    "intersection_count": 60,
+    "queries": [
+      {
+        "id": "mt-dj-01",
+        "left_paths": [
+          "django/core/handlers/base.py",
+          "django/core/handlers/wsgi.py",
+          "django/core/wsgi.py",
+          "django/urls/resolvers.py"
+        ],
+        "right_paths": [
+          "django/core/handlers/base.py",
+          "django/core/handlers/wsgi.py",
+          "django/urls/resolvers.py"
+        ],
+        "intersection_count": 3,
+        "union_count": 4,
+        "exact": false,
+        "jaccard": 0.75
+      },
+      {
+        "id": "mt-dj-02",
+        "left_paths": [
+          "django/core/handlers/exception.py",
+          "django/urls/resolvers.py",
+          "django/views/defaults.py"
+        ],
+        "right_paths": [
+          "django/core/handlers/exception.py",
+          "django/http/response.py",
+          "django/urls/resolvers.py"
+        ],
+        "intersection_count": 2,
+        "union_count": 4,
+        "exact": false,
+        "jaccard": 0.5
+      },
+      {
+        "id": "mt-dj-03",
+        "left_paths": [
+          "django/core/validators.py",
+          "django/forms/fields.py",
+          "django/forms/forms.py"
+        ],
+        "right_paths": [
+          "django/core/validators.py",
+          "django/forms/fields.py",
+          "django/forms/forms.py"
+        ],
+        "intersection_count": 3,
+        "union_count": 3,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "mt-dj-04",
+        "left_paths": [
+          "django/db/models/fields/__init__.py",
+          "django/forms/models.py"
+        ],
+        "right_paths": [
+          "django/db/models/base.py",
+          "django/db/models/fields/__init__.py",
+          "django/forms/models.py"
+        ],
+        "intersection_count": 2,
+        "union_count": 3,
+        "exact": false,
+        "jaccard": 0.6666666666666666
+      },
+      {
+        "id": "mt-dj-05",
+        "left_paths": [
+          "django/core/management/commands/migrate.py",
+          "django/db/migrations/executor.py",
+          "django/db/migrations/graph.py",
+          "django/db/migrations/loader.py",
+          "django/db/migrations/migration.py"
+        ],
+        "right_paths": [
+          "django/core/management/commands/migrate.py",
+          "django/db/migrations/executor.py",
+          "django/db/migrations/loader.py"
+        ],
+        "intersection_count": 3,
+        "union_count": 5,
+        "exact": false,
+        "jaccard": 0.6
+      },
+      {
+        "id": "mt-dj-06",
+        "left_paths": [
+          "django/core/management/commands/makemigrations.py",
+          "django/db/migrations/autodetector.py",
+          "django/db/migrations/state.py"
+        ],
+        "right_paths": [
+          "django/core/management/commands/makemigrations.py",
+          "django/db/migrations/autodetector.py",
+          "django/db/migrations/state.py"
+        ],
+        "intersection_count": 3,
+        "union_count": 3,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "mt-dj-07",
+        "left_paths": [
+          "django/core/cache/__init__.py",
+          "django/middleware/cache.py",
+          "django/utils/cache.py"
+        ],
+        "right_paths": [
+          "django/core/cache/__init__.py",
+          "django/middleware/cache.py",
+          "django/utils/cache.py"
+        ],
+        "intersection_count": 3,
+        "union_count": 3,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "mt-dj-08",
+        "left_paths": [
+          "django/db/models/base.py",
+          "django/db/models/signals.py",
+          "django/dispatch/dispatcher.py"
+        ],
+        "right_paths": [
+          "django/db/models/base.py",
+          "django/db/models/signals.py",
+          "django/dispatch/dispatcher.py"
+        ],
+        "intersection_count": 3,
+        "union_count": 3,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "mt-dj-09",
+        "left_paths": [
+          "django/template/loader.py",
+          "django/template/response.py",
+          "django/views/generic/base.py"
+        ],
+        "right_paths": [
+          "django/template/loader.py",
+          "django/template/response.py",
+          "django/views/generic/base.py"
+        ],
+        "intersection_count": 3,
+        "union_count": 3,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "mt-dj-10",
+        "left_paths": [
+          "django/middleware/csrf.py",
+          "django/utils/crypto.py"
+        ],
+        "right_paths": [
+          "django/http/request.py",
+          "django/middleware/csrf.py",
+          "django/utils/crypto.py"
+        ],
+        "intersection_count": 2,
+        "union_count": 3,
+        "exact": false,
+        "jaccard": 0.6666666666666666
+      },
+      {
+        "id": "mt-dj-11",
+        "left_paths": [
+          "django/contrib/auth/backends.py",
+          "django/contrib/auth/base_user.py",
+          "django/contrib/auth/hashers.py",
+          "django/utils/crypto.py"
+        ],
+        "right_paths": [
+          "django/contrib/auth/__init__.py",
+          "django/contrib/auth/hashers.py",
+          "django/utils/crypto.py"
+        ],
+        "intersection_count": 2,
+        "union_count": 5,
+        "exact": false,
+        "jaccard": 0.4
+      },
+      {
+        "id": "mt-dj-12",
+        "left_paths": [
+          "django/middleware/locale.py",
+          "django/utils/translation/trans_real.py"
+        ],
+        "right_paths": [
+          "django/middleware/locale.py",
+          "django/utils/translation/__init__.py",
+          "django/utils/translation/trans_real.py"
+        ],
+        "intersection_count": 2,
+        "union_count": 3,
+        "exact": false,
+        "jaccard": 0.6666666666666666
+      },
+      {
+        "id": "mt-dj-13",
+        "left_paths": [
+          "django/http/response.py",
+          "django/shortcuts.py",
+          "django/urls/base.py",
+          "django/urls/resolvers.py"
+        ],
+        "right_paths": [
+          "django/http/response.py",
+          "django/shortcuts.py",
+          "django/urls/base.py"
+        ],
+        "intersection_count": 3,
+        "union_count": 4,
+        "exact": false,
+        "jaccard": 0.75
+      },
+      {
+        "id": "mt-dj-14",
+        "left_paths": [
+          "django/core/serializers/base.py",
+          "django/core/serializers/json.py",
+          "django/core/serializers/python.py"
+        ],
+        "right_paths": [
+          "django/core/serializers/json.py",
+          "django/core/serializers/python.py",
+          "django/db/models/base.py"
+        ],
+        "intersection_count": 2,
+        "union_count": 4,
+        "exact": false,
+        "jaccard": 0.5
+      },
+      {
+        "id": "mt-dj-15",
+        "left_paths": [
+          "django/core/files/storage/base.py",
+          "django/core/files/storage/filesystem.py",
+          "django/db/models/fields/files.py",
+          "django/forms/fields.py",
+          "django/forms/widgets.py"
+        ],
+        "right_paths": [
+          "django/core/files/storage/filesystem.py",
+          "django/db/models/fields/files.py",
+          "django/forms/fields.py"
+        ],
+        "intersection_count": 3,
+        "union_count": 5,
+        "exact": false,
+        "jaccard": 0.6
+      },
+      {
+        "id": "mt-dj-16",
+        "left_paths": [
+          "django/core/paginator.py",
+          "django/views/generic/list.py"
+        ],
+        "right_paths": [
+          "django/core/paginator.py",
+          "django/db/models/query.py",
+          "django/views/generic/list.py"
+        ],
+        "intersection_count": 2,
+        "union_count": 3,
+        "exact": false,
+        "jaccard": 0.6666666666666666
+      },
+      {
+        "id": "mt-dj-17",
+        "left_paths": [
+          "django/contrib/contenttypes/fields.py",
+          "django/contrib/contenttypes/models.py",
+          "django/db/models/fields/mixins.py",
+          "django/db/models/fields/related.py"
+        ],
+        "right_paths": [
+          "django/contrib/contenttypes/fields.py",
+          "django/db/models/fields/related.py"
+        ],
+        "intersection_count": 2,
+        "union_count": 4,
+        "exact": false,
+        "jaccard": 0.5
+      },
+      {
+        "id": "mt-dj-18",
+        "left_paths": [
+          "django/core/mail/__init__.py",
+          "django/core/mail/backends/smtp.py",
+          "django/core/mail/message.py"
+        ],
+        "right_paths": [
+          "django/conf/global_settings.py",
+          "django/core/mail/__init__.py",
+          "django/core/mail/backends/smtp.py"
+        ],
+        "intersection_count": 2,
+        "union_count": 4,
+        "exact": false,
+        "jaccard": 0.5
+      },
+      {
+        "id": "mt-dj-19",
+        "left_paths": [
+          "django/core/exceptions.py",
+          "django/db/models/base.py",
+          "django/db/models/fields/__init__.py"
+        ],
+        "right_paths": [
+          "django/core/exceptions.py",
+          "django/db/models/base.py",
+          "django/db/models/fields/__init__.py"
+        ],
+        "intersection_count": 3,
+        "union_count": 3,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "mt-dj-20",
+        "left_paths": [
+          "django/middleware/gzip.py",
+          "django/utils/text.py"
+        ],
+        "right_paths": [
+          "django/http/response.py",
+          "django/middleware/gzip.py",
+          "django/utils/text.py"
+        ],
+        "intersection_count": 2,
+        "union_count": 3,
+        "exact": false,
+        "jaccard": 0.6666666666666666
+      },
+      {
+        "id": "mt-dj-21",
+        "left_paths": [
+          "django/middleware/common.py",
+          "django/urls/base.py",
+          "django/urls/resolvers.py"
+        ],
+        "right_paths": [
+          "django/http/response.py",
+          "django/middleware/common.py",
+          "django/urls/base.py"
+        ],
+        "intersection_count": 2,
+        "union_count": 4,
+        "exact": false,
+        "jaccard": 0.5
+      },
+      {
+        "id": "mt-dj-22",
+        "left_paths": [
+          "django/contrib/staticfiles/finders.py",
+          "django/contrib/staticfiles/handlers.py",
+          "django/contrib/staticfiles/management/commands/runserver.py",
+          "django/contrib/staticfiles/views.py",
+          "django/views/static.py"
+        ],
+        "right_paths": [
+          "django/contrib/staticfiles/handlers.py",
+          "django/contrib/staticfiles/views.py",
+          "django/views/static.py"
+        ],
+        "intersection_count": 3,
+        "union_count": 5,
+        "exact": false,
+        "jaccard": 0.6
+      },
+      {
+        "id": "mt-dj-23",
+        "left_paths": [
+          "django/template/base.py",
+          "django/utils/html.py",
+          "django/utils/safestring.py"
+        ],
+        "right_paths": [
+          "django/template/base.py",
+          "django/utils/html.py",
+          "django/utils/safestring.py"
+        ],
+        "intersection_count": 3,
+        "union_count": 3,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "mt-dj-24",
+        "left_paths": [
+          "django/__init__.py",
+          "django/utils/log.py"
+        ],
+        "right_paths": [
+          "django/__init__.py",
+          "django/conf/global_settings.py",
+          "django/utils/log.py"
+        ],
+        "intersection_count": 2,
+        "union_count": 3,
+        "exact": false,
+        "jaccard": 0.6666666666666666
+      }
+    ],
+    "disagreement_ids": [
+      "mt-dj-01",
+      "mt-dj-02",
+      "mt-dj-04",
+      "mt-dj-05",
+      "mt-dj-10",
+      "mt-dj-11",
+      "mt-dj-12",
+      "mt-dj-13",
+      "mt-dj-14",
+      "mt-dj-15",
+      "mt-dj-16",
+      "mt-dj-17",
+      "mt-dj-18",
+      "mt-dj-20",
+      "mt-dj-21",
+      "mt-dj-22",
+      "mt-dj-24"
+    ],
+    "micro_precision": 0.7894736842105263,
+    "micro_recall": 0.8450704225352113
+  },
+  "model_judge_pair_agreement": {
+    "n_queries": 24,
+    "exact_matches": 17,
+    "exact_set_agreement": 0.7083333333333334,
+    "exact_set_ci95": [
+      0.5083230633550337,
+      0.8508535180303913
+    ],
+    "mean_jaccard": 0.9034722222222222,
+    "left_path_count": 75,
+    "right_path_count": 76,
+    "intersection_count": 71,
+    "queries": [
+      {
+        "id": "mt-dj-01",
+        "left_paths": [
+          "django/core/handlers/base.py",
+          "django/core/handlers/wsgi.py",
+          "django/core/wsgi.py",
+          "django/urls/resolvers.py"
+        ],
+        "right_paths": [
+          "django/core/handlers/base.py",
+          "django/core/handlers/wsgi.py",
+          "django/core/wsgi.py",
+          "django/urls/resolvers.py"
+        ],
+        "intersection_count": 4,
+        "union_count": 4,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "mt-dj-02",
+        "left_paths": [
+          "django/core/handlers/exception.py",
+          "django/urls/resolvers.py"
+        ],
+        "right_paths": [
+          "django/core/handlers/exception.py",
+          "django/urls/resolvers.py",
+          "django/views/defaults.py"
+        ],
+        "intersection_count": 2,
+        "union_count": 3,
+        "exact": false,
+        "jaccard": 0.6666666666666666
+      },
+      {
+        "id": "mt-dj-03",
+        "left_paths": [
+          "django/core/validators.py",
+          "django/forms/fields.py",
+          "django/forms/forms.py"
+        ],
+        "right_paths": [
+          "django/core/validators.py",
+          "django/forms/fields.py",
+          "django/forms/forms.py"
+        ],
+        "intersection_count": 3,
+        "union_count": 3,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "mt-dj-04",
+        "left_paths": [
+          "django/db/models/fields/__init__.py",
+          "django/forms/models.py"
+        ],
+        "right_paths": [
+          "django/db/models/fields/__init__.py",
+          "django/forms/models.py"
+        ],
+        "intersection_count": 2,
+        "union_count": 2,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "mt-dj-05",
+        "left_paths": [
+          "django/core/management/commands/migrate.py",
+          "django/db/migrations/executor.py",
+          "django/db/migrations/graph.py",
+          "django/db/migrations/loader.py",
+          "django/db/migrations/migration.py"
+        ],
+        "right_paths": [
+          "django/core/management/commands/migrate.py",
+          "django/db/migrations/executor.py",
+          "django/db/migrations/graph.py",
+          "django/db/migrations/loader.py",
+          "django/db/migrations/migration.py"
+        ],
+        "intersection_count": 5,
+        "union_count": 5,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "mt-dj-06",
+        "left_paths": [
+          "django/core/management/commands/makemigrations.py",
+          "django/db/migrations/autodetector.py",
+          "django/db/migrations/graph.py",
+          "django/db/migrations/state.py"
+        ],
+        "right_paths": [
+          "django/core/management/commands/makemigrations.py",
+          "django/db/migrations/autodetector.py",
+          "django/db/migrations/state.py"
+        ],
+        "intersection_count": 3,
+        "union_count": 4,
+        "exact": false,
+        "jaccard": 0.75
+      },
+      {
+        "id": "mt-dj-07",
+        "left_paths": [
+          "django/core/cache/__init__.py",
+          "django/middleware/cache.py",
+          "django/utils/cache.py"
+        ],
+        "right_paths": [
+          "django/core/cache/__init__.py",
+          "django/middleware/cache.py",
+          "django/utils/cache.py"
+        ],
+        "intersection_count": 3,
+        "union_count": 3,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "mt-dj-08",
+        "left_paths": [
+          "django/db/models/base.py",
+          "django/db/models/signals.py",
+          "django/dispatch/dispatcher.py"
+        ],
+        "right_paths": [
+          "django/db/models/base.py",
+          "django/db/models/signals.py",
+          "django/dispatch/dispatcher.py"
+        ],
+        "intersection_count": 3,
+        "union_count": 3,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "mt-dj-09",
+        "left_paths": [
+          "django/core/handlers/base.py",
+          "django/template/loader.py",
+          "django/template/response.py",
+          "django/views/generic/base.py"
+        ],
+        "right_paths": [
+          "django/template/loader.py",
+          "django/template/response.py",
+          "django/views/generic/base.py"
+        ],
+        "intersection_count": 3,
+        "union_count": 4,
+        "exact": false,
+        "jaccard": 0.75
+      },
+      {
+        "id": "mt-dj-10",
+        "left_paths": [
+          "django/middleware/csrf.py",
+          "django/utils/crypto.py"
+        ],
+        "right_paths": [
+          "django/middleware/csrf.py",
+          "django/utils/crypto.py"
+        ],
+        "intersection_count": 2,
+        "union_count": 2,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "mt-dj-11",
+        "left_paths": [
+          "django/contrib/auth/backends.py",
+          "django/contrib/auth/base_user.py",
+          "django/contrib/auth/hashers.py",
+          "django/utils/crypto.py"
+        ],
+        "right_paths": [
+          "django/contrib/auth/backends.py",
+          "django/contrib/auth/base_user.py",
+          "django/contrib/auth/hashers.py",
+          "django/utils/crypto.py"
+        ],
+        "intersection_count": 4,
+        "union_count": 4,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "mt-dj-12",
+        "left_paths": [
+          "django/middleware/locale.py",
+          "django/utils/translation/trans_real.py"
+        ],
+        "right_paths": [
+          "django/middleware/locale.py",
+          "django/utils/translation/trans_real.py"
+        ],
+        "intersection_count": 2,
+        "union_count": 2,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "mt-dj-13",
+        "left_paths": [
+          "django/http/response.py",
+          "django/shortcuts.py",
+          "django/urls/base.py",
+          "django/urls/resolvers.py"
+        ],
+        "right_paths": [
+          "django/http/response.py",
+          "django/shortcuts.py",
+          "django/urls/base.py",
+          "django/urls/resolvers.py"
+        ],
+        "intersection_count": 4,
+        "union_count": 4,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "mt-dj-14",
+        "left_paths": [
+          "django/core/serializers/base.py",
+          "django/core/serializers/json.py",
+          "django/core/serializers/python.py"
+        ],
+        "right_paths": [
+          "django/core/serializers/base.py",
+          "django/core/serializers/json.py",
+          "django/core/serializers/python.py"
+        ],
+        "intersection_count": 3,
+        "union_count": 3,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "mt-dj-15",
+        "left_paths": [
+          "django/core/files/storage/base.py",
+          "django/db/models/fields/files.py",
+          "django/forms/fields.py"
+        ],
+        "right_paths": [
+          "django/core/files/storage/base.py",
+          "django/core/files/storage/filesystem.py",
+          "django/db/models/fields/files.py",
+          "django/forms/fields.py",
+          "django/forms/widgets.py"
+        ],
+        "intersection_count": 3,
+        "union_count": 5,
+        "exact": false,
+        "jaccard": 0.6
+      },
+      {
+        "id": "mt-dj-16",
+        "left_paths": [
+          "django/core/paginator.py",
+          "django/views/generic/list.py"
+        ],
+        "right_paths": [
+          "django/core/paginator.py",
+          "django/views/generic/list.py"
+        ],
+        "intersection_count": 2,
+        "union_count": 2,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "mt-dj-17",
+        "left_paths": [
+          "django/contrib/contenttypes/fields.py",
+          "django/contrib/contenttypes/models.py",
+          "django/db/models/fields/mixins.py"
+        ],
+        "right_paths": [
+          "django/contrib/contenttypes/fields.py",
+          "django/contrib/contenttypes/models.py",
+          "django/db/models/fields/mixins.py",
+          "django/db/models/fields/related.py"
+        ],
+        "intersection_count": 3,
+        "union_count": 4,
+        "exact": false,
+        "jaccard": 0.75
+      },
+      {
+        "id": "mt-dj-18",
+        "left_paths": [
+          "django/core/mail/__init__.py",
+          "django/core/mail/backends/smtp.py",
+          "django/core/mail/message.py"
+        ],
+        "right_paths": [
+          "django/core/mail/__init__.py",
+          "django/core/mail/backends/smtp.py",
+          "django/core/mail/message.py"
+        ],
+        "intersection_count": 3,
+        "union_count": 3,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "mt-dj-19",
+        "left_paths": [
+          "django/core/exceptions.py",
+          "django/db/models/base.py",
+          "django/db/models/fields/__init__.py"
+        ],
+        "right_paths": [
+          "django/core/exceptions.py",
+          "django/db/models/base.py",
+          "django/db/models/fields/__init__.py"
+        ],
+        "intersection_count": 3,
+        "union_count": 3,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "mt-dj-20",
+        "left_paths": [
+          "django/middleware/gzip.py",
+          "django/utils/text.py"
+        ],
+        "right_paths": [
+          "django/middleware/gzip.py",
+          "django/utils/text.py"
+        ],
+        "intersection_count": 2,
+        "union_count": 2,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "mt-dj-21",
+        "left_paths": [
+          "django/http/request.py",
+          "django/middleware/common.py",
+          "django/urls/base.py"
+        ],
+        "right_paths": [
+          "django/middleware/common.py",
+          "django/urls/base.py",
+          "django/urls/resolvers.py"
+        ],
+        "intersection_count": 2,
+        "union_count": 4,
+        "exact": false,
+        "jaccard": 0.5
+      },
+      {
+        "id": "mt-dj-22",
+        "left_paths": [
+          "django/contrib/staticfiles/finders.py",
+          "django/contrib/staticfiles/handlers.py",
+          "django/contrib/staticfiles/management/commands/runserver.py",
+          "django/contrib/staticfiles/views.py",
+          "django/views/static.py"
+        ],
+        "right_paths": [
+          "django/contrib/staticfiles/finders.py",
+          "django/contrib/staticfiles/handlers.py",
+          "django/contrib/staticfiles/management/commands/runserver.py",
+          "django/contrib/staticfiles/views.py",
+          "django/views/static.py"
+        ],
+        "intersection_count": 5,
+        "union_count": 5,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "mt-dj-23",
+        "left_paths": [
+          "django/template/base.py",
+          "django/utils/html.py",
+          "django/utils/safestring.py"
+        ],
+        "right_paths": [
+          "django/template/base.py",
+          "django/utils/html.py",
+          "django/utils/safestring.py"
+        ],
+        "intersection_count": 3,
+        "union_count": 3,
+        "exact": true,
+        "jaccard": 1.0
+      },
+      {
+        "id": "mt-dj-24",
+        "left_paths": [
+          "django/__init__.py",
+          "django/conf/global_settings.py",
+          "django/utils/log.py"
+        ],
+        "right_paths": [
+          "django/__init__.py",
+          "django/utils/log.py"
+        ],
+        "intersection_count": 2,
+        "union_count": 3,
+        "exact": false,
+        "jaccard": 0.6666666666666666
+      }
+    ],
+    "disagreement_ids": [
+      "mt-dj-02",
+      "mt-dj-06",
+      "mt-dj-09",
+      "mt-dj-15",
+      "mt-dj-17",
+      "mt-dj-21",
+      "mt-dj-24"
+    ]
+  }
+}
